@@ -16,7 +16,7 @@ Upload the project so that **only `public/` is inside the web root**:
 
 ```
 /home/YOURUSER/
-├── socialcarekit/          ← everything EXCEPT public/
+├── socialcarekit/          ← everything EXCEPT public/ and mobile/
 │   ├── app/
 │   ├── config/
 │   ├── database/

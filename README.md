@@ -18,6 +18,7 @@ scripts/        CLI: build_seed.php (regenerate seed.sql),
                 backup.php (nightly cron backup)
 storage/        OUTSIDE web root: template files, page cache, backups, logs
 build/          Dev-only helpers (PHP built-in server router)
+mobile/         Android + iOS apps (Capacitor); never uploaded — see mobile/README.md
 ```
 
 ## Key design decisions

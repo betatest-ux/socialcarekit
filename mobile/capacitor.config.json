@@ -1,0 +1,27 @@
+{
+  "appId": "com.socialcarekit.app",
+  "appName": "SocialCareKit",
+  "webDir": "www",
+  "appendUserAgent": "SocialCareKitApp/1.0",
+  "backgroundColor": "#ffffff",
+  "server": {
+    "url": "https://socialcarekit.com/",
+    "errorPath": "offline.html",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false
+  },
+  "ios": {
+    "contentInset": "automatic",
+    "limitsNavigationsToAppBoundDomains": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 800,
+      "launchAutoHide": true,
+      "backgroundColor": "#ffffff",
+      "showSpinner": false
+    }
+  }
+}
