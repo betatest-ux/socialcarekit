@@ -108,7 +108,7 @@
     root.innerHTML = items.map(function (it) {
       return '<li class="saved-item"><a href="' + esc(safeUrl(it.url)) + '">' + esc(it.title || it.url) + '</a>'
         + ' <span class="search-kind">' + esc(KIND[it.type] || 'Page') + '</span>'
-        + ' <button type="button" class="btn btn-outline btn-small" data-unsave-type="' + esc(it.type) + '" data-unsave-id="' + esc(it.id) + '">Remove</button></li>';
+        + ' <button type="button" class="btn btn-outline btn-sm" data-unsave-type="' + esc(it.type) + '" data-unsave-id="' + esc(it.id) + '">Remove</button></li>';
     }).join('');
   }
   document.addEventListener('click', function (ev) {

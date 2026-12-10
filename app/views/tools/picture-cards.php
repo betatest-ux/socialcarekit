@@ -20,7 +20,7 @@
       <aside class="pc-board tool-panel" aria-labelledby="pc-board-h">
         <div class="pc-board-head">
           <h2 id="pc-board-h">Your board <span id="pc-board-n" class="pc-badge">0</span></h2>
-          <button type="button" class="btn btn-outline btn-small" id="pc-clear">Clear</button>
+          <button type="button" class="btn btn-outline btn-sm" id="pc-clear">Clear</button>
         </div>
         <p class="pc-hint" id="pc-empty">Tap a card to add it here. The order here is the order cards print in.</p>
         <ol class="pc-board-list" id="pc-board"></ol>
@@ -71,7 +71,7 @@
     <dialog id="pc-preview-dlg" class="pc-dialog" aria-labelledby="pc-prev-h">
       <div class="pc-dialog-head">
         <h2 id="pc-prev-h">Print preview</h2>
-        <button type="button" class="btn btn-outline btn-small" id="pc-prev-close">Close</button>
+        <button type="button" class="btn btn-outline btn-sm" id="pc-prev-close">Close</button>
       </div>
       <div id="pc-preview-body" class="pc-preview-body"></div>
     </dialog>

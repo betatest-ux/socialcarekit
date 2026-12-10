@@ -267,7 +267,6 @@ legend { font-weight: 700; padding: 0 .4rem; }
 .related-block h2 { margin-top: 0; font-size: 1.15rem; }
 
 /* ---- Small buttons, Saved ---- */
-.btn-small { padding: .35rem .75rem; font-size: .9rem; }
 .save-btn { display: inline-flex; align-items: center; gap: .35rem; vertical-align: middle; }
 .save-btn svg { width: 16px; height: 16px; }
 .save-btn svg path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
@@ -405,6 +404,28 @@ legend { font-weight: 700; padding: 0 .4rem; }
 .pcp-n3 .pcp-card svg, .pcp-n5 .pcp-card svg, .pcp-n6 .pcp-card svg { width: 44mm; }
 .pcp-n7 .pcp-card svg, .pcp-n8 .pcp-card svg, .pcp-n9 .pcp-card svg { width: 38mm; }
 .pcp-choices .pcp-card span { font-size: 16pt; }
+
+/* ---- Incident assessor ---- */
+.ia-form fieldset.ia-q { background: #fff; }
+.ia-checks { display: grid; gap: 0 1.5rem; }
+@media (min-width: 760px) { .ia-checks { grid-template-columns: 1fr 1fr; } }
+.ia-checks .check-row, .ia-q .radio-row { align-items: flex-start; }
+.ia-checks .check-row input, .ia-q .radio-row input { flex: none; margin-top: .15rem; }
+.ia-sub { border-left: 4px solid var(--c-accent); }
+.ia-about { font-weight: 400; color: var(--c-ink-soft); }
+.ia-result { margin-top: 1.5rem; outline: none; }
+.ia-rating-label { margin: 0 0 .5rem; }
+.ia-rating-label .rag { font-size: 1.15rem; padding: .3rem .8rem; }
+.ia-also { color: var(--c-ink-soft); }
+.ia-cols { display: grid; gap: 1rem; margin-top: 1rem; }
+@media (min-width: 860px) { .ia-cols { grid-template-columns: 1fr 1fr; } }
+.ia-box { border: 1px solid var(--c-line); border-radius: var(--radius); padding: 1rem 1.2rem; background: #fff; break-inside: avoid; }
+.ia-box h3 { margin: 0 0 .5rem; font-size: 1.1rem; }
+.ia-list { margin: 0; padding-left: 1.2rem; }
+.ia-list li { margin: .35rem 0; }
+.ia-when { display: inline-block; margin-left: .25rem; padding: 0 .45rem; border-radius: 4px; background: var(--c-primary-tint); color: var(--c-primary-dark); font-size: .85rem; font-weight: 600; }
+.ia-disclaimer { font-size: .9rem; color: var(--c-ink-soft); margin-top: 1rem; }
+.ia-sign p { margin: .6rem 0; }
 
 /* ---- Print ---- */
 @media print {
