@@ -3,6 +3,54 @@
     {
       "band": "nlw_21_over",
       "label": "National Living Wage (21 and over)",
+      "hourly_rate": 13.21,
+      "effective_from": "2027-04-01"
+    },
+    {
+      "band": "age_18_20",
+      "label": "18–20 rate",
+      "hourly_rate": 11.27,
+      "effective_from": "2027-04-01"
+    },
+    {
+      "band": "age_16_17",
+      "label": "16–17 rate",
+      "hourly_rate": 8.31,
+      "effective_from": "2027-04-01"
+    },
+    {
+      "band": "apprentice",
+      "label": "Apprentice rate",
+      "hourly_rate": 8.31,
+      "effective_from": "2027-04-01"
+    },
+    {
+      "band": "nlw_21_over",
+      "label": "National Living Wage (21 and over)",
+      "hourly_rate": 12.71,
+      "effective_from": "2026-04-01"
+    },
+    {
+      "band": "age_18_20",
+      "label": "18–20 rate",
+      "hourly_rate": 10.85,
+      "effective_from": "2026-04-01"
+    },
+    {
+      "band": "age_16_17",
+      "label": "16–17 rate",
+      "hourly_rate": 8.0,
+      "effective_from": "2026-04-01"
+    },
+    {
+      "band": "apprentice",
+      "label": "Apprentice rate",
+      "hourly_rate": 8.0,
+      "effective_from": "2026-04-01"
+    },
+    {
+      "band": "nlw_21_over",
+      "label": "National Living Wage (21 and over)",
       "hourly_rate": 12.21,
       "effective_from": "2025-04-01"
     },

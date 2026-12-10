@@ -58,7 +58,7 @@ quiz:
     explanation: "Debrief twice: with the person for repair and learning, and with the team to update the plan."
 ---
 
-Every service that supports people who sometimes become distressed, whether a children's home under Ofsted or an adult service under CQC, has a legal and moral duty to prevent crisis where possible and to respond to it in the least restrictive way. Restraint is lawful only when necessary and proportionate, and in children's homes it is tightly limited by Regulation 20 of the Children's Homes (England) Regulations 2015. The Restraint Reduction Network standards, widely adopted across health and social care, make the direction of travel clear: services are expected to reduce restrictive practices year on year. The practical route to that is de-escalation, and behind good de-escalation sits the low-arousal approach.
+Every service that supports people who sometimes become distressed, whether a [children's home under Ofsted](/guides/childrens-homes-quality-standards/) or an [adult service under CQC](/guides/cqc-single-assessment-framework/), has a legal and moral duty to prevent crisis where possible and to respond to it in the least restrictive way. Restraint is lawful only when necessary and proportionate, and in children's homes it is tightly limited by Regulation 20 of the Children's Homes (England) Regulations 2015. The Restraint Reduction Network standards, widely adopted across health and social care, make the direction of travel clear: services are expected to reduce restrictive practices year on year. The practical route to that is de-escalation, and behind good de-escalation sits the low-arousal approach.
 
 ## What low arousal means
 
@@ -101,7 +101,7 @@ The incident is not over when the shouting stops. Two debriefs matter.
 
 **With the person.** Once they are genuinely calm, which may be hours later or the next day, reconnect gently. The goals are repair and learning, not blame: checking they are okay, hearing their account, acknowledging anything staff got wrong, and agreeing together what might help next time. For children, this supports the positive relationships standard; for adults, it is part of person-centred care under Regulation 9 of the 2014 regulated activities regulations.
 
-**With the team.** A staff debrief covers facts, feelings and learning: what happened, what the early signs were, what worked, what escalated things, and what changes to the plan, the environment or the rota follow. Staff involved in frightening incidents need support too; unprocessed incidents fuel burnout and defensive practice. Update the person's support plan with anything learned, and make sure recording is factual and complete, including antecedents, staff responses and any physical intervention.
+**With the team.** A staff debrief covers facts, feelings and learning: what happened, what the early signs were, what worked, what escalated things, and what changes to the plan, the environment or the rota follow. Staff involved in frightening incidents need support too; unprocessed incidents fuel burnout and defensive practice. Update the person's support plan with anything learned, and make sure [recording](/guides/writing-daily-logs-that-stand-up-to-scrutiny/) is factual and complete, including antecedents, staff responses and any physical intervention.
 
 ## Dos and don'ts
 

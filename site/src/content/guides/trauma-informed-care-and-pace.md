@@ -58,7 +58,7 @@ quiz:
     explanation: A dysregulated child's thinking brain is offline, so help them regulate first.
 ---
 
-Most children living in residential care have experienced abuse, neglect, loss or repeated moves. Trauma-informed care starts from a simple shift in question: not what is wrong with this child, but what has happened to this child, and what are they telling us through their behaviour. It is not a therapy you deliver in sessions. It is the way the whole home relates to children, every hour of the day, and it sits squarely within the quality and purpose of care and positive relationships standards in the Children's Homes (England) Regulations 2015.
+Most children living in [residential care](/guides/childrens-homes-quality-standards/) have experienced abuse, neglect, loss or repeated moves. Trauma-informed care starts from a simple shift in question: not what is wrong with this child, but what has happened to this child, and what are they telling us through their behaviour. It is not a therapy you deliver in sessions. It is the way the whole home relates to children, every hour of the day, and it sits squarely within the quality and purpose of care and positive relationships standards in the Children's Homes (England) Regulations 2015.
 
 ## What trauma does
 
@@ -100,7 +100,7 @@ A common misreading is that PACE means no boundaries. In fact traumatised childr
 
 ## Looking after the adults
 
-You cannot lend a child regulation you do not have. Trauma-informed homes take staff supervision, reflective practice and debriefs seriously, and treat a colleague saying I'm not the right person for this situation right now as professionalism, not weakness. Secondary trauma is real; use supervision to process it.
+You cannot lend a child regulation you do not have. Trauma-informed homes take staff [supervision](/rights/supervision-entitlements/), reflective practice and [debriefs](/guides/de-escalation-low-arousal/) seriously, and treat a colleague saying I'm not the right person for this situation right now as professionalism, not weakness. Secondary trauma is real; use supervision to process it.
 
 ## Dos and don'ts
 

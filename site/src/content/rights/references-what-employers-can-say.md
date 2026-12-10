@@ -38,7 +38,7 @@ If a careless, inaccurate or misleadingly unfair reference costs you a job, you 
 ## What employers cannot do
 
 -   Give a reference they know to be **false or misleading**. This could also mislead the new employer and, in a care setting, put people at risk.
--   Use a bad reference to **punish you** for raising a discrimination complaint or whistleblowing. Post-employment victimisation is unlawful under [section 108 of the Equality Act 2010](https://www.legislation.gov.uk/ukpga/2010/15/section/108), and detriment for protected disclosures is also unlawful.
+-   Use a bad reference to **punish you** for raising a discrimination complaint or [whistleblowing](/guides/whistleblowing-in-care/). Post-employment victimisation is unlawful under [section 108 of the Equality Act 2010](https://www.legislation.gov.uk/ukpga/2010/15/section/108), and detriment for protected disclosures is also unlawful.
 -   Deliberately give a glowing reference that conceals known safeguarding concerns. In safer recruitment this can have serious consequences for the referee.
 
 ## Can I see what was written about me?
@@ -50,7 +50,7 @@ Data protection law gives you a right of access to your personal data, but there
 1.  Ask the new employer what the concern is. They do not have to tell you, but many will give an indication.
 2.  Ask your former employer, in writing, to review or correct the reference, setting out the facts you say are wrong.
 3.  Consider offering alternative referees, such as a previous manager who knows your work well.
-4.  Get advice on legal options: negligent misstatement, victimisation or discrimination claims all have strict time limits.
+4.  Get advice on legal options: negligent misstatement, victimisation or discrimination claims all have [strict time limits](/rights/acas-early-conciliation-tribunal-deadlines/).
 
 ## Where to get help
 

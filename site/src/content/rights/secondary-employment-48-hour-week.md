@@ -63,10 +63,10 @@ If you are under 18, stricter rules apply: normally no more than **8 hours a day
 
 ## Practical steps if your hours are a problem
 
-1.  Add up your average weekly hours across every job over the last 17 weeks.
+1.  [Add up your average weekly hours](/tools/working-time-checker/) across every job over the last 17 weeks.
 2.  If you are over 48 and have not opted out, tell your employers. They must help bring your hours down; you should not simply be blamed.
 3.  If you have opted out but the hours are harming your health, cancel the opt-out in writing and keep a copy.
-4.  If you suffer a detriment for refusing to opt out, get advice quickly, as tribunal time limits are short.
+4.  If you suffer a detriment for refusing to opt out, get advice quickly, as [tribunal time limits](/rights/acas-early-conciliation-tribunal-deadlines/) are short.
 
 ## Where to get help
 

@@ -41,7 +41,7 @@ There is a genuine tension here, which is exactly why you need advice:
 -   If you **carry on working for months** as if nothing happened, a tribunal may decide you affirmed the contract and lost the right to resign over the breach.
 -   If you **resign in the heat of the moment**, you give up your income, and possibly your notice pay and eligibility for some benefits, on a claim that is notoriously difficult to win. You carry the burden of proving the breach.
 
-Middle paths exist. You can raise a grievance while making clear in writing that you are **working under protest** and not accepting the change. Working under protest for a short period while the grievance is heard will not necessarily count as affirmation, but the longer things drift, the weaker your position, so take advice quickly rather than either resigning or silently soldiering on.
+Middle paths exist. You can raise a [grievance](/rights/raising-a-grievance/) while making clear in writing that you are **working under protest** and not accepting the change. Working under protest for a short period while the grievance is heard will not necessarily count as affirmation, but the longer things drift, the weaker your position, so take advice quickly rather than either resigning or silently soldiering on.
 
 ## Qualifying service and time limits
 
@@ -54,12 +54,12 @@ Middle paths exist. You can raise a grievance while making clear in writing that
 -   **Get advice first.** One conversation with Acas, your union or a solicitor can change the whole outcome.
 -   **Resign in writing** and state the reason. A resignation letter that says nothing, or thanks everyone warmly, will be quoted back at you later.
 -   **Check your notice.** The statutory minimum you must give is one week after a month's service ([section 86, Employment Rights Act 1996](https://www.legislation.gov.uk/ukpga/1996/18/section/86)), but your contract may require more. In a fundamental breach situation you may be entitled to resign without notice, but take advice before doing so. See [gov.uk/handing-in-your-notice](https://www.gov.uk/handing-in-your-notice).
--   **Keep your evidence:** the grievance, emails, rotas, payslips and notes of incidents, gathered lawfully.
+-   **Keep your evidence:** the grievance, emails, rotas, [payslips](/rights/payslips-what-to-check/) and notes of incidents, gathered lawfully.
 -   **Think about references and regulation.** In social care your next employer will seek a conduct reference, so how you leave matters.
 
 ## Where to get help
 
--   **Acas helpline** on 0300 123 1100, free and confidential, before you make any decision, and for early conciliation if you have already left: [acas.org.uk](https://www.acas.org.uk/).
+-   **Acas helpline** on 0300 123 1100, free and confidential, before you make any decision, and for [early conciliation](/rights/acas-early-conciliation-tribunal-deadlines/) if you have already left: [acas.org.uk](https://www.acas.org.uk/).
 -   **Your trade union**, which can advise on the strength of your position and may fund legal representation.
 -   **An employment solicitor or law centre** for advice on the merits before you resign. Many offer a fixed-fee first meeting, and this is one situation where paying for an hour of advice can be the best money you ever spend.
 -   **Citizens Advice** for free help with your options, benefits implications and next steps.

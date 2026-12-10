@@ -23,13 +23,13 @@ If you work in a children's home in England, [regulation 33 of the Children's Ho
 -   receive **practice-related supervision** by a person with appropriate experience
 -   have their performance and fitness to perform their roles **appraised at least once a year**
 
-The Guide to the Children's Homes Regulations, including the quality standards, sets the expectation that supervision supports safe, consistent care and is linked to the home's workforce plan. Ofsted inspects against these requirements, and poor supervision arrangements are a common inspection finding in homes that are struggling.
+The Guide to the Children's Homes Regulations, including the [quality standards](/guides/childrens-homes-quality-standards/), sets the expectation that supervision supports safe, consistent care and is linked to the home's workforce plan. Ofsted inspects against these requirements, and poor supervision arrangements are a common inspection finding in homes that are struggling.
 
 ## Adult and other CQC-registered services
 
 If you work in a service registered with the Care Quality Commission in England, such as a care home, home care agency or supported living service, [regulation 18 of the Health and Social Care Act 2008 (Regulated Activities) Regulations 2014](https://www.legislation.gov.uk/uksi/2014/2936/regulation/18) applies. It requires that staff receive **such appropriate support, training, professional development, supervision and appraisal as is necessary to enable them to carry out the duties they are employed to perform**.
 
-CQC's guidance on regulation 18 makes clear that supervision should be regular and planned, not an occasional afterthought, and inspectors routinely ask staff whether they receive it. Similar expectations apply in Wales, Scotland and Northern Ireland under their own care standards and inspectorates.
+CQC's guidance on regulation 18 makes clear that supervision should be regular and planned, not an occasional afterthought, and [inspectors](/guides/what-ofsted-inspectors-ask-frontline-staff/) routinely ask staff whether they receive it. Similar expectations apply in Wales, Scotland and Northern Ireland under their own care standards and inspectorates.
 
 ## How often should supervision happen?
 
@@ -63,5 +63,5 @@ Remember that missing supervision is not just your problem. If staff are unsuppo
 -   **Your registered manager or responsible individual**, who is accountable to the regulator for staff support.
 -   **Your trade union**, which can raise supervision failures collectively as well as individually.
 -   **CQC or Ofsted** to raise concerns about a registered service. For Ofsted, see [gov.uk/government/organisations/ofsted](https://www.gov.uk/government/organisations/ofsted).
--   **Acas helpline** on 0300 123 1100 for advice on grievances and how to raise concerns safely.
+-   **Acas helpline** on 0300 123 1100 for advice on [grievances](/rights/raising-a-grievance/) and how to raise concerns safely.
 -   **Citizens Advice** if the problem is affecting your employment more widely.

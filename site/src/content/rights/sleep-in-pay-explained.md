@@ -18,7 +18,7 @@ A sleep-in is a night shift where you stay at or near your workplace, usually a 
 
 ## The Mencap case: what the Supreme Court decided
 
-For years there was uncertainty about whether every hour of a sleep-in counted for National Minimum Wage (NMW) purposes. The Supreme Court settled the question in **Royal Mencap Society v Tomlinson-Blake \[2021\] UKSC 8**.
+For years there was uncertainty about whether every hour of a sleep-in counted for [National Minimum Wage](/tools/sleep-in-pay-checker/) (NMW) purposes. The Supreme Court settled the question in **Royal Mencap Society v Tomlinson-Blake \[2021\] UKSC 8**.
 
 The court decided that where a worker is expected to sleep during the shift and is merely **available for work**, the hours spent asleep or resting do **not** count as work for minimum wage purposes. Only the time you are **awake for the purposes of working**, for example when you get up to attend to a resident, counts towards the minimum wage calculation.
 
@@ -50,9 +50,9 @@ Minimum wage law and the [Working Time Regulations 1998](https://www.legislation
 
 ## If you think you are being underpaid
 
--   Raise it internally first, with evidence, through your manager or a formal grievance.
+-   Raise it internally first, with evidence, through your manager or a [formal grievance](/rights/raising-a-grievance/).
 -   You can complain to **HMRC**, which enforces the minimum wage, at [gov.uk/minimum-wage-complaint](https://www.gov.uk/minimum-wage-complaint). Complaints are confidential and can cover a previous employer.
--   Unpaid contractual sleep-in allowances can be claimed as unlawful deductions from wages in an employment tribunal, subject to strict time limits, normally three months less one day from the underpayment.
+-   Unpaid contractual sleep-in allowances can be claimed as unlawful deductions from wages in an [employment tribunal](/rights/acas-early-conciliation-tribunal-deadlines/), subject to strict time limits, normally three months less one day from the underpayment.
 
 ## Where to get help
 
