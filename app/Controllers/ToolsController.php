@@ -9,7 +9,7 @@ use App\Core\Settings;
 
 final class ToolsController
 {
-    /** Static catalogue of the eight tools (titles, blurbs, icons). */
+    /** Static catalogue of the tools (titles, blurbs, icons). */
     public static function catalogue(): array
     {
         return [
@@ -53,6 +53,16 @@ final class ToolsController
                 'blurb' => 'Track team training with automatic red/amber/green expiry status. Stored only on your device, with CSV export.',
                 'icon' => 'grid',
             ],
+            'picture-cards' => [
+                'title' => 'Picture Cards & Visual Supports',
+                'blurb' => 'Hundreds of free picture cards to search, then print as cut-out cards, a visual timetable, a Now/Next board or a choice board.',
+                'icon' => 'cards',
+            ],
+            'incident-assessor' => [
+                'title' => 'Incident Assessor',
+                'blurb' => 'Answer a few questions about an incident and get a severity rating, immediate actions, who to tell and what to record.',
+                'icon' => 'alert',
+            ],
         ];
     }
 
@@ -60,7 +70,7 @@ final class ToolsController
     {
         render('tools/index', ['tools' => self::catalogue()], [
             'title' => 'Free interactive tools for social care staff',
-            'description' => 'Eight free browser-based tools for the UK care workforce: sleep-in pay checker, holiday calculator, WTR checker, notification decision tool, body maps and more.',
+            'description' => ucfirst(number_word(count(self::catalogue()))) . ' free browser-based tools for the UK care workforce: sleep-in pay checker, holiday calculator, WTR checker, incident assessor, picture cards, body maps and more.',
             'breadcrumbs' => [['Home', '/'], ['Tools', null]],
         ]);
     }
@@ -149,6 +159,19 @@ final class ToolsController
     public static function trainingMatrix(): void
     {
         render('tools/training-matrix', [], self::toolMeta('training-matrix'));
+    }
+
+    public static function pictureCards(): void
+    {
+        render('tools/picture-cards', [], self::toolMeta('picture-cards', [
+            'title' => 'Free picture cards & visual supports (printable)',
+            'description' => 'Hundreds of free, original picture cards for children and adults: search, then print cut-out cards, visual timetables, Now/Next boards and choice boards.',
+        ]));
+    }
+
+    public static function incidentAssessor(): void
+    {
+        render('tools/incident-assessor', [], self::toolMeta('incident-assessor'));
     }
 
     public static function timerManifest(): void

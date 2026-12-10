@@ -80,6 +80,14 @@ function format_date(?string $date): string
     return $ts ? date('j F Y', $ts) : '';
 }
 
+/** Small numbers as words for running text, e.g. 10 → "ten". */
+function number_word(int $n): string
+{
+    $words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
+        'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
+    return $words[$n] ?? (string) $n;
+}
+
 function slugify(string $text): string
 {
     $text = strtolower(trim($text));

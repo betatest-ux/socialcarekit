@@ -8,6 +8,12 @@
         <?php if ($a['published_at']): ?>Published <?= e(format_date($a['published_at'])) ?> · <?php endif; ?>
         Last updated <?= e(format_date($a['updated_at'])) ?>
       </p>
+      <?= view('partials/save-button', [
+          'type' => $a['section'] === 'guides' ? 'guide' : 'rights',
+          'id' => $a['slug'],
+          'title' => $a['title'],
+          'url' => '/' . $a['section'] . '/' . $a['slug'] . '/',
+      ]) ?>
 
       <?php if ($a['summary']): ?>
       <div class="summary-box">

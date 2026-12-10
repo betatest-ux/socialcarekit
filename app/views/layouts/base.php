@@ -30,6 +30,7 @@ $banner = App\Core\Settings::get('site_banner');
 <script type="application/ld+json"><?= json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
 <?php endforeach; ?>
 <?= $meta['extra_head'] ?>
+<script src="/assets/js/saved.js" defer></script>
 </head>
 <body class="<?= e($meta['body_class']) ?>">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -55,6 +56,7 @@ $banner = App\Core\Settings::get('site_banner');
         <li><a href="/guides/"<?= str_starts_with(request_path(), '/guides') ? ' aria-current="page"' : '' ?>>Guides</a></li>
         <li><a href="/rights/"<?= str_starts_with(request_path(), '/rights') ? ' aria-current="page"' : '' ?>>Your rights</a></li>
         <li><a href="/story-builder/"<?= str_starts_with(request_path(), '/story-builder') ? ' aria-current="page"' : '' ?>>Story Builder</a></li>
+        <li><a href="/saved/"<?= str_starts_with(request_path(), '/saved') ? ' aria-current="page"' : '' ?>>Saved <span class="saved-count" data-saved-count hidden></span></a></li>
       </ul>
       <form class="header-search" action="/search/" method="get" role="search">
         <label class="visually-hidden" for="header-q">Search the site</label>

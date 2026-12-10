@@ -62,11 +62,13 @@ for (const card of cards) {
   const inline = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
   // External scripts: the tool's own JS, then the shared site + app bridge.
   const srcs = [...page.matchAll(/<script src="(\/assets\/js\/[^"]+)"[^>]*><\/script>/g)].map((m) => m[1]);
+  // saved.js must run before the tool scripts (they read window.SCKSaved).
+  if (!srcs.includes('/assets/js/saved.js')) srcs.unshift('/assets/js/saved.js');
   for (const s of ['/assets/js/site.js', '/assets/js/app-bridge.js']) if (!srcs.includes(s)) srcs.push(s);
   const scripts = [];
   for (const s of srcs) {
     try { scripts.push(await asset(s)); }
-    catch (e) { if (s.endsWith('app-bridge.js')) scripts.push(await readFile(join(root, '..', 'public', s), 'utf8')); else throw e; }
+    catch (e) { if (s.endsWith('app-bridge.js') || s.endsWith('saved.js')) scripts.push(await readFile(join(root, '..', 'public', s), 'utf8')); else throw e; }
   }
 
   main = main

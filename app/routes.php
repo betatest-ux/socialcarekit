@@ -17,6 +17,8 @@ return [
     'GET /disclaimer/'     => [PagesController::class, 'disclaimer'],
     'GET /story-builder/'  => [PagesController::class, 'storyBuilder'],
     'GET /search/'         => [PagesController::class, 'search'],
+    'GET /search/suggest/' => [PagesController::class, 'suggest'],
+    'GET /saved/'          => [PagesController::class, 'saved'],
     'GET /report-error/'   => [PagesController::class, 'reportError'],
     'POST /report-error/'  => [FormsController::class, 'reportErrorSubmit'],
     'GET /health/'         => [PagesController::class, 'health'],
@@ -36,6 +38,8 @@ return [
     'GET /tools/body-map/'                   => [ToolsController::class, 'bodyMap'],
     'GET /tools/visual-timer/'               => [ToolsController::class, 'visualTimer'],
     'GET /tools/training-matrix/'            => [ToolsController::class, 'trainingMatrix'],
+    'GET /tools/picture-cards/'              => [ToolsController::class, 'pictureCards'],
+    'GET /tools/incident-assessor/'          => [ToolsController::class, 'incidentAssessor'],
     'GET /tools/visual-timer/manifest.json'  => [ToolsController::class, 'timerManifest'],
     'GET /tools/visual-timer/sw.js'          => [ToolsController::class, 'timerServiceWorker'],
 

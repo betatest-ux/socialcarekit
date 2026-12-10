@@ -139,49 +139,143 @@ final class PagesController
         $q = trim((string) ($_GET['q'] ?? ''));
         $results = [];
         if ($q !== '' && mb_strlen($q) >= 2) {
-            $like = '%' . $q . '%';
-            foreach (DB::all(
-                "SELECT slug, section, title, summary FROM articles
-                 WHERE status = 'published' AND (MATCH(title, summary, body_html) AGAINST (?) OR title LIKE ?)
-                 LIMIT 15",
-                [$q, $like]
-            ) as $a) {
-                $results[] = [
-                    'kind' => $a['section'] === 'guides' ? 'Guide' : 'Your rights',
-                    'title' => $a['title'],
-                    'url' => '/' . $a['section'] . '/' . $a['slug'] . '/',
-                    'snippet' => $a['summary'],
-                ];
-            }
-            foreach (DB::all(
-                "SELECT slug, title, description FROM templates
-                 WHERE status = 'published' AND (MATCH(title, description) AGAINST (?) OR title LIKE ?) LIMIT 10",
-                [$q, $like]
-            ) as $t) {
-                $results[] = ['kind' => 'Template', 'title' => $t['title'], 'url' => '/templates/' . $t['slug'] . '/', 'snippet' => $t['description']];
-            }
-            foreach (DB::all(
-                'SELECT acronym, full_term, meaning FROM acronyms WHERE acronym LIKE ? OR full_term LIKE ? LIMIT 8',
-                [$like, $like]
-            ) as $ac) {
-                $results[] = [
-                    'kind' => 'Acronym',
-                    'title' => $ac['acronym'] . ' — ' . $ac['full_term'],
-                    'url' => '/tools/acronym-decoder/?q=' . rawurlencode($ac['acronym']),
-                    'snippet' => $ac['meaning'],
-                ];
-            }
-            foreach (ToolsController::catalogue() as $slug => $tool) {
-                if (stripos($tool['title'] . ' ' . $tool['blurb'], $q) !== false) {
-                    $results[] = ['kind' => 'Tool', 'title' => $tool['title'], 'url' => "/tools/$slug/", 'snippet' => $tool['blurb']];
-                }
-            }
+            $results = self::lookup($q, ['articles' => 15, 'templates' => 10, 'documents' => 8, 'acronyms' => 8, 'tools' => 10, 'cards' => 12]);
             Analytics::countSearch($q, count($results));
         }
         render('pages/search', ['q' => $q, 'results' => $results], [
             'title' => $q !== '' ? 'Search: ' . $q : 'Search',
             'robots' => 'noindex',
             'breadcrumbs' => [['Home', '/'], ['Search', null]],
+        ]);
+    }
+
+    /** JSON suggestions for the header search box (typed-ahead, max 8). */
+    public static function suggest(): void
+    {
+        header('Content-Type: application/json; charset=utf-8');
+        header('Cache-Control: public, max-age=300');
+        $q = trim((string) ($_GET['q'] ?? ''));
+        if (mb_strlen($q) < 2 || mb_strlen($q) > 80) {
+            echo '[]';
+            return;
+        }
+        $results = self::lookup($q, ['tools' => 3, 'articles' => 4, 'templates' => 3, 'cards' => 2, 'acronyms' => 2, 'documents' => 2], true);
+        $out = [];
+        foreach (array_slice($results, 0, 8) as $r) {
+            $out[] = ['kind' => $r['kind'], 'title' => $r['title'], 'url' => $r['url']];
+        }
+        echo json_encode($out, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    }
+
+    /**
+     * One search across every kind of content.
+     * @param array<string,int> $limits per kind; kinds not listed are skipped
+     * @param bool $titlesOnly match on titles/labels only (suggestions)
+     * @return list<array{kind:string,title:string,url:string,snippet:string}>
+     */
+    private static function lookup(string $q, array $limits, bool $titlesOnly = false): array
+    {
+        $like = '%' . str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $q) . '%';
+        $prefix = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $q) . '%';
+        $results = [];
+        foreach ($limits as $kind => $limit) {
+            $limit = max(1, min(50, (int) $limit));
+            switch ($kind) {
+                case 'tools':
+                    foreach (ToolsController::catalogue() as $slug => $tool) {
+                        $hay = $titlesOnly ? $tool['title'] : $tool['title'] . ' ' . $tool['blurb'];
+                        if (stripos($hay, $q) !== false && $limit-- > 0) {
+                            $results[] = ['kind' => 'Tool', 'title' => $tool['title'], 'url' => "/tools/$slug/", 'snippet' => $tool['blurb']];
+                        }
+                    }
+                    break;
+                case 'articles':
+                    $rows = $titlesOnly
+                        ? DB::all("SELECT slug, section, title, summary FROM articles WHERE status = 'published' AND title LIKE ? ORDER BY (title LIKE ?) DESC, title LIMIT $limit", [$like, $prefix])
+                        : DB::all("SELECT slug, section, title, summary FROM articles
+                             WHERE status = 'published' AND (MATCH(title, summary, body_html) AGAINST (?) OR title LIKE ?) LIMIT $limit", [$q, $like]);
+                    foreach ($rows as $a) {
+                        $results[] = [
+                            'kind' => $a['section'] === 'guides' ? 'Guide' : 'Your rights',
+                            'title' => $a['title'],
+                            'url' => '/' . $a['section'] . '/' . $a['slug'] . '/',
+                            'snippet' => (string) $a['summary'],
+                        ];
+                    }
+                    break;
+                case 'templates':
+                    $rows = $titlesOnly
+                        ? DB::all("SELECT slug, title, description FROM templates WHERE status = 'published' AND title LIKE ? ORDER BY title LIMIT $limit", [$like])
+                        : DB::all("SELECT slug, title, description FROM templates
+                             WHERE status = 'published' AND (MATCH(title, description) AGAINST (?) OR title LIKE ?) LIMIT $limit", [$q, $like]);
+                    foreach ($rows as $t) {
+                        $results[] = ['kind' => 'Template', 'title' => $t['title'], 'url' => '/templates/' . $t['slug'] . '/', 'snippet' => (string) $t['description']];
+                    }
+                    break;
+                case 'documents':
+                    try {
+                        $rows = DB::all("SELECT slug, title, description FROM documents WHERE status = 'published' AND (title LIKE ?"
+                            . ($titlesOnly ? '' : ' OR description LIKE ?') . ") ORDER BY title LIMIT $limit",
+                            $titlesOnly ? [$like] : [$like, $like]);
+                    } catch (\Throwable) {
+                        $rows = []; // documents table not migrated yet
+                    }
+                    foreach ($rows as $d) {
+                        $results[] = ['kind' => 'Document', 'title' => $d['title'], 'url' => '/files/' . $d['slug'] . '/', 'snippet' => (string) $d['description']];
+                    }
+                    break;
+                case 'acronyms':
+                    foreach (DB::all(
+                        "SELECT acronym, full_term, meaning FROM acronyms WHERE acronym LIKE ? OR full_term LIKE ? ORDER BY (acronym LIKE ?) DESC, acronym LIMIT $limit",
+                        [$titlesOnly ? $prefix : $like, $like, $prefix]
+                    ) as $ac) {
+                        $results[] = [
+                            'kind' => 'Acronym',
+                            'title' => $ac['acronym'] . ' — ' . $ac['full_term'],
+                            'url' => '/tools/acronym-decoder/?q=' . rawurlencode($ac['acronym']),
+                            'snippet' => $ac['meaning'],
+                        ];
+                    }
+                    break;
+                case 'cards':
+                    foreach (self::pictureCards() as $c) {
+                        $hay = $c['label'] . ' ' . implode(' ', $c['tags'] ?? []);
+                        if (stripos($titlesOnly ? $c['label'] : $hay, $q) !== false && $limit-- > 0) {
+                            $results[] = [
+                                'kind' => 'Picture card',
+                                'title' => $c['label'],
+                                'url' => '/tools/picture-cards/?q=' . rawurlencode($c['label']),
+                                'snippet' => 'Printable picture card.',
+                            ];
+                        }
+                    }
+                    break;
+            }
+        }
+        return $results;
+    }
+
+    /** Picture card labels and tags, read from the generated JS data file. */
+    private static function pictureCards(): array
+    {
+        static $cards = null;
+        if ($cards === null) {
+            $raw = @file_get_contents(APP_ROOT . '/public/assets/js/tools/picture-cards-data.js') ?: '';
+            $start = strpos($raw, '{');
+            $end = strrpos($raw, '}');
+            $data = ($start !== false && $end !== false) ? json_decode(substr($raw, $start, $end - $start + 1), true) : null;
+            $cards = is_array($data['cards'] ?? null) ? $data['cards'] : [];
+        }
+        return $cards;
+    }
+
+    public static function saved(): void
+    {
+        render('pages/saved', [], [
+            'title' => 'Saved',
+            'description' => 'Guides, templates, tools and picture cards you have saved on this device.',
+            'robots' => 'noindex',
+            'breadcrumbs' => [['Home', '/'], ['Saved', null]],
         ]);
     }
 
