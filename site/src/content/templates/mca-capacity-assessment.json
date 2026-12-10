@@ -1,0 +1,11 @@
+{
+  "title": "MCA Capacity Assessment",
+  "regulator": "cqc",
+  "category": "care-planning",
+  "format": "docx",
+  "file": "/files/templates/mca-capacity-assessment.docx",
+  "description": "A decision-specific mental capacity assessment working through the two-stage test: the diagnostic test and the four functional elements (understand, retain, use or weigh, communicate), with the supported decision-making steps evidenced first.",
+  "supports": "Mental Capacity Act 2005 ss.1–3; Reg 11, HSCA 2008 (Regulated Activities) Regulations 2014",
+  "last_reviewed": "2026-07-01",
+  "draft": false
+}

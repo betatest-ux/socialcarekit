@@ -1,0 +1,158 @@
+/**
+ * Browser smoke test for the built site, run against `wrangler dev`.
+ *
+ *   npm run build && npx wrangler dev --port 8787 --var FORM_TO:you@example.com
+ *   node tests/smoke.cjs [http://127.0.0.1:8787]
+ *
+ * Loads every page in the sitemap and checks for script errors and blocked
+ * requests (CSP), then works through the tools, search, quiz, saved list and forms.
+ */
+const { chromium } = require('playwright');
+
+const BASE = process.argv[2] || 'http://127.0.0.1:8787';
+let failures = 0;
+const ok = (cond, label) => {
+  console.log(`${cond ? 'pass' : 'FAIL'}  ${label}`);
+  if (!cond) failures++;
+};
+
+(async () => {
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await ctx.newPage();
+  const problems = [];
+  page.on('pageerror', (e) => problems.push(`${page.url()} pageerror: ${e.message}`));
+  page.on('console', (m) => { if (m.type() === 'error') problems.push(`${page.url()} console: ${m.text()}`); });
+  page.on('requestfailed', (r) => problems.push(`${page.url()} failed: ${r.url()} ${r.failure().errorText}`));
+
+  // 1. Every page in the sitemap loads cleanly.
+  const sm = await (await fetch(`${BASE}/sitemap-0.xml`)).text();
+  const urls = [...sm.matchAll(/<loc>https:\/\/socialcarekit\.com([^<]*)<\/loc>/g)].map((m) => m[1]);
+  urls.push('/search/?q=restraint', '/saved/', '/no-such-page/', '/newsletter/confirmed/');
+  for (const u of urls) {
+    const res = await page.goto(BASE + u, { waitUntil: 'load' });
+    const want = u === '/no-such-page/' ? 404 : 200;
+    if (res.status() !== want) ok(false, `${u} status ${res.status()}`);
+  }
+  ok(urls.length > 70, `loaded ${urls.length} pages`);
+  // A 404 page logs a console error for its own status; that one is expected.
+  const real = (list) => list.filter((p) => !/no-such-page.*404/.test(p));
+  ok(real(problems).length === 0, 'no script errors or blocked requests' + (real(problems).length ? '\n  ' + [...new Set(real(problems))].slice(0, 15).join('\n  ') : ''));
+  problems.length = 0;
+
+  // 2. Header type-ahead suggestions.
+  await page.goto(`${BASE}/`);
+  await page.fill('#header-q', 'sleep');
+  await page.waitForSelector('#header-suggest:not([hidden]) [role="option"]', { timeout: 5000 }).catch(() => {});
+  const sugg = await page.$$eval('#header-suggest [role="option"]', (els) => els.map((e) => e.textContent));
+  ok(sugg.some((t) => /Sleep-in Pay/.test(t)), `suggestions for "sleep": ${sugg.length}`);
+
+  // 3. Search page.
+  await page.goto(`${BASE}/search/?q=restraint`);
+  await page.waitForSelector('#search-results .meta-line');
+  const meta = await page.textContent('#search-results .meta-line');
+  const nResults = await page.$$eval('.search-result', (e) => e.length);
+  ok(nResults > 0 && /result/.test(meta), `search "restraint": ${meta}`);
+  ok((await page.title()).startsWith('Search: restraint'), 'search page title includes the query');
+  await page.goto(`${BASE}/search/?q=LADO`);
+  await page.waitForSelector('#search-results .meta-line');
+  ok(await page.$('.search-result a[href^="/tools/acronym-decoder/?q=LADO"]'), 'search finds the LADO acronym');
+
+  // 4. Sleep-in checker.
+  await page.goto(`${BASE}/tools/sleep-in-pay-checker/`);
+  await page.fill('#si-rate', '12.50');
+  await page.fill('#si-hours', '160');
+  await page.fill('#si-shifts', '4');
+  await page.fill('#si-flat', '40');
+  await page.click('#sleepin-form button[type="submit"]');
+  ok(await page.isVisible('#si-result'), 'sleep-in checker shows a result');
+  ok(/12\.21/.test(await page.textContent('#si-result')), 'sleep-in checker uses the £12.21 rate');
+
+  // 5. Working time checker with the WTR settings from rates.json.
+  await page.goto(`${BASE}/tools/working-time-checker/`);
+  for (let i = 0; i < 5; i++) { await page.fill(`#wtr-s${i}`, '07:00'); await page.fill(`#wtr-e${i}`, '19:00'); }
+  await page.click('#wtr-form button[type="submit"]');
+  const wtr = await page.textContent('#wtr-result');
+  ok(/48/.test(wtr) && /60/.test(wtr), 'WTR checker flags a 60-hour week against the 48-hour limit');
+
+  // 6. Acronym decoder filter.
+  await page.goto(`${BASE}/tools/acronym-decoder/`);
+  await page.fill('#ac-search', 'lado');
+  await page.waitForTimeout(300);
+  const visible = await page.$$eval('#ac-table tbody tr', (rows) => rows.filter((r) => !r.hidden && r.offsetParent).length);
+  ok(visible >= 1 && visible < 5, `acronym filter "lado" shows ${visible} row(s)`);
+  ok(/Search 182 of them/.test(await page.textContent('.lead')), 'acronym count is 182');
+
+  // 7. Picture cards load.
+  await page.goto(`${BASE}/tools/picture-cards/`);
+  await page.waitForFunction(() => document.querySelectorAll('#pc-grid > *').length > 0);
+  const cards = await page.$$eval('#pc-grid > *', (e) => e.length);
+  ok(cards > 50, `picture cards grid shows ${cards} cards`);
+
+  // 8. Incident assessor.
+  await page.goto(`${BASE}/tools/incident-assessor/`);
+  ok(await page.$('#ia-form'), 'incident assessor form present');
+
+  // 9. Quiz marking on a guide.
+  await page.goto(`${BASE}/guides/de-escalation-low-arousal/`);
+  const qs = await page.$$('.quiz-q');
+  for (const q of qs) {
+    const right = await q.getAttribute('data-answer');
+    await (await q.$$('input[type="radio"]'))[Number(right)].check();
+  }
+  await page.click('.quiz-form button[type="submit"]');
+  await page.waitForSelector('.quiz-result:not([hidden])');
+  const quizText = (await page.textContent('.quiz-result')).trim();
+  ok(/\b5\b/.test(quizText) && !/\b[0-4] out of 5\b/.test(quizText), 'quiz marks all 5 right: ' + quizText.slice(0, 70));
+
+  // 10. Saved list.
+  await page.click('[data-save]');
+  await page.goto(`${BASE}/saved/`);
+  await page.waitForTimeout(200);
+  ok(/De-escalation/.test(await page.textContent('#saved-list')), 'saved guide appears on /saved/');
+
+  // 11. Template download link.
+  await page.goto(`${BASE}/templates/placement-plan/`);
+  const href = await page.getAttribute('a.btn-primary[href^="/download/"]', 'href');
+  const dl = await fetch(BASE + href, { redirect: 'manual' });
+  ok(dl.status === 302 && /\/files\/templates\/placement-plan\.docx$/.test(dl.headers.get('location')), `download ${href} redirects to the file`);
+  const file = await fetch(new URL(dl.headers.get('location'), BASE));
+  ok(file.status === 200 && (await file.arrayBuffer()).byteLength > 1000, 'template file is served');
+  ok(/\(\d+ KB\)/.test(await page.textContent('a.btn-primary[href^="/download/"]')), 'download button shows the file size');
+
+  // 12. Forms: contact, report-error (with ?tool=), newsletter.
+  await page.goto(`${BASE}/contact/`);
+  ok(!(await page.isVisible('[data-show-if="sent"]')), 'contact thank-you hidden before sending');
+  await page.fill('#ct-message', 'Smoke test message');
+  await page.waitForTimeout(3100);
+  await page.click('form[action="/api/contact"] button[type="submit"]');
+  await page.waitForURL(/\/contact\/\?sent=1/);
+  ok(await page.isVisible('[data-show-if="sent"]'), 'contact form shows the thank-you message');
+  ok(!(await page.isVisible('#ct-message')), 'contact form hidden after sending');
+
+  await page.goto(`${BASE}/report-error/?tool=body-map`);
+  ok((await page.$eval('#re-tool', (s) => s.value)) === 'body-map', 'report-error preselects ?tool=');
+  await page.fill('#re-message', 'Smoke test report');
+  await page.waitForTimeout(3100);
+  await page.click('form[action="/api/report-error"] button[type="submit"]');
+  await page.waitForURL(/\/report-error\/\?sent=1/);
+  ok(await page.isVisible('[data-show-if="sent"]'), 'report-error shows the thank-you message');
+
+  await page.goto(`${BASE}/story-builder/`);
+  await page.fill('#sb-email', 'someone@example.org');
+  await page.waitForTimeout(3100);
+  await page.click('form[action="/api/newsletter"] button[type="submit"]');
+  await page.waitForURL(/\/story-builder\/\?subscribed=1/);
+  ok(await page.isVisible('[data-show-if="subscribed"]'), 'newsletter sign-up shows the confirmation message');
+
+  // 13. Visual timer manifest and service worker.
+  const man = await fetch(`${BASE}/tools/visual-timer/manifest.json`);
+  ok(man.ok && (await man.json()).short_name === 'Visual Timer', 'timer manifest served');
+  const sw = await fetch(`${BASE}/tools/visual-timer/sw.js`);
+  ok(sw.ok && sw.headers.get('service-worker-allowed') === '/tools/visual-timer/', 'timer service worker served with its scope header');
+
+  ok(problems.length === 0, 'no script errors during the interactions' + (problems.length ? '\n  ' + [...new Set(problems)].slice(0, 10).join('\n  ') : ''));
+  await browser.close();
+  console.log(failures ? `${failures} check(s) failed` : 'all checks passed');
+  process.exit(failures ? 1 : 0);
+})();

@@ -1,0 +1,60 @@
+{
+  "nmw": [
+    {
+      "band": "nlw_21_over",
+      "label": "National Living Wage (21 and over)",
+      "hourly_rate": 12.21,
+      "effective_from": "2025-04-01"
+    },
+    {
+      "band": "age_18_20",
+      "label": "18–20 rate",
+      "hourly_rate": 10,
+      "effective_from": "2025-04-01"
+    },
+    {
+      "band": "age_16_17",
+      "label": "16–17 rate",
+      "hourly_rate": 7.55,
+      "effective_from": "2025-04-01"
+    },
+    {
+      "band": "apprentice",
+      "label": "Apprentice rate",
+      "hourly_rate": 7.55,
+      "effective_from": "2025-04-01"
+    },
+    {
+      "band": "nlw_21_over",
+      "label": "National Living Wage (21 and over)",
+      "hourly_rate": 11.44,
+      "effective_from": "2024-04-01"
+    },
+    {
+      "band": "age_18_20",
+      "label": "18–20 rate",
+      "hourly_rate": 8.6,
+      "effective_from": "2024-04-01"
+    },
+    {
+      "band": "age_16_17",
+      "label": "16–17 rate",
+      "hourly_rate": 6.4,
+      "effective_from": "2024-04-01"
+    },
+    {
+      "band": "apprentice",
+      "label": "Apprentice rate",
+      "hourly_rate": 6.4,
+      "effective_from": "2024-04-01"
+    }
+  ],
+  "wtr": {
+    "weekly_limit": 48,
+    "daily_rest": 11,
+    "weekly_rest": 24,
+    "break_minutes": 20,
+    "break_trigger_hours": 6,
+    "night_limit": 8
+  }
+}

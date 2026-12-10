@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { articles, SECTION_TITLES, type Section } from '../lib/content';
+import { trimWidth } from '../lib/util';
+interface Props { section: Section; description: string }
+const { section, description } = Astro.props;
+const title = SECTION_TITLES[section];
+const list = await articles(section);
+---
+<Base title={title} description={description} breadcrumbs={[['Home', '/'], [title, null]]}>
+<div class="section">
+  <div class="container">
+    <h1>{title}</h1>
+    {section === 'rights'
+      ? <p class="lead" style="max-width:680px">General information to help you understand where you stand — not legal advice. For your specific situation, start with ACAS (0300&nbsp;123&nbsp;1100) or your union.</p>
+      : <p class="lead" style="max-width:680px">The law and frameworks behind everyday practice, translated into what they mean on shift. Every guide shows its key legislation and a last-reviewed date.</p>}
+    <div class="grid grid-2" style="margin-top:1.5rem">
+      {list.map((a) => (
+      <a class="card-wrap" href={`/${section}/${a.id}/`}>
+        <div class="card">
+          <h2 style="font-size:1.15rem">{a.data.title}</h2>
+          <p style="font-size:.95rem">{trimWidth(a.data.summary, 180)}</p>
+          <span class="card-link">Read →</span>
+        </div>
+      </a>
+      ))}
+      {list.length === 0 && <p>Articles are being prepared — check back soon.</p>}
+    </div>
+  </div>
+</div>
+</Base>

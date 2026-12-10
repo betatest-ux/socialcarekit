@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import { templates } from '../../lib/content';
+import { regulatorLabel, trimWidth, TEMPLATE_CATEGORIES } from '../../lib/util';
+const list = await templates();
+const categories = [...new Set(list.map((t) => t.data.category))];
+---
+<Base
+  title="Template library — free social care templates"
+  description="Free, professionally structured DOCX templates for children's homes and adult social care: care plans, MCA assessments, supervision records, Reg 44 packs and more."
+  breadcrumbs={[['Home', '/'], ['Templates', null]]}
+>
+<div class="section">
+  <div class="container">
+    <h1>Template library</h1>
+    <p class="lead" style="max-width:680px">{list.length} professionally structured templates, mapped to the regulations they support. Free to use within your organisation — <a href="/terms/">licence</a>. Review each one against your own policies before use.</p>
+
+    <div class="filter-bar" data-filter-bar="[data-template-card]" data-filter-live="tpl-count">
+      <span class="field-label" style="margin:0">Regulator:</span>
+      <button type="button" class="chip" data-filter-group="reg" data-filter-value="all" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-filter-group="reg" data-filter-value="ofsted" aria-pressed="false">Ofsted</button>
+      <button type="button" class="chip" data-filter-group="reg" data-filter-value="cqc" aria-pressed="false">CQC</button>
+      <button type="button" class="chip" data-filter-group="reg" data-filter-value="both" aria-pressed="false">Both</button>
+      <span class="field-label" style="margin:0 0 0 .8rem">Category:</span>
+      <button type="button" class="chip" data-filter-group="cat" data-filter-value="all" aria-pressed="true">All</button>
+      {categories.map((cat) => (
+      <button type="button" class="chip" data-filter-group="cat" data-filter-value={cat} aria-pressed="false">{TEMPLATE_CATEGORIES[cat] ?? cat.charAt(0).toUpperCase() + cat.slice(1)}</button>
+      ))}
+    </div>
+    <p id="tpl-count" aria-live="polite" class="form-hint"></p>
+
+    <div class="grid grid-3">
+      {list.map((t) => (
+      <a class="card-wrap" href={`/templates/${t.id}/`} data-template-card data-filter-tags={`${t.data.regulator} ${t.data.category}`}>
+        <div class="card">
+          <div>
+            <span class={`tag tag-${t.data.regulator}`}>{regulatorLabel(t.data.regulator).toUpperCase()}</span>
+            <span class="tag">{t.data.format.toUpperCase()}</span>
+          </div>
+          <h2 style="font-size:1.1rem">{t.data.title}</h2>
+          <p style="font-size:.93rem">{trimWidth(t.data.description, 140)}</p>
+          <span class="card-link">View &amp; download →</span>
+        </div>
+      </a>
+      ))}
+    </div>
+  </div>
+</div>
+</Base>

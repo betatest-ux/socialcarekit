@@ -1,0 +1,60 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Base from '../../layouts/Base.astro';
+import SaveButton from '../../components/SaveButton.astro';
+import { templates } from '../../lib/content';
+import { formatDate, regulatorLabel, seededShuffle, trimWidth } from '../../lib/util';
+
+export async function getStaticPaths() {
+  const all = await templates();
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry, all } }));
+}
+const { entry, all } = Astro.props;
+const t = entry.data;
+// File size, read from the uploaded file at build time.
+const filePath = path.join(process.cwd(), 'public', decodeURI(t.file));
+const kb = fs.existsSync(filePath) ? Math.round(fs.statSync(filePath).size / 1024).toLocaleString('en-GB') : '';
+// Up to four related templates: same category first, then same regulator.
+const others = seededShuffle(all.filter((o) => o.id !== entry.id && (o.data.category === t.category || o.data.regulator === t.regulator)), entry.id);
+const related = [...others.filter((o) => o.data.category === t.category), ...others.filter((o) => o.data.category !== t.category)].slice(0, 4);
+---
+<Base
+  title={`${t.title} — free template`}
+  description={trimWidth(t.description, 300)}
+  breadcrumbs={[['Home', '/'], ['Templates', '/templates/'], [t.title, null]]}
+>
+<div class="section">
+  <div class="container">
+    <div class="grid" style="grid-template-columns:1fr;max-width:760px">
+      <div>
+        <span class={`tag tag-${t.regulator}`}>{regulatorLabel(t.regulator)}</span>
+        <span class="tag">{t.format.toUpperCase()}</span>
+        <h1>{t.title}</h1>
+        {t.last_reviewed && <p class="meta-line">Last reviewed: {formatDate(t.last_reviewed)}</p>}
+        <p set:html={t.description.split(/\r?\n/).map((l) => l.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')).join('<br>\n')} />
+        {t.supports && (
+        <div class="summary-box">
+          <h2>Supports</h2>
+          <p>{t.supports}</p>
+        </div>
+        )}
+        <p>
+          <a class="btn btn-primary" href={`/download/${entry.id}/`} rel="nofollow">Download {t.format.toUpperCase()}{kb && ` (${kb} KB)`}</a>
+          <SaveButton type="template" id={entry.id} title={t.title} url={`/templates/${entry.id}/`} />
+        </p>
+        <p class="form-hint">Free for use within your organisation — no resale or republication. <a href="/terms/">Template licence</a>. Review against your own policies before use; <a href="/report-error/?tool=template">report a problem</a> with this template.</p>
+      </div>
+    </div>
+
+    {related.length > 0 && (
+    <aside class="related-block" aria-label="Related templates">
+      <h2>Related templates</h2>
+      <ul>
+        {related.map((r) => <li><a href={`/templates/${r.id}/`}>{r.data.title}</a> <span class="search-kind">({regulatorLabel(r.data.regulator)})</span></li>)}
+      </ul>
+    </aside>
+    )}
+  </div>
+</div>
+</Base>

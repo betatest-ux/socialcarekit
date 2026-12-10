@@ -1,0 +1,29 @@
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+export type Section = 'guides' | 'rights';
+export type Article = CollectionEntry<'guides'> | CollectionEntry<'rights'>;
+
+export const SECTION_TITLES: Record<Section, string> = { guides: 'Practice guides', rights: 'Staff rights & career' };
+
+const byTitle = (a: { data: { title: string } }, b: { data: { title: string } }) =>
+  a.data.title.localeCompare(b.data.title, 'en', { sensitivity: 'base' });
+
+/** Published articles of one section, ordered by title. Drafts never reach the built site. */
+export async function articles(section: Section): Promise<Article[]> {
+  const all = await getCollection(section, (e) => !e.data.draft);
+  return all.sort(byTitle);
+}
+
+export async function allArticles(): Promise<Article[]> {
+  return [...(await articles('guides')), ...(await articles('rights'))];
+}
+
+export async function templates() {
+  const all = await getCollection('templates', (e) => !e.data.draft);
+  return all.sort((a, b) => {
+    // The PHP site sorted by the regulator enum's order: ofsted, cqc, both.
+    const order = ['ofsted', 'cqc', 'both'];
+    const r = order.indexOf(a.data.regulator) - order.indexOf(b.data.regulator);
+    return r !== 0 ? r : byTitle(a, b);
+  });
+}

@@ -1,0 +1,29 @@
+---
+import SaveButton from './SaveButton.astro';
+import { tools } from '../lib/tools';
+import { formatDate } from '../lib/util';
+
+interface Props {
+  toolSlug: string;
+  lastReviewed?: string;
+  related?: { title: string; url: string; kind: string }[];
+}
+const { toolSlug, lastReviewed = '2026-07-01', related = [] } = Astro.props;
+const tool = tools[toolSlug];
+---
+<div class="notice-warn notice">
+  <p><strong>Guidance, not advice.</strong> This tool gives general guidance based on the law and statutory guidance in force at the last review date. It is not legal advice and does not replace your organisation's policies or professional advice on your specific circumstances.</p>
+</div>
+{tool && <p class="no-print"><SaveButton type="tool" id={toolSlug} title={tool.title} url={`/tools/${toolSlug}/`} /></p>}
+<p class="last-reviewed">
+  Last reviewed: {formatDate(lastReviewed)} ·
+  <a href={`/report-error/?tool=${toolSlug}`}>Report an error in this tool</a>
+</p>
+{related.length > 0 && (
+<aside class="related-block" aria-label="Related resources">
+  <h2>Related resources</h2>
+  <ul>
+    {related.map((r) => <li><a href={r.url}>{r.title}</a> <span class="search-kind">({r.kind})</span></li>)}
+  </ul>
+</aside>
+)}

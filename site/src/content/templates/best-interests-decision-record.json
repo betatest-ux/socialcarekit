@@ -1,0 +1,11 @@
+{
+  "title": "Best Interests Decision Record",
+  "regulator": "cqc",
+  "category": "care-planning",
+  "format": "docx",
+  "file": "/files/templates/best-interests-decision-record.docx",
+  "description": "A section 4 best interests record with the full statutory checklist, a consultation table, an options comparison including less restrictive alternatives, and the decision with rationale and review arrangements.",
+  "supports": "Mental Capacity Act 2005 s.4",
+  "last_reviewed": "2026-07-01",
+  "draft": false
+}

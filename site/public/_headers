@@ -1,0 +1,25 @@
+# Security headers for every page (Cloudflare reads this file at deploy time).
+# The Web Analytics beacon is allowed in script-src and connect-src.
+/*
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self'
+
+/tools/visual-timer/sw.js
+  Service-Worker-Allowed: /tools/visual-timer/
+  Cache-Control: no-cache
+
+/assets/*
+  Cache-Control: public, max-age=86400
+
+/files/*
+  X-Robots-Tag: noindex
+
+# The browser editor loads Sveltia CMS from a CDN and talks to GitHub, so it gets its own policy.
+/admin/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' blob: data: https://api.github.com https://raw.githubusercontent.com https://unpkg.com https://*.workers.dev https://www.githubstatus.com; frame-src 'self' blob:; base-uri 'self'; form-action 'self' https://github.com
+  X-Robots-Tag: noindex
+  Cache-Control: no-cache

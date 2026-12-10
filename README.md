@@ -6,6 +6,14 @@ template library, plain-English practice guides, a staff-rights section, and
 a full CMS/admin panel. Built for standard LAMP shared hosting: plain PHP
 8.2+, MySQL, no Composer/Node/build step on the server.
 
+## Moving to Cloudflare (free hosting)
+
+`site/` is a static rebuild of this site (Astro + a small Cloudflare Worker for
+the forms, Sveltia CMS for editing in the browser). It has the same pages and
+URLs, deploys to Cloudflare on every push, and costs nothing to host. Setup,
+switch-over and IONOS cancellation steps: [`site/SETUP-CLOUDFLARE.md`](site/SETUP-CLOUDFLARE.md).
+Once it is live, the PHP app below is no longer needed.
+
 ## Layout
 
 ```
@@ -21,6 +29,7 @@ scripts/        CLI: build_seed.php (regenerate seed.sql),
 storage/        OUTSIDE web root: template files, page cache, backups, logs
 build/          Dev-only helpers (PHP built-in server router)
 mobile/         Android + iOS apps (Capacitor); never uploaded — see mobile/README.md
+site/           The static Astro + Cloudflare version of the site (see site/SETUP-CLOUDFLARE.md)
 ```
 
 ## Key design decisions

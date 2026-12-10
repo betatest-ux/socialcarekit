@@ -1,0 +1,11 @@
+{
+  "title": "Complaints Log",
+  "regulator": "cqc",
+  "category": "quality-audit",
+  "format": "docx",
+  "file": "/files/templates/complaints-log.docx",
+  "description": "A single oversight log for all complaints — including verbal ones — tracking acknowledgement, investigation, outcome, response and learning, with recommended timescales and escalation routes included.",
+  "supports": "Reg 16 (receiving and acting on complaints), HSCA 2008 (Regulated Activities) Regulations 2014",
+  "last_reviewed": "2026-07-01",
+  "draft": false
+}

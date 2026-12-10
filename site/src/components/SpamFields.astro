@@ -1,0 +1,9 @@
+---
+/**
+ * Spam protection for public forms, checked by the Worker (worker/index.js):
+ * a honeypot field people never see, and a timer filled in by form-status.js
+ * (forms sent within 3 seconds of the page loading are dropped).
+ */
+---
+<div class="hp-field" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<input type="hidden" name="_elapsed" value="" data-elapsed>
