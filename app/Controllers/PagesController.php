@@ -193,7 +193,8 @@ final class PagesController
                     $rows = $titlesOnly
                         ? DB::all("SELECT slug, section, title, summary FROM articles WHERE status = 'published' AND title LIKE ? ORDER BY (title LIKE ?) DESC, title LIMIT $limit", [$like, $prefix])
                         : DB::all("SELECT slug, section, title, summary FROM articles
-                             WHERE status = 'published' AND (MATCH(title, summary, body_html) AGAINST (?) OR title LIKE ?) LIMIT $limit", [$q, $like]);
+                             WHERE status = 'published' AND (MATCH(title, summary, body_html) AGAINST (?) OR title LIKE ?)
+                             ORDER BY (title LIKE ?) DESC, MATCH(title, summary, body_html) AGAINST (?) DESC LIMIT $limit", [$q, $like, $like, $q]);
                     foreach ($rows as $a) {
                         $results[] = [
                             'kind' => $a['section'] === 'guides' ? 'Guide' : 'Your rights',
@@ -207,7 +208,8 @@ final class PagesController
                     $rows = $titlesOnly
                         ? DB::all("SELECT slug, title, description FROM templates WHERE status = 'published' AND title LIKE ? ORDER BY title LIMIT $limit", [$like])
                         : DB::all("SELECT slug, title, description FROM templates
-                             WHERE status = 'published' AND (MATCH(title, description) AGAINST (?) OR title LIKE ?) LIMIT $limit", [$q, $like]);
+                             WHERE status = 'published' AND (MATCH(title, description) AGAINST (?) OR title LIKE ?)
+                             ORDER BY (title LIKE ?) DESC, MATCH(title, description) AGAINST (?) DESC LIMIT $limit", [$q, $like, $like, $q]);
                     foreach ($rows as $t) {
                         $results[] = ['kind' => 'Template', 'title' => $t['title'], 'url' => '/templates/' . $t['slug'] . '/', 'snippet' => (string) $t['description']];
                     }
