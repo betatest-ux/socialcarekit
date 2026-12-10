@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SocialCareKit (offline)</title>
+<style>
+  :root { --teal: #0f5257; --ink: #1d2a2c; --muted: #5b6b6d; --line: #dfe6e6; --bg: #f6f9f9; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  header { background: var(--teal); color: #fff; padding: calc(env(safe-area-inset-top) + 14px) 18px 14px; display: flex; align-items: center; gap: 12px; }
+  header h1 { font-size: 1.15rem; margin: 0; flex: 1; }
+  header button { font: inherit; color: var(--teal); background: #fff; border: 0; border-radius: 999px; padding: 6px 14px; font-weight: 600; }
+  .status { background: #fff4d6; border-bottom: 1px solid #f0dca0; padding: 12px 18px; font-size: .95rem; }
+  .status strong { display: block; }
+  main { padding: 16px 16px calc(env(safe-area-inset-bottom) + 24px); max-width: 760px; margin: 0 auto; }
+  h2 { font-size: 1rem; margin: 8px 2px 12px; color: var(--muted); font-weight: 600; }
+  .tool { display: flex; gap: 14px; width: 100%; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 10px; font: inherit; color: inherit; cursor: pointer; }
+  .tool:focus-visible { outline: 3px solid #ffbf47; outline-offset: 2px; }
+  .tool .icon { flex: 0 0 40px; height: 40px; border-radius: 10px; background: #e6f0f0; color: var(--teal); display: grid; place-items: center; }
+  .tool strong { display: block; margin-bottom: 2px; }
+  .tool span { color: var(--muted); font-size: .92rem; }
+  .note { color: var(--muted); font-size: .85rem; margin: 18px 2px 0; }
+  #viewer { position: fixed; inset: 0; background: #fff; display: none; flex-direction: column; }
+  #viewer.open { display: flex; }
+  #viewer .bar { background: var(--teal); color: #fff; padding: calc(env(safe-area-inset-top) + 10px) 12px 10px; display: flex; align-items: center; gap: 10px; }
+  #viewer .bar button { font: inherit; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.6); border-radius: 999px; padding: 4px 12px; }
+  #viewer .bar span { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #viewer iframe { flex: 1; border: 0; width: 100%; }
+</style>
+</head>
+<body>
+<header>
+  <h1>SocialCareKit</h1>
+  <button type="button" id="retry">Try again</button>
+</header>
+<div class="status" role="status" id="status">
+  <strong id="status-title">You're offline</strong>
+  <span id="status-text">Guides and templates need a connection. These tools work without one.</span>
+</div>
+<main>
+  <h2>Tools you can use offline</h2>
+  <div id="tools"></div>
+  <p class="note">Everything you type stays on this device. Pay rates and rules are as at <span id="built"></span>; the latest figures load when you're back online.</p>
+</main>
+<div id="viewer" aria-modal="true" role="dialog" aria-labelledby="viewer-title">
+  <div class="bar">
+    <button type="button" id="back">‹ Tools</button>
+    <span id="viewer-title"></span>
+  </div>
+  <iframe id="frame" title="Tool"></iframe>
+</div>
+<script>
+var SITE = 'https://socialcarekit.com/';
+var BUNDLE = /*__BUNDLE__*/{ "builtAt": "", "tools": [] }/*__END__*/;
+
+(function () {
+  var list = document.getElementById('tools');
+  var viewer = document.getElementById('viewer');
+  var frame = document.getElementById('frame');
+  document.getElementById('built').textContent = BUNDLE.builtAt || 'the app release';
+
+  if (navigator.onLine) {
+    document.getElementById('status-title').textContent = "This page couldn't be loaded";
+    document.getElementById('status-text').textContent = 'Check your connection and try again. The tools below work without one.';
+  }
+
+  BUNDLE.tools.forEach(function (t, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tool';
+    b.innerHTML = '<div class="icon"></div><div><strong></strong><span></span></div>';
+    b.querySelector('.icon').innerHTML = t.icon; // SVG captured from the site at build time
+    b.querySelector('strong').textContent = t.title;
+    b.querySelector('span').textContent = t.summary;
+    b.addEventListener('click', function () { openTool(i); });
+    list.appendChild(b);
+  });
+
+  function openTool(i) {
+    var t = BUNDLE.tools[i];
+    document.getElementById('viewer-title').textContent = t.title;
+    frame.srcdoc = t.html;
+    viewer.classList.add('open');
+    history.pushState({ tool: i }, '');
+  }
+  function closeTool() {
+    viewer.classList.remove('open');
+    frame.srcdoc = '';
+  }
+  document.getElementById('back').addEventListener('click', function () { history.back(); });
+  window.addEventListener('popstate', function (e) {
+    if (e.state && typeof e.state.tool === 'number') return;
+    closeTool();
+  });
+
+  function goOnline() { location.href = SITE; }
+  document.getElementById('retry').addEventListener('click', goOnline);
+  window.addEventListener('online', function () {
+    if (!viewer.classList.contains('open')) goOnline();
+  });
+})();
+</script>
+</body>
+</html>
