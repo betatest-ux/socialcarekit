@@ -1,0 +1,203 @@
+# Moving socialcarekit.com to Cloudflare (free)
+
+This folder is the new site. It replaces the PHP site on IONOS:
+
+| Before (IONOS, £9/month) | After (Cloudflare, free) |
+| --- | --- |
+| PHP pages built on every visit | Pages built once by Astro when you push to GitHub |
+| MySQL database | Markdown and JSON files in this folder |
+| Admin panel at /admin/ | Sveltia CMS at /admin/: edits the files in GitHub for you |
+| Contact and newsletter stored in MySQL | Emailed to you by a small Cloudflare Worker (`worker/index.js`) |
+| Page counter | Cloudflare Web Analytics (no cookies) |
+
+Every push to the `main` branch, including every save in the editor, rebuilds
+and publishes the site in about a minute.
+
+Do the steps **in this order**. The old site keeps running until step 8, so
+nobody sees a gap.
+
+---
+
+## 0. Before you start: save what only the old site has
+
+The old site keeps a few things in its database that are not in GitHub. In the
+old admin panel (or phpMyAdmin on IONOS), export and keep:
+
+1. **Newsletter subscribers** (table `newsletter_subscribers`, confirmed rows only).
+   You will import them into Brevo in step 5, or keep the list somewhere safe.
+2. **Contact messages and error reports** you haven't dealt with yet (table `contact_messages`).
+3. **Anything you changed in the old admin panel after 16 August 2026** that isn't
+   in GitHub: edited articles, new templates, new acronyms, new minimum-wage rates.
+   The new site was built from the GitHub copy, which matches the live site as of
+   10 December 2026.
+
+Download counts and page-view counts are not carried over.
+
+## 1. Put the domain's DNS on Cloudflare
+
+You need this before anything else: Cloudflare can only serve the site and send
+email for a domain whose DNS it runs.
+
+1. Cloudflare dashboard → **Add a domain** → `socialcarekit.com` → **Free** plan.
+2. Cloudflare copies your current DNS records. **Check the list against IONOS**,
+   especially any `MX` records (your email) and `TXT` records. Keep them all for now.
+3. At IONOS, turn off **DNSSEC** if it is on, and wait 24 hours.
+4. At IONOS → Domains → `socialcarekit.com` → **Nameservers**: switch to custom
+   nameservers and enter the two Cloudflare gives you.
+5. Wait until Cloudflare shows the domain as **Active** (usually under an hour).
+
+The old site still loads, because the copied DNS records still point at IONOS.
+
+## 2. Connect GitHub so pushes deploy the site
+
+1. Cloudflare dashboard → **Workers & Pages** → **Create application** → **GitHub**.
+   Allow Cloudflare to see the `betatest-ux/socialcarekit` repository.
+2. Choose the repository and fill in:
+   - **Project name:** `socialcarekit` (must match `name` in `wrangler.jsonc`)
+   - **Production branch:** `main`
+   - **Root directory:** `site`
+   - **Build command:** `npm run build`
+   - **Deploy command:** `npx wrangler deploy`
+3. **Save and Deploy.** When the build finishes, open the `socialcarekit.<you>.workers.dev`
+   address it shows and click around. This is the new site; your domain still shows the old one.
+
+Pushes to other branches build a **Preview** with its own address, so you can try
+changes before merging.
+
+## 3. Form emails (contact, report an error)
+
+Form messages are emailed to you. On the free plan Cloudflare only sends to
+addresses you have verified, which is exactly what we need.
+
+1. Dashboard → **Compute** → **Email Service** → **Email Sending** → **Onboard Domain**
+   → `socialcarekit.com` → **Done**. Cloudflare adds the SPF, DKIM and bounce records itself.
+2. **Email Service** → **Destination addresses** → add the inbox you want messages
+   to go to, and click the link in the email Cloudflare sends you.
+3. Workers & Pages → `socialcarekit` → **Settings** → **Variables and Secrets** → **Add**:
+   - Type **Text**, name `FORM_TO`, value: that inbox address. **Deploy**.
+4. Test: send a message from `/contact/` on the workers.dev address. It arrives
+   from `forms@socialcarekit.com` with **Reply** going to the sender (if they gave an email).
+
+`https://<your site>/api/health` shows `"email": true` once this is set up.
+
+## 4. Point the domain at the new site (the switch-over)
+
+1. Workers & Pages → `socialcarekit` → **Settings** → **Domains & Routes** → **Add**
+   → **Custom domain** → `socialcarekit.com`. Add `www.socialcarekit.com` too.
+2. Cloudflare replaces the old `A`/`CNAME` records for those names. Leave the `MX`
+   and `TXT` records alone.
+3. Visit `https://socialcarekit.com`. If you still see the old site, wait a few
+   minutes or try a private window.
+
+Every old address works on the new site: same page URLs, and `/download/<template>/`
+links still download the file.
+
+## 5. Newsletter (optional, free with Brevo)
+
+Without this, each sign-up is emailed to you (`FORM_TO`) to add by hand.
+With Brevo, people get a confirmation email and are added to your list when they
+click it (double opt-in), and every email you send has an unsubscribe link.
+
+1. Make a free account at brevo.com and add `socialcarekit.com` as a sender domain
+   (Brevo shows DNS records to add in Cloudflare → DNS).
+2. **Contacts → Lists**: make two lists, e.g. *Newsletter* and *Story Builder launch*.
+   Note each list's ID number. Import the subscribers you exported in step 0.
+3. **Templates**: create a *Double opt-in* template (Brevo has a ready-made one). Note its ID.
+4. **SMTP & API → API keys**: create a key.
+5. In the Worker's **Variables and Secrets** add:
+   - `BREVO_API_KEY`: type **Secret**, the key from step 4
+   - `BREVO_LIST_GENERAL`: the *Newsletter* list ID
+   - `BREVO_LIST_STORYBUILDER`: the *Story Builder* list ID
+   - `BREVO_DOI_TEMPLATE_ID`: the template ID
+6. `/api/health` now shows `"newsletter": "brevo"`. After confirming, people land on
+   `/newsletter/confirmed/`.
+
+## 6. The editor at /admin/
+
+Open `https://socialcarekit.com/admin/`. You can edit guides, rights articles,
+templates (including uploading the Word file), acronyms, the home page text, the
+site-wide banner, and minimum-wage and working-time figures. Each **Save** is a
+commit to GitHub, and the site updates about a minute later.
+
+**Signing in (simplest):** click **Sign In Using Access Token**. The box links to
+GitHub with the right permissions ticked; create the token, paste it in. Only
+someone with write access to the repository can sign in.
+
+**Optional: a "Sign In with GitHub" button.** Deploy *Sveltia CMS Authenticator*
+(github.com/sveltia/sveltia-cms-auth, one-click "Deploy to Cloudflare Workers"
+button), follow its README to register a GitHub App, then add its address to
+`public/admin/config.yml`:
+
+```yaml
+backend:
+  base_url: https://sveltia-cms-auth.<you>.workers.dev
+```
+
+**Optional: lock /admin/ down further.** Dashboard → **Zero Trust** → **Access** →
+**Applications** → add a *Self-hosted* app for `socialcarekit.com/admin/*` that only
+lets in your email address (free for up to 50 people). Not required: without a
+GitHub login that can write to the repository, nobody can change anything.
+
+**New guides start as drafts.** Untick **Draft** to publish. The 15 guides and
+rights articles written in pull request #2 are drafts until you review them.
+
+**Minimum wage:** add next April's rates as soon as they are announced, with their
+start date. The Sleep-in Pay Checker switches to them on that date by itself.
+
+## 7. Page-view statistics
+
+Dashboard → **Web Analytics** → **Add a site** → choose `socialcarekit.com` → **Done**.
+Cloudflare adds the counter to every page itself. No cookies, so no cookie banner.
+
+## 8. Move the domain off IONOS, then cancel IONOS
+
+Only do this once the new site has been running happily for a few days.
+
+**Email first.** If you have mailboxes at IONOS (e.g. `you@socialcarekit.com`),
+cancelling IONOS deletes them. Before cancelling:
+
+- Copy any mail you want to keep (Thunderbird or Outlook can download it).
+- Choose where mail goes next:
+  - **Free, receive only:** Cloudflare **Email Routing** forwards `you@socialcarekit.com`
+    to your Gmail/Outlook. Replies come from your Gmail address.
+  - **Send and receive as you@socialcarekit.com:** a paid mailbox (e.g. Zoho Mail
+    Lite, Google Workspace or Microsoft 365, from about £1–£6 a month), or keep only
+    the IONOS mail package if it is cheaper than the hosting.
+- Update the `MX` records in Cloudflare DNS to the new provider and test.
+
+**Then transfer the domain** (it must have been registered or transferred more than 60 days ago):
+
+1. At IONOS: unlock the domain (turn off transfer lock) and request the **auth code**.
+2. Cloudflare → **Domain Registration** → **Transfer Domains** → select `socialcarekit.com`
+   → enter the auth code → pay. Cloudflare charges the registry price with no markup
+   (about $10–11 a year for .com), and this adds a year to the registration.
+3. Approve the transfer if IONOS emails you about it. It usually completes within 5 days.
+
+**Then cancel IONOS hosting** once the transfer shows **Active** in Cloudflare.
+
+## Working on the site on your computer
+
+```bash
+cd site
+npm install
+npm run dev            # http://localhost:4321, live reload (forms don't work here)
+npm run preview        # builds and runs the real Worker at http://localhost:8787
+npm test               # browser checks; needs `npm run preview` running in another terminal
+```
+
+Content lives in:
+
+- `src/content/guides/*.md`, `src/content/rights/*.md`: articles (Markdown, with the quiz in the header)
+- `src/content/templates/*.json` + `public/files/templates/`: the template library
+- `src/data/acronyms.json`, `src/data/rates.json`, `src/data/settings.json`
+- `public/assets/`: CSS, JavaScript and images (same files as the PHP site)
+
+`scripts/import-from-seed.mjs` did the one-off conversion from the PHP site's seed
+files. Don't run it again: it would overwrite edits made since.
+
+## Limits on the free plan
+
+- 100,000 requests a day to the Worker. Pages and files don't count; only the
+  forms do (`/api/*`).
+- Up to 20,000 files, each under 25 MB. Large videos or PDFs belong elsewhere.
+- 3,000 build minutes a month. A build takes under a minute.

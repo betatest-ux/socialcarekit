@@ -1,5 +1,5 @@
 {
-  // Cloudflare Worker that serves the built site and handles forms.
+  // Cloudflare Worker that serves the built site and handles the forms.
   // Docs: https://developers.cloudflare.com/workers/static-assets/
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "socialcarekit",
@@ -15,15 +15,17 @@
   // Contact and error-report emails go to the owner's verified address (free on every plan).
   "send_email": [{ "name": "EMAIL" }],
   "vars": {
-    // The address form messages are sent FROM (must be on your domain, e.g. forms@socialcarekit.com).
-    "FORM_FROM": "forms@socialcarekit.com",
-    // Your own inbox, verified in Cloudflare Email Routing > Destination addresses.
-    "FORM_TO": "",
-    // Optional newsletter (Brevo double opt-in). Leave empty to have sign-ups emailed to FORM_TO instead.
-    "BREVO_LIST_GENERAL": "",
-    "BREVO_LIST_STORYBUILDER": "",
-    "BREVO_DOI_TEMPLATE_ID": ""
-    // BREVO_API_KEY is a secret: add it in the dashboard (Settings > Variables and Secrets), never here.
+    // The address form emails are sent FROM. It must be on your own domain.
+    "FORM_FROM": "forms@socialcarekit.com"
   },
+  // These are set in the dashboard (Worker > Settings > Variables and Secrets), not here,
+  // so your email address and keys stay out of the code. keep_vars stops each deploy
+  // from wiping them:
+  //   FORM_TO                  your inbox, verified under Email Service > Destination addresses
+  //   BREVO_API_KEY            (secret, optional) newsletter double opt-in through Brevo
+  //   BREVO_LIST_GENERAL       (optional) Brevo list ID for the general newsletter
+  //   BREVO_LIST_STORYBUILDER  (optional) Brevo list ID for the Story Builder launch list
+  //   BREVO_DOI_TEMPLATE_ID    (optional) Brevo double opt-in template ID
+  "keep_vars": true,
   "observability": { "enabled": true }
 }
