@@ -1,0 +1,8 @@
+---
+import ArticlePage from '../../components/ArticlePage.astro';
+import { articles } from '../../lib/content';
+export async function getStaticPaths() {
+  return (await articles('rights')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+---
+<ArticlePage entry={Astro.props.entry} />

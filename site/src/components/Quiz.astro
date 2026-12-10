@@ -1,0 +1,36 @@
+---
+/** Self-check quiz at the end of a guide. Marked in the browser; nothing is sent or stored. */
+import { crc32 } from '../lib/util';
+interface Q { question: string; answers: { text: string; correct: boolean }[]; explanation?: string }
+interface Props { title: string; quiz: Q[] }
+const { title, quiz } = Astro.props;
+// Stable shuffle, so the right answer isn't always in the same place (same order as the PHP site).
+const questions = quiz.map((q) => {
+  const options = [...q.answers].sort((x, y) => crc32(q.question + x.text) - crc32(q.question + y.text));
+  return { ...q, options, right: options.findIndex((o) => o.correct) };
+});
+---
+{questions.length > 0 && (
+<section class="quiz" id="quiz" data-quiz data-title={title} aria-labelledby="quiz-h">
+  <h2 id="quiz-h">Check your understanding</h2>
+  <p class="quiz-intro">{questions.length} quick questions on this guide. Your answers are marked on your device and nothing is sent anywhere. You can print your result to take to supervision.</p>
+  <form class="quiz-form" novalidate>
+    {questions.map((q, i) => (
+    <fieldset class="quiz-q" data-answer={q.right}>
+      <legend><span class="quiz-n">{i + 1}.</span> {q.question}</legend>
+      {q.options.map((o, j) => (
+      <label class="radio-row quiz-opt"><input type="radio" name={`q${i}`} value={j}> <span>{o.text}</span></label>
+      ))}
+      <p class="quiz-feedback" hidden></p>
+      {q.explanation && <p class="quiz-why" hidden>{q.explanation}</p>}
+    </fieldset>
+    ))}
+    <div class="tool-actions no-print">
+      <button type="submit" class="btn btn-primary">Check my answers</button>
+    </div>
+  </form>
+  <div class="quiz-result" hidden tabindex="-1" aria-live="polite"></div>
+  <noscript><p class="notice notice-warn">The quiz needs JavaScript turned on to mark your answers.</p></noscript>
+</section>
+<script is:inline src="/assets/js/quiz.js" defer></script>
+)}

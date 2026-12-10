@@ -1,0 +1,11 @@
+{
+  "title": "Team Meeting Agenda & Minutes",
+  "regulator": "both",
+  "category": "hr-staffing",
+  "format": "docx",
+  "file": "/files/templates/team-meeting-agenda-minutes.docx",
+  "description": "A combined agenda and minutes template with a twelve-item standing agenda, an action log, and a read-and-understood sign sheet for staff who missed the meeting.",
+  "supports": "Reg 13, Children's Homes (England) Regulations 2015; Reg 17, HSCA 2008 (Regulated Activities) Regulations 2014",
+  "last_reviewed": "2026-07-01",
+  "draft": false
+}

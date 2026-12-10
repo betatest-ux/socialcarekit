@@ -1,0 +1,11 @@
+{
+  "title": "Medication Error Record",
+  "regulator": "cqc",
+  "category": "medication",
+  "format": "docx",
+  "file": "/files/templates/medication-error-record.docx",
+  "description": "A no-blame medication error record: what happened, immediate safety checks, GP / NHS 111 advice, notifications including CQC and safeguarding, and a root-cause reflection with actions to prevent recurrence.",
+  "supports": "Reg 12, HSCA 2008 (Regulated Activities) Regulations 2014; Reg 18, CQC (Registration) Regulations 2009",
+  "last_reviewed": "2026-07-01",
+  "draft": false
+}

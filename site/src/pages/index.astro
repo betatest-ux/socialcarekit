@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import settings from '../data/settings.json';
+import { tools } from '../lib/tools';
+import { articles, templates } from '../lib/content';
+import { SITE, numberWord, trimWidth } from '../lib/util';
+
+const featured = settings.featured_tools.filter((slug) => tools[slug]).map((slug) => [slug, tools[slug]] as const);
+const guides = (await articles('guides'))
+  .sort((a, b) => (b.data.published?.getTime() ?? 0) - (a.data.published?.getTime() ?? 0) || a.data.title.localeCompare(b.data.title))
+  .slice(0, 3);
+const templateCount = (await templates()).length;
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Organization', name: 'SocialCareKit', url: SITE + '/', logo: SITE + '/assets/img/favicon.svg' },
+  {
+    '@context': 'https://schema.org', '@type': 'WebSite', name: 'SocialCareKit', url: SITE + '/',
+    potentialAction: { '@type': 'SearchAction', target: SITE + '/search/?q={search_term_string}', 'query-input': 'required name=search_term_string' },
+  },
+];
+---
+<Base
+  title="SocialCareKit — free tools & templates for the UK social care workforce"
+  description="Free interactive tools, downloadable templates and plain-English guides for children's homes and adult social care staff. Sleep-in pay checker, training matrix, body maps and more."
+  schema={schema}
+>
+<section class="hero">
+  <div class="container">
+    <h1>{settings.hero_heading}</h1>
+    <p class="lead">{settings.hero_lead}</p>
+    <p><a class="btn btn-accent" href="/tools/">Explore the tools</a>
+       <a class="btn btn-outline" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.6)" href="/templates/">Browse {templateCount}+ templates</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 style="margin-top:0">Tools that respect your data</h2>
+    <p style="max-width:680px">Every calculator and recorder on this site runs <strong>entirely in your browser</strong>. Nothing you type is sent to or stored on our servers — so you can use them with real rotas, real payslips and real records.</p>
+    <div class="grid grid-3">
+      {featured.map(([slug, tool]) => (
+      <a class="card-wrap" href={`/tools/${slug}/`}>
+        <div class="card">
+          <div class="card-icon"><Icon name={tool.icon} /></div>
+          <h3>{tool.title}</h3>
+          <p style="font-size:.95rem">{tool.blurb}</p>
+          <span class="card-link">Open →</span>
+        </div>
+      </a>
+      ))}
+    </div>
+    <p style="margin-top:1.25rem"><a href="/tools/">See all {numberWord(Object.keys(tools).length)} tools →</a></p>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container">
+    <div class="grid grid-2">
+      <div>
+        <h2 style="margin-top:0">The template library</h2>
+        <p>Placement plans, MCA capacity assessments, supervision records, Reg 44 packs, MAR audits — {templateCount}+ professionally structured documents, tagged Ofsted / CQC / both, free to download and use in your organisation.</p>
+        <p><a class="btn btn-primary" href="/templates/">Browse the library</a></p>
+      </div>
+      <div>
+        <h2 style="margin-top:0">Know where you stand</h2>
+        <p>Sleep-in pay after <em>Mencap</em>, holiday for irregular hours, the 48-hour week, grievances and tribunal deadlines — our <a href="/rights/">staff rights section</a> explains it in plain English, with signposts to ACAS and HMRC when you need more than information.</p>
+        <p><a class="btn btn-outline" href="/rights/">Your rights, explained</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{guides.length > 0 && (
+<section class="section">
+  <div class="container">
+    <h2 style="margin-top:0">Latest practice guides</h2>
+    <div class="grid grid-3">
+      {guides.map((g) => (
+      <a class="card-wrap" href={`/guides/${g.id}/`}>
+        <div class="card">
+          <h3 style="font-size:1.1rem">{g.data.title}</h3>
+          <p style="font-size:.95rem">{trimWidth(g.data.summary, 150)}</p>
+          <span class="card-link">Read the guide →</span>
+        </div>
+      </a>
+      ))}
+    </div>
+    <p style="margin-top:1.25rem"><a href="/guides/">All guides →</a></p>
+  </div>
+</section>
+)}
+
+<section class="section section-soft">
+  <div class="container" style="max-width:720px;text-align:center">
+    <h2 style="margin-top:0">Visual Story Builder — coming soon</h2>
+    <p>A companion app for building personalised <strong>visual stories</strong>: pick a template, swap in names and photos, print a ready-to-use booklet. <a href="/story-builder/">Find out more and join the launch list →</a></p>
+  </div>
+</section>
+</Base>

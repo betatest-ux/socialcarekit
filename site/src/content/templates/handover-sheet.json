@@ -1,0 +1,11 @@
+{
+  "title": "Shift Handover Sheet",
+  "regulator": "ofsted",
+  "category": "recording",
+  "format": "docx",
+  "file": "/files/templates/handover-sheet.docx",
+  "description": "A shift-change handover covering each child's day, medication, appointments, incidents, safeguarding updates, money, vehicles and outstanding tasks, signed by both the outgoing and incoming senior.",
+  "supports": "Reg 13 (leadership and management), Children's Homes (England) Regulations 2015",
+  "last_reviewed": "2026-07-01",
+  "draft": false
+}

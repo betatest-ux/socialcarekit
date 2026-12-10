@@ -1,0 +1,11 @@
+{
+  "title": "Physical Intervention Record",
+  "regulator": "ofsted",
+  "category": "safeguarding",
+  "format": "docx",
+  "file": "/files/templates/physical-intervention-record.docx",
+  "description": "A restraint record capturing everyone involved, de-escalation attempted, the technique and duration, injuries, effectiveness, the child's views and management sign-off. Built around the 48-hour and 5-day requirements of Regulation 35.",
+  "supports": "Reg 35, Children's Homes (England) Regulations 2015",
+  "last_reviewed": "2026-07-01",
+  "draft": false
+}

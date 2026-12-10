@@ -1,0 +1,11 @@
+{
+  "title": "DoLS Application Tracker",
+  "regulator": "cqc",
+  "category": "safeguarding",
+  "format": "xlsx",
+  "file": "/files/templates/dols-application-tracker.xlsx",
+  "description": "A spreadsheet tracker for DoLS applications: urgent and standard authorisations, supervisory body, status, expiry and review dates, conditions and RPR details, with a status key sheet and dropdown validation built in.",
+  "supports": "Mental Capacity Act 2005 Schedule A1 (DoLS); Reg 13, HSCA 2008 (Regulated Activities) Regulations 2014",
+  "last_reviewed": "2026-07-01",
+  "draft": false
+}

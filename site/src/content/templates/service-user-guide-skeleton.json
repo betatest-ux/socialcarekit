@@ -1,0 +1,11 @@
+{
+  "title": "Service User Guide (Skeleton)",
+  "regulator": "cqc",
+  "category": "care-planning",
+  "format": "docx",
+  "file": "/files/templates/service-user-guide-skeleton.docx",
+  "description": "A plain-English service user guide skeleton with twelve headings from 'Welcome' to 'Useful contacts', each with guidance on content, adaptable to residential or home care settings and accessible formats.",
+  "supports": "Regs 9 & 17, HSCA 2008 (Regulated Activities) Regulations 2014; Accessible Information Standard",
+  "last_reviewed": "2026-07-01",
+  "draft": false
+}

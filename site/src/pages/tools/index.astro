@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { tools } from '../../lib/tools';
+import { numberWord, ucfirst } from '../../lib/util';
+const count = Object.keys(tools).length;
+---
+<Base
+  title="Free interactive tools for social care staff"
+  description={`${ucfirst(numberWord(count))} free browser-based tools for the UK care workforce: sleep-in pay checker, holiday calculator, WTR checker, incident assessor, picture cards, body maps and more.`}
+  breadcrumbs={[['Home', '/'], ['Tools', null]]}
+>
+<div class="section">
+  <div class="container">
+    <h1>Interactive tools</h1>
+    <p class="lead" style="max-width:680px">{ucfirst(numberWord(count))} free, browser-based tools built for the realities of shift work in children's homes and adult services. <strong>Everything runs on your device</strong> — nothing you type is sent to or stored on our servers.</p>
+    <div class="grid grid-2" style="margin-top:1.5rem">
+      {Object.entries(tools).map(([slug, tool]) => (
+      <a class="card-wrap" href={`/tools/${slug}/`}>
+        <div class="card">
+          <div class="card-icon"><Icon name={tool.icon} /></div>
+          <h2 style="font-size:1.2rem">{tool.title}</h2>
+          <p>{tool.blurb}</p>
+          <span class="card-link">Open the tool →</span>
+        </div>
+      </a>
+      ))}
+    </div>
+  </div>
+</div>
+</Base>

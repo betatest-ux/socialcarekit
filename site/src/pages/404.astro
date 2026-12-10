@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { tools } from '../lib/tools';
+const popular = Object.entries(tools).slice(0, 5);
+---
+<Base title="Page not found" robots="noindex">
+<div class="section">
+  <div class="container" style="max-width:640px">
+    <h1>Page not found</h1>
+    <p>That page doesn't exist (or has moved — old links get redirected, so this one is genuinely gone).</p>
+    <form action="/search/" method="get" role="search" style="display:flex;gap:.5rem;max-width:460px">
+      <label class="visually-hidden" for="nf-q">Search the site</label>
+      <input type="search" id="nf-q" name="q" placeholder="Search for what you were after…">
+      <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+    <h2>Popular tools</h2>
+    <ul>
+      {popular.map(([slug, t]) => <li><a href={`/tools/${slug}/`}>{t.title}</a></li>)}
+    </ul>
+    <p><a href="/">Back to the homepage →</a></p>
+  </div>
+</div>
+</Base>
