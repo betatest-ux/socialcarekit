@@ -124,15 +124,24 @@ commit to GitHub, and the site updates about a minute later.
 GitHub with the right permissions ticked; create the token, paste it in. Only
 someone with write access to the repository can sign in.
 
-**Optional: a "Sign In with GitHub" button.** Deploy *Sveltia CMS Authenticator*
-(github.com/sveltia/sveltia-cms-auth, one-click "Deploy to Cloudflare Workers"
-button), follow its README to register a GitHub App, then add its address to
-`public/admin/config.yml`:
+**"Sign In with GitHub" button (one-time setup, about 5 minutes).** The site's own
+Worker handles this login (`/api/auth`), so there is nothing extra to deploy:
 
-```yaml
-backend:
-  base_url: https://sveltia-cms-auth.<you>.workers.dev
-```
+1. On GitHub: **Settings → Developer settings → OAuth Apps → New OAuth App**.
+   - Application name: `SocialCareKit editor`
+   - Homepage URL: `https://socialcarekit.com`
+   - Authorization callback URL: `https://socialcarekit.com/api/callback`
+2. Click **Register application**, copy the **Client ID**, then
+   **Generate a new client secret** and copy it.
+3. Cloudflare dashboard → **Workers & Pages → socialcarekit → Settings →
+   Variables and Secrets → Add**, type **Secret**:
+   - `GITHUB_CLIENT_ID` = the Client ID
+   - `GITHUB_CLIENT_SECRET` = the client secret
+4. Open `https://socialcarekit.com/admin/` and click **Sign In with GitHub**.
+
+Until this is done, the button shows "GitHub sign-in is not set up yet": use
+**Sign In Using Access Token** instead. Either way, only GitHub accounts with write
+access to the repository can change anything.
 
 **Optional: lock /admin/ down further.** Dashboard → **Zero Trust** → **Access** →
 **Applications** → add a *Self-hosted* app for `socialcarekit.com/admin/*` that only

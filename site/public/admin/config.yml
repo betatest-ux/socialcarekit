@@ -8,10 +8,11 @@ backend:
   name: github
   repo: betatest-ux/socialcarekit
   branch: main
-  # Sign in with a GitHub token (the "Sign In with Token" button) needs nothing more.
-  # For a "Sign In with GitHub" button, deploy Sveltia CMS Authenticator and put its
-  # address here (see SETUP-CLOUDFLARE.md, step 6):
-  # base_url: https://sveltia-cms-auth.YOUR-SUBDOMAIN.workers.dev
+  # "Sign In with GitHub" goes through this site's own Worker (worker/index.js,
+  # /api/auth). It needs a GitHub OAuth app; see SETUP-CLOUDFLARE.md, step 6.
+  # "Sign In Using Access Token" works without it.
+  base_url: https://socialcarekit.com
+  auth_endpoint: api/auth
   commit_messages:
     create: 'Add {{collection}} “{{slug}}”'
     update: 'Update {{collection}} “{{slug}}”'
