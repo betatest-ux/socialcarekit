@@ -1,0 +1,7 @@
+node_modules/
+# Signing secrets: never commit
+*.keystore
+*.jks
+keystore.properties
+*.p12
+*.mobileprovision
