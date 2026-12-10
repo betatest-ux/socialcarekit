@@ -151,6 +151,12 @@ const ok = (cond, label) => {
   const sw = await fetch(`${BASE}/tools/visual-timer/sw.js`);
   ok(sw.ok && sw.headers.get('service-worker-allowed') === '/tools/visual-timer/', 'timer service worker served with its scope header');
 
+  // 14. Editor checklist: loads, noindex, and the in-browser statuses are filled in.
+  const rep = await page.goto(`${BASE}/admin/report/`);
+  ok(rep.ok() && /noindex/.test(rep.headers()['x-robots-tag'] || ''), 'editor checklist served with noindex');
+  ok((await page.$$eval('.report [data-status]', (els) => els.length > 0 && els.every((e) => e.textContent.trim() !== '—'))), 'editor checklist works out review and rate statuses');
+  ok((await page.$$('.report ul.checks')).length > 0, 'editor checklist lists SEO checks');
+
   ok(problems.length === 0, 'no script errors during the interactions' + (problems.length ? '\n  ' + [...new Set(problems)].slice(0, 10).join('\n  ') : ''));
   await browser.close();
   console.log(failures ? `${failures} check(s) failed` : 'all checks passed');
