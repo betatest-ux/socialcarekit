@@ -191,6 +191,7 @@ collections:
       - { name: description, label: Description, widget: text }
       - { name: supports, label: Supports (regulations), widget: string, required: false }
       - { name: last_reviewed, label: Last reviewed, widget: datetime, type: date, required: false }
+      - { name: review_due, label: Review due, widget: datetime, type: date, required: false, hint: Listed on the editor checklist (/admin/report/) when it's close. }
       - { name: draft, label: Draft (not on the live site), widget: boolean, default: false }
 
   # ---------------------------------------------------------------- Acronyms
@@ -216,6 +217,50 @@ collections:
           - { label: Health, value: health }
           - { label: Education, value: education }
           - { label: Legal, value: legal }
+
+  # ---------------------------------------------------------------- Redirects
+  - name: redirects
+    label: Redirects
+    label_singular: Redirect
+    description: Send an old or mistyped address to a new page. Takes effect when the site republishes (about a minute). Entries with a problem are skipped and listed on the editor checklist at /admin/report/.
+    file: /site/src/data/redirects.json
+    identifier_field: from
+    summary: '{{from}} → {{to}} ({{status}})'
+    sortable_fields: [from, to]
+    fields:
+      - { name: from, label: Old address, widget: string, hint: 'The path only, starting with /, for example /old-guide/. It works with or without the slash at the end.' }
+      - { name: to, label: New address, widget: string, hint: 'A page on this site (/guides/new-guide/) or a full address starting with https://.' }
+      - name: status
+        label: Type
+        widget: select
+        default: 301
+        options:
+          - { label: Permanent (301), value: 301 }
+          - { label: Temporary (302), value: 302 }
+
+  # ---------------------------------------------------------------- SEO settings
+  - name: seo
+    label: SEO settings
+    label_singular: Page SEO setting
+    description: Change how a page appears in search results and when shared, without editing the page. Leave a field empty to keep the page's own. Check results on the editor checklist at /admin/report/.
+    file: /site/src/data/seo.json
+    identifier_field: path
+    summary: '{{path}}'
+    sortable_fields: [path]
+    fields:
+      - { name: path, label: Page address, widget: string, hint: 'The path only, for example /guides/supervision/ or / for the home page.' }
+      - { name: title, label: Title, widget: string, required: false, hint: '" — SocialCareKit" is added unless you include it. Aim for 30–60 characters in total.' }
+      - { name: description, label: Description, widget: text, required: false, hint: Aim for 120–160 characters. }
+      - { name: og_title, label: Title when shared, widget: string, required: false, hint: Defaults to the title. }
+      - { name: og_description, label: Description when shared, widget: text, required: false, hint: Defaults to the description. }
+      - name: og_image
+        label: Image when shared
+        widget: image
+        required: false
+        media_folder: /site/public/files/seo
+        public_folder: /files/seo
+        hint: 1200 × 630 pixels works best.
+      - { name: canonical, label: Canonical address, widget: string, required: false, hint: Only if this page copies another. Leave empty normally. }
 
   # ---------------------------------------------------------------- Site settings
   - name: settings

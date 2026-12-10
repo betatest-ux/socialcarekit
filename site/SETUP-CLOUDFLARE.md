@@ -116,7 +116,8 @@ click it (double opt-in), and every email you send has an unsubscribe link.
 
 Open `https://socialcarekit.com/admin/`. You can edit guides, rights articles,
 templates (including uploading the Word file), acronyms, the home page text, the
-site-wide banner, and minimum-wage and working-time figures. Each **Save** is a
+site-wide banner, minimum-wage and working-time figures, redirects and per-page SEO
+settings. Each **Save** is a
 commit to GitHub, and the site updates about a minute later.
 
 **Signing in (simplest):** click **Sign In Using Access Token**. The box links to
@@ -140,6 +141,30 @@ GitHub login that can write to the repository, nobody can change anything.
 
 **New guides start as drafts.** Untick **Draft** to publish. The 15 guides and
 rights articles written in pull request #2 are drafts until you review them.
+
+**Redirects:** under **Redirects**, add an old address (`/old-guide/`) and where it
+should go (`/guides/new-guide/` or a full `https://` address), permanent (301) or
+temporary (302). It works with or without the slash at the end. Addresses under
+`/api/`, `/admin/`, `/assets/` and `/files/` can't be redirected. An entry with a
+mistake is skipped rather than stopping the site from publishing.
+
+**SEO settings:** under **SEO settings**, add a page address (`/guides/supervision/`,
+or `/` for the home page) and fill in only what you want to change: title,
+description, the title, description and image used when the page is shared, or the
+canonical address. Empty fields keep the page's own.
+
+**Editor checklist:** `https://socialcarekit.com/admin/report/` lists:
+- guides, rights articles and templates whose **Review due** date has passed (red)
+  or is within 30 days (amber);
+- SEO checks for each published article: title 30–60 characters including
+  " — SocialCareKit", description 120–160, no second H1, alt text on images, and
+  2 or more links to other pages on the site;
+- minimum-wage bands with no new rate for more than 13 months;
+- redirects and SEO settings that were skipped, and why.
+
+It updates each time the site republishes; the red and amber colours are worked
+out from today's date when you open it. It isn't in the sitemap and tells search
+engines not to index it.
 
 **Minimum wage:** add next April's rates as soon as they are announced, with their
 start date. The Sleep-in Pay Checker switches to them on that date by itself.

@@ -45,6 +45,7 @@ const templates = defineCollection({
     description: optText,
     supports: optText,
     last_reviewed: optDate,
+    review_due: optDate,
     draft: z.boolean().default(false),
   }),
 });

@@ -1,0 +1,188 @@
+---
+/**
+ * Editor's checklist: SEO checks per article, review dates coming up, stale pay
+ * rates, and redirect/SEO entries the build had to skip. Built with the site, so
+ * it reflects what is published now; the "due" colours are worked out in the
+ * browser from today's date, so they stay right between publishes.
+ */
+import Base from '../../layouts/Base.astro';
+import { allArticles, templates, SECTION_TITLES, type Section } from '../../lib/content';
+import { isoDate, formatDate } from '../../lib/util';
+import { seoFor, normalisePath } from '../../lib/seo';
+import { checkRedirects } from '../../lib/redirects.mjs';
+import seoEntries from '../../data/seo.json';
+import redirectEntries from '../../data/redirects.json';
+import rates from '../../data/rates.json';
+
+const SUFFIX = ' — SocialCareKit';
+
+// ---- SEO checks (same rules as the old admin panel) ----
+type Check = { ok: boolean; label: string };
+const articles = await allArticles();
+const health = articles.map((a) => {
+  const section = a.collection as Section;
+  const url = `/${section}/${a.id}/`;
+  const seo = seoFor(url);
+  const title = (seo?.title?.trim() || a.data.title) as string;
+  const fullTitle = title.includes('SocialCareKit') ? title : title + SUFFIX;
+  const desc = (seo?.description?.trim() || a.data.meta_description || a.data.summary || '').trim();
+  const html = a.rendered?.html ?? '';
+  const imgs = html.match(/<img\b[^>]*>/gi) ?? [];
+  const noAlt = imgs.filter((t) => !/\balt\s*=\s*"[^"]+"/i.test(t)).length;
+  const internal = (html.match(/href="\/(?!\/)/g) ?? []).length;
+  const checks: Check[] = [
+    { ok: fullTitle.length >= 30 && fullTitle.length <= 60, label: `Title with “ — SocialCareKit” is ${fullTitle.length} characters (aim for 30–60)` },
+    { ok: desc.length >= 120 && desc.length <= 160, label: desc ? `Description ${desc.length} characters (aim for 120–160)` : 'No meta description' },
+    { ok: !/<h1\b/i.test(html), label: 'No extra H1 in the text (the page title is the H1)' },
+    { ok: noAlt === 0, label: imgs.length ? `${noAlt} of ${imgs.length} images missing alt text` : 'No images' },
+    { ok: internal >= 2, label: `${internal} links to other pages on the site (aim for 2 or more)` },
+  ];
+  return { title: a.data.title, url, section, file: `site/src/content/${section}/${a.id}.md`, checks, fails: checks.filter((c) => !c.ok).length };
+}).sort((a, b) => b.fails - a.fails || a.title.localeCompare(b.title));
+
+// ---- Review dates ----
+const tpl = await templates();
+const reviews = [
+  ...articles.map((a) => ({ kind: SECTION_TITLES[a.collection as Section], title: a.data.title, url: `/${a.collection}/${a.id}/`, due: a.data.review_due ? isoDate(a.data.review_due) : '' })),
+  ...tpl.map((t) => ({ kind: 'Template', title: t.data.title, url: `/templates/${t.id}/`, due: t.data.review_due ? isoDate(t.data.review_due) : '' })),
+].sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999') || a.title.localeCompare(b.title));
+const withDate = reviews.filter((r) => r.due);
+const noDate = reviews.filter((r) => !r.due);
+
+// ---- Pay rates: latest effective date per band ----
+const latest = new Map<string, { label: string; from: string }>();
+for (const r of rates.nmw) {
+  const cur = latest.get(r.band);
+  if (!cur || r.effective_from > cur.from) latest.set(r.band, { label: r.label, from: r.effective_from });
+}
+const bands = [...latest.values()];
+
+// ---- Entries the build skipped ----
+const badRedirects = checkRedirects(redirectEntries).problems;
+const badSeo: { entry: unknown; reason: string }[] = [];
+const seenSeo = new Set<string>();
+for (const e of seoEntries as { path?: string; og_image?: string; canonical?: string }[]) {
+  const p = String(e?.path ?? '').trim();
+  if (!p) { badSeo.push({ entry: e, reason: 'No page address.' }); continue; }
+  const n = normalisePath(p);
+  if (seenSeo.has(n)) badSeo.push({ entry: e, reason: 'This page is listed twice; only the first one is used.' });
+  seenSeo.add(n);
+  if (e.canonical && !/^(\/|https:\/\/)/.test(e.canonical.trim())) badSeo.push({ entry: e, reason: 'Canonical address must start with / or https://.' });
+}
+const builtOn = formatDate(new Date());
+---
+<Base title="Editor checklist" description="SEO checks and review dates for editors." robots="noindex, nofollow" breadcrumbs={[['Home', '/'], ['Editor checklist', null]]}>
+<style>
+  .report table { width: 100%; border-collapse: collapse; margin: 0 0 2rem; font-size: .95rem; }
+  .report th, .report td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid #ddd; vertical-align: top; }
+  .report .pill { display: inline-block; padding: .05rem .5rem; border-radius: 1rem; font-size: .85rem; font-weight: 600; white-space: nowrap; }
+  .report .bad { background: #fde2e1; color: #8a1c14; }
+  .report .warn { background: #fff1cc; color: #6b4a00; }
+  .report .good { background: #dff3e4; color: #1d5b2c; }
+  .report ul.checks { margin: 0; padding: 0; list-style: none; }
+  .report li.fail { color: #8a1c14; font-weight: 600; }
+  .report li.pass { color: #555; }
+  .report details { margin-bottom: .25rem; }
+  .report code { font-size: .85em; }
+</style>
+<div class="section">
+  <div class="container report">
+    <h1>Editor checklist</h1>
+    <p class="meta-line">Built {builtOn}. Changes in the <a href="/admin/">editor</a> show here once the site has republished (about a minute). Only published pages are checked.</p>
+    <p><a href="#review">Review dates</a> · <a href="#seo">SEO checks</a> · <a href="#rates">Pay rates</a> · <a href="#skipped">Skipped entries</a></p>
+
+    <h2 id="review">Review dates</h2>
+    <p>Red: review date has passed. Amber: due within 30 days. Set dates in the editor (the “Review due” field on each guide, rights page and template).</p>
+    <p data-review-summary></p>
+    {withDate.length > 0 && (
+      <table>
+        <thead><tr><th>Status</th><th>Page</th><th>Type</th><th>Review due</th></tr></thead>
+        <tbody>
+          {withDate.map((r) => (
+            <tr data-due={r.due}>
+              <td><span class="pill" data-status>—</span></td>
+              <td><a href={r.url}>{r.title}</a></td>
+              <td>{r.kind}</td>
+              <td>{formatDate(new Date(r.due + 'T00:00:00Z'))}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    )}
+    {noDate.length > 0 && (
+      <details>
+        <summary>{noDate.length} published {noDate.length === 1 ? 'page has' : 'pages have'} no review date</summary>
+        <ul>{noDate.map((r) => <li><a href={r.url}>{r.title}</a> ({r.kind})</li>)}</ul>
+      </details>
+    )}
+
+    <h2 id="seo">SEO checks</h2>
+    <p>{health.filter((h) => h.fails === 0).length} of {health.length} published articles pass every check. To change a page's title or description for search engines without editing the article, use <strong>SEO settings</strong> in the editor.</p>
+    <table>
+      <thead><tr><th>Result</th><th>Article</th><th>Checks</th></tr></thead>
+      <tbody>
+        {health.map((h) => (
+          <tr>
+            <td><span class={`pill ${h.fails === 0 ? 'good' : h.fails > 1 ? 'bad' : 'warn'}`}>{h.fails === 0 ? 'All pass' : `${h.fails} to fix`}</span></td>
+            <td><a href={h.url}>{h.title}</a></td>
+            <td><ul class="checks">{h.checks.map((c) => <li class={c.ok ? 'pass' : 'fail'}>{c.ok ? '✓' : '✗'} {c.label}</li>)}</ul></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    <h2 id="rates">Pay rates</h2>
+    <p>New minimum wage rates usually start each April. A band shows red when its newest rate is more than 13 months old. Edit them under <strong>Site settings → Minimum wage &amp; working time</strong> in the editor.</p>
+    <table>
+      <thead><tr><th>Status</th><th>Band</th><th>Newest rate from</th></tr></thead>
+      <tbody>
+        {bands.map((b) => (
+          <tr data-rate-from={b.from}>
+            <td><span class="pill" data-status>—</span></td>
+            <td>{b.label}</td>
+            <td>{formatDate(new Date(b.from + 'T00:00:00Z'))}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    <h2 id="skipped">Skipped entries</h2>
+    {badRedirects.length === 0 && badSeo.length === 0 ? (
+      <p><span class="pill good">None</span> All redirects and SEO settings are in use.</p>
+    ) : (
+      <table>
+        <thead><tr><th>Where</th><th>Entry</th><th>Problem</th></tr></thead>
+        <tbody>
+          {badRedirects.map((p) => <tr><td>Redirects</td><td><code>{JSON.stringify(p.entry)}</code></td><td>{p.reason}</td></tr>)}
+          {badSeo.map((p) => <tr><td>SEO settings</td><td><code>{JSON.stringify(p.entry)}</code></td><td>{p.reason}</td></tr>)}
+        </tbody>
+      </table>
+    )}
+  </div>
+</div>
+<script is:inline slot="end">
+(function () {
+  var now = new Date();
+  var today = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+  var DAY = 86400000;
+  function set(el, cls, text) { el.className = 'pill ' + cls; el.textContent = text; }
+  var overdue = 0, soon = 0;
+  document.querySelectorAll('tr[data-due]').forEach(function (tr) {
+    var due = new Date(tr.getAttribute('data-due') + 'T00:00:00Z');
+    var days = Math.round((due - today) / DAY);
+    var pill = tr.querySelector('[data-status]');
+    if (days < 0) { overdue++; set(pill, 'bad', 'Overdue by ' + (-days) + (days === -1 ? ' day' : ' days')); }
+    else if (days <= 30) { soon++; set(pill, 'warn', days === 0 ? 'Due today' : 'Due in ' + days + (days === 1 ? ' day' : ' days')); }
+    else set(pill, 'good', 'OK');
+  });
+  var summary = document.querySelector('[data-review-summary]');
+  if (summary) summary.textContent = overdue + ' overdue, ' + soon + ' due within 30 days.';
+  document.querySelectorAll('tr[data-rate-from]').forEach(function (tr) {
+    var from = new Date(tr.getAttribute('data-rate-from') + 'T00:00:00Z');
+    var limit = new Date(from); limit.setUTCMonth(limit.getUTCMonth() + 13);
+    var pill = tr.querySelector('[data-status]');
+    if (today > limit) set(pill, 'bad', 'Check for a new rate'); else set(pill, 'good', 'Up to date');
+  });
+})();
+</script>
+</Base>

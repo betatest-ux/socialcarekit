@@ -1,6 +1,7 @@
 ---
 import settings from '../data/settings.json';
 import { SITE } from '../lib/util';
+import { seoFor, absoluteUrl } from '../lib/seo';
 import type { Crumb } from '../lib/tools';
 
 interface Props {
@@ -16,17 +17,19 @@ interface Props {
   ogImage?: string;
 }
 
-const {
-  title,
-  description = '',
-  robots = null,
-  schema = [],
-  breadcrumbs = [],
-  bodyClass = '',
-  ogImage,
-} = Astro.props;
 const path = Astro.url.pathname;
-const canonical = Astro.props.canonical ?? SITE + path;
+// SEO settings from the editor (src/data/seo.json) win over the page's own; blank fields are ignored.
+const seo = seoFor(path) ?? {};
+const pick = (o: string | undefined, d: string | undefined) => (o && o.trim() ? o.trim() : d);
+const title = pick(seo.title, Astro.props.title) as string;
+const description = pick(seo.description, Astro.props.description) ?? '';
+const { robots = null, schema = [], breadcrumbs = [], bodyClass = '' } = Astro.props;
+const ogImageRaw = pick(seo.og_image, Astro.props.ogImage);
+const ogImage = ogImageRaw ? absoluteUrl(ogImageRaw) : undefined;
+const canonicalRaw = pick(seo.canonical, Astro.props.canonical);
+const canonical = canonicalRaw ? absoluteUrl(canonicalRaw) : SITE + path;
+const ogTitle = pick(seo.og_title, seo.title?.trim() ? title : Astro.props.ogTitle) ?? title;
+const ogDescription = pick(seo.og_description, seo.description?.trim() ? description : Astro.props.ogDescription) ?? description;
 const fullTitle = title.includes('SocialCareKit') ? title : `${title} — SocialCareKit`;
 
 const schemas = [...schema];
@@ -59,8 +62,8 @@ const year = new Date().getFullYear();
 <link rel="canonical" href={canonical}>
 <meta property="og:site_name" content="SocialCareKit">
 <meta property="og:type" content="website">
-<meta property="og:title" content={Astro.props.ogTitle ?? title}>
-<meta property="og:description" content={Astro.props.ogDescription ?? description}>
+<meta property="og:title" content={ogTitle}>
+<meta property="og:description" content={ogDescription}>
 <meta property="og:url" content={canonical}>
 {ogImage && <meta property="og:image" content={ogImage}>}
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
