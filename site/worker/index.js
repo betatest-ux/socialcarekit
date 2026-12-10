@@ -8,9 +8,12 @@
  *   POST /api/report-error  "report an error" form → email to FORM_TO
  *   POST /api/newsletter    newsletter sign-up     → Brevo double opt-in, or email to FORM_TO
  *   GET  /api/health        quick check that the Worker is up
+ *   GET  /api/auth          editor "Sign In with GitHub": sends you to GitHub
+ *   GET  /api/callback      GitHub sends you back here; the token goes to the editor
  *
  * Nothing is stored here. Settings live in wrangler.jsonc ("vars") and, for the
- * Brevo key, in a secret set in the Cloudflare dashboard (BREVO_API_KEY).
+ * Brevo key and the GitHub sign-in app, in secrets set in the Cloudflare dashboard
+ * (BREVO_API_KEY, GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET).
  */
 
 const MIN_FILL_MS = 3000; // forms sent faster than this after the page loaded are treated as bots
@@ -24,6 +27,8 @@ export default {
     if (path === '/api/health') {
       return json({ ok: true, email: Boolean(env.EMAIL && env.FORM_TO), newsletter: newsletterMode(env) });
     }
+    if (path === '/api/auth') return githubAuth(request, env, url);
+    if (path === '/api/callback') return githubCallback(request, env, url);
     const handler = { '/api/contact': contact, '/api/report-error': reportError, '/api/newsletter': newsletter }[path];
     if (!handler) {
       return env.ASSETS ? env.ASSETS.fetch(request) : new Response('Not found', { status: 404 });
@@ -43,6 +48,97 @@ export default {
     return handler(form, env, url, ctx);
   },
 };
+
+// ---- Editor sign-in with GitHub (the protocol Sveltia CMS and Decap CMS use) ----
+//
+// The editor opens /api/auth in a pop-up. We send the person to GitHub with a random
+// state value, also kept in a short-lived cookie. GitHub returns to /api/callback with
+// a code; we check the state, swap the code for a token, and hand the token to the
+// editor window with postMessage. The token is never stored here. Only people with
+// write access to the repository can then change anything.
+
+const CSRF_COOKIE = 'sck-cms-csrf';
+
+function githubAuth(request, env, url) {
+  if (!env.GITHUB_CLIENT_ID || !env.GITHUB_CLIENT_SECRET) {
+    return signInResult({ error: 'GitHub sign-in is not set up yet. Use "Sign In Using Access Token" instead.', errorCode: 'MISCONFIGURED' });
+  }
+  const provider = url.searchParams.get('provider');
+  if (provider !== 'github') return signInResult({ error: 'Only GitHub is supported.', errorCode: 'UNSUPPORTED_BACKEND' });
+  const csrf = crypto.randomUUID().replaceAll('-', '');
+  const params = new URLSearchParams({
+    client_id: env.GITHUB_CLIENT_ID,
+    scope: 'repo,user',
+    state: `github_${csrf}`,
+    redirect_uri: `${url.origin}/api/callback`,
+  });
+  return new Response(null, {
+    status: 302,
+    headers: {
+      Location: `https://github.com/login/oauth/authorize?${params}`,
+      'Set-Cookie': `${CSRF_COOKIE}=${csrf}; HttpOnly; Secure; SameSite=Lax; Path=/api/; Max-Age=600`,
+      'Cache-Control': 'no-store',
+    },
+  });
+}
+
+async function githubCallback(request, env, url) {
+  const code = url.searchParams.get('code');
+  const state = url.searchParams.get('state') || '';
+  const cookie = (request.headers.get('Cookie') || '').split(/;\s*/).find((c) => c.startsWith(CSRF_COOKIE + '='));
+  const expected = cookie ? cookie.slice(CSRF_COOKIE.length + 1) : '';
+  if (!code || !expected || state !== `github_${expected}`) {
+    return signInResult({ error: 'Sign-in could not be checked. Close this window and try again.', errorCode: 'CSRF_DETECTED' });
+  }
+  let token = '';
+  let detail = '';
+  try {
+    const res = await fetch('https://github.com/login/oauth/access_token', {
+      method: 'POST',
+      headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'User-Agent': 'socialcarekit-cms-auth' },
+      body: JSON.stringify({ client_id: env.GITHUB_CLIENT_ID, client_secret: env.GITHUB_CLIENT_SECRET, code, redirect_uri: `${url.origin}/api/callback` }),
+    });
+    const data = await res.json();
+    token = data.access_token || '';
+    detail = data.error_description || data.error || '';
+  } catch (e) {
+    detail = String(e);
+  }
+  if (!token) return signInResult({ error: `GitHub did not give a token. ${detail}`.trim(), errorCode: 'TOKEN_REQUEST_FAILED' });
+  return signInResult({ token });
+}
+
+/** The pop-up page that passes the result back to the editor window, then closes. */
+function signInResult({ token, error, errorCode }) {
+  const state = error ? 'error' : 'success';
+  const content = error ? { provider: 'github', error, errorCode } : { provider: 'github', token };
+  const message = JSON.stringify(`authorization:github:${state}:${JSON.stringify(content)}`).replace(/</g, '\\u003c');
+  const html = `<!doctype html><html lang="en"><meta charset="utf-8"><title>Signing in…</title>
+<body><p>${error ? escapeHtml(error) : 'Signed in. You can close this window.'}</p><script>
+(function () {
+  // The token only goes to this site's own pages (with or without www).
+  var ok = function (o) { return o === location.origin || o === 'https://socialcarekit.com' || o === 'https://www.socialcarekit.com'; };
+  window.addEventListener('message', function (e) {
+    if (!ok(e.origin) || e.data !== 'authorizing:github') return;
+    window.opener && window.opener.postMessage(${message}, e.origin);
+  });
+  window.opener && window.opener.postMessage('authorizing:github', '*');
+})();
+</script></body></html>`;
+  return new Response(html, {
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Robots-Tag': 'noindex',
+      'Referrer-Policy': 'no-referrer',
+      'Set-Cookie': `${CSRF_COOKIE}=; HttpOnly; Secure; SameSite=Lax; Path=/api/; Max-Age=0`,
+    },
+  });
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+}
 
 // ---- Handlers ---------------------------------------------------------------
 
