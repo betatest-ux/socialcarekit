@@ -57,6 +57,14 @@ $legislation = $a ? implode("\n", json_decode((string) $a['key_legislation'], tr
     <div class="rte-toolbar" data-rte-for="af-body"></div>
     <textarea id="af-body" name="body_html" rows="22" style="max-width:none;font-family:ui-monospace,monospace;font-size:.9rem"><?= e($a['body_html'] ?? '') ?></textarea>
   </div>
+  <div class="form-row">
+    <label for="af-quiz">Quiz (optional) <span class="search-kind">shown at the end of the article</span></label>
+    <p class="form-hint" id="af-quiz-hint">One question per block. Start the question with <code>Q:</code>, each wrong answer with <code>-</code>, the right answer with <code>*</code>, and an optional explanation with <code>&gt;</code>. Leave empty for no quiz.</p>
+    <textarea id="af-quiz" name="quiz" rows="12" aria-describedby="af-quiz-hint" style="max-width:none;font-family:ui-monospace,monospace;font-size:.9rem" placeholder="Q: Who should you tell first?&#10;- Nobody&#10;* Your manager or on-call&#10;> Always tell your manager."><?= e($a['quiz'] ?? '') ?></textarea>
+    <?php if ($isEdit && !empty($a['quiz'])): $qp = quiz_parse($a['quiz']); ?>
+    <p class="search-kind"><?= count($qp['questions']) ?> question<?= count($qp['questions']) === 1 ? '' : 's' ?> ready<?= $qp['errors'] ? ', ' . count($qp['errors']) . ' with problems: ' . e(implode(' ', $qp['errors'])) : '' ?></p>
+    <?php endif; ?>
+  </div>
   <button type="submit" class="btn btn-primary">Save</button>
 </form>
 

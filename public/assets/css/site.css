@@ -427,6 +427,21 @@ legend { font-weight: 700; padding: 0 .4rem; }
 .ia-disclaimer { font-size: .9rem; color: var(--c-ink-soft); margin-top: 1rem; }
 .ia-sign p { margin: .6rem 0; }
 
+/* ---- Guide quizzes ---- */
+.quiz { margin: 2.5rem 0 0; padding: 1.4rem 1.5rem; border: 2px solid var(--c-primary); border-radius: var(--radius); background: var(--c-bg-soft); }
+.quiz h2 { margin-top: 0; }
+.quiz-q { background: #fff; }
+.quiz-q legend { font-weight: 700; }
+.quiz-opt { align-items: flex-start; padding: .2rem .4rem; border-radius: 6px; }
+.quiz-opt input { flex: none; margin-top: .15rem; }
+.quiz-opt.opt-right { background: var(--rag-green-bg); outline: 2px solid var(--rag-green); }
+.quiz-opt.opt-wrong { background: var(--rag-red-bg); outline: 2px solid var(--rag-red); }
+.quiz-feedback { font-weight: 700; margin: .6rem 0 .2rem; }
+.is-right .quiz-feedback { color: var(--rag-green); }
+.is-wrong .quiz-feedback { color: var(--rag-red); }
+.quiz-why { margin: .2rem 0 0; color: var(--c-ink-soft); }
+.quiz-result { margin-top: 1rem; outline: none; }
+
 /* ---- Print ---- */
 @media print {
   .site-header, .site-footer, .breadcrumbs, .site-banner, .tool-actions,
@@ -439,5 +454,7 @@ legend { font-weight: 700; padding: 0 .4rem; }
   body.pc-printing > :not(#pc-print-area) { display: none !important; }
   body.pc-printing #pc-print-area { display: block !important; }
   body.pc-printing { margin: 0; }
+  body.quiz-printing .article-body > :not(.quiz):not(h1), body.quiz-printing .related-block { display: none !important; }
+  .quiz { border: 1px solid #999; background: none; }
 }
 .print-only { display: none; }

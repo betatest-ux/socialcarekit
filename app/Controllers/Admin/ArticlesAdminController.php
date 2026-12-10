@@ -43,6 +43,7 @@ final class ArticlesAdminController
                 JSON_UNESCAPED_UNICODE
             ),
             'body_html' => self::cleanHtml((string) ($_POST['body_html'] ?? '')),
+            'quiz' => trim((string) ($_POST['quiz'] ?? '')) ?: null,
             'status' => ($_POST['status'] ?? '') === 'published' ? 'published' : 'draft',
             'review_due' => $_POST['review_due'] ?: null,
         ];
@@ -73,6 +74,11 @@ final class ArticlesAdminController
         }
         Cache::purge();
         Seo::regenerateSitemap();
+        $quiz = quiz_parse($data['quiz']);
+        if ($quiz['errors']) {
+            flash_set('danger', 'Saved, but some quiz questions are not shown until they are fixed: ' . implode(' ', $quiz['errors']));
+            redirect("/admin/articles/$id/");
+        }
         flash_set('success', 'Saved. Page cache purged and sitemap regenerated.');
         redirect("/admin/articles/$id/");
     }

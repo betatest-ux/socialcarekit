@@ -35,6 +35,8 @@
 
       <?= $a['body_html'] /* stored sanitised HTML, admin-authored */ ?>
 
+      <?= view('partials/quiz', ['article' => $a]) ?>
+
       <div class="notice-warn notice" style="margin-top:2rem">
         <p><strong>Guidance, not advice.</strong> This article is general information based on the position at the last update date. It is not legal advice — for your specific circumstances speak to ACAS, your union, your regulator or a solicitor as appropriate.</p>
       </div>

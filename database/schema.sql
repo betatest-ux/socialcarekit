@@ -60,6 +60,7 @@ CREATE TABLE IF NOT EXISTS articles (
   summary          TEXT,
   key_legislation  TEXT,                     -- JSON array of strings
   body_html        MEDIUMTEXT NOT NULL,
+  quiz             TEXT DEFAULT NULL,        -- optional self-check quiz (plain-text format, see quiz_parse())
   status           ENUM('draft','published') NOT NULL DEFAULT 'draft',
   review_due       DATE DEFAULT NULL,
   published_at     DATETIME DEFAULT NULL,
