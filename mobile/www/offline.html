@@ -28,6 +28,11 @@
   #viewer .bar button { font: inherit; color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.6); border-radius: 999px; padding: 4px 12px; }
   #viewer .bar span { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #viewer iframe { flex: 1; border: 0; width: 100%; }
+  @media print {
+    header, .status, main, #viewer .bar { display: none !important; }
+    #viewer { position: static; display: block; }
+    #viewer iframe { height: 100vh; }
+  }
 </style>
 </head>
 <body>
