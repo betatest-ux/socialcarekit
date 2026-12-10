@@ -25,6 +25,15 @@ export function trimWidth(s: string, width: number): string {
   return chars.length <= width ? s || '' : chars.slice(0, width - 1).join('') + '…';
 }
 
+/** Meta description of at most `max` characters, cut at a word boundary. */
+export function metaDescription(s: string, max = 158): string {
+  const text = String(s || '').replace(/\s+/g, ' ').trim();
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  const at = cut.lastIndexOf(' ');
+  return (at > 80 ? cut.slice(0, at) : cut).replace(/[\s,;:.\u2014-]+$/, '') + '…';
+}
+
 /** PHP-compatible crc32, used for the stable quiz answer shuffle. */
 const CRC_TABLE = (() => {
   const t = new Uint32Array(256);

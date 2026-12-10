@@ -16,12 +16,12 @@ updated: 2026-08-16T09:58:59+02:00
 Most employment tribunal claims must be **started within three months less one day** of the event you are complaining about. For example:
 
 -   **Unfair dismissal:** three months less one day from the effective date of termination, usually your last day of employment.
--   **Unlawful deductions from wages** (including unpaid or underpaid wages, sleep-in allowances and holiday pay): three months less one day from the date of the payment the deduction was made from, or from the last in a series of deductions.
+-   **Unlawful deductions from wages** (including unpaid or underpaid wages, [sleep-in](/rights/sleep-in-pay-explained/) allowances and [holiday pay](/tools/holiday-accrual-calculator/)): three months less one day from the date of the payment the deduction was made from, or from the last in a series of deductions.
 -   **Discrimination:** three months less one day from the act complained of, or from the end of continuing conduct.
 
 A small number of claims have longer limits, notably **statutory redundancy pay** and **equal pay**, which are six months. Tribunals can extend deadlines only in narrow circumstances, and you should never rely on getting an extension. If in doubt, treat the three-month rule as fixed and check the current rules on [gov.uk/employment-tribunals](https://www.gov.uk/employment-tribunals), as time limits can be changed by legislation.
 
-Two traps care staff often fall into: raising an internal **grievance or appeal does not pause the deadline**, and waiting for a final payslip or P45 does not either. The clock runs from the event itself.
+Two traps care staff often fall into: raising an internal **grievance or appeal does not pause the deadline**, and waiting for a final [payslip](/rights/payslips-what-to-check/) or P45 does not either. The clock runs from the event itself.
 
 ## Early conciliation: a required first step
 

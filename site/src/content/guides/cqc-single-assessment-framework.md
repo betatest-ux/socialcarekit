@@ -83,7 +83,7 @@ For a frontline team, the practical meaning is this: CQC is checking whether the
 For each quality statement, CQC collects evidence in defined categories:
 
 1.  **People's experiences** of health and care services: conversations with people using the service, families and advocates, surveys, complaints and feedback given directly to CQC.
-2.  **Feedback from staff and leaders**: interviews and conversations on site, staff surveys, and information staff send to CQC directly, including whistleblowing.
+2.  **Feedback from staff and leaders**: interviews and conversations on site, staff surveys, and information staff send to CQC directly, including [whistleblowing](/guides/whistleblowing-in-care/).
 3.  **Feedback from partners**: commissioners, local authorities, safeguarding teams, healthcare professionals who visit the service.
 4.  **Observation**: what assessors see during visits, including interactions, mealtimes, the environment and how staff support people.
 5.  **Processes**: policies, care plans, audits, rotas, training records, medication records, recruitment files and governance documents.
@@ -99,7 +99,7 @@ Evidence in each category is scored on a four-point scale, from 4 (evidence show
 
 -   **Conversations count as evidence.** When an assessor asks how you protect someone's dignity during personal care, or how you would report abuse, your answer feeds a scored evidence category. Specific, honest answers about real people beat policy recitation.
 -   **Observation counts.** How you knock on doors, talk over lunch, respond to distress and speak about people in the office is evidence under the caring and safe questions.
--   **Records count, continuously.** Care plans, MAR charts, daily notes and incident records are process evidence. They need to be right every week, not just before a visit.
+-   **Records count, continuously.** Care plans, [MAR charts](/guides/medication-basics-6rs-mar-charts/), daily notes and incident records are process evidence. They need to be right every week, not just before a visit.
 -   **Speaking up counts.** The framework explicitly values a culture where concerns are raised and acted on. Staff can also give feedback to CQC directly at any time through its website.
 
 ## What managers should be doing
@@ -113,7 +113,7 @@ Registered managers should map their assurance activity to the quality statement
 -   Learn the five key questions and be able to connect your daily work to them.
 -   Read the quality statements for adult social care and turn each into a question about your own service.
 -   Give assessors specific, truthful examples about real people and real incidents.
--   Keep care plans, daily records and MAR charts accurate every day, because processes are a scored evidence category.
+-   Keep care plans, [daily records](/guides/writing-daily-logs-that-stand-up-to-scrutiny/) and MAR charts accurate every day, because processes are a scored evidence category.
 -   Treat feedback from people, families and visiting professionals as evidence you actively gather and act on.
 -   Raise concerns internally, and know that staff can contact CQC directly at any time.
 -   Record learning from incidents and complaints so improvement can be evidenced.

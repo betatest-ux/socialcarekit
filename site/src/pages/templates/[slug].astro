@@ -4,7 +4,7 @@ import path from 'node:path';
 import Base from '../../layouts/Base.astro';
 import SaveButton from '../../components/SaveButton.astro';
 import { templates } from '../../lib/content';
-import { formatDate, regulatorLabel, seededShuffle, trimWidth } from '../../lib/util';
+import { formatDate, regulatorLabel, seededShuffle, metaDescription } from '../../lib/util';
 
 export async function getStaticPaths() {
   const all = await templates();
@@ -18,10 +18,13 @@ const kb = fs.existsSync(filePath) ? Math.round(fs.statSync(filePath).size / 102
 // Up to four related templates: same category first, then same regulator.
 const others = seededShuffle(all.filter((o) => o.id !== entry.id && (o.data.category === t.category || o.data.regulator === t.regulator)), entry.id);
 const related = [...others.filter((o) => o.data.category === t.category), ...others.filter((o) => o.data.category !== t.category)].slice(0, 4);
+// Search titles stay within 60 characters including " — SocialCareKit".
+const fits = (s: string) => s.length + ' — SocialCareKit'.length <= 60;
+const pageTitle = [`${t.title} — free template`, `${t.title} template`].find(fits) ?? t.title;
 ---
 <Base
-  title={`${t.title} — free template`}
-  description={trimWidth(t.description, 300)}
+  title={pageTitle}
+  description={metaDescription(t.description)}
   breadcrumbs={[['Home', '/'], ['Templates', '/templates/'], [t.title, null]]}
 >
 <div class="section">

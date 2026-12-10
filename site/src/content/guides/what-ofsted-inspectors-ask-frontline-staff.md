@@ -91,7 +91,7 @@ SCCIF judgements centre on the experiences and progress of children, how well th
 ### About you and the home
 
 -   How long have you worked here? What was your induction like?
--   When was your last supervision? Is it useful?
+-   When was your last [supervision](/rights/supervision-entitlements/)? Is it useful?
 -   What training have you done recently, and how has it changed your practice?
 -   How are physical restraint and consequences used here? Talk me through the last incident you were involved in.
 -   What is the home good at, and what could be better?
@@ -108,11 +108,11 @@ Answer with real children (using appropriate confidentiality) and real examples.
 
 ### Know your safeguarding answers cold
 
-Safeguarding is the one area where hesitation is costly. Every member of staff, including new and agency staff, should be able to state without notes: how to respond to a disclosure (listen, don't promise secrecy, don't ask leading questions, record in the child's words, report immediately); what the missing-from-home procedure is for each child; how to report an allegation against a colleague or manager, including going to the LADO and Ofsted directly if needed; and the home's whistleblowing route. If you cannot answer these today, that is this week's priority, not inspection week's.
+Safeguarding is the one area where hesitation is costly. Every member of staff, including new and agency staff, should be able to state without notes: how to respond to a disclosure (listen, don't promise secrecy, don't ask leading questions, record in the child's words, report immediately); what the missing-from-home procedure is for each child; how to report an allegation against a colleague or manager, including going to the LADO and Ofsted directly if needed; and the home's [whistleblowing](/guides/whistleblowing-in-care/) route. If you cannot answer these today, that is this week's priority, not inspection week's.
 
 ### Show your working on restraint and consequences
 
-If asked about an incident, describe the build-up, what de-escalation you tried, why any physical intervention was necessary and proportionate, how the child was debriefed, and what changed afterwards. Inspectors are not looking for incident-free homes; they are looking for homes that respond lawfully, reflect and reduce.
+If asked about an incident, describe the build-up, what [de-escalation](/guides/de-escalation-low-arousal/) you tried, why any physical intervention was necessary and proportionate, how the child was debriefed, and what changed afterwards. Inspectors are not looking for incident-free homes; they are looking for homes that respond lawfully, reflect and reduce.
 
 ### It is fine to be nervous
 

@@ -58,7 +58,7 @@ quiz:
     explanation: This is a subject access request under the UK GDPR and Data Protection Act 2018. Write every entry as if the person will read it.
 ---
 
-Every daily log, incident report and keywork note you write is a legal record. It may be read by an Ofsted or CQC inspector next month, by a safeguarding enquiry next year, by a family court, by a coroner, or, years from now, by the person it describes, reading their own file to understand their childhood or their care. Good recording is not bureaucracy. It is part of the care itself, and in regulated services it is a legal duty: Regulation 36 and Schedule 3 of the Children's Homes (England) Regulations 2015 for children's homes, and Regulation 17 (good governance) of the 2014 regulated activities regulations for CQC-registered services.
+Every daily log, incident report and keywork note you write is a legal record. It may be read by an Ofsted or CQC [inspector](/guides/what-ofsted-inspectors-ask-frontline-staff/) next month, by a safeguarding enquiry next year, by a family court, by a coroner, or, years from now, by the person it describes, reading their own file to understand their childhood or their care. Good recording is not bureaucracy. It is part of the care itself, and in regulated services it is a legal duty: Regulation 36 and Schedule 3 of the Children's Homes (England) Regulations 2015 for children's homes, and Regulation 17 (good governance) of the 2014 regulated activities regulations for CQC-registered services.
 
 ## Write for the future reader
 
@@ -77,7 +77,7 @@ Professional judgement still belongs in records, but flag it as judgement and gi
 
 ## Complete means including staff actions and follow-up
 
-A record of an incident without the staff response is half a record. Always capture what staff did, what worked, what was said to the person afterwards, who was informed, such as the manager, social worker or family where appropriate, and what follow-up is planned. Inspectors and courts are as interested in the response as the event. If you gave first aid, offered emotional support, made a safeguarding referral or updated a risk assessment, say so, with times.
+A record of an [incident](/tools/incident-assessor/) without the staff response is half a record. Always capture what staff did, what worked, what was said to the person afterwards, who was informed, such as the manager, social worker or family where appropriate, and what follow-up is planned. Inspectors and courts are as interested in the response as the event. If you gave first aid, offered emotional support, made a safeguarding referral or updated a risk assessment, say so, with times.
 
 ## Timeliness, accuracy and corrections
 

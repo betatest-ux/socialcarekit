@@ -70,7 +70,7 @@ Children must receive care that meets their individual needs, in a home that is 
 
 ## Regulation 7: The children's views, wishes and feelings standard
 
-Children must be consulted and their views taken seriously in day-to-day decisions and in their plans, and they must know how to complain and be supported to do so. In practice: house meetings that actually change things, asking children about menus, activities, decoration and rules, recording their views in their own words, and never treating a complaint as an inconvenience or disloyalty. A child who complains is using the system exactly as intended.
+Children must be consulted and their views taken seriously in day-to-day decisions and in their plans, and they must know how to complain and be supported to do so. In practice: house meetings that actually change things, asking children about menus, activities, decoration and rules, [recording](/guides/writing-daily-logs-that-stand-up-to-scrutiny/) their views in their own words, and never treating a complaint as an inconvenience or disloyalty. A child who complains is using the system exactly as intended.
 
 ## Regulation 8: The education standard
 
@@ -94,7 +94,7 @@ Children must be protected from harm, and the home must assess and manage risk w
 
 ## Regulation 13: The leadership and management standard
 
-The registered person must lead a home with high ambitions, a workforce that is skilled, supported and supervised, and a culture of continuous improvement. Frontline staff feel this standard through supervision that actually happens, team meetings that discuss children rather than only rotas, training that is completed and used, and a manager who knows the children well. If you are asked at inspection whether you feel supported and how the manager monitors quality, this is the standard behind the question.
+The registered person must lead a home with high ambitions, a workforce that is skilled, supported and supervised, and a culture of continuous improvement. Frontline staff feel this standard through [supervision](/rights/supervision-entitlements/) that actually happens, team meetings that discuss children rather than only rotas, training that is completed and used, and a manager who knows the children well. If you are asked at inspection whether you feel supported and how the manager monitors quality, this is the standard behind the question.
 
 ## Regulation 14: The care planning standard
 
@@ -125,7 +125,7 @@ Each standard has the same structure: an outcome for children, followed by a lis
 -   Record children's views in their own words and show what changed as a result.
 -   Treat education and health appointments as non-negotiable priorities.
 -   Plan enjoyable, ordinary childhood experiences deliberately, for each individual child.
--   Use relationships, de-escalation and restorative approaches as your first tools for behaviour.
+-   Use relationships, [de-escalation](/guides/de-escalation-low-arousal/) and restorative approaches as your first tools for behaviour.
 -   Report maintenance issues, safeguarding concerns and missing episodes promptly and follow them up.
 
 ### Don'ts

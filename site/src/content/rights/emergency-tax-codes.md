@@ -12,7 +12,7 @@ updated: 2026-08-16T09:58:59+02:00
 
 ## What a tax code is
 
-Your tax code tells your employer's payroll how much income tax to take from your pay under PAYE (Pay As You Earn). It appears on your payslip, usually near your name or National Insurance number. If the code is wrong, the tax taken from your wages will be wrong, and in care work, where people often move between employers or hold several jobs at once, wrong codes are common.
+Your tax code tells your employer's payroll how much income tax to take from your pay under PAYE (Pay As You Earn). It appears on your [payslip](/rights/payslips-what-to-check/), usually near your name or National Insurance number. If the code is wrong, the tax taken from your wages will be wrong, and in care work, where people often move between employers or hold several jobs at once, wrong codes are common.
 
 The standard code for most people with one job is currently **1257L**. It means you get the standard tax-free Personal Allowance of 12,570 pounds spread evenly across the year. You can read more about how codes work at [gov.uk/tax-codes](https://www.gov.uk/tax-codes).
 
@@ -58,4 +58,4 @@ Keep your payslips and P45s. They are your evidence if the figures need correcti
 -   **HMRC Income Tax helpline** on 0300 200 3300, or your [personal tax account](https://www.gov.uk/personal-tax-account) online, for anything to do with your tax code or a refund.
 -   **Citizens Advice** can help you understand deductions and deal with HMRC if you are struggling.
 -   **Your union** can help if your employer is applying codes incorrectly or delaying refunds through payroll.
--   **Acas helpline** on 0300 123 1100 if a tax code problem has turned into a dispute with your employer about pay.
+-   **Acas helpline** on 0300 123 1100 if a tax code problem has turned into a dispute with your employer about pay (see [raising a grievance](/rights/raising-a-grievance/)).

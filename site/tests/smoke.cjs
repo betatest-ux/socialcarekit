@@ -66,7 +66,13 @@ const ok = (cond, label) => {
   await page.fill('#si-flat', '40');
   await page.click('#sleepin-form button[type="submit"]');
   ok(await page.isVisible('#si-result'), 'sleep-in checker shows a result');
-  ok(/12\.21/.test(await page.textContent('#si-result')), 'sleep-in checker uses the £12.21 rate');
+  // The 21-and-over rate in force today, from the same data the site is built from.
+  const today = new Date().toISOString().slice(0, 10);
+  const nlw = require('../src/data/rates.json').nmw
+    .filter((r) => r.band === 'nlw_21_over' && r.effective_from <= today)
+    .sort((a, b) => b.effective_from.localeCompare(a.effective_from))[0];
+  const nlwRate = Number(nlw.hourly_rate).toFixed(2);
+  ok((await page.textContent('#si-result')).includes(nlwRate), `sleep-in checker uses today's £${nlwRate} rate`);
 
   // 5. Working time checker with the WTR settings from rates.json.
   await page.goto(`${BASE}/tools/working-time-checker/`);

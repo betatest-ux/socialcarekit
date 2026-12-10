@@ -13,7 +13,7 @@ updated: 2026-08-16T09:58:59+02:00
 
 ## What a grievance is
 
-A grievance is a concern, problem or complaint that you raise formally with your employer. In social care, common grievances include pay and payslip errors, rota and hours disputes, unsafe staffing levels, lack of supervision or training, bullying or harassment, and unfair treatment. You do not need anyone's permission to raise a grievance, and you must not be punished for raising one in good faith.
+A grievance is a concern, problem or complaint that you raise formally with your employer. In social care, common grievances include pay and [payslip](/rights/payslips-what-to-check/) errors, rota and hours disputes, unsafe staffing levels, lack of supervision or training, bullying or harassment, and unfair treatment. You do not need anyone's permission to raise a grievance, and you must not be punished for raising one in good faith.
 
 The standards employers are expected to follow are set out in the [Acas Code of Practice on Disciplinary and Grievance Procedures](https://www.acas.org.uk/acas-code-of-practice-on-disciplinary-and-grievance-procedures). The Code is not itself law, but employment tribunals must take it into account, and can adjust compensation by up to 25 per cent if you or your employer unreasonably fail to follow it. Your employer should also have its own written grievance procedure. Ask for a copy or find it in your staff handbook.
 
@@ -57,8 +57,8 @@ If you are unhappy with the decision, appeal in writing within the deadline in y
 ## Practical points to remember
 
 -   **Keep records of everything:** dates, copies, notes of meetings and who said what.
--   **Grievances do not stop the tribunal clock.** Most tribunal claims must start within three months less one day of the event, and raising a grievance does not pause that deadline. If your issue could become a claim, start Acas early conciliation in time even if the grievance is still running.
--   **You are protected** from victimisation for raising concerns about discrimination and from detriment for whistleblowing about care standards.
+-   **Grievances do not stop the tribunal clock.** Most tribunal claims must start within three months less one day of the event, and raising a grievance does not pause that deadline. If your issue could become a claim, start Acas [early conciliation](/rights/acas-early-conciliation-tribunal-deadlines/) in time even if the grievance is still running.
+-   **You are protected** from victimisation for raising concerns about discrimination and from detriment for [whistleblowing](/guides/whistleblowing-in-care/) about care standards.
 -   **Consider mediation.** Acas and many employers offer mediation, which can work well for relationship problems between colleagues.
 
 ## Where to get help

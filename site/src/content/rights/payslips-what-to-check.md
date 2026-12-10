@@ -28,7 +28,7 @@ By law, every payslip must show:
 -   your **net pay** (take-home pay)
 -   where different parts of your net pay are paid in different ways, the **amount and method of each part**
 
-Since 6 April 2019, if your pay varies depending on how much time you have worked, your payslip must also show the **number of hours you are being paid for**. This can be shown as a single total or broken down by rate, for example day hours, night hours and sleep-in shifts. This matters a great deal in social care, where many staff are paid hourly and work variable rotas.
+Since 6 April 2019, if your pay varies depending on how much time you have worked, your payslip must also show the **number of hours you are being paid for**. This can be shown as a single total or broken down by rate, for example day hours, night hours and [sleep-in](/rights/sleep-in-pay-explained/) shifts. This matters a great deal in social care, where many staff are paid hourly and work variable rotas.
 
 ## What to check every payday
 
@@ -38,7 +38,7 @@ Check the hours on your payslip against your rota, timesheets or the shifts you 
 
 ### 2\. National Minimum Wage
 
-Divide your total pay for the pay period by the hours you worked. Your average must not fall below the [current National Minimum Wage or National Living Wage rate](https://www.gov.uk/national-minimum-wage-rates) for your age. Watch out for things that can quietly pull care workers below the minimum wage, such as unpaid travel time between home care visits, unpaid training, or deductions for uniforms and DBS checks. Deductions for items connected with your job can reduce your pay for minimum wage purposes even if you agreed to them.
+Divide your total pay for the pay period by the hours you worked. Your average must not fall below the [current National Minimum Wage or National Living Wage rate](https://www.gov.uk/national-minimum-wage-rates) for your age. Watch out for things that can quietly pull care workers below the [minimum wage](/tools/sleep-in-pay-checker/), such as unpaid travel time between home care visits, unpaid training, or deductions for uniforms and DBS checks. Deductions for items connected with your job can reduce your pay for minimum wage purposes even if you agreed to them.
 
 ### 3\. Tax code and National Insurance
 
@@ -54,7 +54,7 @@ If you are enrolled in a workplace pension, check that both your contribution an
 
 ### 6\. Holiday pay
 
-If you are paid for annual leave, check that holiday pay reflects your normal pay, including regular overtime and enhancements where these are a settled part of your earnings.
+If you are paid for annual leave, check that [holiday pay](/tools/holiday-accrual-calculator/) reflects your normal pay, including regular overtime and enhancements where these are a settled part of your earnings.
 
 ## If something is wrong or you get no payslip
 

@@ -1,1 +1,126 @@
-[]
+[
+  {
+    "path": "/",
+    "title": "SocialCareKit — Free Tools & Templates for UK Care Staff",
+    "description": "Free tools, templates and plain-English guides for children's homes and adult social care staff: sleep-in pay checker, training matrix, body maps and more."
+  },
+  {
+    "path": "/about/",
+    "title": "About Us: Free Resources for Care Staff"
+  },
+  {
+    "path": "/disclaimer/",
+    "title": "Disclaimer: Guidance, Not Legal Advice"
+  },
+  {
+    "path": "/terms/",
+    "title": "Terms of Use for Tools and Templates"
+  },
+  {
+    "path": "/tools/",
+    "description": "Ten free browser-based tools for UK care staff: sleep-in pay checker, holiday calculator, working time checker, incident assessor, body maps and more."
+  },
+  {
+    "path": "/templates/",
+    "title": "Free Social Care Templates Library",
+    "description": "Free, ready-to-use templates for children's homes and adult social care: care plans, MCA assessments, supervision records, Reg 44 packs and more."
+  },
+  {
+    "path": "/tools/body-map/",
+    "description": "Record marks, bruises and injuries on a printable front and back body map. Free, and it runs entirely in your browser, so nothing is saved to any server."
+  },
+  {
+    "path": "/tools/holiday-accrual-calculator/",
+    "description": "Work out statutory holiday entitlement for full-year, irregular-hours and part-year care workers, including holiday pay owed when someone leaves."
+  },
+  {
+    "path": "/tools/incident-assessor/",
+    "description": "Answer a few questions about an incident in your care service and get a severity rating, immediate actions, who to tell and what to record."
+  },
+  {
+    "path": "/tools/training-matrix/",
+    "description": "Track your team’s mandatory training with automatic red, amber and green expiry status. Free, stored only on your device, with CSV export."
+  },
+  {
+    "path": "/tools/visual-timer/",
+    "description": "A calm, full-screen Now/Next board with a visual countdown timer for children and adults. Free, and works offline on a tablet once loaded."
+  },
+  {
+    "path": "/tools/picture-cards/",
+    "title": "Printable Picture Cards & Visual Supports"
+  },
+  {
+    "path": "/templates/missing-from-care-record/",
+    "title": "Missing from Care & Return Home Interview"
+  },
+  {
+    "path": "/rights/acas-early-conciliation-tribunal-deadlines/",
+    "title": "Acas Conciliation and Tribunal Deadlines",
+    "og_title": "Acas Early Conciliation and Tribunal Deadlines Explained"
+  },
+  {
+    "path": "/guides/medication-basics-6rs-mar-charts/",
+    "title": "Medication Basics: 6 Rs and MAR Charts",
+    "og_title": "Medication Basics: The 6 Rs, MAR Charts and Common Errors"
+  },
+  {
+    "path": "/rights/references-what-employers-can-say/",
+    "title": "References: What Employers Can Say",
+    "og_title": "References: What Employers Can and Cannot Say"
+  },
+  {
+    "path": "/rights/resignation-constructive-dismissal-basics/",
+    "title": "Resignation and Constructive Dismissal",
+    "og_title": "Resignation and Constructive Dismissal Basics"
+  },
+  {
+    "path": "/guides/professional-boundaries-residential-care/",
+    "title": "Professional Boundaries in Residential Care",
+    "og_title": "Safer Working Practice: Professional Boundaries in Residential Care"
+  },
+  {
+    "path": "/rights/supervision-entitlements/",
+    "title": "Supervision Entitlements in Care Settings",
+    "og_title": "Supervision Entitlements in Regulated Care Settings"
+  },
+  {
+    "path": "/guides/mental-capacity-act-everyday-practice/",
+    "title": "Mental Capacity Act 2005 in Everyday Care",
+    "og_title": "The Mental Capacity Act 2005 in Everyday Practice"
+  },
+  {
+    "path": "/guides/trauma-informed-care-and-pace/",
+    "title": "Trauma-Informed Care and PACE Explained",
+    "og_title": "Trauma-Informed Care and PACE in Everyday Interactions"
+  },
+  {
+    "path": "/guides/childrens-homes-quality-standards/",
+    "title": "The Children's Homes Quality Standards",
+    "og_title": "Understanding the Children's Homes Quality Standards"
+  },
+  {
+    "path": "/guides/cqc-single-assessment-framework/",
+    "title": "CQC Single Assessment Framework Explained",
+    "og_title": "What CQC Looks for Under the Single Assessment Framework"
+  },
+  {
+    "path": "/guides/what-ofsted-inspectors-ask-frontline-staff/",
+    "title": "What Ofsted Inspectors Ask Frontline Staff",
+    "og_title": "What Ofsted Inspectors Actually Ask Frontline Staff"
+  },
+  {
+    "path": "/guides/whistleblowing-in-care/",
+    "title": "Whistleblowing in Care: Your Rights",
+    "og_title": "Whistleblowing in Care: Your Rights and How to Raise Concerns"
+  },
+  {
+    "path": "/guides/writing-daily-logs-that-stand-up-to-scrutiny/",
+    "title": "Writing Daily Logs and Care Records",
+    "og_title": "Writing Daily Logs and Records That Stand Up to Scrutiny"
+  },
+  {
+    "path": "/rights/payslips-what-to-check/",
+    "title": "Payslips: Your Rights and What to Check",
+    "og_title": "Your Right to a Payslip and What to Check on It"
+  }
+]

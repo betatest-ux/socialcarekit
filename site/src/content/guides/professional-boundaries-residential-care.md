@@ -72,7 +72,7 @@ Giving occasional small gifts to the people you support is normal in residential
 
 ## Touch and physical contact
 
-Touch matters to human beings, and a blanket no-touch rule is neither realistic nor kind, especially with children who need comfort or adults receiving personal care. The standard is that touch should be in response to the person's need, appropriate to age, culture, history and setting, generally in view of others, and something you would be comfortable recording and explaining. Trauma histories change what touch means; know each person's plan, and let the person lead. Personal care must follow the care plan and respect dignity. What is never acceptable: touch as punishment, horseplay that a young person cannot easily opt out of, tickling, kissing, or any contact with a sexual element. If a child initiates a hug, respond warmly and appropriately; side-on hugs in communal areas are the safer norm. Record any physical contact that felt significant or could be misread.
+Touch matters to human beings, and a blanket no-touch rule is neither realistic nor kind, especially with children who need comfort or adults receiving personal care. The standard is that touch should be in response to the person's need, appropriate to age, culture, history and setting, generally in view of others, and something you would be comfortable [recording](/guides/writing-daily-logs-that-stand-up-to-scrutiny/) and explaining. Trauma histories change what touch means; know each person's plan, and let the person lead. Personal care must follow the care plan and respect dignity. What is never acceptable: touch as punishment, horseplay that a young person cannot easily opt out of, tickling, kissing, or any contact with a sexual element. If a child initiates a hug, respond warmly and appropriately; side-on hugs in communal areas are the safer norm. Record any physical contact that felt significant or could be misread.
 
 ## Social media and phones
 
@@ -88,7 +88,7 @@ Connection is uneven; liking some people more than others is human. Acting on it
 
 ## When boundaries slip: yours and others'
 
-Boundary drift is gradual, which is why supervision exists. Raise your own wobbles early; a worker who says I think I am getting over-involved is demonstrating professionalism, not failure. If you see a colleague crossing boundaries, you must report it, through your manager, safeguarding lead or whistleblowing route; loyalty to colleagues never outranks safety, and low-level concerns reported early are how organisations stop harm before it happens.
+Boundary drift is gradual, which is why [supervision](/rights/supervision-entitlements/) exists. Raise your own wobbles early; a worker who says I think I am getting over-involved is demonstrating professionalism, not failure. If you see a colleague crossing boundaries, you must report it, through your manager, safeguarding lead or [whistleblowing](/guides/whistleblowing-in-care/) route; loyalty to colleagues never outranks safety, and low-level concerns reported early are how organisations stop harm before it happens.
 
 ## Allegations management
 

@@ -74,7 +74,7 @@ Section 1 of the Act sets out five principles. Every decision you support or mak
 
 Under sections 2 and 3 of the Act, a person lacks capacity for a particular decision at a particular time if they have an impairment or disturbance of the mind or brain, and because of that they cannot do one or more of the following: understand the relevant information, retain it long enough to decide, use or weigh it as part of the decision, or communicate their decision by any means.
 
-This matters on shift because capacity fluctuates. Someone may be able to choose their lunch but not manage a tenancy agreement. Someone living with dementia may weigh a decision well at 10am and struggle at 6pm. You assess the decision in front of you, at the time it needs to be made, and you record what you saw, not just a conclusion.
+This matters on shift because capacity fluctuates. Someone may be able to choose their lunch but not manage a tenancy agreement. Someone living with dementia may weigh a decision well at 10am and struggle at 6pm. You assess the decision in front of you, at the time it needs to be made, and you [record what you saw](/guides/writing-daily-logs-that-stand-up-to-scrutiny/), not just a conclusion.
 
 ## Worked example: meals
 
@@ -84,7 +84,7 @@ Applying the principles: start by presuming she can make this choice. Support th
 
 ## Worked example: medication
 
-David refuses his evening antipsychotic. Refusal is not, by itself, evidence he lacks capacity. Ask what is behind it: side effects, the taste, a belief he no longer needs it. Offer information in a form he can use. If he has capacity for this decision, you cannot force or hide medication; you record the refusal, monitor and escalate to the prescriber.
+David refuses his evening antipsychotic. Refusal is not, by itself, evidence he lacks capacity. Ask what is behind it: side effects, the taste, a belief he no longer needs it. Offer information in a form he can use. If he has capacity for this decision, you cannot force or hide [medication](/guides/medication-basics-6rs-mar-charts/); you record the refusal, monitor and escalate to the prescriber.
 
 Covert medication, which means disguising medicine in food or drink, is only ever lawful for a person who lacks capacity for that decision, following a documented best-interests process involving the prescriber, pharmacist and those close to the person, with a written plan that is reviewed regularly. Slipping medication into tea because it is quicker is unlawful and a safeguarding matter.
 
