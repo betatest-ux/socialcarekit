@@ -8,6 +8,12 @@
         <?php if ($a['published_at']): ?>Published <?= e(format_date($a['published_at'])) ?> · <?php endif; ?>
         Last updated <?= e(format_date($a['updated_at'])) ?>
       </p>
+      <?= view('partials/save-button', [
+          'type' => $a['section'] === 'guides' ? 'guide' : 'rights',
+          'id' => $a['slug'],
+          'title' => $a['title'],
+          'url' => '/' . $a['section'] . '/' . $a['slug'] . '/',
+      ]) ?>
 
       <?php if ($a['summary']): ?>
       <div class="summary-box">
@@ -28,6 +34,8 @@
       <?php endif; ?>
 
       <?= $a['body_html'] /* stored sanitised HTML, admin-authored */ ?>
+
+      <?= view('partials/quiz', ['article' => $a]) ?>
 
       <div class="notice-warn notice" style="margin-top:2rem">
         <p><strong>Guidance, not advice.</strong> This article is general information based on the position at the last update date. It is not legal advice — for your specific circumstances speak to ACAS, your union, your regulator or a solicitor as appropriate.</p>

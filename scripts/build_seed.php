@@ -29,8 +29,9 @@ foreach (['guides', 'rights'] as $section) {
             fwrite(STDERR, "Skipping unparsable $file\n");
             continue;
         }
+        $draft = ($a['status'] ?? 'published') === 'draft';
         $out[] = sprintf(
-            "INSERT INTO articles (slug, section, title, meta_description, summary, key_legislation, body_html, status, review_due, published_at) VALUES (%s, %s, %s, %s, %s, %s, %s, 'published', %s, NOW())\n  ON DUPLICATE KEY UPDATE title = VALUES(title), meta_description = VALUES(meta_description), summary = VALUES(summary), key_legislation = VALUES(key_legislation), body_html = VALUES(body_html);",
+            "INSERT INTO articles (slug, section, title, meta_description, summary, key_legislation, body_html, quiz, status, review_due, published_at) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)\n  ON DUPLICATE KEY UPDATE title = VALUES(title), meta_description = VALUES(meta_description), summary = VALUES(summary), key_legislation = VALUES(key_legislation), body_html = VALUES(body_html), quiz = VALUES(quiz);",
             q($a['slug']),
             q($section),
             q($a['title']),
@@ -38,7 +39,10 @@ foreach (['guides', 'rights'] as $section) {
             q($a['summary']),
             q(json_encode($a['key_legislation'] ?? [], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)),
             q($a['body_html']),
-            q($reviewDue)
+            isset($a['quiz']) && trim((string) $a['quiz']) !== '' ? q($a['quiz']) : 'NULL',
+            $draft ? "'draft'" : "'published'",
+            q($reviewDue),
+            $draft ? 'NULL' : 'NOW()'
         );
     }
 }

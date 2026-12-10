@@ -15,6 +15,7 @@
         <?php endif; ?>
         <p>
           <a class="btn btn-primary" href="/download/<?= e($t['slug']) ?>/" rel="nofollow">Download <?= e(strtoupper($t['format'])) ?> (<?= e(number_format($t['filesize'] / 1024, 0)) ?> KB)</a>
+          <?= view('partials/save-button', ['type' => 'template', 'id' => $t['slug'], 'title' => $t['title'], 'url' => '/templates/' . $t['slug'] . '/']) ?>
         </p>
         <p class="form-hint">Free for use within your organisation — no resale or republication. <a href="/terms/">Template licence</a>. Review against your own policies before use; <a href="/report-error/?tool=template">report a problem</a> with this template.</p>
       </div>

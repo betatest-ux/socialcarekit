@@ -39,4 +39,83 @@
       }
     });
   });
+  // Header search: type-ahead suggestions from /search/suggest/ (combobox pattern).
+  var hq = document.getElementById('header-q');
+  if (hq && window.fetch) {
+    var form = hq.form;
+    var list = document.createElement('ul');
+    list.id = 'header-suggest';
+    list.className = 'suggest-list';
+    list.setAttribute('role', 'listbox');
+    list.setAttribute('aria-label', 'Suggestions');
+    list.hidden = true;
+    form.appendChild(list);
+    hq.setAttribute('role', 'combobox');
+    hq.setAttribute('aria-autocomplete', 'list');
+    hq.setAttribute('aria-controls', list.id);
+    hq.setAttribute('aria-expanded', 'false');
+    hq.setAttribute('autocomplete', 'off');
+
+    var timer = null, active = -1, lastQ = '', seq = 0, cache = {};
+    var escH = function (t) {
+      return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+    };
+    var close = function () {
+      list.hidden = true; active = -1;
+      hq.setAttribute('aria-expanded', 'false');
+      hq.removeAttribute('aria-activedescendant');
+    };
+    var options = function () { return list.querySelectorAll('[role="option"]'); };
+    var setActive = function (i) {
+      var opts = options();
+      if (!opts.length) return;
+      active = (i + opts.length) % opts.length;
+      opts.forEach(function (o, n) { o.setAttribute('aria-selected', n === active ? 'true' : 'false'); });
+      hq.setAttribute('aria-activedescendant', opts[active].id);
+    };
+    var show = function (q, items) {
+      if (q !== hq.value.trim()) return;
+      var html = items.map(function (it, i) {
+        var url = String(it.url || '');
+        if (url.charAt(0) !== '/' || url.charAt(1) === '/') return '';
+        return '<li role="option" id="sg-' + i + '" aria-selected="false"><a href="' + escH(url) + '" tabindex="-1">'
+          + '<small>' + escH(it.kind) + '</small>' + escH(it.title) + '</a></li>';
+      }).join('');
+      html += '<li role="option" id="sg-all" class="suggest-all" aria-selected="false"><a href="/search/?q='
+        + encodeURIComponent(q) + '" tabindex="-1">See all results for “' + escH(q) + '”</a></li>';
+      list.innerHTML = html;
+      list.hidden = false; active = -1;
+      hq.setAttribute('aria-expanded', 'true');
+    };
+    var lookup = function () {
+      var q = hq.value.trim();
+      if (q.length < 2) { close(); lastQ = ''; return; }
+      if (q === lastQ && !list.hidden) return;
+      lastQ = q;
+      if (cache[q]) { show(q, cache[q]); return; }
+      var mine = ++seq;
+      fetch('/search/suggest/?q=' + encodeURIComponent(q), { headers: { Accept: 'application/json' } })
+        .then(function (r) { return r.ok ? r.json() : []; })
+        .then(function (items) {
+          if (!Array.isArray(items)) items = [];
+          cache[q] = items;
+          if (mine === seq) show(q, items);
+        })
+        .catch(function () { /* suggestions are optional */ });
+    };
+    hq.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(lookup, 180); });
+    hq.addEventListener('keydown', function (ev) {
+      if (list.hidden) { if (ev.key === 'ArrowDown') { lookup(); } return; }
+      if (ev.key === 'ArrowDown') { ev.preventDefault(); setActive(active + 1); }
+      else if (ev.key === 'ArrowUp') { ev.preventDefault(); setActive(active - 1); }
+      else if (ev.key === 'Escape') { close(); }
+      else if (ev.key === 'Enter' && active >= 0) {
+        ev.preventDefault();
+        var a = options()[active].querySelector('a');
+        if (a) window.location.href = a.getAttribute('href');
+      }
+    });
+    hq.addEventListener('blur', function () { setTimeout(close, 150); });
+    list.addEventListener('mousedown', function (ev) { ev.preventDefault(); });
+  }
 })();

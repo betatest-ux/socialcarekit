@@ -80,6 +80,14 @@ function format_date(?string $date): string
     return $ts ? date('j F Y', $ts) : '';
 }
 
+/** Small numbers as words for running text, e.g. 10 → "ten". */
+function number_word(int $n): string
+{
+    $words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
+        'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
+    return $words[$n] ?? (string) $n;
+}
+
 function slugify(string $text): string
 {
     $text = strtolower(trim($text));
@@ -117,4 +125,55 @@ function flash_pull(): array
     $msgs = $_SESSION['flash'] ?? [];
     unset($_SESSION['flash']);
     return $msgs;
+}
+
+/**
+ * Parse a guide quiz written in plain text:
+ *
+ *   Q: Question text
+ *   - A wrong answer
+ *   * The right answer
+ *   > Optional explanation shown after answering
+ *
+ * Blank lines are ignored. Each question needs two to six answers and exactly one marked "*".
+ *
+ * @return array{questions: list<array{q:string, options:list<array{text:string, correct:bool}>, why:string}>, errors: list<string>}
+ */
+function quiz_parse(?string $text): array
+{
+    $questions = [];
+    $errors = [];
+    $cur = null;
+    $finish = function () use (&$cur, &$questions, &$errors): void {
+        if ($cur === null) {
+            return;
+        }
+        $right = count(array_filter($cur['options'], fn ($o) => $o['correct']));
+        if (count($cur['options']) < 2 || count($cur['options']) > 6) {
+            $errors[] = "Question “{$cur['q']}” needs between 2 and 6 answers.";
+        } elseif ($right !== 1) {
+            $errors[] = "Question “{$cur['q']}” must have exactly one right answer marked with *.";
+        } else {
+            $questions[] = $cur;
+        }
+        $cur = null;
+    };
+    foreach (preg_split('/\R/u', (string) $text) ?: [] as $lineNo => $line) {
+        $line = trim($line);
+        if ($line === '') {
+            continue;
+        }
+        if (preg_match('/^Q[:.]\s*(.+)$/iu', $line, $m)) {
+            $finish();
+            $cur = ['q' => $m[1], 'options' => [], 'why' => ''];
+        } elseif ($cur !== null && preg_match('/^([*-])\s*(.+)$/u', $line, $m)) {
+            $cur['options'][] = ['text' => $m[2], 'correct' => $m[1] === '*'];
+        } elseif ($cur !== null && preg_match('/^>\s*(.+)$/u', $line, $m)) {
+            $cur['why'] = trim($cur['why'] . ' ' . $m[1]);
+        } else {
+            $errors[] = 'Line ' . ($lineNo + 1) . ' was not understood: “' . mb_strimwidth($line, 0, 60, '…') . '”. Start lines with Q:, -, * or >.';
+        }
+    }
+    $finish();
+    return ['questions' => $questions, 'errors' => $errors];
 }

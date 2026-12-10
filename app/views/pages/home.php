@@ -23,7 +23,7 @@
       </a>
       <?php endforeach; ?>
     </div>
-    <p style="margin-top:1.25rem"><a href="/tools/">See all eight tools →</a></p>
+    <p style="margin-top:1.25rem"><a href="/tools/">See all <?= e(number_word(count(\App\Controllers\ToolsController::catalogue()))) ?> tools →</a></p>
   </div>
 </section>
 
