@@ -160,20 +160,49 @@ mistake is skipped rather than stopping the site from publishing.
 **SEO settings:** under **SEO settings**, add a page address (`/guides/supervision/`,
 or `/` for the home page) and fill in only what you want to change: title,
 description, the title, description and image used when the page is shared, or the
-canonical address. Empty fields keep the page's own.
+canonical address. Empty fields keep the page's own. Tick **Hide this page from
+search engines** to keep a page out of Google and the sitemap.
+
+**Pages:** under **Pages**, create a new page (for example "Training offers"). It
+goes live at `/training-offers/` once you untick **Draft**. You can hide it from
+search engines or add it to the footer. A name the site already uses (such as
+`about`) is skipped and shown on the checklist.
+
+**FAQs:** **Tool FAQs** holds the questions shown at the bottom of each tool page.
+Guides and rights articles have an optional **Frequently asked questions** list.
+Both are shown on the page and given to Google as FAQ structured data.
+
+**Menus, footer and notice:** **Site settings → Menus & footer** edits the main
+menu, both footer link lists and the footer text. **Site settings → Home page &
+banner** sets the site-wide notice: its text, a link, red or amber, and an optional
+**Show notice until** date after which it disappears by itself.
+
+**Search & sharing:** **Site settings → Search & sharing** sets the default image
+used when pages are shared, your social media profiles (so Google links them to the
+site), and verification codes for Google Search Console and Bing Webmaster Tools.
 
 **Editor checklist:** `https://socialcarekit.com/admin/report/` lists:
 - guides, rights articles and templates whose **Review due** date has passed (red)
   or is within 30 days (amber);
-- SEO checks for each published article: title 30–60 characters including
+- SEO checks for each published article and page: title 30–60 characters including
   " — SocialCareKit", description 120–160, no second H1, alt text on images, and
   2 or more links to other pages on the site;
 - minimum-wage bands with no new rate for more than 13 months;
-- redirects and SEO settings that were skipped, and why.
+- broken links to pages on this site, from articles, pages, menus, the notice and
+  redirects;
+- pages, redirects and SEO settings that were skipped, and why.
 
 It updates each time the site republishes; the red and amber colours are worked
 out from today's date when you open it. It isn't in the sitemap and tells search
 engines not to index it.
+
+**Getting found on Google (do once):**
+1. Go to Google Search Console (search.google.com/search-console), add the
+   **Domain** property `socialcarekit.com`, and verify it. Choose Cloudflare when
+   asked for your DNS provider and it adds the record for you.
+2. In Search Console, open **Sitemaps** and submit `sitemap-index.xml`.
+3. Do the same at Bing Webmaster Tools (bing.com/webmasters): it can import the site
+   from Search Console in one click.
 
 **Minimum wage:** add next April's rates as soon as they are announced, with their
 start date. The Sleep-in Pay Checker switches to them on that date by itself.

@@ -27,3 +27,11 @@ export async function templates() {
     return r !== 0 ? r : byTitle(a, b);
   });
 }
+
+/** Custom pages from the editor that can be published: not drafts, valid and unused names. */
+export async function customPages() {
+  const { reservedSlugs, validSlug } = await import('./reserved');
+  const reserved = reservedSlugs();
+  const all = await getCollection('pages', (p) => !p.data.draft);
+  return all.filter((p) => validSlug(p.id) && !reserved.has(p.id));
+}

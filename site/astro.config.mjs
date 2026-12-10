@@ -8,6 +8,40 @@ import { checkRedirects, redirectLines } from './src/lib/redirects.mjs';
 // Pages that should not be in the sitemap (they are noindex too).
 const NOINDEX = ['/saved/', '/search/', '/admin/', '/404/', '/newsletter/'];
 
+const readJson = (f) => { try { return JSON.parse(fs.readFileSync(path.resolve(f), 'utf8')); } catch { return null; } };
+const frontmatter = (file) => {
+  const m = fs.readFileSync(file, 'utf8').match(/^---\n([\s\S]*?)\n---/);
+  return m ? m[1] : '';
+};
+const fmValue = (fm, key) => (fm.match(new RegExp(`^${key}:\\s*["']?([^"'\\n]+)`, 'm')) || [])[1]?.trim();
+
+// Pages hidden from search engines by the editor: SEO settings "noindex" and custom pages.
+const editorNoindex = new Set(
+  (readJson('src/data/seo.json') || []).filter((e) => e && e.noindex && e.path).map((e) => {
+    let p = String(e.path).trim();
+    if (!p.startsWith('/')) p = '/' + p;
+    return p.endsWith('/') ? p : p + '/';
+  }),
+);
+const contentDir = (d) => (fs.existsSync(d) ? fs.readdirSync(d) : []);
+for (const f of contentDir('src/content/pages').filter((f) => f.endsWith('.md'))) {
+  if (fmValue(frontmatter(path.join('src/content/pages', f)), 'noindex') === 'true') editorNoindex.add(`/${f.slice(0, -3)}/`);
+}
+
+// "Last modified" dates for the sitemap, so search engines re-crawl what changed.
+const lastmod = new Map();
+for (const section of ['guides', 'rights']) {
+  for (const f of contentDir(`src/content/${section}`).filter((f) => f.endsWith('.md'))) {
+    const fm = frontmatter(path.join(`src/content/${section}`, f));
+    const d = fmValue(fm, 'updated') || fmValue(fm, 'published');
+    if (d && !Number.isNaN(Date.parse(d))) lastmod.set(`/${section}/${f.slice(0, -3)}/`, new Date(d).toISOString());
+  }
+}
+for (const f of contentDir('src/content/templates').filter((f) => f.endsWith('.json'))) {
+  const t = readJson(path.join('src/content/templates', f));
+  if (t?.last_reviewed && !Number.isNaN(Date.parse(t.last_reviewed))) lastmod.set(`/templates/${f.slice(0, -5)}/`, new Date(t.last_reviewed).toISOString());
+}
+
 /**
  * Writes dist/_redirects after each build: the editor's redirects, then /download/<slug>/ sends people to the
  * template's file, so download links from the old site keep working.
@@ -47,7 +81,16 @@ export default defineConfig({
   // Keep straight quotes in articles, as written.
   markdown: { smartypants: false },
   integrations: [
-    sitemap({ filter: (page) => !NOINDEX.some((p) => new URL(page).pathname.startsWith(p)) }),
+    sitemap({
+      filter: (page) => {
+        const p = new URL(page).pathname;
+        return !NOINDEX.some((n) => p.startsWith(n)) && !editorNoindex.has(p);
+      },
+      serialize: (item) => {
+        const d = lastmod.get(new URL(item.url).pathname);
+        return d ? { ...item, lastmod: d } : item;
+      },
+    }),
     templateDownloads(),
   ],
 });

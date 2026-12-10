@@ -3,11 +3,11 @@ import Base from '../../layouts/Base.astro';
 import ToolPrivacy from '../../components/ToolPrivacy.astro';
 import ToolFooter from '../../components/ToolFooter.astro';
 import { toolMeta } from '../../lib/tools';
-import { toolFaqs } from '../../lib/faqs';
+import { toolSchema } from '../../lib/faqs';
 const slug = 'visual-timer';
 const meta = toolMeta(slug);
 ---
-<Base {...meta} schema={toolFaqs[slug] ?? []} bodyClass="timer-page">
+<Base {...meta} schema={toolSchema(slug)} bodyClass="timer-page">
   <Fragment slot="head"><link rel="manifest" href="/tools/visual-timer/manifest.json"><meta name="theme-color" content="#0f5257"></Fragment>
 <div class="section">
   <div class="container">

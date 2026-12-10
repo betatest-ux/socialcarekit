@@ -1,0 +1,79 @@
+{
+  "header": [
+    {
+      "label": "Tools",
+      "url": "/tools/"
+    },
+    {
+      "label": "Templates",
+      "url": "/templates/"
+    },
+    {
+      "label": "Guides",
+      "url": "/guides/"
+    },
+    {
+      "label": "Your rights",
+      "url": "/rights/"
+    },
+    {
+      "label": "Story Builder",
+      "url": "/story-builder/"
+    },
+    {
+      "label": "Saved",
+      "url": "/saved/"
+    }
+  ],
+  "footer_about": "Free tools, templates and plain-English guidance for the UK social care workforce — children's and adult services.",
+  "footer_note": "Content is reviewed on a rolling schedule; every tool and template shows its last-reviewed date. Guidance only — not legal or clinical advice.",
+  "footer_resources": [
+    {
+      "label": "Interactive tools",
+      "url": "/tools/"
+    },
+    {
+      "label": "Template library",
+      "url": "/templates/"
+    },
+    {
+      "label": "Practice guides",
+      "url": "/guides/"
+    },
+    {
+      "label": "Staff rights & career",
+      "url": "/rights/"
+    },
+    {
+      "label": "Visual Story Builder",
+      "url": "/story-builder/"
+    }
+  ],
+  "footer_site": [
+    {
+      "label": "About",
+      "url": "/about/"
+    },
+    {
+      "label": "Contact & feedback",
+      "url": "/contact/"
+    },
+    {
+      "label": "Report an error in a tool",
+      "url": "/report-error/"
+    },
+    {
+      "label": "Privacy",
+      "url": "/privacy/"
+    },
+    {
+      "label": "Terms of use",
+      "url": "/terms/"
+    },
+    {
+      "label": "Disclaimer",
+      "url": "/disclaimer/"
+    }
+  ],
+  "copyright_note": "Not affiliated with or endorsed by Ofsted, the CQC, or Carol Gray / Social Stories™."
+}

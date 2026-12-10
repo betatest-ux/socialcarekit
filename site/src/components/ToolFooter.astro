@@ -2,6 +2,7 @@
 import SaveButton from './SaveButton.astro';
 import { tools } from '../lib/tools';
 import { formatDate } from '../lib/util';
+import { toolFaqList } from '../lib/faqs';
 
 interface Props {
   toolSlug: string;
@@ -10,7 +11,19 @@ interface Props {
 }
 const { toolSlug, lastReviewed = '2026-07-01', related = [] } = Astro.props;
 const tool = tools[toolSlug];
+const faqs = toolFaqList(toolSlug);
 ---
+{faqs.length > 0 && (
+<section class="faq-block" aria-labelledby="faq-heading">
+  <h2 id="faq-heading">Frequently asked questions</h2>
+  {faqs.map((f) => (
+    <div class="faq-item">
+      <h3>{f.question}</h3>
+      <p>{f.answer}</p>
+    </div>
+  ))}
+</section>
+)}
 <div class="notice-warn notice">
   <p><strong>Guidance, not advice.</strong> This tool gives general guidance based on the law and statutory guidance in force at the last review date. It is not legal advice and does not replace your organisation's policies or professional advice on your specific circumstances.</p>
 </div>

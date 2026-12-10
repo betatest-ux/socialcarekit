@@ -1,8 +1,11 @@
 ---
 import settings from '../data/settings.json';
+import nav from '../data/navigation.json';
+import siteSeo from '../data/site-seo.json';
 import { SITE } from '../lib/util';
 import { seoFor, absoluteUrl } from '../lib/seo';
 import type { Crumb } from '../lib/tools';
+import { customPages } from '../lib/content';
 
 interface Props {
   title: string;
@@ -15,6 +18,9 @@ interface Props {
   ogTitle?: string;
   ogDescription?: string;
   ogImage?: string;
+  ogType?: 'website' | 'article';
+  articlePublished?: string | null;
+  articleModified?: string | null;
 }
 
 const path = Astro.url.pathname;
@@ -23,9 +29,16 @@ const seo = seoFor(path) ?? {};
 const pick = (o: string | undefined, d: string | undefined) => (o && o.trim() ? o.trim() : d);
 const title = pick(seo.title, Astro.props.title) as string;
 const description = pick(seo.description, Astro.props.description) ?? '';
-const { robots = null, schema = [], breadcrumbs = [], bodyClass = '' } = Astro.props;
+const { schema = [], breadcrumbs = [], bodyClass = '' } = Astro.props;
+// The editor can hide a page from search engines under SEO settings.
+const robots = seo.noindex ? 'noindex, follow' : (Astro.props.robots ?? null);
+// Custom pages the editor ticked "Show in footer" for.
+const footerPages = (await customPages())
+  .filter((p) => p.data.show_in_footer)
+  .sort((a, b) => a.data.title.localeCompare(b.data.title))
+  .map((p) => ({ title: p.data.footer_label || p.data.title, url: `/${p.id}/` }));
 const ogImageRaw = pick(seo.og_image, Astro.props.ogImage);
-const ogImage = ogImageRaw ? absoluteUrl(ogImageRaw) : undefined;
+const ogImage = absoluteUrl(ogImageRaw || siteSeo.default_share_image || '/assets/img/share.png');
 const canonicalRaw = pick(seo.canonical, Astro.props.canonical);
 const canonical = canonicalRaw ? absoluteUrl(canonicalRaw) : SITE + path;
 const ogTitle = pick(seo.og_title, seo.title?.trim() ? title : Astro.props.ogTitle) ?? title;
@@ -49,6 +62,14 @@ if (breadcrumbs.length) {
 const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
 const current = (prefix: string) => (path.startsWith(prefix) ? 'page' : undefined);
 const banner = (settings.site_banner || '').trim();
+// "Show until" is checked when the site is built and again in the browser (site.js),
+// so the notice disappears on the day even without a rebuild.
+const bannerUntil = String(settings.banner_until || '').slice(0, 10);
+const bannerOn = banner && !(bannerUntil && bannerUntil < new Date().toISOString().slice(0, 10));
+const bannerLink = (settings.banner_link || '').trim();
+const ogType = Astro.props.ogType ?? 'website';
+const safeLinks = (links: { label?: string; url?: string }[] | undefined) =>
+  (links ?? []).filter((l) => l?.label?.trim() && l?.url?.trim());
 const year = new Date().getFullYear();
 ---
 <!DOCTYPE html>
@@ -61,11 +82,21 @@ const year = new Date().getFullYear();
 {robots && <meta name="robots" content={robots}>}
 <link rel="canonical" href={canonical}>
 <meta property="og:site_name" content="SocialCareKit">
-<meta property="og:type" content="website">
+<meta property="og:type" content={ogType}>
+<meta property="og:locale" content="en_GB">
 <meta property="og:title" content={ogTitle}>
 <meta property="og:description" content={ogDescription}>
 <meta property="og:url" content={canonical}>
-{ogImage && <meta property="og:image" content={ogImage}>}
+<meta property="og:image" content={ogImage}>
+<meta property="og:image:alt" content={ogTitle}>
+<meta name="twitter:card" content="summary_large_image">
+{Astro.props.articlePublished && <meta property="article:published_time" content={Astro.props.articlePublished}>}
+{Astro.props.articleModified && <meta property="article:modified_time" content={Astro.props.articleModified}>}
+{siteSeo.google_site_verification && <meta name="google-site-verification" content={siteSeo.google_site_verification}>}
+{siteSeo.bing_site_verification && <meta name="msvalidate.01" content={siteSeo.bing_site_verification}>}
+<link rel="alternate" type="application/rss+xml" title="SocialCareKit guides" href={SITE + '/rss.xml'}>
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<meta name="theme-color" content="#0f5257">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/site.css">
 {schemas.map((s) => <script type="application/ld+json" set:html={ld(s)} />)}
@@ -75,7 +106,11 @@ const year = new Date().getFullYear();
 <body class={bodyClass}>
 <a class="skip-link" href="#main">Skip to main content</a>
 
-{banner && <div class="site-banner" role="region" aria-label="Site notice">{banner}</div>}
+{bannerOn && (
+  <div class={`site-banner site-banner-${settings.banner_style === 'warning' ? 'warning' : 'info'}`} role="region" aria-label="Site notice" data-banner-until={bannerUntil || undefined}>
+    {banner}{bannerLink && <> <a href={bannerLink}>{(settings.banner_link_text || '').trim() || 'Find out more'}</a></>}
+  </div>
+)}
 
 <header class="site-header">
   <div class="container header-inner">
@@ -89,12 +124,11 @@ const year = new Date().getFullYear();
     </button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <ul>
-        <li><a href="/tools/" aria-current={current('/tools')}>Tools</a></li>
-        <li><a href="/templates/" aria-current={current('/templates')}>Templates</a></li>
-        <li><a href="/guides/" aria-current={current('/guides')}>Guides</a></li>
-        <li><a href="/rights/" aria-current={current('/rights')}>Your rights</a></li>
-        <li><a href="/story-builder/" aria-current={current('/story-builder')}>Story Builder</a></li>
-        <li><a href="/saved/" aria-current={current('/saved')}>Saved <span class="saved-count" data-saved-count hidden></span></a></li>
+        {safeLinks(nav.header).map((l) => (
+          <li><a href={l.url} aria-current={l.url.startsWith('/') && l.url !== '/' ? current(l.url.replace(/\/$/, '')) : undefined}>
+            {l.label}{l.url === '/saved/' && <> <span class="saved-count" data-saved-count hidden></span></>}
+          </a></li>
+        ))}
       </ul>
       <form class="header-search" action="/search/" method="get" role="search">
         <label class="visually-hidden" for="header-q">Search the site</label>
@@ -127,33 +161,23 @@ const year = new Date().getFullYear();
   <div class="container footer-grid">
     <div>
       <p class="footer-brand">SocialCare<span class="brand-accent">Kit</span></p>
-      <p class="footer-small">Free tools, templates and plain-English guidance for the UK social care workforce — children's and adult services.</p>
-      <p class="footer-small">Content is reviewed on a rolling schedule; every tool and template shows its last-reviewed date. Guidance only — not legal or clinical advice.</p>
+      {nav.footer_about && <p class="footer-small">{nav.footer_about}</p>}
+      {nav.footer_note && <p class="footer-small">{nav.footer_note}</p>}
     </div>
     <nav aria-label="Footer — resources">
       <h2 class="footer-heading">Resources</h2>
-      <ul>
-        <li><a href="/tools/">Interactive tools</a></li>
-        <li><a href="/templates/">Template library</a></li>
-        <li><a href="/guides/">Practice guides</a></li>
-        <li><a href="/rights/">Staff rights &amp; career</a></li>
-        <li><a href="/story-builder/">Visual Story Builder</a></li>
-      </ul>
+      <ul>{safeLinks(nav.footer_resources).map((l) => <li><a href={l.url}>{l.label}</a></li>)}</ul>
     </nav>
     <nav aria-label="Footer — site">
       <h2 class="footer-heading">Site</h2>
       <ul>
-        <li><a href="/about/">About</a></li>
-        <li><a href="/contact/">Contact &amp; feedback</a></li>
-        <li><a href="/report-error/">Report an error in a tool</a></li>
-        <li><a href="/privacy/">Privacy</a></li>
-        <li><a href="/terms/">Terms of use</a></li>
-        <li><a href="/disclaimer/">Disclaimer</a></li>
+        {safeLinks(nav.footer_site).map((l) => <li><a href={l.url}>{l.label}</a></li>)}
+        {footerPages.map((p) => <li><a href={p.url}>{p.title}</a></li>)}
       </ul>
     </nav>
   </div>
   <div class="container footer-bottom">
-    <p>&copy; <span data-year>{year}</span> SocialCareKit. Not affiliated with or endorsed by Ofsted, the CQC, or Carol Gray / Social Stories™.</p>
+    <p>&copy; <span data-year>{year}</span> SocialCareKit.{nav.copyright_note && ` ${nav.copyright_note}`}</p>
   </div>
 </footer>
 <script is:inline src="/assets/js/search.js" defer></script>

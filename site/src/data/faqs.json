@@ -1,0 +1,140 @@
+[
+  {
+    "tool": "sleep-in-pay-checker",
+    "questions": [
+      {
+        "question": "Do sleep-in shifts count towards the National Minimum Wage?",
+        "answer": "Following Royal Mencap Society v Tomlinson-Blake [2021] UKSC 8, time spent asleep during a sleep-in shift does not count as work for NMW purposes. Only time when you are awake for the purposes of working counts."
+      },
+      {
+        "question": "What should I do if I am paid below the minimum wage?",
+        "answer": "Raise it with your employer first, then contact ACAS on 0300 123 1100 or complain to HMRC, which enforces the National Minimum Wage. You can also read our staff rights guides."
+      },
+      {
+        "question": "Is my data stored when I use this checker?",
+        "answer": "No. The checker runs entirely in your browser. Nothing you type is sent to or stored on our servers."
+      }
+    ]
+  },
+  {
+    "tool": "holiday-accrual-calculator",
+    "questions": [
+      {
+        "question": "How much statutory holiday do I get?",
+        "answer": "Most workers get 5.6 weeks of paid statutory holiday per year, pro-rated for part-time work. For irregular-hours and part-year workers, holiday accrues at 12.07% of hours worked in each pay period for leave years starting on or after 1 April 2024."
+      },
+      {
+        "question": "What is rolled-up holiday pay?",
+        "answer": "For irregular-hours and part-year workers, employers may pay a 12.07% uplift on top of normal pay instead of paying when leave is taken. It must be itemised separately on your payslip."
+      }
+    ]
+  },
+  {
+    "tool": "working-time-checker",
+    "questions": [
+      {
+        "question": "How many hours can I legally work in a week?",
+        "answer": "The Working Time Regulations 1998 limit average working time to 48 hours a week, normally averaged over 17 weeks, unless you have signed an opt-out agreement."
+      },
+      {
+        "question": "What rest breaks am I entitled to?",
+        "answer": "A 20-minute uninterrupted break when working more than 6 hours, 11 hours' rest between working days, and 24 hours' clear rest each week (or 48 hours per fortnight). In residential care, compensatory rest rules can apply."
+      }
+    ]
+  },
+  {
+    "tool": "notification-decision-tool",
+    "questions": [
+      {
+        "question": "When must a children's home notify Ofsted?",
+        "answer": "Regulation 40 of the Children's Homes (England) Regulations 2015 lists notifiable events including the death of a child, serious illness or accident, allegations of abuse, child protection enquiries and incidents requiring police involvement. Notification must be made without delay."
+      },
+      {
+        "question": "What must a CQC provider notify?",
+        "answer": "Under the CQC (Registration) Regulations 2009 (Regs 16–18), providers must notify deaths, serious injuries, abuse or allegations of abuse, DoLS applications and outcomes, incidents reported to police, and events that stop the service running safely."
+      }
+    ]
+  },
+  {
+    "tool": "body-map",
+    "questions": [
+      {
+        "question": "Is anything I enter on the body map saved?",
+        "answer": "No. The body map runs entirely in your browser and nothing is transmitted or stored. Print or save the PDF to your organisation's own recording system before closing the page."
+      },
+      {
+        "question": "What should a body map record?",
+        "answer": "Record the location, size, shape and colour of each mark exactly as you see it, what the person said about it in their own words, and the date, time and your name. Describe, don't diagnose, and follow your safeguarding procedure if a mark is unexplained or worrying."
+      }
+    ]
+  },
+  {
+    "tool": "acronym-decoder",
+    "questions": [
+      {
+        "question": "What does LADO stand for?",
+        "answer": "Local Authority Designated Officer. The LADO manages allegations that someone who works with children has harmed a child, behaved in a way that suggests they may be a risk, or may have committed an offence against a child."
+      },
+      {
+        "question": "Can I suggest an acronym that is missing?",
+        "answer": "Yes. Use the contact form to tell us the acronym, what it stands for and where it is used, and we will review it and add it to the decoder."
+      }
+    ]
+  },
+  {
+    "tool": "incident-assessor",
+    "questions": [
+      {
+        "question": "How does the Incident Assessor rate an incident?",
+        "answer": "Each answer can raise the rating, and the highest rating triggered by any answer wins. A repeated pattern moves a green incident up to amber. If you are unsure between two ratings, use the higher one and speak to your manager."
+      },
+      {
+        "question": "Does the Incident Assessor replace my safeguarding procedure?",
+        "answer": "No. It is a prompt to help you think through immediate actions, who to tell and what to record. Always follow your organisation's safeguarding and incident procedures, and contact emergency services if anyone is at immediate risk."
+      },
+      {
+        "question": "Is anything I enter saved?",
+        "answer": "No. The Incident Assessor runs entirely in your browser and nothing you enter is sent to or stored on our servers."
+      }
+    ]
+  },
+  {
+    "tool": "training-matrix",
+    "questions": [
+      {
+        "question": "Where is my training matrix stored?",
+        "answer": "Only in your browser's local storage on the device you are using. Nothing is sent to our servers. Export it to CSV regularly, because clearing your browser data deletes it."
+      },
+      {
+        "question": "How are training expiry dates worked out?",
+        "answer": "Each course has a renewal period. The matrix adds it to the completion date you enter and shows each cell as red when training has expired, amber when it is due soon and green when it is in date."
+      }
+    ]
+  },
+  {
+    "tool": "visual-timer",
+    "questions": [
+      {
+        "question": "Does the Visual Timer work offline?",
+        "answer": "Yes. Once the page has loaded, the Visual Timer and Now/Next board keep working without an internet connection, which makes them practical on a tablet in a home or classroom."
+      },
+      {
+        "question": "Who is the Now/Next board for?",
+        "answer": "Now/Next boards help children and adults who find transitions hard, including many autistic people and people with learning disabilities, by showing what is happening now and what comes next in a calm, predictable way."
+      }
+    ]
+  },
+  {
+    "tool": "picture-cards",
+    "questions": [
+      {
+        "question": "Are the picture cards free to use?",
+        "answer": "Yes. The picture cards are free, original designs you can print for use with the people you support, including cut-out cards, visual timetables, Now/Next boards and choice boards."
+      },
+      {
+        "question": "How do I make a visual timetable?",
+        "answer": "Search for the cards you need and tap each one to add it to your board in order. Then choose Visual timetable under Print as, and print. Laminating the cards makes them last longer in daily use."
+      }
+    ]
+  }
+]

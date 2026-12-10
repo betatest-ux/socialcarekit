@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import ToolPrivacy from '../../components/ToolPrivacy.astro';
 import ToolFooter from '../../components/ToolFooter.astro';
 import { toolMeta } from '../../lib/tools';
-import { toolFaqs } from '../../lib/faqs';
+import { toolSchema } from '../../lib/faqs';
 import data from '../../data/rates.json';
 import { formatDate } from '../../lib/util';
 const slug = 'sleep-in-pay-checker';
@@ -20,7 +20,7 @@ const current = bandOrder
   .map((band) => rates.find((r) => r.band === band && r.effective_from <= today))
   .filter((r) => r !== undefined);
 ---
-<Base {...meta} schema={toolFaqs[slug]}>
+<Base {...meta} schema={toolSchema(slug)}>
 <div class="section">
   <div class="container">
     <h1>Sleep-in Pay &amp; National Minimum Wage Checker</h1>

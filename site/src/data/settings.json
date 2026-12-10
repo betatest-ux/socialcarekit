@@ -9,5 +9,9 @@
     "training-matrix",
     "body-map"
   ],
-  "site_banner": ""
+  "site_banner": "",
+  "banner_style": "info",
+  "banner_link": "",
+  "banner_link_text": "",
+  "banner_until": ""
 }
