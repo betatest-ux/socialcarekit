@@ -2,27 +2,32 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+// The editor may save an empty optional field as "" or null; treat that as "not set".
+const blank = (v: unknown) => (v === '' || v === null ? undefined : v);
+const optDate = z.preprocess(blank, z.coerce.date().optional());
+const optText = z.preprocess(blank, z.string().optional().default(''));
+
 const quiz = z
   .array(
     z.object({
       question: z.string(),
       answers: z.array(z.object({ text: z.string(), correct: z.boolean().default(false) })).min(2).max(6)
         .refine((a) => a.filter((x) => x.correct).length === 1, 'Each quiz question needs exactly one right answer'),
-      explanation: z.string().optional().default(''),
+      explanation: optText,
     }),
   )
-  .optional()
-  .default([]);
+  .nullish()
+  .transform((v) => v ?? []);
 
 const articleSchema = z.object({
     title: z.string(),
-    meta_description: z.string().max(320).optional().default(''),
-    summary: z.string().optional().default(''),
-    key_legislation: z.array(z.string()).optional().default([]),
+    meta_description: z.preprocess(blank, z.string().max(320).optional().default('')),
+    summary: optText,
+    key_legislation: z.array(z.string()).nullish().transform((v) => v ?? []),
     draft: z.boolean().default(false),
-    published: z.coerce.date().optional(),
-    updated: z.coerce.date().optional(),
-    review_due: z.coerce.date().optional(),
+    published: optDate,
+    updated: optDate,
+    review_due: optDate,
     quiz,
 });
 
@@ -37,9 +42,9 @@ const templates = defineCollection({
     category: z.string(),
     format: z.enum(['docx', 'pdf', 'xlsx']),
     file: z.string().startsWith('/files/'),
-    description: z.string().optional().default(''),
-    supports: z.string().optional().default(''),
-    last_reviewed: z.coerce.date().optional(),
+    description: optText,
+    supports: optText,
+    last_reviewed: optDate,
     draft: z.boolean().default(false),
   }),
 });

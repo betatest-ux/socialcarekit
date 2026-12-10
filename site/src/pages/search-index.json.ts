@@ -31,7 +31,7 @@ export async function GET() {
     templates: (await templates())
       .sort((a, b) => a.data.title.localeCompare(b.data.title, 'en', { sensitivity: 'base' }))
       .map((t) => ({ t: t.data.title, s: t.data.description, u: `/templates/${t.id}/` })),
-    acronyms: [...acronyms.entries]
+    acronyms: [...acronyms]
       .sort((x, y) => x.acronym.localeCompare(y.acronym, 'en', { sensitivity: 'base' }))
       .map((a) => ({ a: a.acronym, f: a.full_term, m: a.meaning })),
     cards: (cardsData.cards || []).map((c: { label: string; tags?: string[] }) => ({ l: c.label, g: (c.tags || []).join(' ') })),

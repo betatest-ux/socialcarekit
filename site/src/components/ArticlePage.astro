@@ -41,7 +41,7 @@ const schema = [{
       <p class="meta-line">
         {sectionTitle} ·
         {a.published && <>Published {formatDate(a.published)} · </>}
-        Last updated {formatDate(updated)}
+        {updated && <>Last updated {formatDate(updated)}</>}
       </p>
       <SaveButton type={section === 'guides' ? 'guide' : 'rights'} id={entry.id} title={a.title} url={url} />
 

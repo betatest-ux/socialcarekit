@@ -7,7 +7,7 @@ import { toolFaqs } from '../../lib/faqs';
 import data from '../../data/acronyms.json';
 import { ucfirst } from '../../lib/util';
 const slug = 'acronym-decoder';
-const entries = [...data.entries].sort((x, y) => x.acronym.localeCompare(y.acronym, 'en', { sensitivity: 'base' }));
+const entries = [...data].sort((x, y) => x.acronym.localeCompare(y.acronym, 'en', { sensitivity: 'base' }));
 const meta = {
   ...toolMeta(slug),
   description: `A searchable plain-English glossary of ${entries.length}+ UK social care acronyms — children's services, adult care, health, education and legal.`,

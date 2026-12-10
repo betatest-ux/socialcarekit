@@ -1,0 +1,282 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# The SocialCareKit editor (Sveltia CMS) at https://socialcarekit.com/admin/
+# Every save is a commit to GitHub; Cloudflare then rebuilds and publishes the
+# site in a minute or two. Setup steps: SETUP-CLOUDFLARE.md in this folder's site.
+
+backend:
+  name: github
+  repo: betatest-ux/socialcarekit
+  branch: main
+  # Sign in with a GitHub token (the "Sign In with Token" button) needs nothing more.
+  # For a "Sign In with GitHub" button, deploy Sveltia CMS Authenticator and put its
+  # address here (see SETUP-CLOUDFLARE.md, step 6):
+  # base_url: https://sveltia-cms-auth.YOUR-SUBDOMAIN.workers.dev
+  commit_messages:
+    create: 'Add {{collection}} “{{slug}}”'
+    update: 'Update {{collection}} “{{slug}}”'
+    delete: 'Delete {{collection}} “{{slug}}”'
+    uploadMedia: 'Upload “{{path}}”'
+    deleteMedia: 'Delete “{{path}}”'
+
+site_url: https://socialcarekit.com
+display_url: https://socialcarekit.com
+
+# Uploaded files land in site/public/files and are served from /files/.
+media_folder: /site/public/files
+public_folder: /files
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  # ---------------------------------------------------------------- Guides
+  - name: guides
+    label: Practice guides
+    label_singular: Guide
+    description: Shown at /guides/. Ticking “Draft” keeps a guide off the live site.
+    folder: /site/src/content/guides
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{slug}}'
+    identifier_field: title
+    preview_path: /guides/{{slug}}/
+    sortable_fields: [title, published, updated]
+    view_filters:
+      - { label: Drafts, field: draft, pattern: true }
+      - { label: Published, field: draft, pattern: false }
+    fields:
+      - { name: title, label: Title, widget: string }
+      - name: meta_description
+        label: Search engine description
+        hint: About 150 characters. Shown under the title in Google.
+        widget: text
+        required: false
+        pattern: ['^[\s\S]{0,320}$', 'Keep it under 320 characters (150 is ideal).']
+      - { name: summary, label: Summary, widget: text, hint: Shown in the box at the top and on the list page., required: false }
+      - name: key_legislation
+        label: Key legislation & guidance
+        widget: list
+        field: { name: item, label: Law or guidance, widget: string }
+        required: false
+      - { name: draft, label: Draft (not on the live site), widget: boolean, default: true }
+      - { name: published, label: Published, widget: datetime, required: false }
+      - { name: updated, label: Last updated, widget: datetime, required: false, hint: Change this when you revise the guide. }
+      - { name: review_due, label: Review due, widget: datetime, type: date, required: false }
+      - name: quiz
+        label: Quiz (check your understanding)
+        label_singular: Question
+        hint: Optional. Each question needs 2 to 6 answers and exactly one marked right.
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.question}}'
+        fields:
+          - { name: question, label: Question, widget: string }
+          - name: answers
+            label: Answers
+            label_singular: Answer
+            widget: list
+            min: 2
+            max: 6
+            summary: '{{fields.text}}'
+            fields:
+              - { name: text, label: Answer, widget: string }
+              - { name: correct, label: This is the right answer, widget: boolean, default: false }
+          - { name: explanation, label: Why (shown after marking), widget: text, required: false }
+      - { name: body, label: Article, widget: markdown }
+
+  # ---------------------------------------------------------------- Rights
+  - name: rights
+    label: Staff rights & career
+    label_singular: Rights article
+    description: Shown at /rights/. Ticking “Draft” keeps an article off the live site.
+    folder: /site/src/content/rights
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{slug}}'
+    identifier_field: title
+    preview_path: /rights/{{slug}}/
+    sortable_fields: [title, published, updated]
+    view_filters:
+      - { label: Drafts, field: draft, pattern: true }
+      - { label: Published, field: draft, pattern: false }
+    fields:
+      - { name: title, label: Title, widget: string }
+      - name: meta_description
+        label: Search engine description
+        hint: About 150 characters. Shown under the title in Google.
+        widget: text
+        required: false
+        pattern: ['^[\s\S]{0,320}$', 'Keep it under 320 characters (150 is ideal).']
+      - { name: summary, label: Summary, widget: text, hint: Shown in the box at the top and on the list page., required: false }
+      - name: key_legislation
+        label: Key legislation & guidance
+        widget: list
+        field: { name: item, label: Law or guidance, widget: string }
+        required: false
+      - { name: draft, label: Draft (not on the live site), widget: boolean, default: true }
+      - { name: published, label: Published, widget: datetime, required: false }
+      - { name: updated, label: Last updated, widget: datetime, required: false, hint: Change this when you revise the guide. }
+      - { name: review_due, label: Review due, widget: datetime, type: date, required: false }
+      - name: quiz
+        label: Quiz (check your understanding)
+        label_singular: Question
+        hint: Optional. Each question needs 2 to 6 answers and exactly one marked right.
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.question}}'
+        fields:
+          - { name: question, label: Question, widget: string }
+          - name: answers
+            label: Answers
+            label_singular: Answer
+            widget: list
+            min: 2
+            max: 6
+            summary: '{{fields.text}}'
+            fields:
+              - { name: text, label: Answer, widget: string }
+              - { name: correct, label: This is the right answer, widget: boolean, default: false }
+          - { name: explanation, label: Why (shown after marking), widget: text, required: false }
+      - { name: body, label: Article, widget: markdown }
+
+  # ---------------------------------------------------------------- Templates
+  - name: templates
+    label: Templates
+    label_singular: Template
+    description: The template library at /templates/. Upload the Word, PDF or Excel file with each entry.
+    folder: /site/src/content/templates
+    extension: json
+    format: json
+    create: true
+    slug: '{{slug}}'
+    identifier_field: title
+    preview_path: /templates/{{slug}}/
+    sortable_fields: [title, regulator, category]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - name: regulator
+        label: Regulator
+        widget: select
+        options:
+          - { label: Ofsted, value: ofsted }
+          - { label: CQC, value: cqc }
+          - { label: Ofsted + CQC, value: both }
+      - name: category
+        label: Category
+        widget: select
+        options:
+          - { label: Care planning, value: care-planning }
+          - { label: Safeguarding, value: safeguarding }
+          - { label: Medication, value: medication }
+          - { label: HR & staffing, value: hr-staffing }
+          - { label: Quality & audit, value: quality-audit }
+          - { label: Recording, value: recording }
+      - name: format
+        label: File type
+        widget: select
+        options: [{ label: Word (DOCX), value: docx }, { label: PDF, value: pdf }, { label: Excel (XLSX), value: xlsx }]
+      - name: file
+        label: File
+        widget: file
+        media_folder: /site/public/files/templates
+        public_folder: /files/templates
+        accept: .docx,.pdf,.xlsx
+        hint: Files must be under 25 MB.
+      - { name: description, label: Description, widget: text }
+      - { name: supports, label: Supports (regulations), widget: string, required: false }
+      - { name: last_reviewed, label: Last reviewed, widget: datetime, type: date, required: false }
+      - { name: draft, label: Draft (not on the live site), widget: boolean, default: false }
+
+  # ---------------------------------------------------------------- Acronyms
+  - name: acronyms
+    label: Acronyms
+    label_singular: Acronym
+    description: The Acronym Decoder at /tools/acronym-decoder/.
+    file: /site/src/data/acronyms.json
+    identifier_field: acronym
+    summary: '{{acronym}} — {{full_term}}'
+    sortable_fields: [acronym, sector]
+    fields:
+      - { name: acronym, label: Acronym, widget: string }
+      - { name: full_term, label: Stands for, widget: string }
+      - { name: meaning, label: Plain English, widget: text }
+      - name: sector
+        label: Sector
+        widget: select
+        options:
+          - { label: Children's, value: children }
+          - { label: Adults', value: adults }
+          - { label: Both, value: both }
+          - { label: Health, value: health }
+          - { label: Education, value: education }
+          - { label: Legal, value: legal }
+
+  # ---------------------------------------------------------------- Site settings
+  - name: settings
+    label: Site settings
+    files:
+      - name: settings
+        label: Home page & banner
+        file: /site/src/data/settings.json
+        fields:
+          - { name: hero_heading, label: Home page heading, widget: string }
+          - { name: hero_lead, label: Home page intro, widget: text }
+          - name: featured_tools
+            label: Tools featured on the home page
+            widget: select
+            multiple: true
+            options:
+              - { label: Sleep-in Pay & Minimum Wage Checker, value: sleep-in-pay-checker }
+              - { label: Holiday Accrual Calculator, value: holiday-accrual-calculator }
+              - { label: Working Time Regulations Checker, value: working-time-checker }
+              - { label: Notification Decision Tool, value: notification-decision-tool }
+              - { label: Acronym Decoder, value: acronym-decoder }
+              - { label: Body Map Recorder, value: body-map }
+              - { label: Visual Timer & Now/Next Board, value: visual-timer }
+              - { label: Training Matrix Tracker, value: training-matrix }
+              - { label: Picture Cards & Visual Supports, value: picture-cards }
+              - { label: Incident Assessor, value: incident-assessor }
+          - name: site_banner
+            label: Site-wide notice
+            hint: Leave empty for no banner. Shown at the top of every page.
+            widget: string
+            required: false
+
+      - name: rates
+        label: Minimum wage & working time
+        file: /site/src/data/rates.json
+        fields:
+          - name: nmw
+            label: Minimum wage rates
+            label_singular: Rate
+            hint: Add next April's rates as soon as they're announced, with their start date. The Sleep-in Pay Checker switches to them on that day by itself.
+            widget: list
+            summary: '{{fields.label}}: £{{fields.hourly_rate}} from {{fields.effective_from}}'
+            fields:
+              - name: band
+                label: Band
+                widget: select
+                options:
+                  - { label: 21 and over (National Living Wage), value: nlw_21_over }
+                  - { label: 18–20, value: age_18_20 }
+                  - { label: 16–17, value: age_16_17 }
+                  - { label: Apprentice, value: apprentice }
+              - { name: label, label: Label shown to people, widget: string }
+              - { name: hourly_rate, label: Hourly rate (£), widget: number, value_type: float, min: 0, step: 0.01 }
+              - { name: effective_from, label: Starts on, widget: datetime, type: date }
+          - name: wtr
+            label: Working Time Regulations limits
+            widget: object
+            fields:
+              - { name: weekly_limit, label: Average weekly limit (hours), widget: number, value_type: int }
+              - { name: daily_rest, label: Daily rest (hours), widget: number, value_type: int }
+              - { name: weekly_rest, label: Weekly rest (hours), widget: number, value_type: int }
+              - { name: break_minutes, label: Rest break (minutes), widget: number, value_type: int }
+              - { name: break_trigger_hours, label: Break needed after (hours), widget: number, value_type: int }
+              - { name: night_limit, label: Night work limit (hours in 24), widget: number, value_type: int }

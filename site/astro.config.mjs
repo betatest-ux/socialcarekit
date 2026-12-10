@@ -5,7 +5,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 // Pages that should not be in the sitemap (they are noindex too).
-const NOINDEX = ['/saved/', '/search/', '/admin/', '/404/'];
+const NOINDEX = ['/saved/', '/search/', '/admin/', '/404/', '/newsletter/'];
 
 /**
  * Writes dist/_redirects after each build: /download/<slug>/ sends people to the

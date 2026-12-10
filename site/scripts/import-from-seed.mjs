@@ -121,7 +121,7 @@ for (const t of templates) {
 const acronyms = JSON.parse(fs.readFileSync(path.join(seed, 'acronyms.json'), 'utf8'))
   .map((a) => ({ acronym: a.acronym, full_term: a.full_term, meaning: a.meaning, sector: a.sector }))
   .sort((x, y) => x.acronym.localeCompare(y.acronym, 'en', { sensitivity: 'base' }));
-writeFile(path.join(site, 'src/data/acronyms.json'), JSON.stringify({ entries: acronyms }, null, 2) + '\n');
+writeFile(path.join(site, 'src/data/acronyms.json'), JSON.stringify(acronyms, null, 2) + '\n');
 
 // Values below match the live site (checked on socialcarekit.com).
 writeFile(path.join(site, 'src/data/settings.json'), JSON.stringify({
