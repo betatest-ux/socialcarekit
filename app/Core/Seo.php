@@ -103,10 +103,7 @@ final class Seo
             ['/', '1.0'], ['/tools/', '0.9'], ['/templates/', '0.9'], ['/guides/', '0.8'],
             ['/rights/', '0.8'], ['/story-builder/', '0.6'], ['/about/', '0.4'], ['/contact/', '0.4'],
         ];
-        foreach ([
-            'sleep-in-pay-checker', 'holiday-accrual-calculator', 'working-time-checker',
-            'notification-decision-tool', 'acronym-decoder', 'body-map', 'visual-timer', 'training-matrix',
-        ] as $tool) {
+        foreach (array_keys(\App\Controllers\ToolsController::catalogue()) as $tool) {
             $urls[] = ["/tools/$tool/", '0.8'];
         }
         try {

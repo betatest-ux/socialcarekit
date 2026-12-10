@@ -153,3 +153,27 @@ Upload changed files over FTP. Then in the admin panel:
 WTR parameters, notification text) are done entirely in *Rates & rules* —
 no file uploads needed. Take a backup (*Backup & maintenance → Download
 full .sql export*) before importing anything.
+
+### Database migrations
+
+New installs get everything from `schema.sql` and `seed.sql`. An existing
+site needs each migration in `database/migrations/` imported **once**, in
+order, through phpMyAdmin (take a backup first):
+
+| Migration | What it does |
+|---|---|
+| `002-document-manager.sql` | Document manager tables. |
+| `003-content-quizzes.sql` | Adds the `quiz` column to articles, adds quizzes to the ten original guides, and imports 15 new guides and staff-rights articles **as drafts**. Review and publish them in *Content manager*. It doesn't overwrite any article or quiz you have already edited. |
+
+After importing a migration, purge the page cache.
+
+### Release: picture cards, incident assessor, saved items, quizzes
+
+Upload the changed and new files under `app/`, `public/assets/` and
+`database/migrations/`, then import `003-content-quizzes.sql` and purge the
+page cache. New public pages: `/tools/picture-cards/`,
+`/tools/incident-assessor/` and `/saved/`. The picture card images are
+generated from `scripts/picture_cards/` with `python3 scripts/picture_cards/build.py`;
+only the generated `public/assets/js/tools/picture-cards-data.js` needs uploading.
+After publishing new articles, the sitemap is regenerated automatically
+when you save in the admin panel.

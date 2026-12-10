@@ -14,6 +14,8 @@ config/         config.sample.php → copy to config.php (never committed)
 database/       schema.sql, seed.sql, and the JSON seed-content sources
 public/         Web root: index.php, .htaccess, assets, setup.php
 scripts/        CLI: build_seed.php (regenerate seed.sql),
+                build_migration_003.php (regenerate migration 003),
+                picture_cards/ (draws the picture card symbols),
                 generate_templates.py (regenerate DOCX files),
                 backup.php (nightly cron backup)
 storage/        OUTSIDE web root: template files, page cache, backups, logs
@@ -37,6 +39,16 @@ mobile/         Android + iOS apps (Capacitor); never uploaded — see mobile/RE
   review dates are managed in the admin panel (Rates & rules).
 - **Page cache** is file-based with purge-on-publish (shared hosting has no
   Redis); sitemap.xml regenerates automatically on publish/unpublish.
+- **Picture cards are original artwork drawn in code.** Each symbol is a
+  small SVG defined in `scripts/picture_cards/cards_*.py`; `build.py` writes
+  them all to `public/assets/js/tools/picture-cards-data.js`. The library is
+  deliberately not called "PECS", which is a trademark of Pyramid Educational
+  Consultants.
+- **Saved items stay on the device.** Bookmarks are kept in the browser's
+  localStorage (`saved.js`); there are no accounts and nothing is sent.
+- **Guide quizzes** are plain text in the article's Quiz field (`Q:`, `-`,
+  `*` for the right answer, `>` for the explanation), parsed by
+  `quiz_parse()` and marked in the browser.
 - **Styling** is a single hand-written design-system stylesheet
   (`public/assets/css/site.css`) — tokens, components, print styles, WCAG AA
   focus states — shipped ready-built so the server needs no tooling.
@@ -72,6 +84,9 @@ Regenerating derived artefacts:
 
 ```bash
 php scripts/build_seed.php          # JSON seed-content → database/seed.sql
+php scripts/build_migration_003.php # JSON seed-content → migration 003 (drafts + quizzes)
+python3 scripts/picture_cards/build.py           # symbols → picture-cards-data.js
+python3 scripts/picture_cards/build.py --sheet   # also write contact sheets for review
 python3 scripts/generate_templates.py   # rebuild the DOCX/XLSX template files
 ```
 
