@@ -1,0 +1,11 @@
+{
+  "title": "Daily Log",
+  "regulator": "ofsted",
+  "category": "recording",
+  "format": "docx",
+  "file": "/files/templates/daily-log-template.docx",
+  "description": "A daily recording template with built-in prompts for factual, non-judgemental, child-focused recording across the whole day, including positives as well as concerns. Written on the basis that the child may read it.",
+  "supports": "Reg 36 & Schedule 3, Children's Homes (England) Regulations 2015",
+  "last_reviewed": "2026-07-01",
+  "draft": false
+}

@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Search" robots="noindex" breadcrumbs={[['Home', '/'], ['Search', null]]}>
+<div class="section">
+  <div class="container" style="max-width:760px">
+    <h1>Search</h1>
+    <form action="/search/" method="get" role="search" style="display:flex;gap:.5rem;max-width:520px">
+      <label class="visually-hidden" for="search-q">Search the site</label>
+      <input type="search" id="search-q" name="q" value="" placeholder="Search tools, templates, guides, acronyms…">
+      <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+    <div id="search-results"></div>
+    <noscript><p class="notice notice-warn">Search needs JavaScript turned on. You can browse the <a href="/tools/">tools</a>, <a href="/templates/">templates</a> and <a href="/guides/">guides</a> instead.</p></noscript>
+  </div>
+</div>
+</Base>

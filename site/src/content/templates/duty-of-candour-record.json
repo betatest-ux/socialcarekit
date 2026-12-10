@@ -1,0 +1,11 @@
+{
+  "title": "Duty of Candour Record",
+  "regulator": "cqc",
+  "category": "quality-audit",
+  "format": "docx",
+  "file": "/files/templates/duty-of-candour-record.docx",
+  "description": "A step-by-step Regulation 20 record: the notifiable safety incident, the verbal notification and apology, the written follow-up, sharing of investigation results and the audit trail CQC expects to see.",
+  "supports": "Reg 20 (duty of candour), HSCA 2008 (Regulated Activities) Regulations 2014",
+  "last_reviewed": "2026-07-01",
+  "draft": false
+}

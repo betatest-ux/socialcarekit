@@ -1,0 +1,29 @@
+{
+  // Cloudflare Worker that serves the built site and handles forms.
+  // Docs: https://developers.cloudflare.com/workers/static-assets/
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "socialcarekit",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "force-trailing-slash",
+    "run_worker_first": ["/api/*"]
+  },
+  // Contact and error-report emails go to the owner's verified address (free on every plan).
+  "send_email": [{ "name": "EMAIL" }],
+  "vars": {
+    // The address form messages are sent FROM (must be on your domain, e.g. forms@socialcarekit.com).
+    "FORM_FROM": "forms@socialcarekit.com",
+    // Your own inbox, verified in Cloudflare Email Routing > Destination addresses.
+    "FORM_TO": "",
+    // Optional newsletter (Brevo double opt-in). Leave empty to have sign-ups emailed to FORM_TO instead.
+    "BREVO_LIST_GENERAL": "",
+    "BREVO_LIST_STORYBUILDER": "",
+    "BREVO_DOI_TEMPLATE_ID": ""
+    // BREVO_API_KEY is a secret: add it in the dashboard (Settings > Variables and Secrets), never here.
+  },
+  "observability": { "enabled": true }
+}

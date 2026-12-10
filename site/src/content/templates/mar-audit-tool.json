@@ -1,0 +1,11 @@
+{
+  "title": "MAR Audit Tool",
+  "regulator": "cqc",
+  "category": "medication",
+  "format": "docx",
+  "file": "/files/templates/mar-audit-tool.docx",
+  "description": "A twenty-question MAR chart audit with Yes / No / N/A columns covering signatures, gaps, PRN protocols, controlled drugs, storage temperatures and staff competency, feeding into an action plan.",
+  "supports": "Reg 12(2)(g) (safe management of medicines), HSCA 2008 (Regulated Activities) Regulations 2014",
+  "last_reviewed": "2026-07-01",
+  "draft": false
+}

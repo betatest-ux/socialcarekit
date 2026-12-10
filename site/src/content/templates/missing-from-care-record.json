@@ -1,0 +1,11 @@
+{
+  "title": "Missing from Care Record & Return Home Interview",
+  "regulator": "ofsted",
+  "category": "safeguarding",
+  "format": "docx",
+  "file": "/files/templates/missing-from-care-record.docx",
+  "description": "A two-part record for missing episodes: risk information, police reference, a timeline of actions and return details, followed by an independent return home interview form with suggested questions and an action plan.",
+  "supports": "Statutory guidance on children who run away or go missing from home or care (DfE, 2014); Reg 40, Children's Homes (England) Regulations 2015",
+  "last_reviewed": "2026-07-01",
+  "draft": false
+}

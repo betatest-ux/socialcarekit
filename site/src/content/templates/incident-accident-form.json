@@ -1,0 +1,11 @@
+{
+  "title": "Incident / Accident Form",
+  "regulator": "cqc",
+  "category": "recording",
+  "format": "docx",
+  "file": "/files/templates/incident-accident-form.docx",
+  "description": "An incident and accident form for residents, staff and visitors with injuries and treatment, a structured RIDDOR reportability check, notification checklist and manager review for learning.",
+  "supports": "Regs 12 & 17, HSCA 2008 (Regulated Activities) Regulations 2014; RIDDOR 2013",
+  "last_reviewed": "2026-07-01",
+  "draft": false
+}

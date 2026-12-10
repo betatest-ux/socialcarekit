@@ -1,0 +1,11 @@
+{
+  "title": "Risk Assessment (5x5 Matrix)",
+  "regulator": "both",
+  "category": "safeguarding",
+  "format": "docx",
+  "file": "/files/templates/risk-assessment-5x5.docx",
+  "description": "A general risk assessment template with a colour 5x5 likelihood-by-severity matrix, full scoring key and rating bands, hazard table with residual scoring, and a review record.",
+  "supports": "Management of Health and Safety at Work Regulations 1999; Reg 12, CHR 2015; Reg 12, HSCA 2008 (Regulated Activities) Regulations 2014",
+  "last_reviewed": "2026-07-01",
+  "draft": false
+}

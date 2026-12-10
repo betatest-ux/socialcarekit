@@ -1,0 +1,11 @@
+{
+  "title": "Annual Audit Schedule",
+  "regulator": "both",
+  "category": "quality-audit",
+  "format": "docx",
+  "file": "/files/templates/audit-schedule-annual.docx",
+  "description": "A landscape 12-month audit planner pre-loaded with nineteen audit areas and suggested frequencies, from MAR charts to unannounced night visits, with a simple planned / completed marking key.",
+  "supports": "Reg 45, Children's Homes (England) Regulations 2015; Reg 17 (good governance), HSCA 2008 (Regulated Activities) Regulations 2014",
+  "last_reviewed": "2026-07-01",
+  "draft": false
+}

@@ -1,0 +1,11 @@
+---
+/** A "Save" toggle. Saved items live in the visitor's browser only (saved.js). */
+interface Props { type: string; id: string; title: string; url: string }
+const { type, id, title, url } = Astro.props;
+---
+<button type="button" class="btn btn-outline btn-sm save-btn no-print" data-save
+  data-save-type={type} data-save-id={id}
+  data-save-title={title} data-save-url={url} aria-pressed="false">
+  <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  <span class="save-label">Save</span>
+</button>

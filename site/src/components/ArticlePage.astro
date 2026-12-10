@@ -1,0 +1,83 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import SaveButton from './SaveButton.astro';
+import Quiz from './Quiz.astro';
+import { allArticles, SECTION_TITLES, type Article, type Section } from '../lib/content';
+import { SITE, formatDate, isoDate, seededShuffle } from '../lib/util';
+
+interface Props { entry: Article }
+const { entry } = Astro.props;
+const section = entry.collection as Section;
+const a = entry.data;
+const sectionTitle = SECTION_TITLES[section];
+const url = `/${section}/${entry.id}/`;
+const { Content } = await render(entry);
+
+// Four related articles, same section first. The PHP site picked them at random on each
+// visit; here the pick is fixed per article (seeded by its slug) so builds are repeatable.
+const others = (await allArticles()).filter((o) => !(o.id === entry.id && o.collection === entry.collection));
+const shuffled = seededShuffle(others, entry.id);
+const related = [...shuffled.filter((o) => o.collection === section), ...shuffled.filter((o) => o.collection !== section)].slice(0, 4);
+const updated = a.updated ?? a.published;
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: a.title,
+  description: a.meta_description,
+  datePublished: isoDate(a.published),
+  dateModified: isoDate(updated),
+  author: { '@type': 'Organization', name: 'SocialCareKit' },
+  publisher: { '@type': 'Organization', name: 'SocialCareKit', url: SITE + '/' },
+  mainEntityOfPage: SITE + url,
+}];
+---
+<Base title={a.title} description={a.meta_description} breadcrumbs={[['Home', '/'], [sectionTitle, `/${section}/`], [a.title, null]]} schema={schema}>
+<div class="section">
+  <div class="container">
+    <article class="article-body">
+      <h1>{a.title}</h1>
+      <p class="meta-line">
+        {sectionTitle} ·
+        {a.published && <>Published {formatDate(a.published)} · </>}
+        Last updated {formatDate(updated)}
+      </p>
+      <SaveButton type={section === 'guides' ? 'guide' : 'rights'} id={entry.id} title={a.title} url={url} />
+
+      {a.summary && (
+      <div class="summary-box">
+        <h2>Summary</h2>
+        <p>{a.summary}</p>
+      </div>
+      )}
+
+      {a.key_legislation.length > 0 && (
+      <div class="legislation-list">
+        <strong>Key legislation &amp; guidance:</strong>
+        <ul style="margin:.4rem 0 0">
+          {a.key_legislation.map((l) => <li>{l}</li>)}
+        </ul>
+      </div>
+      )}
+
+      <Content />
+
+      <Quiz title={a.title} quiz={a.quiz} />
+
+      <div class="notice-warn notice" style="margin-top:2rem">
+        <p><strong>Guidance, not advice.</strong> This article is general information based on the position at the last update date. It is not legal advice — for your specific circumstances speak to ACAS, your union, your regulator or a solicitor as appropriate.</p>
+      </div>
+    </article>
+
+    {related.length > 0 && (
+    <aside class="related-block" aria-label="Related articles">
+      <h2>Related reading</h2>
+      <ul>
+        {related.map((r) => <li><a href={`/${r.collection}/${r.id}/`}>{r.data.title}</a></li>)}
+      </ul>
+    </aside>
+    )}
+  </div>
+</div>
+</Base>

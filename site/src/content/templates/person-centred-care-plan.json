@@ -1,0 +1,11 @@
+{
+  "title": "Person-Centred Care Plan",
+  "regulator": "cqc",
+  "category": "care-planning",
+  "format": "docx",
+  "file": "/files/templates/person-centred-care-plan.docx",
+  "description": "A full person-centred care plan: about me, communication, consent and capacity, and twelve care domains each recording what the person can do, the support they want and the outcome being worked towards, with a review record.",
+  "supports": "Regs 9 & 11, Health and Social Care Act 2008 (Regulated Activities) Regulations 2014",
+  "last_reviewed": "2026-07-01",
+  "draft": false
+}
