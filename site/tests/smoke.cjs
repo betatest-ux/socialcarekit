@@ -163,6 +163,17 @@ const ok = (cond, label) => {
   ok((await page.$$eval('.report [data-status]', (els) => els.length > 0 && els.every((e) => e.textContent.trim() !== '—'))), 'editor checklist works out review and rate statuses');
   ok((await page.$$('.report ul.checks')).length > 0, 'editor checklist lists SEO checks');
 
+  // 15. SEO: visible FAQs with matching structured data, share image, RSS and sitemap dates.
+  await page.goto(`${BASE}/tools/sleep-in-pay-checker/`);
+  ok(await page.isVisible('.faq-block h3'), 'tool FAQs are visible on the page');
+  const ld = await page.$$eval('script[type="application/ld+json"]', (s) => s.map((x) => JSON.parse(x.textContent)['@type']));
+  ok(ld.includes('FAQPage') && ld.includes('WebApplication'), 'tool page has FAQ and web app structured data');
+  const og = await page.getAttribute('meta[property="og:image"]', 'content');
+  ok(og && (await fetch(BASE + new URL(og).pathname)).ok, 'share image is served');
+  const rss = await fetch(`${BASE}/rss.xml`);
+  ok(rss.ok && (await rss.text()).includes('<item>'), 'RSS feed lists articles');
+  ok(sm.includes('<lastmod>') && !sm.includes('/admin/'), 'sitemap has last-modified dates and no admin pages');
+
   ok(problems.length === 0, 'no script errors during the interactions' + (problems.length ? '\n  ' + [...new Set(problems)].slice(0, 10).join('\n  ') : ''));
   await browser.close();
   console.log(failures ? `${failures} check(s) failed` : 'all checks passed');

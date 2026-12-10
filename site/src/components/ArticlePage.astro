@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import SaveButton from './SaveButton.astro';
 import Quiz from './Quiz.astro';
 import { allArticles, SECTION_TITLES, type Article, type Section } from '../lib/content';
-import { SITE, formatDate, isoDate, seededShuffle } from '../lib/util';
+import { SITE, formatDate, isoDate, seededShuffle, faqSchema } from '../lib/util';
 
 interface Props { entry: Article }
 const { entry } = Astro.props;
@@ -21,7 +21,7 @@ const shuffled = seededShuffle(others, entry.id);
 const related = [...shuffled.filter((o) => o.collection === section), ...shuffled.filter((o) => o.collection !== section)].slice(0, 4);
 const updated = a.updated ?? a.published;
 
-const schema = [{
+const schema: object[] = [{
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: a.title,
@@ -29,11 +29,14 @@ const schema = [{
   datePublished: isoDate(a.published),
   dateModified: isoDate(updated),
   author: { '@type': 'Organization', name: 'SocialCareKit' },
-  publisher: { '@type': 'Organization', name: 'SocialCareKit', url: SITE + '/' },
+  publisher: { '@type': 'Organization', '@id': SITE + '/#organization', name: 'SocialCareKit', url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/assets/img/logo.png' } },
   mainEntityOfPage: SITE + url,
+  image: SITE + '/assets/img/share.png',
+  inLanguage: 'en-GB',
 }];
+if (a.faqs.length) schema.push(faqSchema(a.faqs.map((f) => ({ q: f.question, a: f.answer }))));
 ---
-<Base title={a.title} description={a.meta_description} breadcrumbs={[['Home', '/'], [sectionTitle, `/${section}/`], [a.title, null]]} schema={schema}>
+<Base title={a.title} description={a.meta_description} breadcrumbs={[['Home', '/'], [sectionTitle, `/${section}/`], [a.title, null]]} schema={schema} ogType="article" articlePublished={a.published ? a.published.toISOString() : null} articleModified={updated ? updated.toISOString() : null}>
 <div class="section">
   <div class="container">
     <article class="article-body">
@@ -63,6 +66,12 @@ const schema = [{
 
       <Content />
 
+      {a.faqs.length > 0 && (
+        <section class="faq-block" aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently asked questions</h2>
+          {a.faqs.map((f) => <div class="faq-item"><h3>{f.question}</h3><p>{f.answer}</p></div>)}
+        </section>
+      )}
       <Quiz title={a.title} quiz={a.quiz} />
 
       <div class="notice-warn notice" style="margin-top:2rem">

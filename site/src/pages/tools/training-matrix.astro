@@ -3,11 +3,11 @@ import Base from '../../layouts/Base.astro';
 import ToolPrivacy from '../../components/ToolPrivacy.astro';
 import ToolFooter from '../../components/ToolFooter.astro';
 import { toolMeta } from '../../lib/tools';
-import { toolFaqs } from '../../lib/faqs';
+import { toolSchema } from '../../lib/faqs';
 const slug = 'training-matrix';
 const meta = toolMeta(slug);
 ---
-<Base {...meta} schema={toolFaqs[slug] ?? []}>
+<Base {...meta} schema={toolSchema(slug)}>
 <div class="section">
   <div class="container">
     <h1>Training Matrix Tracker</h1>

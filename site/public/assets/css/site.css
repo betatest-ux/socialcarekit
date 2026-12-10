@@ -93,6 +93,8 @@ code { background: var(--c-bg-soft); padding: .1em .35em; border-radius: 4px; fo
   background: var(--c-accent); color: #3a2200;
   text-align: center; padding: .55rem 1rem; font-weight: 600;
 }
+.site-banner a { color: inherit; text-decoration: underline; }
+.site-banner-warning { background: #8a1c14; color: #fff; }
 
 /* ---- Header ---- */
 .site-header { background: var(--c-primary); color: #fff; }
@@ -458,3 +460,10 @@ legend { font-weight: 700; padding: 0 .4rem; }
   .quiz { border: 1px solid #999; background: none; }
 }
 .print-only { display: none; }
+
+/* Frequently asked questions (tool pages and articles) */
+.faq-block { margin: 2.5rem 0 1.5rem; }
+.faq-block h2 { font-size: 1.3rem; }
+.faq-item { border-top: 1px solid var(--c-line); padding: .9rem 0 .2rem; }
+.faq-item h3 { font-size: 1.05rem; margin: 0 0 .35rem; }
+.faq-item p { margin: 0 0 .6rem; }

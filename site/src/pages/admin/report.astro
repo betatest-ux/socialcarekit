@@ -6,7 +6,14 @@
  * browser from today's date, so they stay right between publishes.
  */
 import Base from '../../layouts/Base.astro';
-import { allArticles, templates, SECTION_TITLES, type Section } from '../../lib/content';
+import fs from 'node:fs';
+import path from 'node:path';
+import { getCollection } from 'astro:content';
+import { allArticles, templates, customPages, SECTION_TITLES, type Section } from '../../lib/content';
+import { reservedSlugs, validSlug } from '../../lib/reserved';
+import { tools } from '../../lib/tools';
+import nav from '../../data/navigation.json';
+import settings from '../../data/settings.json';
 import { isoDate, formatDate } from '../../lib/util';
 import { seoFor, normalisePath } from '../../lib/seo';
 import { checkRedirects } from '../../lib/redirects.mjs';
@@ -19,13 +26,18 @@ const SUFFIX = ' — SocialCareKit';
 // ---- SEO checks (same rules as the old admin panel) ----
 type Check = { ok: boolean; label: string };
 const articles = await allArticles();
-const health = articles.map((a) => {
-  const section = a.collection as Section;
-  const url = `/${section}/${a.id}/`;
+const pages = await customPages();
+const checked = [
+  ...articles.map((a) => ({ entry: a, url: `/${a.collection}/${a.id}/`, title: a.data.title, desc: a.data.meta_description || a.data.summary || '', noindex: false })),
+  ...pages.map((p) => ({ entry: p, url: `/${p.id}/`, title: p.data.title, desc: p.data.description, noindex: p.data.noindex })),
+];
+const health = checked.filter((c) => !c.noindex && !seoFor(c.url)?.noindex).map((c) => {
+  const a = c.entry;
+  const url = c.url;
   const seo = seoFor(url);
-  const title = (seo?.title?.trim() || a.data.title) as string;
+  const title = (seo?.title?.trim() || c.title) as string;
   const fullTitle = title.includes('SocialCareKit') ? title : title + SUFFIX;
-  const desc = (seo?.description?.trim() || a.data.meta_description || a.data.summary || '').trim();
+  const desc = (seo?.description?.trim() || c.desc || '').trim();
   const html = a.rendered?.html ?? '';
   const imgs = html.match(/<img\b[^>]*>/gi) ?? [];
   const noAlt = imgs.filter((t) => !/\balt\s*=\s*"[^"]+"/i.test(t)).length;
@@ -37,7 +49,7 @@ const health = articles.map((a) => {
     { ok: noAlt === 0, label: imgs.length ? `${noAlt} of ${imgs.length} images missing alt text` : 'No images' },
     { ok: internal >= 2, label: `${internal} links to other pages on the site (aim for 2 or more)` },
   ];
-  return { title: a.data.title, url, section, file: `site/src/content/${section}/${a.id}.md`, checks, fails: checks.filter((c) => !c.ok).length };
+  return { title: c.title, url, checks, fails: checks.filter((c) => !c.ok).length };
 }).sort((a, b) => b.fails - a.fails || a.title.localeCompare(b.title));
 
 // ---- Review dates ----
@@ -69,6 +81,37 @@ for (const e of seoEntries as { path?: string; og_image?: string; canonical?: st
   seenSeo.add(n);
   if (e.canonical && !/^(\/|https:\/\/)/.test(e.canonical.trim())) badSeo.push({ entry: e, reason: 'Canonical address must start with / or https://.' });
 }
+// Custom pages that can't be published under their name.
+const reserved = reservedSlugs();
+const badPages = (await getCollection('pages', (p) => !p.data.draft))
+  .filter((p) => !validSlug(p.id) || reserved.has(p.id))
+  .map((p) => ({ entry: { page: p.data.title, address: `/${p.id}/` }, reason: reserved.has(p.id) ? 'The site already uses this address. Save the page under a different name.' : 'Page names can only use lower-case letters, numbers and hyphens.' }));
+
+// ---- Broken links: every link to this site, checked against the pages that exist ----
+const known = new Set<string>(['/', '/guides/', '/rights/', '/templates/', '/tools/', '/admin/', '/admin/report/', '/rss.xml', '/sitemap-index.xml']);
+for (const f of fs.readdirSync(path.resolve('src/pages'))) if (f.endsWith('.astro') && !f.startsWith('[') && f !== 'index.astro' && f !== '404.astro') known.add(`/${f.replace(/\.astro$/, '')}/`);
+for (const f of fs.readdirSync(path.resolve('src/pages/newsletter'))) if (f.endsWith('.astro')) known.add(`/newsletter/${f.replace(/\.astro$/, '')}/`);
+for (const slug of Object.keys(tools)) known.add(`/tools/${slug}/`);
+for (const a of articles) known.add(`/${a.collection}/${a.id}/`);
+for (const t of tpl) { known.add(`/templates/${t.id}/`); known.add(`/download/${t.id}/`); }
+for (const p of pages) known.add(`/${p.id}/`);
+for (const r of checkRedirects(redirectEntries).ok) known.add(normalisePath(r.from));
+const linkOk = (href: string) => {
+  const u = href.trim().replace(/[?#].*$/, '');
+  if (!u) return true;
+  if (/\.[a-z0-9]+$/i.test(u)) return u.startsWith('/_astro/') || fs.existsSync(path.join(path.resolve('public'), decodeURI(u)));
+  return known.has(normalisePath(u));
+};
+const linkSources: { where: string; url: string; href: string }[] = [];
+for (const c of checked) {
+  for (const m of (c.entry.rendered?.html ?? '').matchAll(/href="(\/(?!\/)[^"]*)"/g)) linkSources.push({ where: c.title, url: c.url, href: m[1].replace(/&amp;/g, '&') });
+}
+const navLists: [string, { label?: string; url?: string }[] | undefined][] = [['Main menu', nav.header], ['Footer — Resources', nav.footer_resources], ['Footer — Site', nav.footer_site]];
+for (const [where, list] of navLists) for (const l of list ?? []) if (l?.url?.startsWith('/')) linkSources.push({ where: `Menus & footer: ${where} (“${l.label}”)`, url: '', href: l.url });
+if (settings.banner_link?.startsWith('/')) linkSources.push({ where: 'Site settings: notice link', url: '', href: settings.banner_link });
+for (const r of checkRedirects(redirectEntries).ok) if (r.to.startsWith('/')) linkSources.push({ where: `Redirects: ${r.from}`, url: '', href: r.to });
+const brokenLinks = linkSources.filter((l) => !linkOk(l.href));
+
 const builtOn = formatDate(new Date());
 ---
 <Base title="Editor checklist" description="SEO checks and review dates for editors." robots="noindex, nofollow" breadcrumbs={[['Home', '/'], ['Editor checklist', null]]}>
@@ -89,7 +132,7 @@ const builtOn = formatDate(new Date());
   <div class="container report">
     <h1>Editor checklist</h1>
     <p class="meta-line">Built {builtOn}. Changes in the <a href="/admin/">editor</a> show here once the site has republished (about a minute). Only published pages are checked.</p>
-    <p><a href="#review">Review dates</a> · <a href="#seo">SEO checks</a> · <a href="#rates">Pay rates</a> · <a href="#skipped">Skipped entries</a></p>
+    <p><a href="#review">Review dates</a> · <a href="#seo">SEO checks</a> · <a href="#rates">Pay rates</a> · <a href="#links">Broken links</a> · <a href="#skipped">Skipped entries</a></p>
 
     <h2 id="review">Review dates</h2>
     <p>Red: review date has passed. Amber: due within 30 days. Set dates in the editor (the “Review due” field on each guide, rights page and template).</p>
@@ -117,7 +160,7 @@ const builtOn = formatDate(new Date());
     )}
 
     <h2 id="seo">SEO checks</h2>
-    <p>{health.filter((h) => h.fails === 0).length} of {health.length} published articles pass every check. To change a page's title or description for search engines without editing the article, use <strong>SEO settings</strong> in the editor.</p>
+    <p>{health.filter((h) => h.fails === 0).length} of {health.length} published articles and pages pass every check. To change a page's title or description for search engines without editing the article, use <strong>SEO settings</strong> in the editor.</p>
     <table>
       <thead><tr><th>Result</th><th>Article</th><th>Checks</th></tr></thead>
       <tbody>
@@ -146,15 +189,27 @@ const builtOn = formatDate(new Date());
       </tbody>
     </table>
 
+    <h2 id="links">Broken links</h2>
+    <p>Links to pages on this site that don't exist, from articles, pages, menus, the site notice and redirects. Fix the link, or add a redirect from the missing address.</p>
+    {brokenLinks.length === 0 ? (
+      <p><span class="pill good">None</span> {linkSources.length} links checked.</p>
+    ) : (
+      <table>
+        <thead><tr><th>Where</th><th>Link to</th></tr></thead>
+        <tbody>{brokenLinks.map((l) => <tr><td>{l.url ? <a href={l.url}>{l.where}</a> : l.where}</td><td><code>{l.href}</code></td></tr>)}</tbody>
+      </table>
+    )}
+
     <h2 id="skipped">Skipped entries</h2>
-    {badRedirects.length === 0 && badSeo.length === 0 ? (
-      <p><span class="pill good">None</span> All redirects and SEO settings are in use.</p>
+    {badRedirects.length === 0 && badSeo.length === 0 && badPages.length === 0 ? (
+      <p><span class="pill good">None</span> All pages, redirects and SEO settings are in use.</p>
     ) : (
       <table>
         <thead><tr><th>Where</th><th>Entry</th><th>Problem</th></tr></thead>
         <tbody>
           {badRedirects.map((p) => <tr><td>Redirects</td><td><code>{JSON.stringify(p.entry)}</code></td><td>{p.reason}</td></tr>)}
           {badSeo.map((p) => <tr><td>SEO settings</td><td><code>{JSON.stringify(p.entry)}</code></td><td>{p.reason}</td></tr>)}
+          {badPages.map((p) => <tr><td>Pages</td><td><code>{JSON.stringify(p.entry)}</code></td><td>{p.reason}</td></tr>)}
         </tbody>
       </table>
     )}

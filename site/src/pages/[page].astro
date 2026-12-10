@@ -1,0 +1,29 @@
+---
+/** Pages created in the editor under "Pages" (src/content/pages/<name>.md), served at /<name>/. */
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { customPages } from '../lib/content';
+import { formatDate, isoDate } from '../lib/util';
+
+export async function getStaticPaths() {
+  return (await customPages()).map((entry) => ({ params: { page: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const p = entry.data;
+const { Content } = await render(entry);
+---
+<Base
+  title={p.title}
+  description={p.description}
+  robots={p.noindex ? 'noindex, follow' : null}
+  breadcrumbs={[['Home', '/'], [p.title, null]]}
+  articleModified={p.updated ? isoDate(p.updated) : null}
+>
+<div class="section">
+  <div class="container article-body">
+    <h1>{p.title}</h1>
+    {p.updated && <p class="meta-line">Last updated: {formatDate(p.updated)}</p>}
+    <Content />
+  </div>
+</div>
+</Base>

@@ -87,6 +87,16 @@ collections:
               - { name: text, label: Answer, widget: string }
               - { name: correct, label: This is the right answer, widget: boolean, default: false }
           - { name: explanation, label: Why (shown after marking), widget: text, required: false }
+      - name: faqs
+        label: Frequently asked questions
+        label_singular: Question
+        hint: Optional. Shown under the article and given to Google as FAQ structured data. Use real questions people search for, answered in 1–3 sentences.
+        widget: list
+        required: false
+        summary: '{{fields.question}}'
+        fields:
+          - { name: question, label: Question, widget: string }
+          - { name: answer, label: Answer, widget: text }
       - { name: body, label: Article, widget: markdown }
 
   # ---------------------------------------------------------------- Rights
@@ -144,6 +154,16 @@ collections:
               - { name: text, label: Answer, widget: string }
               - { name: correct, label: This is the right answer, widget: boolean, default: false }
           - { name: explanation, label: Why (shown after marking), widget: text, required: false }
+      - name: faqs
+        label: Frequently asked questions
+        label_singular: Question
+        hint: Optional. Shown under the article and given to Google as FAQ structured data. Use real questions people search for, answered in 1–3 sentences.
+        widget: list
+        required: false
+        summary: '{{fields.question}}'
+        fields:
+          - { name: question, label: Question, widget: string }
+          - { name: answer, label: Answer, widget: text }
       - { name: body, label: Article, widget: markdown }
 
   # ---------------------------------------------------------------- Templates
@@ -219,6 +239,61 @@ collections:
           - { label: Education, value: education }
           - { label: Legal, value: legal }
 
+  # ---------------------------------------------------------------- Pages
+  - name: pages
+    label: Pages
+    label_singular: Page
+    description: Extra pages at their own address, for example /training-offers/. The address comes from the file name (set when you first save); it can't be one the site already uses. Check /admin/report/ after publishing.
+    folder: /site/src/content/pages
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{slug}}'
+    identifier_field: title
+    preview_path: /{{slug}}/
+    sortable_fields: [title]
+    fields:
+      - { name: title, label: Title, widget: string, hint: Also the page heading. }
+      - { name: description, label: Search engine description, widget: text, required: false, hint: Aim for 120–160 characters. }
+      - { name: draft, label: Draft (not on the live site), widget: boolean, default: true }
+      - { name: noindex, label: Hide from search engines, widget: boolean, default: false }
+      - { name: show_in_footer, label: Link to it in the footer, widget: boolean, default: false }
+      - { name: footer_label, label: Footer link text, widget: string, required: false, hint: Defaults to the title. }
+      - { name: updated, label: Last updated, widget: datetime, required: false }
+      - { name: body, label: Page text, widget: markdown }
+
+  # ---------------------------------------------------------------- Tool FAQs
+  - name: tool_faqs
+    label: Tool FAQs
+    label_singular: Tool's FAQs
+    description: Questions and answers shown at the bottom of each tool page and given to Google as FAQ structured data.
+    file: /site/src/data/faqs.json
+    identifier_field: tool
+    summary: '{{tool}}'
+    fields:
+      - name: tool
+        label: Tool
+        widget: select
+        options:
+          - { label: Sleep-in Pay & Minimum Wage Checker, value: sleep-in-pay-checker }
+          - { label: Holiday Accrual Calculator, value: holiday-accrual-calculator }
+          - { label: Working Time Regulations Checker, value: working-time-checker }
+          - { label: Notification Decision Tool, value: notification-decision-tool }
+          - { label: Acronym Decoder, value: acronym-decoder }
+          - { label: Body Map Recorder, value: body-map }
+          - { label: Visual Timer & Now/Next Board, value: visual-timer }
+          - { label: Training Matrix Tracker, value: training-matrix }
+          - { label: Picture Cards & Visual Supports, value: picture-cards }
+          - { label: Incident Assessor, value: incident-assessor }
+      - name: questions
+        label: Questions
+        label_singular: Question
+        widget: list
+        summary: '{{fields.question}}'
+        fields:
+          - { name: question, label: Question, widget: string }
+          - { name: answer, label: Answer, widget: text }
+
   # ---------------------------------------------------------------- Redirects
   - name: redirects
     label: Redirects
@@ -262,6 +337,7 @@ collections:
         public_folder: /files/seo
         hint: 1200 × 630 pixels works best.
       - { name: canonical, label: Canonical address, widget: string, required: false, hint: Only if this page copies another. Leave empty normally. }
+      - { name: noindex, label: Hide this page from search engines, widget: boolean, default: false, required: false }
 
   # ---------------------------------------------------------------- Site settings
   - name: settings
@@ -293,6 +369,67 @@ collections:
             hint: Leave empty for no banner. Shown at the top of every page.
             widget: string
             required: false
+          - name: banner_style
+            label: Notice style
+            widget: select
+            default: info
+            options: [{ label: Information (amber), value: info }, { label: Urgent (red), value: warning }]
+          - { name: banner_link, label: Notice link address, widget: string, required: false, hint: 'Optional, for example /guides/new-guide/.' }
+          - { name: banner_link_text, label: Notice link text, widget: string, required: false, hint: Defaults to "Find out more". }
+          - { name: banner_until, label: Show notice until, widget: datetime, type: date, required: false, hint: Optional. The notice disappears by itself after this day. }
+
+      - name: navigation
+        label: Menus & footer
+        file: /site/src/data/navigation.json
+        fields:
+          - name: header
+            label: Main menu
+            label_singular: Menu link
+            widget: list
+            summary: '{{fields.label}} → {{fields.url}}'
+            fields:
+              - { name: label, label: Text, widget: string }
+              - { name: url, label: Address, widget: string, hint: 'A page on this site (/guides/) or a full address starting with https://.' }
+          - { name: footer_about, label: Footer text, widget: text, required: false }
+          - { name: footer_note, label: Footer note, widget: text, required: false }
+          - name: footer_resources
+            label: Footer links — Resources
+            label_singular: Link
+            widget: list
+            summary: '{{fields.label}} → {{fields.url}}'
+            fields:
+              - { name: label, label: Text, widget: string }
+              - { name: url, label: Address, widget: string, hint: 'A page on this site (/guides/) or a full address starting with https://.' }
+          - name: footer_site
+            label: Footer links — Site
+            label_singular: Link
+            hint: Pages with "Link to it in the footer" ticked are added after these.
+            widget: list
+            summary: '{{fields.label}} → {{fields.url}}'
+            fields:
+              - { name: label, label: Text, widget: string }
+              - { name: url, label: Address, widget: string, hint: 'A page on this site (/guides/) or a full address starting with https://.' }
+          - { name: copyright_note, label: Text after the copyright line, widget: string, required: false }
+
+      - name: site_seo
+        label: Search & sharing
+        file: /site/src/data/site-seo.json
+        fields:
+          - name: default_share_image
+            label: Default share image
+            hint: Used when a page is shared on social media and has no image of its own. 1200 × 630 pixels.
+            widget: image
+            media_folder: /site/public/files/seo
+            public_folder: /files/seo
+          - { name: organisation_description, label: Organisation description (for Google), widget: text, required: false }
+          - name: social_profiles
+            label: Social media profiles
+            hint: Full addresses of your official profiles (LinkedIn, Facebook, X…). Helps Google connect them to the site.
+            widget: list
+            required: false
+            field: { name: url, label: Profile address, widget: string }
+          - { name: google_site_verification, label: Google Search Console verification code, widget: string, required: false, hint: 'Only the code from the HTML tag method (content="…"). Not needed if you verified with DNS.' }
+          - { name: bing_site_verification, label: Bing Webmaster Tools verification code, widget: string, required: false }
 
       - name: rates
         label: Minimum wage & working time

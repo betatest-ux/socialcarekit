@@ -29,6 +29,11 @@ const articleSchema = z.object({
     updated: optDate,
     review_due: optDate,
     quiz,
+    // Shown under the article and given to search engines as FAQ structured data.
+    faqs: z
+      .array(z.object({ question: z.string(), answer: z.string() }))
+      .nullish()
+      .transform((v) => (v ?? []).filter((f) => f.question.trim() && f.answer.trim())),
 });
 
 const guides = defineCollection({ loader: glob({ base: './src/content/guides', pattern: '*.md' }), schema: articleSchema });
@@ -50,4 +55,18 @@ const templates = defineCollection({
   }),
 });
 
-export const collections = { guides, rights, templates };
+// Extra pages the editor creates at /<file name>/ (for example /training-offers/).
+const pages = defineCollection({
+  loader: glob({ base: './src/content/pages', pattern: '*.md' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.preprocess(blank, z.string().max(320).optional().default('')),
+    draft: z.boolean().default(false),
+    noindex: z.boolean().default(false),
+    show_in_footer: z.boolean().default(false),
+    footer_label: optText,
+    updated: optDate,
+  }),
+});
+
+export const collections = { guides, rights, templates, pages };

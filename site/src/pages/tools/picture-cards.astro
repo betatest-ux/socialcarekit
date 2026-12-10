@@ -3,11 +3,11 @@ import Base from '../../layouts/Base.astro';
 import ToolPrivacy from '../../components/ToolPrivacy.astro';
 import ToolFooter from '../../components/ToolFooter.astro';
 import { toolMeta } from '../../lib/tools';
-import { toolFaqs } from '../../lib/faqs';
+import { toolSchema } from '../../lib/faqs';
 const slug = 'picture-cards';
 const meta = { ...toolMeta(slug), title: 'Free picture cards & visual supports (printable)', description: 'Hundreds of free, original picture cards for children and adults: search, then print cut-out cards, visual timetables, Now/Next boards and choice boards.' };
 ---
-<Base {...meta} schema={toolFaqs[slug] ?? []}>
+<Base {...meta} schema={toolSchema(slug)}>
 <div class="section pc-page">
   <div class="container">
     <h1>Picture Cards &amp; Visual Supports</h1>

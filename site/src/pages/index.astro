@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import settings from '../data/settings.json';
+import siteSeo from '../data/site-seo.json';
 import { tools } from '../lib/tools';
 import { articles, templates } from '../lib/content';
 import { SITE, numberWord, trimWidth } from '../lib/util';
@@ -12,9 +13,14 @@ const guides = (await articles('guides'))
   .slice(0, 3);
 const templateCount = (await templates()).length;
 const schema = [
-  { '@context': 'https://schema.org', '@type': 'Organization', name: 'SocialCareKit', url: SITE + '/', logo: SITE + '/assets/img/favicon.svg' },
   {
-    '@context': 'https://schema.org', '@type': 'WebSite', name: 'SocialCareKit', url: SITE + '/',
+    '@context': 'https://schema.org', '@type': 'Organization', '@id': SITE + '/#organization', name: 'SocialCareKit', url: SITE + '/',
+    logo: { '@type': 'ImageObject', url: SITE + '/assets/img/logo.png', width: 512, height: 512 },
+    description: siteSeo.organisation_description || undefined,
+    sameAs: (siteSeo.social_profiles as (string | { url?: string })[]).map((x) => (typeof x === 'string' ? x : x?.url)).filter((u) => u && /^https:\/\//.test(u)),
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'WebSite', name: 'SocialCareKit', url: SITE + '/', inLanguage: 'en-GB', publisher: { '@id': SITE + '/#organization' },
     potentialAction: { '@type': 'SearchAction', target: SITE + '/search/?q={search_term_string}', 'query-input': 'required name=search_term_string' },
   },
 ];

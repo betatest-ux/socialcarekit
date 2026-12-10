@@ -9,6 +9,7 @@ export interface SeoOverride {
   og_description?: string;
   og_image?: string;
   canonical?: string;
+  noindex?: boolean;
 }
 
 /** Same form as Astro.url.pathname on this site: leading and trailing slash. */

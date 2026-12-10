@@ -4,7 +4,7 @@ import path from 'node:path';
 import Base from '../../layouts/Base.astro';
 import SaveButton from '../../components/SaveButton.astro';
 import { templates } from '../../lib/content';
-import { formatDate, regulatorLabel, seededShuffle, metaDescription } from '../../lib/util';
+import { SITE, formatDate, isoDate, regulatorLabel, seededShuffle, metaDescription } from '../../lib/util';
 
 export async function getStaticPaths() {
   const all = await templates();
@@ -18,6 +18,23 @@ const kb = fs.existsSync(filePath) ? Math.round(fs.statSync(filePath).size / 102
 // Up to four related templates: same category first, then same regulator.
 const others = seededShuffle(all.filter((o) => o.id !== entry.id && (o.data.category === t.category || o.data.regulator === t.regulator)), entry.id);
 const related = [...others.filter((o) => o.data.category === t.category), ...others.filter((o) => o.data.category !== t.category)].slice(0, 4);
+const MIME: Record<string, string> = {
+  docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  pdf: 'application/pdf',
+};
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'DigitalDocument',
+  name: t.title,
+  description: t.description,
+  url: `${SITE}/templates/${entry.id}/`,
+  encodingFormat: MIME[t.format],
+  isAccessibleForFree: true,
+  inLanguage: 'en-GB',
+  dateModified: t.last_reviewed ? isoDate(t.last_reviewed) : undefined,
+  publisher: { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'SocialCareKit', url: `${SITE}/` },
+}];
 // Search titles stay within 60 characters including " — SocialCareKit".
 const fits = (s: string) => s.length + ' — SocialCareKit'.length <= 60;
 const pageTitle = [`${t.title} — free template`, `${t.title} template`].find(fits) ?? t.title;
@@ -26,6 +43,7 @@ const pageTitle = [`${t.title} — free template`, `${t.title} template`].find(f
   title={pageTitle}
   description={metaDescription(t.description)}
   breadcrumbs={[['Home', '/'], ['Templates', '/templates/'], [t.title, null]]}
+  schema={schema}
 >
 <div class="section">
   <div class="container">

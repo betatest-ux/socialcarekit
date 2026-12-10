@@ -2,6 +2,14 @@
 (function () {
   'use strict';
 
+  // Site notice with a "show until" date: hide it from the day after, without a rebuild.
+  var banner = document.querySelector('[data-banner-until]');
+  if (banner) {
+    var d = new Date();
+    var today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    if (banner.getAttribute('data-banner-until') < today) banner.hidden = true;
+  }
+
   var toggle = document.querySelector('[data-nav-toggle]');
   var nav = document.getElementById('site-nav');
   if (toggle && nav) {

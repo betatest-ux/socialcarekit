@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import ToolPrivacy from '../../components/ToolPrivacy.astro';
 import ToolFooter from '../../components/ToolFooter.astro';
 import { toolMeta } from '../../lib/tools';
-import { toolFaqs } from '../../lib/faqs';
+import { toolSchema } from '../../lib/faqs';
 import data from '../../data/acronyms.json';
 import { ucfirst } from '../../lib/util';
 const slug = 'acronym-decoder';
@@ -14,7 +14,7 @@ const meta = {
 };
 const sectors = { all: 'All', children: "Children's", adults: "Adults'", both: 'Both', health: 'Health', education: 'Education', legal: 'Legal' };
 ---
-<Base {...meta}>
+<Base {...meta} schema={toolSchema(slug)}>
 <div class="section">
   <div class="container">
     <h1>Acronym Decoder</h1>
