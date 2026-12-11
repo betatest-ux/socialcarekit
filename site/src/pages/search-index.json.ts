@@ -3,6 +3,7 @@ import path from 'node:path';
 import acronyms from '../data/acronyms.json';
 import { tools } from '../lib/tools';
 import { allArticles, templates, topics } from '../lib/content';
+import { courses } from '../lib/courses';
 
 /** Plain text from Markdown, good enough for matching words. */
 function plain(md = ''): string {
@@ -22,7 +23,8 @@ export async function GET() {
   const index = {
     tools: Object.entries(tools).map(([slug, t]) => ({ t: t.title, s: t.blurb, u: `/tools/${slug}/` })),
     // Topic hubs are searched with the articles, listed first so a topic search shows the hub.
-    articles: [...(await topics()).map((t) => ({ k: 'Topic', t: t.data.title, s: t.data.summary, u: `/topics/${t.id}/`, x: plain(t.body) })), ...(await allArticles()).map((a) => ({
+    articles: [...(await topics()).map((t) => ({ k: 'Topic', t: t.data.title, s: t.data.summary, u: `/topics/${t.id}/`, x: plain(t.body) })),
+      ...(await courses()).map((c) => ({ k: 'Free course', t: c.data.title, s: c.data.summary, u: `/courses/${c.id}/`, x: plain([c.body, ...c.data.outcomes, ...c.data.modules.map((m) => m.title + ' ' + m.body)].join(' ')) })), ...(await allArticles()).map((a) => ({
       k: a.collection === 'guides' ? 'Guide' : 'Your rights',
       t: a.data.title,
       s: a.data.summary,

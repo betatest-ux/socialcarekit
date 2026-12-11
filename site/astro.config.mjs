@@ -6,7 +6,7 @@ import sitemap from '@astrojs/sitemap';
 import { checkRedirects, redirectLines } from './src/lib/redirects.mjs';
 
 // Pages that should not be in the sitemap (they are noindex too).
-const NOINDEX = ['/saved/', '/search/', '/admin/', '/404/', '/newsletter/'];
+const NOINDEX = ['/saved/', '/search/', '/admin/', '/404/', '/newsletter/', '/certificate/', '/verify/', '/course-answer-key'];
 
 const readJson = (f) => { try { return JSON.parse(fs.readFileSync(path.resolve(f), 'utf8')); } catch { return null; } };
 const frontmatter = (file) => {
@@ -36,6 +36,10 @@ for (const section of ['guides', 'rights', 'topics']) {
     const d = fmValue(fm, 'updated') || fmValue(fm, 'published');
     if (d && !Number.isNaN(Date.parse(d))) lastmod.set(`/${section}/${f.slice(0, -3)}/`, new Date(d).toISOString());
   }
+}
+for (const f of contentDir('src/content/courses').filter((f) => f.endsWith('.md'))) {
+  const d = fmValue(frontmatter(path.join('src/content/courses', f)), 'last_reviewed');
+  if (d && !Number.isNaN(Date.parse(d))) lastmod.set(`/courses/${f.slice(0, -3)}/`, new Date(d).toISOString());
 }
 for (const f of contentDir('src/content/templates').filter((f) => f.endsWith('.json'))) {
   const t = readJson(path.join('src/content/templates', f));
@@ -96,7 +100,7 @@ export default defineConfig({
     sitemap({
       filter: (page) => {
         const p = new URL(page).pathname;
-        return !NOINDEX.some((n) => p.startsWith(n)) && !editorNoindex.has(p);
+        return !NOINDEX.some((n) => p.startsWith(n)) && !editorNoindex.has(p) && !/^\/courses\/[^/]+\/assessment\/$/.test(p);
       },
       serialize: (item) => {
         const d = lastmod.get(new URL(item.url).pathname);

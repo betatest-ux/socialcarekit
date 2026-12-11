@@ -239,6 +239,105 @@ collections:
           - { label: Education, value: education }
           - { label: Legal, value: legal }
 
+  # ---------------------------------------------------------------- Courses
+  - name: courses
+    label: Courses
+    label_singular: Course
+    description: 'Free online courses at /courses/. Each has modules with a short knowledge check, then a final assessment marked on our server. Passing gives a signed certificate of completion. Changing the assessment questions? Raise the version number.'
+    folder: /site/src/content/courses
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{slug}}'
+    identifier_field: title
+    preview_path: /courses/{{slug}}/
+    sortable_fields: [order, title, last_reviewed]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - name: meta_description
+        label: Search engine description
+        hint: Aim for 120–160 characters.
+        widget: text
+        required: false
+        pattern: ['^[\s\S]{0,320}$', 'Keep it under 320 characters (150 is ideal).']
+      - { name: summary, label: Summary, widget: text, required: false, hint: One sentence shown under the title and on the course list. }
+      - { name: level, label: Level, widget: select, options: [Awareness, Introductory, Refresher], default: Awareness }
+      - { name: audience, label: "Who it's for", widget: text, required: false }
+      - { name: hours, label: Suggested CPD hours, widget: number, value_type: float, min: 0.25, max: 20, step: 0.25 }
+      - { name: order, label: Order on the course list, widget: number, value_type: int, default: 100, required: false }
+      - { name: version, label: Version, widget: string, default: '1.0', hint: Shown on certificates. Raise it when you change the assessment. }
+      - { name: pass_mark, label: Pass mark (%), widget: number, value_type: int, min: 50, max: 100, default: 80 }
+      - { name: refresh_months, label: Typical refresh period (months), widget: number, value_type: int, min: 0, max: 60, default: 12, required: false, hint: Used when someone adds the certificate to My Training Record. 0 means one-off. }
+      - { name: reviewed_by, label: Reviewed by, widget: string, required: false, hint: Name of the subject expert who checked the course. }
+      - { name: reviewer_role, label: "Reviewer's role", widget: string, required: false }
+      - { name: last_reviewed, label: Last reviewed, widget: datetime, type: date, required: false }
+      - { name: review_due, label: Review due, widget: datetime, type: date, required: false }
+      - { name: draft, label: Draft (not on the live site), widget: boolean, default: true }
+      - name: outcomes
+        label: Learning outcomes
+        widget: list
+        field: { name: item, label: Outcome, widget: string }
+        required: false
+      - name: standards
+        label: Supports these standards
+        widget: list
+        field: { name: item, label: Standard, widget: string }
+        required: false
+      - name: modules
+        label: Modules
+        label_singular: Module
+        widget: list
+        min: 1
+        collapsed: true
+        summary: '{{fields.title}}'
+        fields:
+          - { name: title, label: Module title, widget: string }
+          - { name: minutes, label: Minutes, widget: number, value_type: int, required: false }
+          - { name: body, label: Module text, widget: markdown }
+          - name: check
+            label: Knowledge check
+            label_singular: Question
+            hint: 'Optional. 2 to 4 questions to check understanding. Each needs exactly one right answer.'
+            widget: list
+            required: false
+            collapsed: true
+            summary: '{{fields.question}}'
+            fields:
+              - { name: question, label: Question, widget: string }
+              - name: answers
+                label: Answers
+                label_singular: Answer
+                widget: list
+                min: 2
+                max: 6
+                summary: '{{fields.text}}'
+                fields:
+                  - { name: text, label: Answer, widget: string }
+                  - { name: correct, label: This is the right answer, widget: boolean, default: false }
+              - { name: explanation, label: Why (shown after marking), widget: text, required: false }
+      - name: assessment
+        label: Final assessment
+        label_singular: Question
+        hint: 'At least 5 questions (10 is good). Each needs exactly one right answer. The answers are never sent to the learner.'
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.question}}'
+        fields:
+          - { name: question, label: Question, widget: string }
+          - name: answers
+            label: Answers
+            label_singular: Answer
+            widget: list
+            min: 2
+            max: 6
+            summary: '{{fields.text}}'
+            fields:
+              - { name: text, label: Answer, widget: string }
+              - { name: correct, label: This is the right answer, widget: boolean, default: false }
+          - { name: explanation, label: Why (shown after marking), widget: text, required: false }
+      - { name: body, label: Introduction, widget: markdown, required: false }
+
   # ---------------------------------------------------------------- Topics
   - name: topics
     label: Topics

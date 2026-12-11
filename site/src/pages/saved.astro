@@ -11,7 +11,14 @@ const description = "Guides, templates, tools and picture cards you have saved o
     <p id="saved-empty">Nothing saved yet. Look for the <strong>☆ Save</strong> button on any guide, template or tool, or the ☆ on a picture card.</p>
     <ul class="saved-list" id="saved-list"></ul>
     <p id="saved-tools" hidden><button type="button" class="btn btn-outline btn-sm" id="saved-clear">Clear all</button></p>
+    <section id="certificates" class="saved-certs" aria-labelledby="certs-h">
+      <h2 id="certs-h">My certificates</h2>
+      <p id="certs-empty">No certificates on this device yet. Pass a <a href="/courses/">free course</a> and your certificate is kept here.</p>
+      <ul class="saved-list" id="certs-list"></ul>
+      <p class="form-hint">Each certificate is a link with a digital signature. Copy the link or print a PDF to keep it somewhere safe, because clearing your browser data removes this list.</p>
+    </section>
     <noscript><p class="notice notice-warn">Your saved list needs JavaScript turned on.</p></noscript>
   </div>
 </div>
+<script is:inline src="/assets/js/my-certificates.js" defer></script>
 </Base>

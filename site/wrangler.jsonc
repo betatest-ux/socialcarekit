@@ -10,7 +10,7 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "html_handling": "force-trailing-slash",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*", "/course-answer-key.json"]
   },
   // Contact and error-report emails go to the owner's verified address (free on every plan).
   "send_email": [{ "name": "EMAIL" }],
@@ -26,6 +26,8 @@
   //   BREVO_LIST_GENERAL       (optional) Brevo list ID for the general newsletter
   //   BREVO_LIST_STORYBUILDER  (optional) Brevo list ID for the Story Builder launch list
   //   BREVO_DOI_TEMPLATE_ID    (optional) Brevo double opt-in template ID
+  //   CERT_SECRET              (secret) a long random string that signs course certificates.
+  //                            Never change it once set, or every certificate issued so far fails the check.
   "keep_vars": true,
   "observability": { "enabled": true }
 }

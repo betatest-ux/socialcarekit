@@ -1,0 +1,53 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { courses, courseUrl, excerpt, fitTitle, md, moduleSlug, shuffle, type Course } from '../../../lib/courses';
+export async function getStaticPaths() {
+  return (await courses()).flatMap((c) => c.data.modules.map((_, i) => ({ params: { slug: c.id, module: moduleSlug(i) }, props: { course: c, i } })));
+}
+const { course, i } = Astro.props as { course: Course; i: number };
+const d = course.data;
+const m = d.modules[i];
+const url = courseUrl(course);
+const last = i === d.modules.length - 1;
+const next = last ? `${url}assessment/` : `${url}${moduleSlug(i + 1)}/`;
+const questions = m.check.map(shuffle);
+const total = d.modules.length;
+---
+<Base title={fitTitle(`${m.title} | ${d.title}`, `${m.title} | Free course`, m.title)} description={excerpt(m.body, `Module ${i + 1} of ${total} of the free ${d.title} course for care workers: ${m.title}. Free, with a certificate of completion.`)}
+  breadcrumbs={[['Home', '/'], ['Courses', '/courses/'], [d.title, url], [`Module ${i + 1}`, null]]}>
+<div class="section">
+  <div class="container article-body course" data-course={course.id} data-module={moduleSlug(i)} data-modules={total}>
+    <p class="course-meta">Module {i + 1} of {total}{m.minutes && <> · about {m.minutes} minutes</>} · <a href={url}>{d.title}</a></p>
+    <h1>{m.title}</h1>
+    <div class="course-body" set:html={md(m.body)} />
+    {questions.length > 0 ? (
+    <section class="quiz course-check" data-course-check aria-labelledby="check-h">
+      <h2 id="check-h">Knowledge check</h2>
+      <p class="quiz-intro">Answer {questions.length === 1 ? 'this question' : `these ${questions.length} questions`} correctly to complete the module. You can try as many times as you need.</p>
+      <form class="quiz-form" novalidate>
+        {questions.map((q, n) => (
+        <fieldset class="quiz-q" data-answer={q.right}>
+          <legend><span class="quiz-n">{n + 1}.</span> {q.question}</legend>
+          {q.options.map((o, j) => (
+          <label class="radio-row quiz-opt"><input type="radio" name={`q${n}`} value={j}> <span>{o}</span></label>
+          ))}
+          <p class="quiz-feedback" hidden></p>
+          {q.explanation && <p class="quiz-why" hidden>{q.explanation}</p>}
+        </fieldset>
+        ))}
+        <div class="tool-actions"><button type="submit" class="btn btn-primary">Check my answers</button></div>
+      </form>
+      <div class="quiz-result" hidden tabindex="-1" aria-live="polite"></div>
+    </section>
+    ) : (
+    <p class="tool-actions"><button type="button" class="btn btn-primary" data-course-complete>Mark this module as done</button></p>
+    )}
+    <nav class="course-nav" aria-label="Course modules">
+      {i > 0 ? <a href={`${url}${moduleSlug(i - 1)}/`}>← Previous module</a> : <a href={url}>← Course overview</a>}
+      <a class="course-next" href={next} data-next>{last ? 'Go to the final assessment →' : 'Next module →'}</a>
+    </nav>
+    <noscript><p class="notice notice-warn">The knowledge checks and your progress need JavaScript turned on.</p></noscript>
+  </div>
+</div>
+<script is:inline src="/assets/js/course.js" defer></script>
+</Base>

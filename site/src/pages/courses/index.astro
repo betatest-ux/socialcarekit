@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import { courses, courseUrl, duration } from '../../lib/courses';
+const list = await courses();
+const title = 'Free care courses with certificates';
+const description = 'Free online awareness courses for UK care staff. Work through short modules, pass the assessment and print a certificate anyone can check online.';
+---
+<Base title={title} description={description} breadcrumbs={[['Home', '/'], ['Courses', null]]}>
+<div class="section">
+  <div class="container">
+    <h1>Free online courses</h1>
+    <p class="lead" style="max-width:720px">Short, awareness-level courses for care workers in adult and children's services. Work through the modules at your own pace, pass the final assessment and print a <strong>free certificate of completion</strong> for your training file or CPD log. No account needed.</p>
+    {list.length === 0 && <p>New courses are on the way. Check back soon.</p>}
+    <div class="grid grid-2" style="margin-top:1.5rem">
+      {list.map((c) => (
+      <a class="card-wrap" href={courseUrl(c)}>
+        <div class="card course-card" data-course-card={c.id}>
+          <p class="course-meta"><span>{c.data.level}</span> · <span>{duration(c.data.hours)}</span> · <span>{c.data.modules.length} modules</span></p>
+          <h2 style="font-size:1.2rem">{c.data.title}</h2>
+          <p>{c.data.summary || c.data.meta_description}</p>
+          <p class="course-progress" data-course-progress={c.id} data-modules={c.data.modules.length} hidden></p>
+          <span class="card-link">Start the course →</span>
+        </div>
+      </a>
+      ))}
+    </div>
+    <section class="notice" style="margin-top:2rem;max-width:760px">
+      <h2 style="font-size:1.15rem;margin-top:0">About the certificates</h2>
+      <p>Each certificate shows your name, the course, the date, your score and the suggested CPD time. It has a QR code and a link anyone can use to check that it's genuine.</p>
+      <p>These are awareness-level courses. They don't assess practical skills, they aren't accredited qualifications and they don't replace the training your employer requires. Your employer decides whether a course meets their training needs. You can record the time in your own CPD log.</p>
+    </section>
+  </div>
+</div>
+<script is:inline src="/assets/js/course.js" defer></script>
+</Base>

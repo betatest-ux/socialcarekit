@@ -5,6 +5,10 @@
       "url": "/tools/"
     },
     {
+      "label": "Courses",
+      "url": "/courses/"
+    },
+    {
       "label": "Templates",
       "url": "/templates/"
     },
@@ -35,6 +39,10 @@
     {
       "label": "Interactive tools",
       "url": "/tools/"
+    },
+    {
+      "label": "Free courses & certificates",
+      "url": "/courses/"
     },
     {
       "label": "Template library",
