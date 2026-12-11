@@ -140,6 +140,20 @@ const ok = (cond, label) => {
   await page.goto(`${BASE}/tools/repositioning-chart/`);
   ok((await page.$$('#rp-rows tr')).length === 12, 'repositioning chart builds a 2-hourly schedule');
 
+  // 8d. Personal records (saved on the device).
+  await page.goto(`${BASE}/tools/my-training-record/`);
+  await page.fill('#tr-course', 'Fire safety');
+  await page.fill('#tr-done', '2020-01-10');
+  await page.click('#tr-form button[type="submit"]');
+  ok((await page.textContent('#tr-rows')).includes('Out of date'), 'training record flags out-of-date training');
+  await page.reload();
+  ok((await page.textContent('#tr-rows')).includes('Fire safety'), 'training record is kept on the device after a reload');
+  await page.goto(`${BASE}/tools/cpd-log/`);
+  await page.fill('#cp-title', 'Dementia awareness');
+  await page.fill('#cp-hours', '2.5');
+  await page.click('#cp-form button[type="submit"]');
+  ok((await page.textContent('#cp-summary')).includes('2.5'), 'CPD log totals hours');
+
   // 9. Quiz marking on a guide.
   await page.goto(`${BASE}/guides/de-escalation-low-arousal/`);
   const qs = await page.$$('.quiz-q');

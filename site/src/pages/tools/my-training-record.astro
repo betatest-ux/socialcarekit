@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolFooter from '../../components/ToolFooter.astro';
+import { toolMeta } from '../../lib/tools';
+import { toolSchema } from '../../lib/faqs';
+const slug = 'my-training-record';
+const meta = toolMeta(slug);
+// Typical refresh periods in months. The employer's training policy always decides.
+const courses: [string, number][] = [
+  ['Safeguarding adults', 36], ['Safeguarding children', 36], ['Moving and handling (practical)', 12], ['Basic life support', 12],
+  ['First aid at work', 36], ['Emergency first aid at work', 36], ['Fire safety', 12], ['Infection prevention and control', 12],
+  ['Medication administration', 12], ['Medication competency assessment', 12], ['Food hygiene', 36], ['Health and safety', 36],
+  ['Mental Capacity Act and DoLS', 36], ['Information governance and GDPR', 12], ['Equality, diversity and inclusion', 36],
+  ['Oliver McGowan training (learning disability and autism)', 0], ['Positive behaviour support', 12], ['Restrictive practice / physical intervention', 12],
+  ['Dementia awareness', 36], ['End of life care', 36], ['Care Certificate', 0], ['Level 2 Adult Social Care Certificate', 0],
+  ['Level 3 Diploma', 0], ['Epilepsy and rescue medication', 12], ['Diabetes awareness', 36], ['Pressure ulcer prevention', 24],
+];
+---
+<Base {...meta} schema={toolSchema(slug)}>
+<div class="section">
+  <div class="container">
+    <h1>My Training Record</h1>
+    <p class="lead" style="max-width:760px">Keep your own record of the training you've done, see what's due or out of date at a glance, and add reminders to your phone's calendar. Handy for supervision, a new job, or an inspector's question.</p>
+    <p class="privacy-note">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex:none;margin-top:.15rem"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><strong>Saved on this device only.</strong> No account, and nothing is sent to our servers. Download a backup now and then: clearing your browser data deletes your record.</span>
+    </p>
+
+    <div class="tool-panel">
+      <div id="tr-summary" aria-live="polite"></div>
+      <h2 class="form-section" id="tr-form-title">Add training</h2>
+      <form id="tr-form" class="chart-entry" novalidate>
+        <div class="form-row" style="grid-column:span 2"><label for="tr-course">Course</label><input type="text" id="tr-course" list="tr-courses" maxlength="100" required autocomplete="off">
+          <datalist id="tr-courses">{courses.map(([c]) => <option value={c} />)}</datalist></div>
+        <div class="form-row"><label for="tr-done">Date completed</label><input type="date" id="tr-done" required></div>
+        <div class="form-row"><label for="tr-every">Needs refreshing</label>
+          <select id="tr-every"><option value="12">Every year</option><option value="24">Every 2 years</option><option value="36">Every 3 years</option><option value="6">Every 6 months</option><option value="0">Never (one-off)</option></select></div>
+        <div class="form-row"><label for="tr-provider">Provider (optional)</label><input type="text" id="tr-provider" maxlength="80"></div>
+        <div class="form-row"><label for="tr-hours">Hours (optional)</label><input type="number" id="tr-hours" min="0" step="0.25" inputmode="decimal"></div>
+        <div class="form-row"><button type="submit" class="btn btn-primary" id="tr-save">Add</button> <button type="button" class="btn btn-ghost" id="tr-cancel" hidden>Cancel</button></div>
+      </form>
+      <p class="form-hint">Refresh periods are filled in with typical values when you pick a course. Your employer's training policy decides the real ones, so change them to match.</p>
+      <table class="chart-table"><thead><tr><th>Course</th><th>Completed</th><th>Due</th><th>Status</th><th><span class="visually-hidden">Actions</span></th></tr></thead><tbody id="tr-rows"></tbody></table>
+      <div class="tool-actions">
+        <button type="button" class="btn btn-primary" id="tr-print">Print my training record</button>
+        <button type="button" class="btn btn-outline" id="tr-csv">Download as spreadsheet (CSV)</button>
+        <button type="button" class="btn btn-outline" id="tr-backup">Download backup</button>
+        <label class="btn btn-outline" for="tr-restore">Restore from backup</label><input type="file" id="tr-restore" accept=".json,application/json" class="visually-hidden">
+        <button type="button" class="btn btn-ghost" id="tr-clear">Delete all</button>
+      </div>
+    </div>
+
+    <section class="how-it-works">
+      <h2>Tips</h2>
+      <ul>
+        <li><strong>Add calendar reminders:</strong> tap "Remind me" on any course to download a calendar event for its due date, with an alert 30 days before. It opens in your phone's calendar.</li>
+        <li><strong>Practical skills need practical training:</strong> moving and handling, first aid and medication competency can't be fully learned online. Your employer should observe and sign you off.</li>
+        <li><strong>Keep your certificates:</strong> photograph each certificate and store it with your record, so you can show it to a new employer.</li>
+        <li><strong>Registered in Scotland, Wales or Northern Ireland?</strong> Your regulator (SSSC, Social Care Wales or NISCC) asks you to keep up your learning to stay registered. This record and the <a href="/tools/cpd-log/">CPD Log</a> help you show it.</li>
+      </ul>
+    </section>
+
+    <ToolFooter toolSlug={slug} lastReviewed="2026-12-11" related={[
+      { title: 'CPD Log', url: '/tools/cpd-log/', kind: 'Tool' },
+      { title: 'Training Matrix Tracker (for managers)', url: '/tools/training-matrix/', kind: 'Tool' },
+      { title: 'Supervision entitlements', url: '/rights/supervision-entitlements/', kind: 'Your rights' },
+    ]} />
+  </div>
+</div>
+<script is:inline define:vars={{ courses }}>window.SCK_COURSES = courses;</script>
+<script is:inline src="/assets/js/tools/records-common.js" defer></script>
+<script is:inline src="/assets/js/tools/my-training.js" defer></script>
+</Base>

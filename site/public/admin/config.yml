@@ -293,6 +293,8 @@ collections:
           - { label: 'Repositioning Chart', value: repositioning-chart }
           - { label: 'Bowel Chart (Bristol Stool Scale)', value: bowel-chart }
           - { label: 'NEWS2 Calculator', value: news2-calculator }
+          - { label: 'My Training Record', value: my-training-record }
+          - { label: 'CPD Log', value: cpd-log }
       - name: questions
         label: Questions
         label_singular: Question
@@ -380,6 +382,8 @@ collections:
               - { label: 'Repositioning Chart', value: repositioning-chart }
               - { label: 'Bowel Chart (Bristol Stool Scale)', value: bowel-chart }
               - { label: 'NEWS2 Calculator', value: news2-calculator }
+              - { label: 'My Training Record', value: my-training-record }
+              - { label: 'CPD Log', value: cpd-log }
           - name: site_banner
             label: Site-wide notice
             hint: Leave empty for no banner. Shown at the top of every page.
