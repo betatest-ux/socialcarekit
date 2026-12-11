@@ -24,6 +24,8 @@ const schema = [
     potentialAction: { '@type': 'SearchAction', target: SITE + '/search/?q={search_term_string}', 'query-input': 'required name=search_term_string' },
   },
 ];
+import { topics } from '../lib/content';
+const topicList = await topics();
 ---
 <Base
   title="SocialCareKit — free tools & templates for the UK social care workforce"
@@ -58,6 +60,25 @@ const schema = [
     <p style="margin-top:1.25rem"><a href="/tools/">See all {numberWord(Object.keys(tools).length)} tools →</a></p>
   </div>
 </section>
+
+{topicList.length > 0 && (
+<section class="section">
+  <div class="container">
+    <h2 style="margin-top:0">Find help by topic</h2>
+    <div class="grid grid-3" style="margin-top:1rem">
+      {topicList.map((t) => (
+      <a class="card-wrap" href={`/topics/${t.id}/`}>
+        <div class="card">
+          <h3 style="font-size:1.05rem;margin-top:0">{t.data.title}</h3>
+          <p style="font-size:.93rem">{t.data.summary}</p>
+        </div>
+      </a>
+      ))}
+    </div>
+    <p style="margin-top:1rem"><a href="/topics/">All topics →</a></p>
+  </div>
+</section>
+)}
 
 <section class="section section-soft">
   <div class="container">

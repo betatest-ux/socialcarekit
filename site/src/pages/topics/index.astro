@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import { topics } from '../../lib/content';
+const list = await topics();
+---
+<Base
+  title="Topics: home care, visas, UK nations"
+  description="Everything on one subject in one place: home care, overseas care workers on visas, working in Wales, Scotland or Northern Ireland, fair pay and your wellbeing."
+  breadcrumbs={[['Home', '/'], ['Topics', null]]}
+>
+<div class="section">
+  <div class="container">
+    <h1>Topics</h1>
+    <p class="lead" style="max-width:680px">Guides, rights, tools and templates gathered by subject, with the places to go for help.</p>
+    <div class="grid grid-2" style="margin-top:1.5rem">
+      {list.map((t) => (
+      <a class="card-wrap" href={`/topics/${t.id}/`}>
+        <div class="card">
+          <h2 style="font-size:1.2rem">{t.data.title}</h2>
+          <p>{t.data.summary}</p>
+          <span class="card-link">Open the topic →</span>
+        </div>
+      </a>
+      ))}
+      {list.length === 0 && <p>Topics are being prepared. Check back soon.</p>}
+    </div>
+  </div>
+</div>
+</Base>

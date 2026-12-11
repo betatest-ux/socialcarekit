@@ -519,3 +519,16 @@ legend { font-weight: 700; padding: 0 .4rem; }
 .meter { height: 8px; background: var(--c-line); border-radius: 4px; overflow: hidden; margin-top: .4rem; }
 .meter > div { height: 100%; background: var(--c-primary); }
 @media print { .cpd-print-entry { break-inside: avoid; border-top: 1px solid #999; padding-top: .3rem; } .cpd-print-entry h2 { font-size: 11pt; margin: .4rem 0 .2rem; } }
+
+/* Topic hubs */
+.topic-block { margin-top: 2.25rem; }
+.topic-block > h2 { margin-bottom: .9rem; }
+.topic-kind { display: inline-block; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--c-ink-soft); margin-bottom: .35rem; }
+.topic-links, .topic-help { list-style: none; padding: 0; margin: 0; max-width: 760px; }
+.topic-links li, .topic-help li { padding: .7rem 0; border-bottom: 1px solid var(--c-line); }
+.topic-help li span { display: block; font-size: .95rem; margin-top: .15rem; }
+.topic-links li span { font-size: .95rem; color: var(--c-ink-soft); }
+.article-body .save-btn + .lead { margin-top: 1rem; }
+@media (max-width: 760px) {
+  .article-body table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}

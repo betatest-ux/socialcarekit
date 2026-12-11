@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import acronyms from '../data/acronyms.json';
 import { tools } from '../lib/tools';
-import { allArticles, templates } from '../lib/content';
+import { allArticles, templates, topics } from '../lib/content';
 
 /** Plain text from Markdown, good enough for matching words. */
 function plain(md = ''): string {
@@ -21,13 +21,14 @@ export async function GET() {
   const cardsData = JSON.parse(cardsFile.slice(cardsFile.indexOf('{'), cardsFile.lastIndexOf('}') + 1));
   const index = {
     tools: Object.entries(tools).map(([slug, t]) => ({ t: t.title, s: t.blurb, u: `/tools/${slug}/` })),
-    articles: (await allArticles()).map((a) => ({
+    // Topic hubs are searched with the articles, listed first so a topic search shows the hub.
+    articles: [...(await topics()).map((t) => ({ k: 'Topic', t: t.data.title, s: t.data.summary, u: `/topics/${t.id}/`, x: plain(t.body) })), ...(await allArticles()).map((a) => ({
       k: a.collection === 'guides' ? 'Guide' : 'Your rights',
       t: a.data.title,
       s: a.data.summary,
       u: `/${a.collection}/${a.id}/`,
       x: plain(a.body),
-    })),
+    }))],
     templates: (await templates())
       .sort((a, b) => a.data.title.localeCompare(b.data.title, 'en', { sensitivity: 'base' }))
       .map((t) => ({ t: t.data.title, s: t.data.description, u: `/templates/${t.id}/` })),

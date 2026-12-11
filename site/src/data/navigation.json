@@ -17,6 +17,10 @@
       "url": "/rights/"
     },
     {
+      "label": "Topics",
+      "url": "/topics/"
+    },
+    {
       "label": "Story Builder",
       "url": "/story-builder/"
     },
@@ -43,6 +47,10 @@
     {
       "label": "Staff rights & career",
       "url": "/rights/"
+    },
+    {
+      "label": "Topics: home care, visas, UK nations",
+      "url": "/topics/"
     },
     {
       "label": "Visual Story Builder",

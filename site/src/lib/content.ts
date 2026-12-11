@@ -35,3 +35,9 @@ export async function customPages() {
   const all = await getCollection('pages', (p) => !p.data.draft);
   return all.filter((p) => validSlug(p.id) && !reserved.has(p.id));
 }
+
+/** Published topic hubs, in the editor's chosen order, then by title. */
+export async function topics() {
+  const all = await getCollection('topics', (e) => !e.data.draft);
+  return all.sort((a, b) => a.data.order - b.data.order || byTitle(a, b));
+}

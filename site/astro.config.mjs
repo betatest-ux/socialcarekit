@@ -30,7 +30,7 @@ for (const f of contentDir('src/content/pages').filter((f) => f.endsWith('.md'))
 
 // "Last modified" dates for the sitemap, so search engines re-crawl what changed.
 const lastmod = new Map();
-for (const section of ['guides', 'rights']) {
+for (const section of ['guides', 'rights', 'topics']) {
   for (const f of contentDir(`src/content/${section}`).filter((f) => f.endsWith('.md'))) {
     const fm = frontmatter(path.join(`src/content/${section}`, f));
     const d = fmValue(fm, 'updated') || fmValue(fm, 'published');

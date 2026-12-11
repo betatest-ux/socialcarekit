@@ -24,7 +24,7 @@ export const tools: Record<string, Tool> = {
   },
   'acronym-decoder': {
     title: 'Acronym Decoder',
-    blurb: 'LAC, LADO, MASH, DoLS, CHC… a searchable plain-English glossary of 180+ social care acronyms.',
+    blurb: 'LAC, LADO, MASH, DoLS, CHC… a searchable plain-English glossary of 200+ social care acronyms.',
     icon: 'book',
   },
   'body-map': {

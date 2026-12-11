@@ -239,6 +239,96 @@ collections:
           - { label: Education, value: education }
           - { label: Legal, value: legal }
 
+  # ---------------------------------------------------------------- Topics
+  - name: topics
+    label: Topics
+    label_singular: Topic
+    description: Topic hubs at /topics/, such as home care or working in Scotland. Each gathers guides, rights articles, tools and templates on one subject, with where to get help.
+    folder: /site/src/content/topics
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{slug}}'
+    identifier_field: title
+    preview_path: /topics/{{slug}}/
+    sortable_fields: [order, title, updated]
+    fields:
+      - { name: title, label: Title, widget: string, hint: Also the page heading. }
+      - name: meta_description
+        label: Search engine description
+        hint: Aim for 120–160 characters.
+        widget: text
+        required: false
+        pattern: ['^[\s\S]{0,320}$', 'Keep it under 320 characters (150 is ideal).']
+      - { name: summary, label: Summary, widget: text, required: false, hint: One or two sentences under the heading and on the Topics page. }
+      - { name: order, label: Order on the Topics page, widget: number, value_type: int, default: 50, required: false, hint: Lower numbers come first. }
+      - { name: draft, label: Draft (not on the live site), widget: boolean, default: true }
+      - { name: updated, label: Last updated, widget: datetime, required: false }
+      - name: guides
+        label: Practice guides
+        widget: relation
+        collection: guides
+        value_field: '{{slug}}'
+        search_fields: [title]
+        display_fields: [title]
+        multiple: true
+        required: false
+      - name: rights
+        label: Rights articles
+        widget: relation
+        collection: rights
+        value_field: '{{slug}}'
+        search_fields: [title]
+        display_fields: [title]
+        multiple: true
+        required: false
+      - name: tools
+        label: Tools
+        widget: select
+        multiple: true
+        required: false
+        options:
+          - { label: "Sleep-in Pay & Minimum Wage Checker", value: sleep-in-pay-checker }
+          - { label: "Holiday Accrual Calculator", value: holiday-accrual-calculator }
+          - { label: "Working Time Regulations Checker", value: working-time-checker }
+          - { label: "Notification Decision Tool", value: notification-decision-tool }
+          - { label: "Acronym Decoder", value: acronym-decoder }
+          - { label: "Body Map Recorder", value: body-map }
+          - { label: "Visual Timer & Now/Next Board", value: visual-timer }
+          - { label: "Training Matrix Tracker", value: training-matrix }
+          - { label: "Picture Cards & Visual Supports", value: picture-cards }
+          - { label: "Home Care Pay Checker", value: home-care-pay-checker }
+          - { label: "Payslip Checker", value: payslip-checker }
+          - { label: "Statutory Sick Pay Calculator", value: sick-pay-calculator }
+          - { label: "Notice & Redundancy Pay Calculator", value: notice-and-redundancy-calculator }
+          - { label: "Fluid Balance Chart", value: fluid-balance-chart }
+          - { label: "Repositioning Chart", value: repositioning-chart }
+          - { label: "Bowel Chart (Bristol Stool Scale)", value: bowel-chart }
+          - { label: "NEWS2 Calculator", value: news2-calculator }
+          - { label: "My Training Record", value: my-training-record }
+          - { label: "CPD Log", value: cpd-log }
+          - { label: "Incident Assessor", value: incident-assessor }
+      - name: templates
+        label: Templates
+        widget: relation
+        collection: templates
+        value_field: '{{slug}}'
+        search_fields: [title]
+        display_fields: [title]
+        multiple: true
+        required: false
+      - name: help
+        label: Where to get help
+        label_singular: Organisation
+        widget: list
+        required: false
+        summary: '{{fields.name}}'
+        fields:
+          - { name: name, label: Name, widget: string }
+          - { name: detail, label: Details, widget: text, required: false, hint: 'Phone number, opening hours or what they help with.' }
+          - { name: url, label: Link, widget: string, required: false }
+      - { name: body, label: Introduction, widget: markdown, hint: 'Key facts and words people will hear. The lists of guides, tools and help are added below it automatically.' }
+
   # ---------------------------------------------------------------- Pages
   - name: pages
     label: Pages

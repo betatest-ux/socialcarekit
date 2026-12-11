@@ -87,7 +87,8 @@ const ok = (cond, label) => {
   await page.waitForTimeout(300);
   const visible = await page.$$eval('#ac-table tbody tr', (rows) => rows.filter((r) => !r.hidden && r.offsetParent).length);
   ok(visible >= 1 && visible < 5, `acronym filter "lado" shows ${visible} row(s)`);
-  ok(/Search 182 of them/.test(await page.textContent('.lead')), 'acronym count is 182');
+  const acrCount = require('../src/data/acronyms.json').length;
+  ok(new RegExp(`Search ${acrCount} of them`).test(await page.textContent('.lead')), `acronym count matches the data (${acrCount})`);
 
   // 7. Picture cards load.
   await page.goto(`${BASE}/tools/picture-cards/`);
@@ -153,6 +154,15 @@ const ok = (cond, label) => {
   await page.fill('#cp-hours', '2.5');
   await page.click('#cp-form button[type="submit"]');
   ok((await page.textContent('#cp-summary')).includes('2.5'), 'CPD log totals hours');
+
+  // 8e. Topic hubs: index, a hub with its linked guides and tools, and search.
+  await page.goto(`${BASE}/topics/`);
+  ok((await page.$$('a.card-wrap[href^="/topics/"]')).length >= 5, 'topics page lists the topic hubs');
+  await page.goto(`${BASE}/topics/home-care/`);
+  ok((await page.$$('#t-read ~ .grid a[href^="/guides/"]')).length > 0 && (await page.$$('#t-tools ~ .grid a[href^="/tools/"]')).length > 0, 'topic hub lists its guides and tools');
+  ok(await page.isVisible('#t-help'), 'topic hub shows where to get help');
+  const sidx = await (await fetch(`${BASE}/search-index.json`)).json();
+  ok(sidx.articles.some((x) => x.k === 'Topic' && x.u === '/topics/overseas-care-workers/'), 'search index includes topic hubs');
 
   // 9. Quiz marking on a guide.
   await page.goto(`${BASE}/guides/de-escalation-low-arousal/`);

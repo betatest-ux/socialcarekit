@@ -69,4 +69,27 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { guides, rights, templates, pages };
+// Topic hubs at /topics/<name>/: a short introduction plus hand-picked guides, rights articles,
+// tools and templates, and where to get help. Unknown names are skipped (and listed in the build log).
+const slugList = z.array(z.string()).nullish().transform((v) => (v ?? []).filter((s) => s && s.trim()));
+const topics = defineCollection({
+  loader: glob({ base: './src/content/topics', pattern: '*.md' }),
+  schema: z.object({
+    title: z.string(),
+    meta_description: z.preprocess(blank, z.string().max(320).optional().default('')),
+    summary: optText,
+    order: z.preprocess(blank, z.coerce.number().optional().default(50)),
+    draft: z.boolean().default(false),
+    updated: optDate,
+    guides: slugList,
+    rights: slugList,
+    tools: slugList,
+    templates: slugList,
+    help: z
+      .array(z.object({ name: z.string(), detail: optText, url: optText }))
+      .nullish()
+      .transform((v) => (v ?? []).filter((h) => h.name.trim())),
+  }),
+});
+
+export const collections = { guides, rights, templates, pages, topics };

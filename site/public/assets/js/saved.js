@@ -1,6 +1,6 @@
 // SocialCareKit "Saved": bookmarks kept on this device only (localStorage).
 // No account and nothing sent to the server. Used by:
-//   - [data-save] buttons on guides, rights articles, templates and tools
+//   - [data-save] buttons on guides, rights articles, topics, templates and tools
 //   - the picture card library (favourite cards)
 //   - the /saved/ page, which lists everything saved
 (function () {
@@ -91,7 +91,7 @@
   }
 
   // ---- /saved/ page ----
-  var KIND = { guide: 'Guide', rights: 'Your rights', template: 'Template', tool: 'Tool', card: 'Picture card', document: 'Document' };
+  var KIND = { guide: 'Guide', rights: 'Your rights', topic: 'Topic', template: 'Template', tool: 'Tool', card: 'Picture card', document: 'Document' };
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
