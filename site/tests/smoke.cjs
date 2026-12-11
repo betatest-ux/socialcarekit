@@ -164,6 +164,54 @@ const ok = (cond, label) => {
   const sidx = await (await fetch(`${BASE}/search-index.json`)).json();
   ok(sidx.articles.some((x) => x.k === 'Topic' && x.u === '/topics/overseas-care-workers/'), 'search index includes topic hubs');
 
+  // 8f. Courses: list, module check, answer key kept private, fail and pass the assessment, certificate and verify.
+  await page.goto(`${BASE}/courses/`);
+  ok((await page.$$('a[href^="/courses/"][href$="/"]:not([href="/courses/"])')).length >= 6, 'courses page lists the courses');
+  ok((await fetch(`${BASE}/course-answer-key.json`)).status === 404, 'course answer key is not public');
+  ok(sidx.articles.some((x) => x.k === 'Free course'), 'search index includes courses');
+  const cslug = 'record-keeping-and-confidentiality';
+  await page.goto(`${BASE}/courses/${cslug}/`);
+  const cmods = await page.$$eval('.course-modules li[data-module^="module-"] a', (as) => as.map((a) => a.getAttribute('href')));
+  for (const m of cmods) {
+    await page.goto(BASE + m);
+    const qs = page.locator('.quiz-q[data-answer]');
+    const n = await qs.count();
+    for (let i = 0; i < n; i++) await qs.nth(i).locator('input').nth(+(await qs.nth(i).getAttribute('data-answer'))).check();
+    if (n) { await qs.first().locator('xpath=ancestor::form').locator('button[type=submit]').click(); await page.waitForTimeout(150); }
+  }
+  await page.goto(`${BASE}/courses/${cslug}/`);
+  await page.waitForTimeout(300);
+  ok((await page.locator('.course-done:not([hidden])').count()) === cmods.length && cmods.length > 0, `course modules marked done after the checks (${cmods.length})`);
+  const health = await (await fetch(`${BASE}/api/health`)).json();
+  let ckey = null;
+  try { ckey = require('../dist/course-answer-key.json')[cslug]; } catch (e) { /* testing a remote site without a local build */ }
+  if (!health.certificates) {
+    console.log('SKIP  certificate checks: CERT_SECRET is not set on this Worker');
+  } else if (ckey) {
+    const answer = async (right) => {
+      await page.goto(`${BASE}/courses/${cslug}/assessment/`);
+      const fs_ = page.locator('.course-assessment fieldset');
+      const qn = await fs_.count();
+      for (let i = 0; i < qn; i++) await fs_.nth(i).locator('input').nth(right ? ckey.answers[i] : (ckey.answers[i] === 0 ? 1 : 0)).check();
+      await page.fill('#cert-name', 'Smoke Test');
+      await page.click('.course-assessment button[type="submit"]');
+    };
+    await answer(false);
+    await page.waitForTimeout(1200);
+    ok(/You scored 0%/.test(await page.textContent('.course-assessment')), 'failed assessment is marked and no certificate is issued');
+    await answer(true);
+    await page.waitForURL(/\/certificate\/#/, { timeout: 10000 }).catch(() => {});
+    await page.waitForTimeout(1200);
+    ok(/genuine/.test(await page.textContent('[data-cert-status]')) && (await page.locator('[data-f="qr"] svg').count()) === 1, 'passing issues a genuine certificate with a QR code');
+    const token = page.url().split('#')[1] || '';
+    const [pl, sig] = token.split('.');
+    const v = async (t) => (await (await fetch(`${BASE}/api/certificate/verify`, { method: 'POST', headers: { 'content-type': 'application/json', origin: BASE }, body: JSON.stringify({ token: t }) })).json()).valid;
+    const forged = Buffer.from(JSON.stringify({ ...JSON.parse(Buffer.from(pl, 'base64url').toString()), s: 100, n: 'Someone Else' })).toString('base64url') + '.' + sig;
+    ok((await v(token)) === true && (await v(forged)) !== true, 'verify accepts the real certificate and rejects an altered one');
+    const xo = await fetch(`${BASE}/api/certificate`, { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://evil.example' }, body: '{}' });
+    ok(xo.status === 403, 'certificate API refuses other sites');
+  }
+
   // 9. Quiz marking on a guide.
   await page.goto(`${BASE}/guides/de-escalation-low-arousal/`);
   const qs = await page.$$('.quiz-q');

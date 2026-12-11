@@ -1,0 +1,46 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { courses, courseUrl, moduleSlug, shuffle, type Course } from '../../../lib/courses';
+export async function getStaticPaths() {
+  return (await courses()).map((c) => ({ params: { slug: c.id }, props: { course: c } }));
+}
+const { course } = Astro.props as { course: Course };
+const d = course.data;
+const url = courseUrl(course);
+// The right answers are NOT in this page: the Worker marks the assessment (see /course-answer-key.json).
+const questions = d.assessment.map(shuffle).map(({ question, options }) => ({ question, options }));
+---
+<Base title={`Final assessment | ${d.title}`} description={`The final assessment for the free ${d.title} course. Pass it to get your certificate of completion.`}
+  robots="noindex" breadcrumbs={[['Home', '/'], ['Courses', '/courses/'], [d.title, url], ['Final assessment', null]]}>
+<div class="section">
+  <div class="container article-body course" data-course={course.id} data-modules={d.modules.length}>
+    <p class="course-meta"><a href={url}>{d.title}</a></p>
+    <h1>Final assessment</h1>
+    <p>{questions.length} questions. You need <strong>{d.pass_mark}%</strong> to pass. You can take it again as many times as you like.</p>
+    <div class="notice notice-warn" data-course-unfinished hidden>
+      <p>You haven't completed every module on this device yet. You can still take the assessment, but working through the modules first will help: <span data-course-todo></span></p>
+    </div>
+    <form class="quiz course-assessment" data-course-assessment data-pass={d.pass_mark} novalidate>
+      {questions.map((q, n) => (
+      <fieldset class="quiz-q">
+        <legend><span class="quiz-n">{n + 1}.</span> {q.question}</legend>
+        {q.options.map((o, j) => (
+        <label class="radio-row quiz-opt"><input type="radio" name={`q${n}`} value={j}> <span>{o}</span></label>
+        ))}
+      </fieldset>
+      ))}
+      <div class="form-row">
+        <label for="cert-name">Your name, as it should appear on your certificate</label>
+        <p class="form-hint">We don't keep your name. It goes into your certificate link and onto the printed certificate.</p>
+        <input type="text" id="cert-name" name="name" autocomplete="name" maxlength="70" required>
+      </div>
+      <div class="tool-actions"><button type="submit" class="btn btn-primary">Submit my answers</button></div>
+      <div class="quiz-result" hidden tabindex="-1" aria-live="polite"></div>
+    </form>
+    <p><a href={url}>← Back to the course</a></p>
+    <noscript><p class="notice notice-warn">The assessment needs JavaScript turned on.</p></noscript>
+    <template data-module-links>{d.modules.map((m, i) => <a href={`${url}${moduleSlug(i)}/`} data-module={moduleSlug(i)}>{m.title}</a>)}</template>
+  </div>
+</div>
+<script is:inline src="/assets/js/course.js" defer></script>
+</Base>

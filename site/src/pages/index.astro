@@ -26,6 +26,8 @@ const schema = [
 ];
 import { topics } from '../lib/content';
 const topicList = await topics();
+import { courses } from '../lib/courses';
+const courseList = await courses();
 ---
 <Base
   title="SocialCareKit — free tools & templates for the UK social care workforce"
@@ -60,6 +62,26 @@ const topicList = await topics();
     <p style="margin-top:1.25rem"><a href="/tools/">See all {numberWord(Object.keys(tools).length)} tools →</a></p>
   </div>
 </section>
+
+{courseList.length > 0 && (
+<section class="section section-soft">
+  <div class="container">
+    <h2 style="margin-top:0">Free online courses with certificates</h2>
+    <p style="max-width:720px">Short awareness courses you can do on your phone. Pass the assessment and print a free certificate of completion, with a QR code anyone can check. No account needed.</p>
+    <div class="grid grid-3" style="margin-top:1rem">
+      {courseList.slice(0, 6).map((c) => (
+      <a class="card-wrap" href={`/courses/${c.id}/`}>
+        <div class="card">
+          <h3 style="font-size:1.05rem;margin-top:0">{c.data.title}</h3>
+          <p style="font-size:.93rem">{c.data.summary}</p>
+        </div>
+      </a>
+      ))}
+    </div>
+    <p style="margin-top:1rem"><a href="/courses/">All courses →</a></p>
+  </div>
+</section>
+)}
 
 {topicList.length > 0 && (
 <section class="section">

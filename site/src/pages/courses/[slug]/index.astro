@@ -1,0 +1,54 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { courses, courseUrl, duration, fitTitle, isoDuration, md, moduleSlug, type Course } from '../../../lib/courses';
+import { render } from 'astro:content';
+import { SITE as SITE_URL, formatDate } from '../../../lib/util';
+export async function getStaticPaths() {
+  return (await courses()).map((c) => ({ params: { slug: c.id }, props: { course: c } }));
+}
+const { course } = Astro.props as { course: Course };
+const d = course.data;
+const url = courseUrl(course);
+const { Content } = await render(course);
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'Course', name: d.title,
+  description: d.meta_description || d.summary, url: SITE_URL + url, inLanguage: 'en-GB',
+  isAccessibleForFree: true, educationalLevel: d.level, timeRequired: isoDuration(d.hours),
+  teaches: d.outcomes.length ? d.outcomes : undefined,
+  provider: { '@type': 'Organization', name: 'SocialCareKit', sameAs: SITE_URL },
+  offers: [{ '@type': 'Offer', category: 'Free', price: 0, priceCurrency: 'GBP' }],
+  hasCourseInstance: [{ '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: isoDuration(d.hours) }],
+}];
+---
+<Base title={fitTitle(`${d.title}: free online course`, `${d.title}: free course`, d.title)} description={d.meta_description || d.summary} schema={schema}
+  breadcrumbs={[['Home', '/'], ['Courses', '/courses/'], [d.title, null]]}>
+<div class="section">
+  <div class="container article-body course" data-course={course.id} data-modules={d.modules.length}>
+    <h1>{d.title}</h1>
+    <p class="course-meta"><span>Free</span> · <span>{d.level} level</span> · <span>About {duration(d.hours)}</span> · <span>{d.modules.length} modules and a final assessment</span> · <span>Certificate of completion</span></p>
+    {d.summary && <p class="lead">{d.summary}</p>}
+    <Content />
+    {d.outcomes.length > 0 && (<>
+      <h2>By the end of this course you will be able to</h2>
+      <ul>{d.outcomes.map((o) => <li>{o}</li>)}</ul>
+    </>)}
+    {d.audience && <p><strong>Who it's for:</strong> {d.audience}</p>}
+    {d.standards.length > 0 && <p><strong>Supports:</strong> {d.standards.join('; ')}</p>}
+    <h2>Modules</h2>
+    <ol class="course-modules">
+      {d.modules.map((m, i) => (
+      <li data-module={moduleSlug(i)}><a href={`${url}${moduleSlug(i)}/`}>{m.title}</a>{m.minutes && <span class="course-mins"> · {m.minutes} min</span>} <span class="course-done" hidden>✓ Done</span></li>
+      ))}
+      <li data-module="assessment"><a href={`${url}assessment/`}>Final assessment</a> <span class="course-mins">· {d.assessment.length} questions, pass mark {d.pass_mark}%</span></li>
+    </ol>
+    <p class="course-progress" data-course-progress={course.id} data-modules={d.modules.length} hidden></p>
+    <p class="tool-actions"><a class="btn btn-primary" data-course-next href={`${url}${moduleSlug(0)}/`}>Start the course</a></p>
+    <div class="notice">
+      <p><strong>Your progress is saved on this device only.</strong> There's no account and nothing about you is stored on our servers. The only thing we ask for is the name to print on your certificate.</p>
+      <p>This is an awareness-level course. It doesn't assess practical skills and doesn't replace the training your employer requires.</p>
+    </div>
+    <p class="course-reviewed">Course version {d.version}{d.last_reviewed && <> · last reviewed {formatDate(d.last_reviewed)}</>}{d.reviewed_by && <> by {d.reviewed_by}{d.reviewer_role && `, ${d.reviewer_role}`}</>}</p>
+  </div>
+</div>
+<script is:inline src="/assets/js/course.js" defer></script>
+</Base>

@@ -112,6 +112,23 @@ click it (double opt-in), and every email you send has an unsubscribe link.
 6. `/api/health` now shows `"newsletter": "brevo"`. After confirming, people land on
    `/newsletter/confirmed/`.
 
+## 5b. Course certificates (needed for the free courses)
+
+The Worker signs each certificate so anyone can check it is genuine at `/verify/`.
+It needs one secret, set once and **never changed**: changing it makes every
+certificate already issued show as "not genuine".
+
+1. Make a long random string, at least 40 characters. On a Mac or Linux:
+   `openssl rand -base64 48`. A password manager's generator works too.
+2. In the Worker's **Variables and Secrets** add `CERT_SECRET`: type **Secret**, that string.
+3. Keep a copy somewhere safe (a password manager). Don't put it in GitHub or email.
+4. `/api/health` now shows `"certificates": true`. Until it does, people can take the
+   courses but pressing **Get my certificate** shows an error.
+
+Nothing about the learner is stored on the server. The name, course, date and score
+travel inside the certificate link itself; the learner's copy is saved on their device
+under **Saved → My certificates**.
+
 ## 6. The editor at /admin/
 
 Open `https://socialcarekit.com/admin/`. You can edit guides, rights articles,
@@ -254,10 +271,16 @@ npm run preview        # builds and runs the real Worker at http://localhost:878
 npm test               # browser checks; needs `npm run preview` running in another terminal
 ```
 
+For certificates to work locally, create `site/.dev.vars` (it is git-ignored) with a
+line `CERT_SECRET=any-test-value`. Never use the live secret there.
+
 Content lives in:
 
 - `src/content/guides/*.md`, `src/content/rights/*.md`: articles (Markdown, with the quiz in the header)
 - `src/content/templates/*.json` + `public/files/templates/`: the template library
+- `src/content/topics/*.md`: topic hubs
+- `src/content/courses/*.md`: free courses (modules, knowledge checks and the final
+  assessment). If you change the assessment questions, raise the course `version`.
 - `src/data/acronyms.json`, `src/data/rates.json`, `src/data/settings.json`
 - `public/assets/`: CSS, JavaScript and images (same files as the PHP site)
 
