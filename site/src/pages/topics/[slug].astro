@@ -1,0 +1,116 @@
+---
+/** A topic hub: introduction, then the guides, rights articles, tools and templates picked for it. */
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import SaveButton from '../../components/SaveButton.astro';
+import { topics, templates as allTemplates } from '../../lib/content';
+import { tools } from '../../lib/tools';
+import { SITE, formatDate, isoDate } from '../../lib/util';
+import { trimWidth } from '../../lib/util';
+
+export async function getStaticPaths() {
+  return (await topics()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const t = entry.data;
+const url = `/topics/${entry.id}/`;
+const { Content } = await render(entry);
+
+const missing: string[] = [];
+const pick = <T extends { id: string }>(list: T[], ids: string[], kind: string) =>
+  ids.map((id) => list.find((x) => x.id === id) ?? (missing.push(`${kind} "${id}"`), null)).filter((x): x is T => !!x);
+const guides = pick(await getCollection('guides', (e) => !e.data.draft), t.guides, 'guide');
+const rights = pick(await getCollection('rights', (e) => !e.data.draft), t.rights, 'rights article');
+const tpls = pick(await allTemplates(), t.templates, 'template');
+const toolList = t.tools.filter((s) => tools[s] || (missing.push(`tool "${s}"`), false)).map((s) => ({ slug: s, ...tools[s] }));
+if (missing.length) console.warn(`[topics] ${entry.id}: skipped unknown ${missing.join(', ')}`);
+const reading = [...guides.map((g) => ({ e: g, s: 'guides', k: 'Guide' })), ...rights.map((r) => ({ e: r, s: 'rights', k: 'Your rights' }))];
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: t.title,
+  description: t.meta_description,
+  url: SITE + url,
+  inLanguage: 'en-GB',
+  ...(t.updated ? { dateModified: isoDate(t.updated) } : {}),
+  hasPart: [...reading.map((r) => SITE + `/${r.s}/${r.e.id}/`), ...toolList.map((x) => SITE + `/tools/${x.slug}/`)],
+}];
+---
+<Base title={t.title} description={t.meta_description} breadcrumbs={[['Home', '/'], ['Topics', '/topics/'], [t.title, null]]} schema={schema} articleModified={t.updated ? t.updated.toISOString() : null}>
+<div class="section">
+  <div class="container">
+    <div class="article-body">
+      <h1>{t.title}</h1>
+      {t.updated && <p class="meta-line">Topic · Last updated {formatDate(t.updated)}</p>}
+      <SaveButton type="topic" id={entry.id} title={t.title} url={url} />
+      {t.summary && <p class="lead">{t.summary}</p>}
+      <Content />
+    </div>
+
+    {reading.length > 0 && (
+    <section class="topic-block" aria-labelledby="t-read">
+      <h2 id="t-read">Read</h2>
+      <div class="grid grid-2">
+        {reading.map((r) => (
+        <a class="card-wrap" href={`/${r.s}/${r.e.id}/`}>
+          <div class="card">
+            <span class="topic-kind">{r.k}</span>
+            <h3 style="font-size:1.1rem">{r.e.data.title}</h3>
+            <p style="font-size:.95rem">{trimWidth(r.e.data.summary, 170)}</p>
+            <span class="card-link">Read →</span>
+          </div>
+        </a>
+        ))}
+      </div>
+    </section>
+    )}
+
+    {toolList.length > 0 && (
+    <section class="topic-block" aria-labelledby="t-tools">
+      <h2 id="t-tools">Tools</h2>
+      <div class="grid grid-2">
+        {toolList.map((x) => (
+        <a class="card-wrap" href={`/tools/${x.slug}/`}>
+          <div class="card">
+            <div class="card-icon"><Icon name={x.icon} /></div>
+            <h3 style="font-size:1.1rem">{x.title}</h3>
+            <p style="font-size:.95rem">{x.blurb}</p>
+            <span class="card-link">Open the tool →</span>
+          </div>
+        </a>
+        ))}
+      </div>
+    </section>
+    )}
+
+    {tpls.length > 0 && (
+    <section class="topic-block" aria-labelledby="t-tpl">
+      <h2 id="t-tpl">Templates</h2>
+      <ul class="topic-links">
+        {tpls.map((x) => <li><a href={`/templates/${x.id}/`}>{x.data.title}</a>{x.data.description && <span> · {trimWidth(x.data.description, 110)}</span>}</li>)}
+      </ul>
+    </section>
+    )}
+
+    {t.help.length > 0 && (
+    <section class="topic-block" aria-labelledby="t-help">
+      <h2 id="t-help">Where to get help</h2>
+      <ul class="topic-help">
+        {t.help.map((h) => (
+        <li>
+          <strong>{h.url ? <a href={h.url} rel={/^https?:/.test(h.url) ? 'noopener' : undefined}>{h.name}</a> : h.name}</strong>
+          {h.detail && <span>{h.detail}</span>}
+        </li>
+        ))}
+      </ul>
+    </section>
+    )}
+
+    <div class="notice-warn notice" style="margin-top:2rem;max-width:760px">
+      <p><strong>Guidance, not advice.</strong> General information based on the position at the last update date. Rules change: check the official sources linked here, and for your own situation speak to Acas, your union, your regulator or an adviser.</p>
+    </div>
+  </div>
+</div>
+</Base>

@@ -6,6 +6,12 @@
     "sector": "both"
   },
   {
+    "acronym": "AccessNI",
+    "full_term": "AccessNI",
+    "meaning": "Northern Ireland's criminal record checking service, used instead of the DBS for care roles.",
+    "sector": "both"
+  },
+  {
     "acronym": "ACEs",
     "full_term": "Adverse Childhood Experiences",
     "meaning": "Stressful or traumatic events in childhood, such as abuse or household dysfunction, linked to poorer health and life outcomes.",
@@ -42,6 +48,12 @@
     "sector": "children"
   },
   {
+    "acronym": "AMAP",
+    "full_term": "Approved Mileage Allowance Payments",
+    "meaning": "HMRC's tax-free mileage rates for using your own vehicle for work: 45p a mile for the first 10,000 business miles, then 25p.",
+    "sector": "both"
+  },
+  {
     "acronym": "AMHP",
     "full_term": "Approved Mental Health Professional",
     "meaning": "A specially trained professional, often a social worker, who co-ordinates Mental Health Act assessments and can apply for a person to be detained.",
@@ -54,6 +66,12 @@
     "sector": "education"
   },
   {
+    "acronym": "ASCNB",
+    "full_term": "Adult Social Care Negotiating Body",
+    "meaning": "The body set up under the Employment Rights Act 2025 to negotiate Fair Pay Agreements for adult social care workers in England.",
+    "sector": "adults"
+  },
+  {
     "acronym": "ASD",
     "full_term": "Autism Spectrum Disorder",
     "meaning": "A lifelong neurodevelopmental condition affecting how a person communicates, interacts and experiences the world.",
@@ -63,6 +81,12 @@
     "acronym": "ASYE",
     "full_term": "Assessed and Supported Year in Employment",
     "meaning": "A supported first year in practice for newly qualified social workers, with reduced caseloads and regular assessment.",
+    "sector": "both"
+  },
+  {
+    "acronym": "AWIF",
+    "full_term": "All Wales Induction Framework for Health and Social Care",
+    "meaning": "The induction new health and social care workers in Wales complete when they start.",
     "sector": "both"
   },
   {
@@ -132,6 +156,12 @@
     "sector": "children"
   },
   {
+    "acronym": "CIW",
+    "full_term": "Care Inspectorate Wales",
+    "meaning": "The regulator that registers and inspects care services in Wales.",
+    "sector": "both"
+  },
+  {
     "acronym": "CLA",
     "full_term": "Child Looked After",
     "meaning": "The term now preferred by many local authorities for a child in the care of the local authority, replacing LAC.",
@@ -154,6 +184,12 @@
     "full_term": "Coram British Association for Adoption and Fostering",
     "meaning": "The membership organisation that provides guidance, forms and research for adoption, fostering and kinship care.",
     "sector": "children"
+  },
+  {
+    "acronym": "CoS",
+    "full_term": "Certificate of Sponsorship",
+    "meaning": "The reference number a licensed sponsor assigns to a worker so they can apply for a work visa, such as the Health and Care Worker visa.",
+    "sector": "both"
   },
   {
     "acronym": "COSHH",
@@ -288,6 +324,12 @@
     "sector": "both"
   },
   {
+    "acronym": "EAP",
+    "full_term": "Employee Assistance Programme",
+    "meaning": "A free, confidential support service paid for by an employer, often offering counselling and advice.",
+    "sector": "both"
+  },
+  {
     "acronym": "EBSA",
     "full_term": "Emotionally Based School Avoidance",
     "meaning": "Difficulty attending school caused by anxiety or emotional distress rather than truancy.",
@@ -298,6 +340,12 @@
     "full_term": "European Convention on Human Rights",
     "meaning": "The international treaty protecting rights such as liberty, family life and freedom from inhuman treatment, given effect in UK law by the Human Rights Act.",
     "sector": "legal"
+  },
+  {
+    "acronym": "ECM",
+    "full_term": "Electronic Call Monitoring",
+    "meaning": "The app or phone system home care workers use to log when visits start and finish.",
+    "sector": "adults"
   },
   {
     "acronym": "EHA",
@@ -396,6 +444,18 @@
     "sector": "legal"
   },
   {
+    "acronym": "FPA",
+    "full_term": "Fair Pay Agreement",
+    "meaning": "A legally binding set of minimum pay and terms for a sector. One is planned for adult social care in England.",
+    "sector": "adults"
+  },
+  {
+    "acronym": "FWA",
+    "full_term": "Fair Work Agency",
+    "meaning": "The government agency, launched in April 2026, that enforces the minimum wage and other workers' rights and tackles labour exploitation.",
+    "sector": "both"
+  },
+  {
     "acronym": "GDD",
     "full_term": "Global Developmental Delay",
     "meaning": "A significant delay in two or more areas of a young child's development, such as speech, movement or learning.",
@@ -408,6 +468,12 @@
     "sector": "legal"
   },
   {
+    "acronym": "GIRFEC",
+    "full_term": "Getting It Right For Every Child",
+    "meaning": "Scotland's national approach to supporting children's and young people's wellbeing.",
+    "sector": "children"
+  },
+  {
     "acronym": "GP",
     "full_term": "General Practitioner",
     "meaning": "A family doctor providing general medical care in the community and referrals to specialist services.",
@@ -418,6 +484,12 @@
     "full_term": "Health and Care Professions Council",
     "meaning": "The regulator for professions such as occupational therapists, paramedics and speech and language therapists.",
     "sector": "health"
+  },
+  {
+    "acronym": "HCWV",
+    "full_term": "Health and Care Worker visa",
+    "meaning": "The visa for eligible health and care workers sponsored by a UK employer, part of the Skilled Worker route.",
+    "sector": "both"
   },
   {
     "acronym": "HI",
@@ -441,6 +513,12 @@
     "acronym": "HSE",
     "full_term": "Health and Safety Executive",
     "meaning": "The national regulator for workplace health and safety in Great Britain.",
+    "sector": "both"
+  },
+  {
+    "acronym": "IAA",
+    "full_term": "Immigration Advice Authority",
+    "meaning": "The regulator of immigration advisers (formerly OISC). Only regulated advisers and solicitors can lawfully give immigration advice.",
     "sector": "both"
   },
   {
@@ -498,6 +576,12 @@
     "sector": "children"
   },
   {
+    "acronym": "ILR",
+    "full_term": "Indefinite Leave to Remain",
+    "meaning": "Permanent permission to live and work in the UK without a visa, also called settlement.",
+    "sector": "both"
+  },
+  {
     "acronym": "IMCA",
     "full_term": "Independent Mental Capacity Advocate",
     "meaning": "An advocate appointed to represent a person who lacks capacity and has no family or friends to consult about serious decisions.",
@@ -520,6 +604,12 @@
     "full_term": "Independent Reviewing Officer",
     "meaning": "An independent social worker who chairs a looked-after child's reviews and checks the care plan is being followed.",
     "sector": "children"
+  },
+  {
+    "acronym": "ISC",
+    "full_term": "Immigration Skills Charge",
+    "meaning": "A charge sponsors pay for each visa worker. Sponsors must not pass it on to the worker.",
+    "sector": "both"
   },
   {
     "acronym": "ISVA",
@@ -586,6 +676,12 @@
     "full_term": "Liberty Protection Safeguards",
     "meaning": "The scheme created by the Mental Capacity (Amendment) Act 2019 intended to replace DoLS, though its implementation has been shelved.",
     "sector": "adults"
+  },
+  {
+    "acronym": "LRA",
+    "full_term": "Labour Relations Agency",
+    "meaning": "Northern Ireland's employment advice and conciliation service, the equivalent of Acas.",
+    "sector": "both"
   },
   {
     "acronym": "MAPPA",
@@ -672,9 +768,33 @@
     "sector": "health"
   },
   {
+    "acronym": "NISCC",
+    "full_term": "Northern Ireland Social Care Council",
+    "meaning": "The body that registers and regulates the social care workforce in Northern Ireland.",
+    "sector": "both"
+  },
+  {
+    "acronym": "NLW",
+    "full_term": "National Living Wage",
+    "meaning": "The legal minimum hourly pay for workers aged 21 and over.",
+    "sector": "both"
+  },
+  {
+    "acronym": "NMW",
+    "full_term": "National Minimum Wage",
+    "meaning": "The legal minimum hourly pay for workers under 21 and apprentices. Often used for all minimum wage rates.",
+    "sector": "both"
+  },
+  {
     "acronym": "NRM",
     "full_term": "National Referral Mechanism",
     "meaning": "The national framework for identifying and supporting victims of modern slavery and human trafficking.",
+    "sector": "both"
+  },
+  {
+    "acronym": "NRPF",
+    "full_term": "No Recourse to Public Funds",
+    "meaning": "A visa condition meaning the holder can't claim most benefits or housing assistance.",
     "sector": "both"
   },
   {
@@ -798,6 +918,12 @@
     "sector": "education"
   },
   {
+    "acronym": "PVG",
+    "full_term": "Protecting Vulnerable Groups scheme",
+    "meaning": "Scotland's vetting scheme for people working with children and protected adults, run by Disclosure Scotland.",
+    "sector": "both"
+  },
+  {
     "acronym": "QS",
     "full_term": "Quality Standards",
     "meaning": "The nine standards in the Children's Homes (England) Regulations 2015 that describe the outcomes children's homes must achieve.",
@@ -858,9 +984,27 @@
     "sector": "both"
   },
   {
+    "acronym": "RISCA",
+    "full_term": "Regulation and Inspection of Social Care (Wales) Act 2016",
+    "meaning": "The Welsh law that sets out how care services and the social care workforce are regulated.",
+    "sector": "both"
+  },
+  {
+    "acronym": "RLW",
+    "full_term": "Real Living Wage",
+    "meaning": "A voluntary hourly rate set by the Living Wage Foundation based on the cost of living. Funded for care workers in Scotland and committed to in Wales.",
+    "sector": "both"
+  },
+  {
     "acronym": "RM",
     "full_term": "Registered Manager",
     "meaning": "The person registered with the regulator as responsible for the day-to-day management of a care service.",
+    "sector": "both"
+  },
+  {
+    "acronym": "RQIA",
+    "full_term": "Regulation and Quality Improvement Authority",
+    "meaning": "The regulator that registers and inspects health and social care services in Northern Ireland.",
     "sector": "both"
   },
   {
@@ -936,6 +1080,12 @@
     "sector": "health"
   },
   {
+    "acronym": "SCW",
+    "full_term": "Social Care Wales",
+    "meaning": "The body that registers and regulates the social care workforce in Wales and supports its learning.",
+    "sector": "both"
+  },
+  {
     "acronym": "SDQ",
     "full_term": "Strengths and Difficulties Questionnaire",
     "meaning": "A short questionnaire used to screen children's emotional and behavioural wellbeing, completed annually for looked-after children.",
@@ -996,6 +1146,18 @@
     "sector": "education"
   },
   {
+    "acronym": "SSP",
+    "full_term": "Statutory Sick Pay",
+    "meaning": "The minimum sick pay employers must pay eligible employees who are too ill to work.",
+    "sector": "both"
+  },
+  {
+    "acronym": "SSSC",
+    "full_term": "Scottish Social Services Council",
+    "meaning": "The body that registers and regulates the social service workforce in Scotland.",
+    "sector": "both"
+  },
+  {
     "acronym": "STOMP",
     "full_term": "Stopping Over-Medication of People with a Learning Disability, Autism or Both",
     "meaning": "An NHS programme to reduce inappropriate use of psychotropic medication for people with a learning disability or autism.",
@@ -1042,6 +1204,12 @@
     "full_term": "Universal Credit",
     "meaning": "The main means-tested welfare benefit for working-age people, replacing several older benefits.",
     "sector": "adults"
+  },
+  {
+    "acronym": "UKVI",
+    "full_term": "UK Visas and Immigration",
+    "meaning": "The part of the Home Office that decides visa applications and manages sponsor licences.",
+    "sector": "both"
   },
   {
     "acronym": "UTI",
