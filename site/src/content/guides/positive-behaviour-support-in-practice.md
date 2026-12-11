@@ -8,7 +8,10 @@ key_legislation:
   - Health and Social Care Act 2008 (Regulated Activities) Regulations 2014, regulation 13
   - Children's Homes (England) Regulations 2015, regulations 20 and 35
   - Building the Right Support (NHS England, LGA and ADASS)
-draft: true
+draft: false
+review_due: 2027-12-11
+updated: 2026-12-11T09:00:00+00:00
+published: 2026-12-11T09:00:00+00:00
 quiz:
   - question: What is the main aim of positive behaviour support?
     answers:
@@ -76,7 +79,7 @@ Setting events matter too. Poor sleep, pain, hunger, a change of staff or a diff
 ## Reading a PBS plan: the three types of strategy
 
 -   **Primary (proactive) strategies:** the most important part. These are the everyday things that keep the person well and settled: a predictable routine, meaningful activities, good communication (such as [visual supports](/tools/picture-cards/)), meeting sensory needs, managing pain, and teaching new skills. Most of the plan, and most of your effort, should be here.
--   **Secondary strategies:** what to do when you notice early warning signs that the person is becoming distressed. These are usually de-escalation steps: giving space, offering a preferred activity, reducing demands, changing the environment. Our guide to de-escalation covers this.
+-   **Secondary strategies:** what to do when you notice early warning signs that the person is becoming distressed. These are usually [de-escalation](/guides/de-escalation-low-arousal/) steps: giving space, offering a preferred activity, reducing demands, changing the environment. Our guide to de-escalation covers this.
 -   **Reactive strategies:** what to do to keep everyone safe if behaviour happens anyway. These should be the least restrictive possible, used for the shortest time, and never as punishment.
 
 After an incident, the plan should also set out how to help the person recover and how the team will debrief and learn.
@@ -91,7 +94,7 @@ After an incident, the plan should also set out how to help the person recover a
 
 ## PBS and restrictive practice
 
-Restrictive practices include physical restraint, seclusion, locked doors, removing items, and "as required" medication used to calm someone. They can cause physical and psychological harm and must be lawful, necessary and proportionate. In adult services, any restriction for a person who lacks capacity must be in their best interests and the least restrictive option under the Mental Capacity Act 2005. In children's homes, restraint is governed by regulations 20 and 35 of the Children's Homes (England) Regulations 2015. A good PBS plan should lead to fewer restrictions over time, and the team should review every use.
+Restrictive practices include physical restraint, seclusion, locked doors, removing items, and "as required" medication used to calm someone. They can cause physical and psychological harm and must be lawful, necessary and proportionate. In adult services, any restriction for a person who lacks capacity must be in their best interests and the least restrictive option under the [Mental Capacity Act 2005](/guides/mental-capacity-act-everyday-practice/). In children's homes, restraint is governed by regulations 20 and 35 of the Children's Homes (England) Regulations 2015. A good PBS plan should lead to fewer restrictions over time, and the team should review every use.
 
 ## Dos and don'ts
 

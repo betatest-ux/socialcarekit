@@ -8,7 +8,7 @@ key_legislation:
   - Trade Union and Labour Relations (Consolidation) Act 1992, section 207A (adjustment of tribunal awards)
 draft: false
 published: 2026-08-16T09:58:59+02:00
-updated: 2026-08-16T09:58:59+02:00
+updated: 2026-12-11T09:00:00+00:00
 ---
 
 ## What a grievance is
@@ -57,7 +57,7 @@ If you are unhappy with the decision, appeal in writing within the deadline in y
 ## Practical points to remember
 
 -   **Keep records of everything:** dates, copies, notes of meetings and who said what.
--   **Grievances do not stop the tribunal clock.** Most tribunal claims must start within three months less one day of the event, and raising a grievance does not pause that deadline. If your issue could become a claim, start Acas [early conciliation](/rights/acas-early-conciliation-tribunal-deadlines/) in time even if the grievance is still running.
+-   **Grievances do not stop the tribunal clock.** Most tribunal claims must start within six months less one day of the event (three months less one day if it happened before 1 October 2026), and raising a grievance does not pause that deadline. If your issue could become a claim, start Acas [early conciliation](/rights/acas-early-conciliation-tribunal-deadlines/) in time even if the grievance is still running.
 -   **You are protected** from victimisation for raising concerns about discrimination and from detriment for [whistleblowing](/guides/whistleblowing-in-care/) about care standards.
 -   **Consider mediation.** Acas and many employers offer mediation, which can work well for relationship problems between colleagues.
 

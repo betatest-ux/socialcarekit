@@ -9,7 +9,7 @@ key_legislation:
   - Working Time Regulations 1998
 draft: false
 published: 2026-08-16T09:58:59+02:00
-updated: 2026-08-16T09:58:59+02:00
+updated: 2026-12-11T09:00:00+00:00
 ---
 
 ## What a sleep-in shift is
@@ -52,7 +52,7 @@ Minimum wage law and the [Working Time Regulations 1998](https://www.legislation
 
 -   Raise it internally first, with evidence, through your manager or a [formal grievance](/rights/raising-a-grievance/).
 -   You can complain to **HMRC**, which enforces the minimum wage, at [gov.uk/minimum-wage-complaint](https://www.gov.uk/minimum-wage-complaint). Complaints are confidential and can cover a previous employer.
--   Unpaid contractual sleep-in allowances can be claimed as unlawful deductions from wages in an [employment tribunal](/rights/acas-early-conciliation-tribunal-deadlines/), subject to strict time limits, normally three months less one day from the underpayment.
+-   Unpaid contractual sleep-in allowances can be claimed as unlawful deductions from wages in an [employment tribunal](/rights/acas-early-conciliation-tribunal-deadlines/), subject to strict time limits, normally six months less one day from the underpayment (three months less one day for underpayments before 1 October 2026).
 
 ## Where to get help
 

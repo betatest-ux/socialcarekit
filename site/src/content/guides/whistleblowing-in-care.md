@@ -9,7 +9,7 @@ key_legislation:
   - Care Act 2014
 draft: false
 published: 2026-08-16T09:58:59+02:00
-updated: 2026-08-16T09:58:59+02:00
+updated: 2026-12-11T09:00:00+00:00
 quiz:
   - question: Do you need proof before you raise a whistleblowing concern?
     answers:
@@ -91,7 +91,7 @@ Section 43J of the Employment Rights Act 1996 makes any provision in an agreemen
 
 ## Practical realities
 
-Whistleblowing can still be hard, and pretending otherwise helps no one. Reduce the risks by acting early, before frustration turns concerns into conflict; sticking to facts and records rather than accusations about motives; using the policy routes so your disclosure is clearly within the protected framework; keeping your own dated notes of what you raised, to whom and what happened; and getting advice from your union or Protect if you meet resistance. If you suffer reprisals, note each incident with dates and take advice promptly, because [employment tribunal](/rights/acas-early-conciliation-tribunal-deadlines/) claims have short time limits, normally three months less one day from the act complained of. Managers reading this have the mirror-image duty: a service where staff raise concerns easily and see them acted on is safer, and both CQC's well-led question and Ofsted's leadership and management standard look for exactly that culture of openness.
+Whistleblowing can still be hard, and pretending otherwise helps no one. Reduce the risks by acting early, before frustration turns concerns into conflict; sticking to facts and records rather than accusations about motives; using the policy routes so your disclosure is clearly within the protected framework; keeping your own dated notes of what you raised, to whom and what happened; and getting advice from your union or Protect if you meet resistance. If you suffer reprisals, note each incident with dates and take advice promptly, because [employment tribunal](/rights/acas-early-conciliation-tribunal-deadlines/) claims have short time limits, normally six months less one day from the act complained of (three months less one day for acts before 1 October 2026). Managers reading this have the mirror-image duty: a service where staff raise concerns easily and see them acted on is safer, and both CQC's well-led question and Ofsted's leadership and management standard look for exactly that culture of openness.
 
 ## Dos and don'ts
 

@@ -66,17 +66,18 @@ function githubAuth(request, env, url) {
   const provider = url.searchParams.get('provider');
   if (provider !== 'github') return signInResult({ error: 'Only GitHub is supported.', errorCode: 'UNSUPPORTED_BACKEND' });
   const csrf = crypto.randomUUID().replaceAll('-', '');
+  // No redirect_uri: GitHub then returns to the app's own "Authorization callback
+  // URL", so a small difference there (www, a slash at the end) can't break sign-in.
   const params = new URLSearchParams({
     client_id: env.GITHUB_CLIENT_ID,
     scope: 'repo,user',
     state: `github_${csrf}`,
-    redirect_uri: `${url.origin}/api/callback`,
   });
   return new Response(null, {
     status: 302,
     headers: {
       Location: `https://github.com/login/oauth/authorize?${params}`,
-      'Set-Cookie': `${CSRF_COOKIE}=${csrf}; HttpOnly; Secure; SameSite=Lax; Path=/api/; Max-Age=600`,
+      'Set-Cookie': `${CSRF_COOKIE}=${csrf}; HttpOnly; Secure; SameSite=Lax; Path=/api/;${cookieDomain(url)} Max-Age=600`,
       'Cache-Control': 'no-store',
     },
   });
@@ -88,7 +89,7 @@ async function githubCallback(request, env, url) {
   const cookie = (request.headers.get('Cookie') || '').split(/;\s*/).find((c) => c.startsWith(CSRF_COOKIE + '='));
   const expected = cookie ? cookie.slice(CSRF_COOKIE.length + 1) : '';
   if (!code || !expected || state !== `github_${expected}`) {
-    return signInResult({ error: 'Sign-in could not be checked. Close this window and try again.', errorCode: 'CSRF_DETECTED' });
+    return signInResult({ error: 'Sign-in could not be checked. Close this window and try again.', errorCode: 'CSRF_DETECTED', url });
   }
   let token = '';
   let detail = '';
@@ -96,7 +97,7 @@ async function githubCallback(request, env, url) {
     const res = await fetch('https://github.com/login/oauth/access_token', {
       method: 'POST',
       headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'User-Agent': 'socialcarekit-cms-auth' },
-      body: JSON.stringify({ client_id: env.GITHUB_CLIENT_ID, client_secret: env.GITHUB_CLIENT_SECRET, code, redirect_uri: `${url.origin}/api/callback` }),
+      body: JSON.stringify({ client_id: env.GITHUB_CLIENT_ID, client_secret: env.GITHUB_CLIENT_SECRET, code }),
     });
     const data = await res.json();
     token = data.access_token || '';
@@ -104,12 +105,17 @@ async function githubCallback(request, env, url) {
   } catch (e) {
     detail = String(e);
   }
-  if (!token) return signInResult({ error: `GitHub did not give a token. ${detail}`.trim(), errorCode: 'TOKEN_REQUEST_FAILED' });
-  return signInResult({ token });
+  if (!token) return signInResult({ error: `GitHub did not give a token. ${detail}`.trim(), errorCode: 'TOKEN_REQUEST_FAILED', url });
+  return signInResult({ token, url });
+}
+
+/** Share the sign-in cookie between socialcarekit.com and www, in case GitHub returns to the other one. */
+function cookieDomain(url) {
+  return /(^|\.)socialcarekit\.com$/.test(url.hostname) ? ' Domain=socialcarekit.com;' : '';
 }
 
 /** The pop-up page that passes the result back to the editor window, then closes. */
-function signInResult({ token, error, errorCode }) {
+function signInResult({ token, error, errorCode, url }) {
   const state = error ? 'error' : 'success';
   const content = error ? { provider: 'github', error, errorCode } : { provider: 'github', token };
   const message = JSON.stringify(`authorization:github:${state}:${JSON.stringify(content)}`).replace(/</g, '\\u003c');
@@ -131,7 +137,7 @@ function signInResult({ token, error, errorCode }) {
       'Cache-Control': 'no-store',
       'X-Robots-Tag': 'noindex',
       'Referrer-Policy': 'no-referrer',
-      'Set-Cookie': `${CSRF_COOKIE}=; HttpOnly; Secure; SameSite=Lax; Path=/api/; Max-Age=0`,
+      'Set-Cookie': `${CSRF_COOKIE}=; HttpOnly; Secure; SameSite=Lax; Path=/api/;${url ? cookieDomain(url) : ''} Max-Age=0`,
     },
   });
 }

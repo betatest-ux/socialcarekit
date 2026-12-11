@@ -5,7 +5,10 @@ summary: Handover is when information is most likely to be lost. This guide expl
 key_legislation:
   - Children's Homes (England) Regulations 2015, regulations 12 and 13
   - Health and Social Care Act 2008 (Regulated Activities) Regulations 2014, regulations 12 and 17
-draft: true
+draft: false
+review_due: 2027-12-11
+updated: 2026-12-11T09:00:00+00:00
+published: 2026-12-11T09:00:00+00:00
 quiz:
   - question: What should come first in a handover?
     answers:
@@ -62,7 +65,7 @@ For each person you support, the incoming shift needs to know:
 
 -   **How they are:** mood, health, sleep and eating, and anything different from usual.
 -   **What happened:** incidents, visits, contact, appointments and phone calls.
--   **Risks right now:** any change to risk, missing episodes, self-harm, safeguarding concerns, or someone who needs closer support.
+-   **Risks right now:** any change to risk, [missing episodes](/guides/when-someone-goes-missing/), self-harm, [safeguarding concerns](/guides/safeguarding-recognise-respond-record-refer/), or someone who needs closer support.
 -   **Health and medication:** new prescriptions, missed or refused doses, PRN given and why, appointments coming up.
 -   **What is planned:** the next shift's activities, appointments, school, visits and who is doing what.
 -   **Things to follow up:** calls to return, forms to complete, messages for the manager.
@@ -97,7 +100,7 @@ You don't have to use SBAR for everyone. Use it for anyone where something has c
 
 ## Write it down
 
-A verbal handover alone isn't enough. Important information should also be in the daily records, the handover sheet or the communication book, so that staff who weren't there, such as night staff, agency staff or people coming back from leave, can find it. Agree as a team what goes where. Anything that needs action should have a name and a deadline.
+A verbal handover alone isn't enough. Important information should also be in the [daily records](/guides/writing-daily-logs-that-stand-up-to-scrutiny/), the handover sheet or the communication book, so that staff who weren't there, such as night staff, agency staff or people coming back from leave, can find it. Agree as a team what goes where. Anything that needs action should have a name and a deadline.
 
 ## Common pitfalls
 

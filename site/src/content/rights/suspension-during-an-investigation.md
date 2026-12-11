@@ -7,7 +7,10 @@ key_legislation:
   - Employment Rights Act 1996
   - Working Together to Safeguard Children (statutory guidance)
   - Care Act 2014 statutory guidance
-draft: true
+draft: false
+review_due: 2027-12-11
+updated: 2026-12-11T09:00:00+00:00
+published: 2026-12-11T09:00:00+00:00
 ---
 
 If there is an allegation against you, or a serious concern about something that has happened at work, your employer may suspend you while it is looked into. In care, this often happens quickly, because the employer has to protect the people it supports and the investigation. Being suspended is frightening and isolating. It is important to know that **suspension is not a disciplinary sanction and is not a finding that you did anything wrong**.
@@ -20,11 +23,11 @@ In children's services, if the allegation is that you have harmed a child, the e
 
 ## Your pay
 
-Suspension should normally be on **full pay**, unless your contract clearly allows unpaid suspension. If you are on a zero-hours or variable-hours contract, ask how your pay will be worked out, for example as an average of recent weeks. Keep your payslips.
+Suspension should normally be on **full pay**, unless your contract clearly allows unpaid suspension. If you are on a zero-hours or variable-hours contract, ask how your pay will be worked out, for example as an average of recent weeks. Keep your [payslips](/rights/payslips-what-to-check/).
 
 ## How long it should last
 
-Suspension should be as short as possible, and kept under review. You should be told, in writing, why you are suspended, what the terms are, and roughly how long it is expected to last. If an investigation involves the police or a safeguarding enquiry, it can take longer, but your employer should still update you regularly and explain any delay.
+Suspension should be as short as possible, and kept under review. You should be told, in writing, why you are suspended, what the terms are, and roughly how long it is expected to last. If an investigation involves the police or a [safeguarding enquiry](/guides/safeguarding-recognise-respond-record-refer/), it can take longer, but your employer should still update you regularly and explain any delay.
 
 ## What you can and can't do
 

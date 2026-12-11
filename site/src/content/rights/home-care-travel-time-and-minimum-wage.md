@@ -7,14 +7,17 @@ key_legislation:
   - National Minimum Wage Regulations 2015, regulations 30 to 35
   - Working Time Regulations 1998
   - Employment Rights Act 1996, Part II (deductions from wages)
-draft: true
+draft: false
+review_due: 2027-12-11
+updated: 2026-12-11T09:00:00+00:00
+published: 2026-12-11T09:00:00+00:00
 ---
 
 Home care workers travel from one person's home to the next all day. If only the time spent in each visit is paid, your real hourly pay can fall well below the legal minimum once travel time is counted. HMRC has repeatedly found underpayment in the home care sector. This guide explains how to check yours.
 
 ## Which hours count
 
-For most home care workers, pay is "time work": you are paid for hours worked. For minimum wage purposes, the hours that count include:
+For most home care workers, pay is "time work": you are paid for hours worked. For [minimum wage](/tools/sleep-in-pay-checker/) purposes, the hours that count include:
 
 -   time spent on visits;
 -   **time travelling between visits**, as long as you are travelling for work;
@@ -22,7 +25,7 @@ For most home care workers, pay is "time work": you are paid for hours worked. F
 -   time spent training that you are required to attend;
 -   time spent on work tasks such as writing records or picking up keys, rotas or equipment.
 
-Travel between your **home and your first or last visit** generally doesn't count for minimum wage purposes. (It may count as working time for the Working Time Regulations, which is a separate question about hours and rest, not pay.) Longer gaps where you are genuinely free to do as you please usually don't count either.
+Travel between your **home and your first or last visit** generally doesn't count for minimum wage purposes. (It may count as working time for the [Working Time Regulations](/tools/working-time-checker/), which is a separate question about hours and rest, not pay.) Longer gaps where you are genuinely free to do as you please usually don't count either.
 
 ## How minimum wage is checked
 
@@ -50,7 +53,7 @@ Keep your rotas, a note of your actual start and finish times, and your payslips
 1.  Raise it with your employer in writing, with your calculations.
 2.  Get advice from your union, ACAS or Citizens Advice.
 3.  You can complain to **HMRC**, which enforces the minimum wage. It can investigate, make your employer pay arrears at current rates, issue penalties and publicly name employers. You can complain anonymously, and HMRC can look back up to six years.
-4.  You may also be able to bring a claim for unlawful deductions from wages at an employment tribunal, usually within three months less one day of the last underpayment, after contacting ACAS.
+4.  You may also be able to bring a claim for unlawful deductions from wages at an employment tribunal, usually within six months less one day of the last underpayment (three months less one day if it was before 1 October 2026), after contacting ACAS.
 
 It is unlawful for your employer to treat you badly or dismiss you for asking about or enforcing your right to the minimum wage.
 

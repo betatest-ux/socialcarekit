@@ -7,7 +7,10 @@ key_legislation:
   - Employment Relations Act 1999, sections 10 to 13
   - Employment Rights Act 1996, Part X (unfair dismissal)
   - Safeguarding Vulnerable Groups Act 2006
-draft: true
+draft: false
+review_due: 2027-12-11
+updated: 2026-12-11T09:00:00+00:00
+published: 2026-12-11T09:00:00+00:00
 ---
 
 Most employers must follow a fair process before taking disciplinary action. In England, Scotland and Wales, the starting point is the **ACAS Code of Practice on disciplinary and grievance procedures**. An employment tribunal must take the Code into account, and can increase or reduce compensation by up to 25% if either side unreasonably fails to follow it.
@@ -41,7 +44,7 @@ This is why it is worth taking advice early, even if the allegation seems minor.
 -   Read the allegations and evidence carefully. Ask for anything that is missing, such as records or CCTV that might support you.
 -   Write down your account while you remember it, with dates and times.
 -   Think about witnesses who could support you, and ask for them to be interviewed or to attend.
--   Gather evidence of your good record: supervision notes, training certificates, compliments.
+-   Gather evidence of your good record: [supervision](/rights/supervision-entitlements/) notes, training certificates, compliments.
 -   Talk it through with your companion or union rep before the hearing.
 -   If you are unwell or need adjustments, tell your employer in advance.
 
@@ -51,7 +54,7 @@ Outcomes can include no action, informal advice, a first written warning, a fina
 
 ## Appeals and tribunal claims
 
-If you disagree with the outcome, appeal in writing within the time your policy allows, setting out your reasons. If you are dismissed, you may be able to claim unfair dismissal at an employment tribunal. You currently need two years' continuous service for most unfair dismissal claims, but the Employment Rights Act 2025 reduces this; check the current position. Some claims, such as dismissal for whistleblowing or discrimination, need no qualifying service. You must contact ACAS for early conciliation before making a claim, and the time limit is usually three months less one day from the date of dismissal. See our guide to [ACAS early conciliation and tribunal deadlines](/rights/acas-early-conciliation-tribunal-deadlines/).
+If you disagree with the outcome, appeal in writing within the time your policy allows, setting out your reasons. If you are dismissed, you may be able to claim unfair dismissal at an employment tribunal. You need two years' continuous service for most unfair dismissal claims. The Employment Rights Act 2025 cuts this to **six months** for dismissals that take effect on or after 1 January 2027. Some claims, such as dismissal for [whistleblowing](/guides/whistleblowing-in-care/) or discrimination, need no qualifying service. You must contact ACAS for early conciliation before making a claim, and the time limit is usually six months less one day from the date of dismissal (three months less one day for dismissals before 1 October 2026). See our guide to [ACAS early conciliation and tribunal deadlines](/rights/acas-early-conciliation-tribunal-deadlines/).
 
 ## Dos and don'ts
 

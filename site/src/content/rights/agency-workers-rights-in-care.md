@@ -7,7 +7,10 @@ key_legislation:
   - Conduct of Employment Agencies and Employment Businesses Regulations 2003
   - National Minimum Wage Act 1998
   - Working Time Regulations 1998
-draft: true
+draft: false
+review_due: 2027-12-11
+updated: 2026-12-11T09:00:00+00:00
+published: 2026-12-11T09:00:00+00:00
 ---
 
 Agency work can give you flexibility and variety, and agency staff are essential to many care services. But agency workers can be unsure about their rights, and some are treated less fairly than permanent staff. This guide sets out what you are entitled to.
@@ -54,7 +57,7 @@ The 12 weeks don't need to be consecutive in every case. Some breaks, such as sh
 1.  Raise it with your agency first, in writing.
 2.  For equal treatment issues, you can ask the agency for written information about the basic conditions at the hirer. The agency must reply within 28 days.
 3.  Complaints about agency conduct, such as unpaid wages or fees, can go to the **Employment Agency Standards Inspectorate**. Minimum wage complaints can go to HMRC.
-4.  Get advice from your union or ACAS. Tribunal time limits are usually three months less one day, and you must contact ACAS first.
+4.  Get advice from your union or ACAS. Tribunal time limits are usually six months less one day (three months less one day for events before 1 October 2026), and you must contact ACAS first. See our [tribunal deadlines guide](/rights/acas-early-conciliation-tribunal-deadlines/).
 
 ## Dos and don'ts
 

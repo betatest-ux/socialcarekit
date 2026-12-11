@@ -6,7 +6,10 @@ key_legislation:
   - Working Time Regulations 1998, regulations 10, 11, 12, 21 and 24
   - Employment Rights Act 1996
   - Health and Safety at Work etc. Act 1974
-draft: true
+draft: false
+review_due: 2027-12-11
+updated: 2026-12-11T09:00:00+00:00
+published: 2026-12-11T09:00:00+00:00
 ---
 
 Care work often means long shifts, back-to-back days and short notice cover. Tired staff make more mistakes, and the law recognises this. The Working Time Regulations 1998 give most workers, including agency and zero-hours workers, minimum rights to rest. This guide explains what they are and how they apply in care. Our [Working Time checker](/tools/working-time-checker/) can help you check a rota.
@@ -43,7 +46,7 @@ If you regularly work at least 3 hours during the night period, you are likely t
 2.  **Raise it informally** with your manager. Missed breaks are often a staffing or rota problem they need to know about.
 3.  **Put it in writing** if nothing changes, and ask how compensatory rest will be given.
 4.  **Raise a grievance** if needed. See our guide to [raising a grievance](/rights/raising-a-grievance/).
-5.  **Get advice** from your trade union or ACAS. A claim to an employment tribunal for refusal of rest rights must usually be brought within three months less one day, and you must contact ACAS for early conciliation first.
+5.  **Get advice** from your trade union or ACAS. A claim to an employment tribunal for refusal of rest rights must usually be brought within six months less one day (three months less one day for events before 1 October 2026), and you must contact ACAS for early conciliation first.
 
 If tiredness is putting the people you support at risk, it is also a safety issue. You can raise it under your whistleblowing policy or with the regulator.
 
@@ -61,4 +64,4 @@ If tiredness is putting the people you support at risk, it is also a safety issu
 
 -   Don't accept "you're on a break" if you can't actually rest or leave.
 -   Don't assume the care exception means you lose your rest altogether.
--   Don't leave it too long to take action: tribunal time limits are around three months.
+-   Don't leave it too long to take action: tribunal time limits are usually six months, and were three months for events before 1 October 2026.
