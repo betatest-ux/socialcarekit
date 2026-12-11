@@ -99,6 +99,32 @@ const ok = (cond, label) => {
   await page.goto(`${BASE}/tools/incident-assessor/`);
   ok(await page.$('#ia-form'), 'incident assessor form present');
 
+  // 8b. Money tools give the right answers for known figures.
+  await page.goto(`${BASE}/tools/payslip-checker/`);
+  await page.fill('#ps-gross', '2000');
+  await page.click('#ps-form button[type="submit"]');
+  const ps = await page.textContent('#ps-result');
+  ok(ps.includes('£190.20') && ps.includes('£76.16'), 'payslip checker: £2,000 a month on 1257L gives £190.20 tax and £76.16 NI');
+  await page.goto(`${BASE}/tools/home-care-pay-checker/`);
+  await page.fill('#hc-basic', '1000');
+  await page.fill('#hc-contact', '60');
+  await page.fill('#hc-travel', '30');
+  await page.click('#hc-form button[type="submit"]');
+  ok((await page.getAttribute('#hc-result', 'class')).includes('fail'), 'home care pay checker: unpaid travel time can take pay below the minimum wage');
+  await page.goto(`${BASE}/tools/sick-pay-calculator/`);
+  await page.selectOption('#ssp-how', 'week');
+  await page.fill('#ssp-earned', '800');
+  await page.fill('#ssp-days', '5');
+  await page.click('#ssp-form button[type="submit"]');
+  ok((await page.textContent('#ssp-result')).includes('£80.00'), 'sick pay calculator: low earner gets 80% of earnings');
+  await page.goto(`${BASE}/tools/notice-and-redundancy-calculator/`);
+  await page.fill('#nr-start', '2010-01-15');
+  await page.fill('#nr-end', '2026-12-11');
+  await page.fill('#nr-dob', '1980-06-01');
+  await page.fill('#nr-pay', '800');
+  await page.click('#nr-form button[type="submit"]');
+  ok((await page.textContent('#nr-result')).includes('£13,893.50'), 'redundancy calculator: 18.5 weeks at the £751 cap');
+
   // 9. Quiz marking on a guide.
   await page.goto(`${BASE}/guides/de-escalation-low-arousal/`);
   const qs = await page.$$('.quiz-q');

@@ -205,7 +205,13 @@ engines not to index it.
    from Search Console in one click.
 
 **Minimum wage:** add next April's rates as soon as they are announced, with their
-start date. The Sleep-in Pay Checker switches to them on that date by itself.
+start date. The Sleep-in Pay Checker and Home Care Pay Checker switch to them on that date by itself.
+
+**Tax, NI, sick pay and redundancy:** every April, open **Settings → Tax, NI, sick pay &
+redundancy** and add the new tax year (6 April), the new SSP rate and the new redundancy
+cap, each with its start date. The Payslip Checker, Statutory Sick Pay Calculator and
+Notice & Redundancy Pay Calculator use them from that day. Until a new tax year is added,
+the Payslip Checker keeps using the latest one it has.
 
 ## 7. Page-view statistics
 

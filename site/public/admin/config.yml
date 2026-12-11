@@ -285,6 +285,10 @@ collections:
           - { label: Training Matrix Tracker, value: training-matrix }
           - { label: Picture Cards & Visual Supports, value: picture-cards }
           - { label: Incident Assessor, value: incident-assessor }
+          - { label: Home Care Pay Checker, value: home-care-pay-checker }
+          - { label: Payslip Checker, value: payslip-checker }
+          - { label: Statutory Sick Pay Calculator, value: sick-pay-calculator }
+          - { label: Notice & Redundancy Pay Calculator, value: notice-and-redundancy-calculator }
       - name: questions
         label: Questions
         label_singular: Question
@@ -364,6 +368,10 @@ collections:
               - { label: Training Matrix Tracker, value: training-matrix }
               - { label: Picture Cards & Visual Supports, value: picture-cards }
               - { label: Incident Assessor, value: incident-assessor }
+              - { label: Home Care Pay Checker, value: home-care-pay-checker }
+              - { label: Payslip Checker, value: payslip-checker }
+              - { label: Statutory Sick Pay Calculator, value: sick-pay-calculator }
+              - { label: Notice & Redundancy Pay Calculator, value: notice-and-redundancy-calculator }
           - name: site_banner
             label: Site-wide notice
             hint: Leave empty for no banner. Shown at the top of every page.
@@ -430,6 +438,64 @@ collections:
             field: { name: url, label: Profile address, widget: string }
           - { name: google_site_verification, label: Google Search Console verification code, widget: string, required: false, hint: 'Only the code from the HTML tag method (content="…"). Not needed if you verified with DNS.' }
           - { name: bing_site_verification, label: Bing Webmaster Tools verification code, widget: string, required: false }
+
+      - name: pay_rules
+        label: Tax, NI, sick pay & redundancy
+        file: /site/src/data/pay-rules.json
+        fields:
+          - name: tax_years
+            label: Tax years
+            hint: Used by the Payslip Checker, Statutory Sick Pay Calculator and Notice & Redundancy Pay Calculator. Each April, add the new tax year and new rates with their start dates; the tools switch over on that day.
+            label_singular: Tax year
+            widget: list
+            summary: '{{fields.year}} (from {{fields.starts}})'
+            fields:
+              - { name: year, label: Tax year, widget: string, hint: 'For example 2027-28' }
+              - { name: starts, label: Starts on, widget: datetime, type: date }
+              - { name: personal_allowance, label: Personal allowance (£ a year), widget: number, value_type: int }
+              - name: ruk_bands
+                label: Income tax bands (England, Wales, Northern Ireland)
+                hint: '"Up to" is taxable pay after the personal allowance, for the year. Use 0 for the top band.'
+                widget: list
+                summary: '{{fields.name}} {{fields.rate}}% up to £{{fields.up_to}}'
+                fields: &bandfields
+                  - { name: name, label: Band name, widget: string }
+                  - { name: rate, label: Rate (%), widget: number, value_type: float }
+                  - { name: up_to, label: 'Up to (£ taxable pay a year; 0 for no limit)', widget: number, value_type: int }
+              - name: scottish_bands
+                label: Income tax bands (Scotland)
+                hint: '"Up to" is taxable pay after the personal allowance, for the year. Use 0 for the top band.'
+                widget: list
+                summary: '{{fields.name}} {{fields.rate}}% up to £{{fields.up_to}}'
+                fields: *bandfields
+              - { name: ni_rate, label: Employee NI main rate (%), widget: number, value_type: float }
+              - { name: ni_upper_rate, label: Employee NI rate above the upper limit (%), widget: number, value_type: float }
+              - { name: ni_threshold_week, label: NI primary threshold (£ a week), widget: number, value_type: int }
+              - { name: ni_threshold_month, label: NI primary threshold (£ a month), widget: number, value_type: int }
+              - { name: ni_upper_week, label: NI upper earnings limit (£ a week), widget: number, value_type: int }
+              - { name: ni_upper_month, label: NI upper earnings limit (£ a month), widget: number, value_type: int }
+              - { name: pension_lower, label: Pension qualifying earnings lower limit (£ a year), widget: number, value_type: int }
+              - { name: pension_upper, label: Pension qualifying earnings upper limit (£ a year), widget: number, value_type: int }
+              - { name: pension_trigger, label: Pension auto-enrolment trigger (£ a year), widget: number, value_type: int }
+          - name: ssp
+            label: Statutory Sick Pay
+            label_singular: SSP rate
+            widget: list
+            summary: '£{{fields.weekly_rate}} a week from {{fields.starts}}'
+            fields:
+              - { name: starts, label: Starts on, widget: datetime, type: date }
+              - { name: weekly_rate, label: Weekly rate (£), widget: number, value_type: float, step: 0.01 }
+              - { name: earnings_percent, label: 'Percentage of earnings cap (%; 0 if none)', widget: number, value_type: int }
+              - { name: lower_earnings_limit, label: 'Lower earnings limit (£ a week; 0 if none)', widget: number, value_type: float }
+          - name: redundancy_cap
+            label: Redundancy week's pay cap
+            label_singular: Cap
+            widget: list
+            summary: '£{{fields.great_britain}} (NI £{{fields.northern_ireland}}) from {{fields.starts}}'
+            fields:
+              - { name: starts, label: Starts on, widget: datetime, type: date }
+              - { name: great_britain, label: 'England, Scotland and Wales (£ a week)', widget: number, value_type: int }
+              - { name: northern_ireland, label: Northern Ireland (£ a week), widget: number, value_type: int }
 
       - name: rates
         label: Minimum wage & working time

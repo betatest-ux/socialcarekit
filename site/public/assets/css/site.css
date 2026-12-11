@@ -467,3 +467,7 @@ legend { font-weight: 700; padding: 0 .4rem; }
 .faq-item { border-top: 1px solid var(--c-line); padding: .9rem 0 .2rem; }
 .faq-item h3 { font-size: 1.05rem; margin: 0 0 .35rem; }
 .faq-item p { margin: 0 0 .6rem; }
+
+/* Section headings inside tool forms */
+.form-section { font-size: 1.05rem; margin: 0 0 .8rem; color: var(--c-primary); }
+.form-section:not(:first-child) { margin-top: 1.4rem; }

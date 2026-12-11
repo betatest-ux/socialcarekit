@@ -177,5 +177,25 @@
     "path": "/guides/when-someone-goes-missing/",
     "title": "When Someone Goes Missing from Care",
     "og_title": "When Someone Goes Missing: A Practical Guide for Care Staff"
+  },
+  {
+    "path": "/tools/home-care-pay-checker/",
+    "title": "Home care pay checker: travel time & NMW",
+    "description": "Free home care pay checker. See if your pay still reaches the minimum wage once travel time between visits, unpaid training and uniform costs are counted."
+  },
+  {
+    "path": "/tools/payslip-checker/",
+    "title": "Payslip checker: tax, NI and pension",
+    "description": "Free payslip checker for UK care workers. Enter your pay and tax code to see the income tax, National Insurance and pension you should pay, and spot mistakes."
+  },
+  {
+    "path": "/tools/sick-pay-calculator/",
+    "title": "Statutory Sick Pay calculator 2026",
+    "description": "Work out your Statutory Sick Pay under the April 2026 rules: paid from your first day off sick at £123.25 a week or 80% of your earnings, if that's lower."
+  },
+  {
+    "path": "/tools/notice-and-redundancy-calculator/",
+    "title": "Notice & redundancy pay calculator",
+    "description": "Free calculator for UK workers: the minimum notice you must give and get, and your statutory redundancy pay from your age, years of service and weekly pay."
   }
 ]

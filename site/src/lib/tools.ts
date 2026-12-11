@@ -47,6 +47,26 @@ export const tools: Record<string, Tool> = {
     blurb: 'Hundreds of free picture cards to search, then print as cut-out cards, a visual timetable, a Now/Next board or a choice board.',
     icon: 'cards',
   },
+  'home-care-pay-checker': {
+    title: 'Home Care Pay Checker',
+    blurb: 'Check your pay still reaches the minimum wage once travel time between visits, unpaid meetings and uniform costs are counted.',
+    icon: 'car',
+  },
+  'payslip-checker': {
+    title: 'Payslip Checker',
+    blurb: 'Enter your pay and tax code to see the income tax, National Insurance and pension you should be paying, and spot mistakes.',
+    icon: 'pound',
+  },
+  'sick-pay-calculator': {
+    title: 'Statutory Sick Pay Calculator',
+    blurb: 'Work out your Statutory Sick Pay under the April 2026 rules: paid from your first day off, at £123.25 a week or 80% of your earnings.',
+    icon: 'heart',
+  },
+  'notice-and-redundancy-calculator': {
+    title: 'Notice & Redundancy Pay Calculator',
+    blurb: 'How much notice you must give and get, and your statutory redundancy pay, based on your age, service and weekly pay.',
+    icon: 'door',
+  },
   'incident-assessor': {
     title: 'Incident Assessor',
     blurb: 'Answer a few questions about an incident and get a severity rating, immediate actions, who to tell and what to record.',
