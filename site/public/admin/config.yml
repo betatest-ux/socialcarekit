@@ -289,6 +289,10 @@ collections:
           - { label: Payslip Checker, value: payslip-checker }
           - { label: Statutory Sick Pay Calculator, value: sick-pay-calculator }
           - { label: Notice & Redundancy Pay Calculator, value: notice-and-redundancy-calculator }
+          - { label: 'Fluid Balance Chart', value: fluid-balance-chart }
+          - { label: 'Repositioning Chart', value: repositioning-chart }
+          - { label: 'Bowel Chart (Bristol Stool Scale)', value: bowel-chart }
+          - { label: 'NEWS2 Calculator', value: news2-calculator }
       - name: questions
         label: Questions
         label_singular: Question
@@ -372,6 +376,10 @@ collections:
               - { label: Payslip Checker, value: payslip-checker }
               - { label: Statutory Sick Pay Calculator, value: sick-pay-calculator }
               - { label: Notice & Redundancy Pay Calculator, value: notice-and-redundancy-calculator }
+              - { label: 'Fluid Balance Chart', value: fluid-balance-chart }
+              - { label: 'Repositioning Chart', value: repositioning-chart }
+              - { label: 'Bowel Chart (Bristol Stool Scale)', value: bowel-chart }
+              - { label: 'NEWS2 Calculator', value: news2-calculator }
           - name: site_banner
             label: Site-wide notice
             hint: Leave empty for no banner. Shown at the top of every page.

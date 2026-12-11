@@ -197,5 +197,25 @@
     "path": "/tools/notice-and-redundancy-calculator/",
     "title": "Notice & redundancy pay calculator",
     "description": "Free calculator for UK workers: the minimum notice you must give and get, and your statutory redundancy pay from your age, years of service and weekly pay."
+  },
+  {
+    "path": "/tools/fluid-balance-chart/",
+    "title": "Fluid balance chart: free, printable",
+    "description": "Free fluid balance chart for care homes and home care. Record drinks and output with one tap, see totals against the target and print a filled or blank chart."
+  },
+  {
+    "path": "/tools/repositioning-chart/",
+    "title": "Repositioning chart (turning chart)",
+    "description": "Free repositioning and turning chart for care staff. Build the schedule from the care plan, record positions and skin checks, and spot overdue turns quickly."
+  },
+  {
+    "path": "/tools/bowel-chart/",
+    "title": "Bowel chart with Bristol Stool Scale",
+    "description": "Free bowel chart with the Bristol Stool Scale for care workers. Record bowel movements, get prompts for constipation and diarrhoea, and print a weekly chart."
+  },
+  {
+    "path": "/tools/news2-calculator/",
+    "title": "NEWS2 calculator for care homes",
+    "description": "Free NEWS2 calculator for care homes. Enter observations to get the score, what it means and who to call, with soft signs, sepsis red flags and an SBAR prompt."
   }
 ]

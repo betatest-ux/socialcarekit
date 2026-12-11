@@ -1,0 +1,84 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartNotice from '../../components/ChartNotice.astro';
+import ToolFooter from '../../components/ToolFooter.astro';
+import { toolMeta } from '../../lib/tools';
+import { toolSchema } from '../../lib/faqs';
+const slug = 'fluid-balance-chart';
+const meta = toolMeta(slug);
+---
+<Base {...meta} schema={toolSchema(slug)}>
+<div class="section">
+  <div class="container">
+    <h1>Fluid Balance Chart</h1>
+    <p class="lead" style="max-width:760px">Record drinks and output through the day, see running totals against the person's target, and print a completed or blank fluid chart.</p>
+    <ChartNotice />
+
+    <div class="tool-panel">
+      <div class="chart-head">
+        <div class="form-row"><label for="fb-who">Resident (initials or room)</label><input type="text" id="fb-who" maxlength="20" autocomplete="off"></div>
+        <div class="form-row"><label for="fb-date">Date</label><input type="date" id="fb-date"></div>
+        <div class="form-row"><label for="fb-target">Daily intake target (ml)</label><input type="number" id="fb-target" min="0" step="50" inputmode="numeric" placeholder="From the care plan"></div>
+      </div>
+
+      <h2 class="form-section">Add a drink or food</h2>
+      <p class="form-hint">Tap a size to add it straight away, or enter an amount below.</p>
+      <div class="chart-quick" id="fb-quick">
+        <button type="button" class="btn btn-outline btn-sm" data-ml="150" data-what="Cup">Cup 150 ml</button>
+        <button type="button" class="btn btn-outline btn-sm" data-ml="200" data-what="Glass">Glass 200 ml</button>
+        <button type="button" class="btn btn-outline btn-sm" data-ml="250" data-what="Mug">Mug 250 ml</button>
+        <button type="button" class="btn btn-outline btn-sm" data-ml="200" data-what="Beaker">Beaker 200 ml</button>
+        <button type="button" class="btn btn-outline btn-sm" data-ml="125" data-what="Jelly or ice cream">Jelly / ice cream 125 ml</button>
+        <button type="button" class="btn btn-outline btn-sm" data-ml="200" data-what="Soup">Soup 200 ml</button>
+      </div>
+      <form id="fb-in" class="chart-entry" novalidate>
+        <div class="form-row"><label for="fb-in-time">Time</label><input type="time" id="fb-in-time"></div>
+        <div class="form-row"><label for="fb-in-what">What</label><input type="text" id="fb-in-what" maxlength="60" placeholder="e.g. tea, thickened water"></div>
+        <div class="form-row"><label for="fb-in-ml">Amount taken (ml)</label><input type="number" id="fb-in-ml" min="0" step="10" inputmode="numeric"></div>
+        <div class="form-row"><label for="fb-in-by">Staff initials</label><input type="text" id="fb-in-by" maxlength="6" autocomplete="off"></div>
+        <div class="form-row"><button type="submit" class="btn btn-primary">Add intake</button></div>
+      </form>
+      <p class="form-hint">Record what was actually drunk. If half a 200 ml cup was left, record 100 ml. Offered but refused? Record 0 ml with "refused" so it's on the chart.</p>
+
+      <h2 class="form-section">Add output</h2>
+      <form id="fb-out" class="chart-entry" novalidate>
+        <div class="form-row"><label for="fb-out-time">Time</label><input type="time" id="fb-out-time"></div>
+        <div class="form-row"><label for="fb-out-what">Type</label>
+          <select id="fb-out-what"><option>Urine</option><option>Catheter bag emptied</option><option>Vomit</option><option>Stoma output</option><option>Other</option></select></div>
+        <div class="form-row"><label for="fb-out-ml">Amount (ml)</label><input type="number" id="fb-out-ml" min="0" step="10" inputmode="numeric" placeholder="Blank if not measured"></div>
+        <div class="form-row"><label for="fb-out-by">Staff initials</label><input type="text" id="fb-out-by" maxlength="6" autocomplete="off"></div>
+        <div class="form-row"><button type="submit" class="btn btn-primary">Add output</button></div>
+      </form>
+
+      <div class="chart-totals" id="fb-totals"></div>
+      <div class="chart-flags" id="fb-flags" aria-live="polite"></div>
+      <table class="chart-table"><thead><tr><th>Time</th><th>Intake</th><th>Output</th><th>Details</th><th>By</th><th><span class="visually-hidden">Remove</span></th></tr></thead><tbody id="fb-rows"></tbody></table>
+      <div class="tool-actions">
+        <button type="button" class="btn btn-primary" id="fb-print">Print this chart</button>
+        <button type="button" class="btn btn-outline" id="fb-blank">Print a blank chart</button>
+        <button type="button" class="btn btn-ghost" id="fb-clear">Clear chart</button>
+      </div>
+    </div>
+
+    <section class="how-it-works">
+      <h2>Using a fluid chart well</h2>
+      <ul>
+        <li><strong>Record as you go</strong>, not at the end of the shift, and record what was actually drunk, not what was offered.</li>
+        <li><strong>Food counts too:</strong> jelly, ice cream, soup, yoghurt and custard are mostly water.</li>
+        <li><strong>The target comes from the care plan.</strong> NHS guidance suggests most adults need about 6 to 8 drinks a day (1.5 to 2 litres), but some people need a fluid restriction, for example with heart failure or kidney disease. Never change a restriction yourself.</li>
+        <li><strong>Total the chart</strong> at the end of each 24-hour period and hand over anything of concern.</li>
+      </ul>
+      <h3>Signs of dehydration to report</h3>
+      <p>Dark or strong-smelling urine, passing little urine, new or worse confusion, dizziness or falls, dry mouth or lips, headache, constipation, or tiredness. Older people may not feel thirsty. Dehydration can lead to urine infections, falls and acute kidney injury, so tell the nurse or senior on shift and follow your escalation policy.</p>
+    </section>
+
+    <ToolFooter toolSlug={slug} lastReviewed="2026-12-11" related={[
+      { title: 'Repositioning Chart', url: '/tools/repositioning-chart/', kind: 'Tool' },
+      { title: 'NEWS2 Calculator', url: '/tools/news2-calculator/', kind: 'Tool' },
+      { title: 'Writing daily logs that stand up to scrutiny', url: '/guides/writing-daily-logs-that-stand-up-to-scrutiny/', kind: 'Guide' },
+    ]} />
+  </div>
+</div>
+<script is:inline src="/assets/js/tools/chart-common.js" defer></script>
+<script is:inline src="/assets/js/tools/fluid-chart.js" defer></script>
+</Base>

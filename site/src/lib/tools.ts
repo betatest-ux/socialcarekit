@@ -67,6 +67,26 @@ export const tools: Record<string, Tool> = {
     blurb: 'How much notice you must give and get, and your statutory redundancy pay, based on your age, service and weekly pay.',
     icon: 'door',
   },
+  'fluid-balance-chart': {
+    title: 'Fluid Balance Chart',
+    blurb: 'Record drinks and output with one tap, see totals against the target, get prompts for dehydration, and print a completed or blank fluid chart.',
+    icon: 'drop',
+  },
+  'repositioning-chart': {
+    title: 'Repositioning Chart',
+    blurb: 'A turning chart that builds the schedule from the care plan, records positions and skin checks, and flags overdue turns and skin damage.',
+    icon: 'bed',
+  },
+  'bowel-chart': {
+    title: 'Bowel Chart (Bristol Stool Scale)',
+    blurb: 'Record bowel movements with the Bristol Stool Scale and get prompts for constipation, diarrhoea and infection control. Print completed or blank.',
+    icon: 'list',
+  },
+  'news2-calculator': {
+    title: 'NEWS2 Calculator',
+    blurb: 'Enter observations to get the NEWS2 score, what it means and who to call, with soft signs, sepsis red flags and an SBAR prompt.',
+    icon: 'pulse',
+  },
   'incident-assessor': {
     title: 'Incident Assessor',
     blurb: 'Answer a few questions about an incident and get a severity rating, immediate actions, who to tell and what to record.',

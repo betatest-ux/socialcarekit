@@ -125,6 +125,21 @@ const ok = (cond, label) => {
   await page.click('#nr-form button[type="submit"]');
   ok((await page.textContent('#nr-result')).includes('£13,893.50'), 'redundancy calculator: 18.5 weeks at the £751 cap');
 
+  // 8c. Care charts.
+  await page.goto(`${BASE}/tools/fluid-balance-chart/`);
+  await page.click('[data-ml="250"]');
+  await page.click('[data-ml="150"]');
+  ok((await page.textContent('#fb-totals')).includes('400 ml'), 'fluid chart totals intake');
+  await page.goto(`${BASE}/tools/news2-calculator/`);
+  await page.fill('#nw-rr', '22'); await page.fill('#nw-spo2', '94'); await page.fill('#nw-sbp', '105');
+  await page.fill('#nw-hr', '95'); await page.fill('#nw-temp', '38.4');
+  await page.click('#nw-form button[type="submit"]');
+  ok((await page.textContent('#nw-result')).includes('NEWS2 score: 6'), 'NEWS2 calculator scores 6 for a medium-risk set of observations');
+  await page.goto(`${BASE}/tools/bowel-chart/`);
+  ok((await page.$$('.bss-type')).length === 7, 'bowel chart shows all 7 Bristol stool types');
+  await page.goto(`${BASE}/tools/repositioning-chart/`);
+  ok((await page.$$('#rp-rows tr')).length === 12, 'repositioning chart builds a 2-hourly schedule');
+
   // 9. Quiz marking on a guide.
   await page.goto(`${BASE}/guides/de-escalation-low-arousal/`);
   const qs = await page.$$('.quiz-q');
