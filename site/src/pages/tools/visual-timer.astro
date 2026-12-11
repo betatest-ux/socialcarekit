@@ -7,7 +7,7 @@ import { toolSchema } from '../../lib/faqs';
 const slug = 'visual-timer';
 const meta = toolMeta(slug);
 ---
-<Base {...meta} schema={toolSchema(slug)} bodyClass="timer-page">
+<Base {...meta} schema={toolSchema(slug)} bodyClass="timer-page" siteManifest={false}>
   <Fragment slot="head"><link rel="manifest" href="/tools/visual-timer/manifest.json"><meta name="theme-color" content="#0f5257"></Fragment>
 <div class="section">
   <div class="container">

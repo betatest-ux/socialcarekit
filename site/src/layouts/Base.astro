@@ -21,6 +21,8 @@ interface Props {
   ogType?: 'website' | 'article';
   articlePublished?: string | null;
   articleModified?: string | null;
+  /** False on pages with a manifest of their own (the visual timer). */
+  siteManifest?: boolean;
 }
 
 const path = Astro.url.pathname;
@@ -29,7 +31,7 @@ const seo = seoFor(path) ?? {};
 const pick = (o: string | undefined, d: string | undefined) => (o && o.trim() ? o.trim() : d);
 const title = pick(seo.title, Astro.props.title) as string;
 const description = pick(seo.description, Astro.props.description) ?? '';
-const { schema = [], breadcrumbs = [], bodyClass = '' } = Astro.props;
+const { schema = [], breadcrumbs = [], bodyClass = '', siteManifest = true } = Astro.props;
 // The editor can hide a page from search engines under SEO settings.
 const robots = seo.noindex ? 'noindex, follow' : (Astro.props.robots ?? null);
 // Custom pages the editor ticked "Show in footer" for.
@@ -95,7 +97,10 @@ const year = new Date().getFullYear();
 {siteSeo.google_site_verification && <meta name="google-site-verification" content={siteSeo.google_site_verification}>}
 {siteSeo.bing_site_verification && <meta name="msvalidate.01" content={siteSeo.bing_site_verification}>}
 <link rel="alternate" type="application/rss+xml" title="SocialCareKit guides" href={SITE + '/rss.xml'}>
+{siteManifest && <link rel="manifest" href="/manifest.webmanifest">}
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="SocialCareKit">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0f5257">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/site.css">

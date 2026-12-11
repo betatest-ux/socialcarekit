@@ -127,3 +127,68 @@
     list.addEventListener('mousedown', function (ev) { ev.preventDefault(); });
   }
 })();
+
+// ---- Offline and the app (see src/sw/sw.template.js) ----------------------
+// Registers the service worker, keeps pages saved with ☆ Save for offline
+// reading, remembers recently used tools for My Kit, and says when a page is
+// an offline copy. All on this device; nothing is sent anywhere.
+(function () {
+  'use strict';
+  var KIT = 'sck_kit_v1';
+  function readKit() { try { var v = JSON.parse(localStorage.getItem(KIT)); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } }
+  function writeKit(v) { try { localStorage.setItem(KIT, JSON.stringify(v)); } catch (e) { /* storage blocked */ } }
+
+  // Recently used tools.
+  var m = location.pathname.match(/^\/tools\/([a-z0-9-]+)\/$/);
+  if (m) {
+    var kit = readKit();
+    var h1 = document.querySelector('h1');
+    var recent = (Array.isArray(kit.recent) ? kit.recent : []).filter(function (r) { return r && r.slug !== m[1]; });
+    recent.unshift({ slug: m[1], title: (h1 ? h1.textContent : document.title).replace(/\s+/g, ' ').trim().slice(0, 100), at: new Date().toISOString().slice(0, 10) });
+    kit.recent = recent.slice(0, 8);
+    writeKit(kit);
+  }
+
+  // Offline notice.
+  function offlineNotice() {
+    var el = document.getElementById('offline-note');
+    if (navigator.onLine) { if (el) el.remove(); return; }
+    if (el) return;
+    el = document.createElement('div');
+    el.id = 'offline-note';
+    el.className = 'offline-note';
+    el.setAttribute('role', 'status');
+    el.innerHTML = "You're offline. Tools and saved pages still work. <a href=\"/offline/\">What's available</a>";
+    document.body.insertBefore(el, document.body.firstChild);
+  }
+  window.addEventListener('online', offlineNotice);
+  window.addEventListener('offline', offlineNotice);
+  offlineNotice();
+
+  if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () { /* offline support is optional */ });
+  });
+
+  // Keep pages saved with ☆ Save for offline reading.
+  function send(msg) {
+    navigator.serviceWorker.ready.then(function (reg) { if (reg.active) reg.active.postMessage(msg); }).catch(function () {});
+  }
+  function urls() {
+    var out = {};
+    if (window.SCKSaved) window.SCKSaved.list().forEach(function (it) { if (it.url && it.url !== '/') out[it.url] = true; });
+    return out;
+  }
+  function watchSaved() {
+    if (!window.SCKSaved) return;
+    var before = urls();
+    window.SCKSaved.onChange(function () {
+      var now = urls();
+      Object.keys(now).forEach(function (u) { if (!before[u]) send({ type: 'save', url: u }); });
+      Object.keys(before).forEach(function (u) { if (!now[u]) send({ type: 'unsave', url: u }); });
+      before = now;
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchSaved);
+  else watchSaved();
+})();

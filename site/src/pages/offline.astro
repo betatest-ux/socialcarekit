@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import { tools } from '../lib/tools';
+---
+<Base title="You're offline" description="What you can still use on SocialCareKit with no internet connection: every tool, My Kit, your records and pages you have saved." robots="noindex" breadcrumbs={[['Home', '/'], ['Offline', null]]}>
+<div class="section">
+  <div class="container" style="max-width:820px">
+    <h1>You're offline</h1>
+    <p class="lead">That page isn't stored on this device yet. Everything below works with no signal. When you're back online, the site updates by itself.</p>
+    <p><a class="btn btn-primary" href="/my-kit/">Open My Kit</a> <button type="button" class="btn btn-outline" data-retry>Try again</button></p>
+
+    <h2>Tools</h2>
+    <ul class="offline-list">
+      {Object.entries(tools).map(([slug, t]) => <li><a href={`/tools/${slug}/`}>{t.title}</a></li>)}
+    </ul>
+
+    <h2>Your records</h2>
+    <ul class="offline-list">
+      <li><a href="/tools/my-training-record/">My training record</a></li>
+      <li><a href="/tools/cpd-log/">CPD log</a></li>
+      <li><a href="/saved/">Saved items and my certificates</a></li>
+    </ul>
+
+    <h2>Pages stored on this device</h2>
+    <p id="off-none">Pages you open while online, and anything you ☆ Save, are kept here for reading offline.</p>
+    <ul class="offline-list" id="off-pages"></ul>
+    <p class="form-hint">Free course modules work offline. The final assessment, forms and certificate checks need a connection.</p>
+  </div>
+</div>
+<script is:inline>
+(function () {
+  'use strict';
+  var b = document.querySelector('[data-retry]');
+  if (b) b.addEventListener('click', function () { history.length > 1 ? history.back() : location.reload(); });
+  if (!window.caches) return;
+  var list = document.getElementById('off-pages');
+  var skip = /^\/(tools|offline|my-kit|saved|search)\/|^\/$/;
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  Promise.all(['sck-saved-v1', 'sck-pages-v1'].map(function (n) {
+    return caches.open(n).then(function (c) { return c.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return c.match(k).then(function (r) { return r ? r.text().then(function (t) { return { url: new URL(k.url).pathname, title: ((t.match(/<title>([^<]*)<\/title>/) || [])[1] || '').replace(/\s+[—|-]\s+SocialCareKit$/, '') }; }) : null; }); })); }); });
+  })).then(function (groups) {
+    var seen = {}, rows = [];
+    groups.forEach(function (g) { g.forEach(function (p) { if (p && !seen[p.url] && !skip.test(p.url)) { seen[p.url] = 1; rows.push(p); } }); });
+    rows.sort(function (a, b) { return a.title.localeCompare(b.title); });
+    if (rows.length) document.getElementById('off-none').hidden = true;
+    list.innerHTML = rows.map(function (p) {
+      var t = document.createElement('textarea'); t.innerHTML = p.title || p.url;
+      return '<li><a href="' + esc(p.url) + '">' + esc(t.value) + '</a></li>';
+    }).join('');
+  }).catch(function () {});
+})();
+</script>
+</Base>
