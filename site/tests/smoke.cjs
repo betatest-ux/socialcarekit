@@ -287,6 +287,31 @@ const ok = (cond, label) => {
   ok(rss.ok && (await rss.text()).includes('<item>'), 'RSS feed lists articles');
   ok(sm.includes('<lastmod>') && !sm.includes('/admin/'), 'sitemap has last-modified dates and no admin pages');
 
+  // 16. App features: manifest, My Kit, and offline use through the service worker (own browser context).
+  const mf = await fetch(`${BASE}/manifest.webmanifest`);
+  const mfj = mf.ok ? await mf.json() : {};
+  ok(mfj.start_url && mfj.start_url.startsWith('/my-kit/') && (mfj.icons || []).some((i) => i.purpose === 'maskable'), 'web app manifest starts at My Kit and has a maskable icon');
+  const swr = await fetch(`${BASE}/sw.js`);
+  ok(swr.ok && /no-cache/.test(swr.headers.get('cache-control') || '') && !/__(VERSION|CORE|EXTRA)__/.test(await swr.text()), 'service worker is built and not cached by the browser');
+  const octx = await browser.newContext();
+  const op = await octx.newPage();
+  await op.goto(`${BASE}/my-kit/`);
+  await op.evaluate(() => {
+    const d = new Date(); d.setMonth(d.getMonth() - 13);
+    localStorage.setItem('sck_my_training_v1', JSON.stringify([{ id: 'a', course: 'Fire safety', done: d.toISOString().slice(0, 10), every: 12, provider: '', hours: 1 }]));
+  });
+  await op.reload();
+  ok(/Fire safety/.test(await op.textContent('#kit-due')) && (await op.$$('.kit-tool:not([hidden])')).length >= 4, 'My Kit shows training that is due and the chosen tools');
+  await op.evaluate(() => navigator.serviceWorker.ready);
+  await op.reload();
+  ok(await op.evaluate(() => !!navigator.serviceWorker.controller), 'service worker controls the page');
+  await octx.setOffline(true);
+  await op.goto(`${BASE}/tools/payslip-checker/`);
+  ok(/Payslip/i.test(await op.textContent('h1')) && await op.isVisible('#offline-note'), 'a tool opens offline, with the offline notice');
+  await op.goto(`${BASE}/guides/no-reply-and-missed-visits/`);
+  ok(/offline/i.test(await op.textContent('h1')), 'a page not stored yet shows the offline page');
+  await octx.close();
+
   ok(problems.length === 0, 'no script errors during the interactions' + (problems.length ? '\n  ' + [...new Set(problems)].slice(0, 10).join('\n  ') : ''));
   await browser.close();
   console.log(failures ? `${failures} check(s) failed` : 'all checks passed');

@@ -1,7 +1,7 @@
 // Checks www/offline.html in a real browser with ALL network blocked:
 //  1. every bundled tool opens and runs without errors;
 //  2. the sleep-in checker calculates a result offline;
-//  3. inside the app (mocked native layer), CSV export goes to the share
+//  3. inside the app (mocked native layer), files a tool makes go to the share
 //     sheet and window.print() goes to the native print plugin.
 // Run: npm test   (needs Playwright; preinstalled in the cloud dev container)
 import { createRequire } from 'node:module';
@@ -80,14 +80,22 @@ console.log('Offline screen');
 console.log('Native bridge (mocked app)');
 {
   const { ctx, page, errors } = await openPage(true);
-  await page.locator('.tool', { hasText: 'Training Matrix' }).click();
-  const f = page.frameLocator('#frame');
-  await f.locator('#tm-export').click();
+  // The record tools that export CSV files aren't in the offline screen, so make a file the same
+  // way they do (a Blob in a download link) inside an offline tool and check where it goes.
+  await page.locator('.tool', { hasText: 'Fluid Balance' }).click();
+  await page.frameLocator('#frame').locator('main').waitFor();
+  const frame = page.frames().find((fr) => fr !== page.mainFrame());
+  await frame.evaluate(() => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['a,b\r\n1,2'], { type: 'text/csv' }));
+    a.download = 'export-test.csv';
+    document.body.appendChild(a); a.click(); URL.revokeObjectURL(a.href);
+  });
   await page.waitForFunction(() => window.__calls.some((c) => c[0] === 'Share.share'), null, { timeout: 5000 }).catch(() => {});
   const calls = await page.evaluate(() => window.__calls);
   const write = calls.find((c) => c[0] === 'Filesystem.writeFile');
-  ok(write && /^training-matrix-.*\.csv$/.test(write[1].path) && write[1].directory === 'CACHE', 'CSV export is written to the app cache');
-  ok(calls.some((c) => c[0] === 'Share.share'), 'CSV export opens the share sheet');
+  ok(write && write[1].path === 'export-test.csv' && write[1].directory === 'CACHE', 'a file made by a tool is written to the app cache');
+  ok(calls.some((c) => c[0] === 'Share.share'), 'the file opens the share sheet');
 
   await page.locator('#back').click();
   await page.locator('.tool', { hasText: 'Body Map' }).click();

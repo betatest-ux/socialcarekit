@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -6,7 +7,7 @@ import sitemap from '@astrojs/sitemap';
 import { checkRedirects, redirectLines } from './src/lib/redirects.mjs';
 
 // Pages that should not be in the sitemap (they are noindex too).
-const NOINDEX = ['/saved/', '/search/', '/admin/', '/404/', '/newsletter/', '/certificate/', '/verify/', '/course-answer-key'];
+const NOINDEX = ['/saved/', '/my-kit/', '/offline/', '/search/', '/admin/', '/404/', '/newsletter/', '/certificate/', '/verify/', '/course-answer-key'];
 
 const readJson = (f) => { try { return JSON.parse(fs.readFileSync(path.resolve(f), 'utf8')); } catch { return null; } };
 const frontmatter = (file) => {
@@ -89,6 +90,50 @@ function templateDownloads() {
   };
 }
 
+/**
+ * Writes dist/sw.js from src/sw/sw.template.js after each build, with the list of files to store
+ * for offline use and a version that changes whenever any of them changes (so phones pick up the
+ * new service worker straight away).
+ */
+function serviceWorker() {
+  return {
+    name: 'service-worker',
+    hooks: {
+      'astro:build:done': ({ dir }) => {
+        const out = fileURLToPath(dir);
+        const exists = (u) => fs.existsSync(path.join(out, u.endsWith('/') ? u + 'index.html' : u));
+        const walk = (d) => (fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)])) : []);
+        const rel = (f) => '/' + path.relative(out, f).split(path.sep).join('/');
+        const pageOf = (f) => rel(f).replace(/index\.html$/, '');
+
+        const core = ['/offline/', '/my-kit/', '/assets/css/site.css', '/assets/js/site.js', '/assets/js/saved.js',
+          '/assets/js/search.js', '/assets/js/app-bridge.js', '/assets/js/my-kit.js', '/manifest.webmanifest'];
+        const pages = ['/', '/tools/', '/saved/', '/courses/', '/topics/', '/search/'];
+        // Every tool page, and each course's intro and modules (not the assessment, which needs the network).
+        for (const f of walk(path.join(out, 'tools')).filter((f) => f.endsWith('index.html'))) pages.push(pageOf(f));
+        for (const f of walk(path.join(out, 'courses')).filter((f) => f.endsWith('index.html') && !/assessment/.test(f))) pages.push(pageOf(f));
+        const files = [
+          ...walk(path.join(out, 'assets/js')).filter((f) => f.endsWith('.js')).map(rel),
+          ...walk(path.join(out, '_astro')).filter((f) => /\.(js|css)$/.test(f)).map(rel),
+          '/search-index.json', '/assets/img/favicon.svg', '/assets/img/logo.png', '/assets/img/icon-180.png',
+          '/assets/img/icon-192.png', '/assets/img/icon-512.png',
+        ];
+        const missing = core.filter((u) => !exists(u));
+        if (missing.length) throw new Error(`[service-worker] missing core files: ${missing.join(', ')}`);
+        const extra = [...new Set([...pages, ...files])].filter((u) => !core.includes(u) && exists(u)).sort();
+
+        const hash = crypto.createHash('sha256');
+        for (const u of [...core, ...extra]) hash.update(u).update(fs.readFileSync(path.join(out, u.endsWith('/') ? u + 'index.html' : u)));
+        const version = hash.digest('hex').slice(0, 12);
+        const tpl = fs.readFileSync(path.resolve('src/sw/sw.template.js'), 'utf8');
+        const js = tpl.replace("'__VERSION__'", JSON.stringify(version)).replace('__CORE__', JSON.stringify(core)).replace('__EXTRA__', JSON.stringify(extra));
+        fs.writeFileSync(path.join(out, 'sw.js'), js);
+        console.log(`[service-worker] sw.js ${version}: ${core.length} core + ${extra.length} offline files`);
+      },
+    },
+  };
+}
+
 export default defineConfig({
   site: 'https://socialcarekit.com',
   trailingSlash: 'always',
@@ -108,5 +153,6 @@ export default defineConfig({
       },
     }),
     templateDownloads(),
+    serviceWorker(),
   ],
 });

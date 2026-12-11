@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { tools } from '../lib/tools';
+import { courses, courseUrl } from '../lib/courses';
+
+const list = await courses();
+const courseData = Object.fromEntries(list.map((c) => [c.id, { t: c.data.title, n: c.data.modules.length, u: courseUrl(c) }]));
+const DEFAULT_PINS = ['my-training-record', 'cpd-log', 'home-care-pay-checker', 'payslip-checker', 'news2-calculator', 'acronym-decoder'];
+const toolNames = Object.fromEntries(Object.entries(tools).map(([slug, t]) => [slug, t.title]));
+---
+<Base title="My Kit" description="Your SocialCareKit home: training due, CPD hours, courses, certificates, saved pages and favourite tools, kept on this device only." robots="noindex" breadcrumbs={[['Home', '/'], ['My Kit', null]]} bodyClass="kit-page">
+<div class="section">
+  <div class="container">
+    <div class="kit-head">
+      <div>
+        <h1>My Kit</h1>
+        <p class="kit-sub">Everything here is kept <strong>on this device only</strong>. No account, and nothing is sent to us.</p>
+      </div>
+      <p class="kit-status" id="kit-status" hidden></p>
+    </div>
+
+    <div class="kit-install notice" id="kit-install" hidden>
+      <p><strong>Add SocialCareKit to your home screen</strong>: it opens like an app and the tools work with no signal.</p>
+      <p id="kit-install-ios" hidden>On iPhone or iPad: tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.</p>
+      <p><button type="button" class="btn btn-primary btn-sm" id="kit-install-btn" hidden>Install</button> <button type="button" class="btn btn-outline btn-sm" id="kit-install-later">Not now</button></p>
+    </div>
+
+    <section class="kit-panel" aria-labelledby="kit-due-h">
+      <h2 id="kit-due-h">Training coming up</h2>
+      <ul class="kit-due" id="kit-due"></ul>
+      <p id="kit-due-empty" hidden>Nothing due in the next 60 days.</p>
+      <p id="kit-due-none" hidden>Add your courses to <a href="/tools/my-training-record/">My training record</a> and anything due soon shows here.</p>
+      <p class="kit-more"><a href="/tools/my-training-record/">Open my training record →</a></p>
+    </section>
+
+    <div class="kit-stats">
+      <a class="kit-stat" href="/tools/cpd-log/"><span>CPD hours, last 12 months</span><strong id="kit-cpd">0</strong></a>
+      <a class="kit-stat" href="/saved/#certificates"><span>Certificates</span><strong id="kit-certs">0</strong></a>
+      <a class="kit-stat" href="/courses/"><span>Courses in progress</span><strong id="kit-courses">0</strong></a>
+      <a class="kit-stat" href="/saved/"><span>Saved</span><strong id="kit-saved">0</strong></a>
+    </div>
+
+    <section aria-labelledby="kit-tools-h">
+      <div class="kit-row-head">
+        <h2 id="kit-tools-h">My tools</h2>
+        <button type="button" class="btn btn-outline btn-sm" id="kit-edit" aria-expanded="false" aria-controls="kit-pick">Choose tools</button>
+      </div>
+      <fieldset class="kit-pick" id="kit-pick" hidden>
+        <legend>Tick the tools you want here</legend>
+        <div class="kit-pick-list">
+          {Object.entries(tools).map(([slug, t]) => (
+            <label><input type="checkbox" value={slug}> {t.title}</label>
+          ))}
+        </div>
+        <p><button type="button" class="btn btn-primary btn-sm" id="kit-pick-done">Done</button></p>
+      </fieldset>
+      <div class="kit-tools" id="kit-tools">
+        {Object.entries(tools).map(([slug, t]) => (
+          <a class="kit-tool" href={`/tools/${slug}/`} data-tool={slug} hidden>
+            <span class="kit-tool-icon"><Icon name={t.icon} /></span>
+            <span>{t.title}</span>
+          </a>
+        ))}
+      </div>
+      <p class="kit-more"><a href="/tools/">All tools →</a></p>
+    </section>
+
+    <section class="kit-panel" id="kit-recent-box" aria-labelledby="kit-recent-h" hidden>
+      <h2 id="kit-recent-h">Recently used</h2>
+      <ul class="kit-links" id="kit-recent"></ul>
+    </section>
+
+    <div class="kit-cols">
+      <section class="kit-panel" aria-labelledby="kit-learn-h">
+        <h2 id="kit-learn-h">My courses</h2>
+        <ul class="kit-links" id="kit-learn"></ul>
+        <p id="kit-learn-none">Free courses with a certificate you can print and anyone can check. <a href="/courses/">Start a course →</a></p>
+        <ul class="kit-links" id="kit-cert-list"></ul>
+      </section>
+      <section class="kit-panel" aria-labelledby="kit-saved-h">
+        <h2 id="kit-saved-h">Saved</h2>
+        <ul class="kit-links" id="kit-saved-list"></ul>
+        <p id="kit-saved-none">Tap <strong>☆ Save</strong> on any guide, template or tool to keep it here. Saved pages also work offline.</p>
+        <p class="kit-more"><a href="/saved/">Everything saved →</a></p>
+      </section>
+    </div>
+
+    <section class="kit-panel" aria-labelledby="kit-backup-h">
+      <h2 id="kit-backup-h">Back up or move to a new phone</h2>
+      <p>Your records live in this browser or app only. Download one backup file with everything in My Kit (training record, CPD log, certificates, course progress, saved items and chosen tools). Restore it on your new phone, or after clearing your browser.</p>
+      <p class="kit-actions"><button type="button" class="btn btn-primary btn-sm" id="kit-backup">Download my backup</button>
+        <label class="btn btn-outline btn-sm kit-file">Restore from a backup<input type="file" id="kit-restore" accept="application/json,.json"></label></p>
+      <p class="form-hint" id="kit-backup-note">Keep the file somewhere private: it holds your own training and CPD notes.</p>
+    </section>
+  </div>
+</div>
+<script type="application/json" id="kit-data" set:html={JSON.stringify({ courses: courseData, pins: DEFAULT_PINS, tools: toolNames })}></script>
+<script is:inline src="/assets/js/tools/records-common.js" defer></script>
+<script is:inline src="/assets/js/my-kit.js" defer></script>
+</Base>

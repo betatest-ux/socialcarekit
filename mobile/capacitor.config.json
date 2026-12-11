@@ -2,10 +2,10 @@
   "appId": "com.socialcarekit.app",
   "appName": "SocialCareKit",
   "webDir": "www",
-  "appendUserAgent": "SocialCareKitApp/1.0",
+  "appendUserAgent": "SocialCareKitApp/2.0",
   "backgroundColor": "#ffffff",
   "server": {
-    "url": "https://socialcarekit.com/",
+    "url": "https://socialcarekit.com/my-kit/",
     "errorPath": "offline.html",
     "cleartext": false
   },
@@ -14,7 +14,7 @@
   },
   "ios": {
     "contentInset": "automatic",
-    "limitsNavigationsToAppBoundDomains": false
+    "limitsNavigationsToAppBoundDomains": true
   },
   "plugins": {
     "SplashScreen": {

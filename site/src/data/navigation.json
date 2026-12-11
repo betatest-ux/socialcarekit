@@ -29,6 +29,10 @@
       "url": "/story-builder/"
     },
     {
+      "label": "My Kit",
+      "url": "/my-kit/"
+    },
+    {
       "label": "Saved",
       "url": "/saved/"
     }
