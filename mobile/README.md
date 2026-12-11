@@ -1,35 +1,41 @@
 # SocialCareKit for Android and iOS
 
 The apps are built with [Capacitor](https://capacitorjs.com). Each app is a
-native shell that shows the live **socialcarekit.com**, so anything published
-in the admin panel appears in the app straight away, with no app update. On
-top of the website the app adds:
+native shell that opens the live **socialcarekit.com** at **My Kit**
+(`/my-kit/`), so anything published in the editor (`/admin/`) appears in the
+app straight away, with no app update. Only changes to the native code, the
+app icon or the offline screen need a new store release.
+
+On top of the website the app adds:
 
 | Feature | How |
 |---|---|
-| **Offline tools.** All eight tools work with no signal (sleep-ins, nights, rural visits) | `www/offline.html`, shown automatically when the site can't be reached. It is built from the live site by `scripts/build-offline.mjs`. |
-| **Template downloads** (DOCX/XLSX) open in the system viewer, ready to save or share | `public/assets/js/app-bridge.js` → in-app browser |
-| **Training matrix CSV export** goes to the share sheet | `app-bridge.js` → Filesystem + Share plugins |
-| **Body map printing** uses native printing | `app-bridge.js` → `SCKPrint` plugin (`android/.../PrintPlugin.java`, `ios/App/App/CapacitorView.swift`) |
+| **Works offline.** Every tool, My Kit, the training record, CPD log, saved pages and course modules open with no signal | The website's service worker (`site/src/sw/sw.template.js`), the same one that makes the site work offline in a browser. On iOS it needs App-Bound Domains (`WKAppBoundDomains` in `ios/App/App/Info.plist`, and `limitsNavigationsToAppBoundDomains` in `capacitor.config.json`). |
+| **Offline screen** for the very first launch with no signal | `www/offline.html`: 17 tools bundled into the app by `scripts/build-offline.mjs`. The record-keeping tools are left out because this screen has separate storage. |
+| **Downloads** (templates, CSV exports, backups) open the system viewer or share sheet | `site/public/assets/js/app-bridge.js` → in-app browser, Filesystem and Share plugins |
+| **Printing** (charts, body map, certificates, CPD log) uses native printing | `app-bridge.js` → `SCKPrint` plugin (`android/.../PrintPlugin.java`, `ios/App/App/CapacitorView.swift`) |
+| **Back button** on Android goes to the previous page | `MainActivity.java` |
 | Links to other websites open in the phone's browser | Capacitor default |
 
 Nothing typed into a tool leaves the device, in the app just as on the website.
+Records stay in the app's own storage. **My Kit → Back up** makes one file to
+move them to a new phone.
 
 ```
 mobile/
-├── capacitor.config.json   app id (com.socialcarekit.app), name, site URL
+├── capacitor.config.json   app id (com.socialcarekit.app), name, start URL
 ├── src/offline.template.html   the offline screen (edit this, not www/)
 ├── scripts/build-offline.mjs   captures the tools from the site → www/offline.html
 ├── tests/offline-check.mjs     browser test: tools work offline, bridge works
+├── store/                  store listing text and screenshots
 ├── assets/                 icon + splash sources (regenerate with capacitor-assets)
 ├── android/                Android Studio project
 └── ios/                    Xcode project
 ```
 
-`mobile/` is **not uploaded** to the web host. The website needs only
-`public/assets/js/app-bridge.js` and the one-line change to
-`app/views/layouts/base.php` that loads it. Upload both, then clear the page
-cache (saving any article in the admin panel purges it).
+`mobile/` is not part of the website. The website side of the app
+(`app-bridge.js`, the service worker, My Kit) lives in `site/` and deploys with
+the site.
 
 ## What you need
 
@@ -47,8 +53,9 @@ npm test           # check the offline tools in a browser (needs Playwright)
 ```
 
 Run `npm run build` before **every** release, so the offline copy has the
-latest pay rates from the admin panel. (Online, the app always uses the live
-rates.) To build from the Docker test site instead: `node scripts/build-offline.mjs http://localhost:8080`.
+latest pay rates from the editor. (Online, the app always uses the live
+rates.) To build from a local copy of the site instead, run `npm run preview` in
+`site/`, then `node scripts/build-offline.mjs http://localhost:8787`.
 
 ## Android
 
@@ -93,21 +100,26 @@ For each new release, increase *Version* and *Build* on the App target's *Genera
 **Apple review (guideline 4.2, "minimum functionality").** Apple rejects apps
 that are only a website in a frame. In *App Review Information → Notes*, tell
 the reviewer about the native features:
-> All eight tools work fully offline: switch on Airplane Mode and open the app.
-> Template downloads open in the native viewer with share and save, the training
-> matrix exports to the share sheet, and the body map prints with native printing.
+> Open the app once with a connection, then switch on Airplane Mode: My Kit, all
+> 20 tools, the training record, CPD log, saved pages and course modules keep
+> working. My Kit is a personal home screen (training due, CPD hours, courses,
+> certificates, chosen tools) with backup and restore. Downloads and exports go
+> to the native share sheet, printing uses native printing, and the Android back
+> button navigates within the app.
 
-If Apple still rejects it, the usual next step is a native home screen or
-favourites. Ask before building either.
+If Apple still rejects it, the next step would be native training reminders
+(local notifications when something in My training record is due). Ask before
+building it.
 
-**Privacy answers.** Both stores ask what data the app collects. The tools
-collect nothing. The website's forms, which the app shows, collect:
-- *Contact* and *Report an error* forms: name, email, message (to reply to the person)
-- *Newsletter*: email address (double opt-in)
-
-There is no tracking, no advertising ID and no third-party analytics. Check
-these answers against the site's privacy policy before you submit. Both stores
-also need a privacy policy URL: `https://socialcarekit.com/privacy/`.
+**Privacy answers.** Both stores ask what data the app collects. Answer from
+`store/listing.md`, which has the questions and answers set out, and check them
+against the privacy policy (`https://socialcarekit.com/privacy/`) before you
+submit. In short:
+- The tools, My Kit and records collect nothing. They stay on the device.
+- *Contact* and *Report an error*: name, email and message, sent only when the person sends them, to reply.
+- *Newsletter*: email address (double opt-in).
+- *Course certificates*: the name and assessment answers are sent to be marked and signed. They are not stored.
+- *Cloudflare Web Analytics*: anonymous page counts with no cookies or identifiers. Declare it to be safe. Apple: "Usage Data → Product Interaction, not linked to you, not used for tracking". Google: "App activity → App interactions, collected, not shared, for Analytics".
 
 **Age rating / content:** reference material for professionals. No
 user-generated content is shown to other users.

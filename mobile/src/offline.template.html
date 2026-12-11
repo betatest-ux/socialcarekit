@@ -47,6 +47,7 @@
 <main>
   <h2>Tools you can use offline</h2>
   <div id="tools"></div>
+  <p class="note">Your training record, CPD log and My Kit open offline once the app has been used with a connection.</p>
   <p class="note">Everything you type stays on this device. Pay rates and rules are as at <span id="built"></span>; the latest figures load when you're back online.</p>
 </main>
 <div id="viewer" aria-modal="true" role="dialog" aria-labelledby="viewer-title">
@@ -57,8 +58,8 @@
   <iframe id="frame" title="Tool"></iframe>
 </div>
 <script>
-var SITE = 'https://socialcarekit.com/';
-var BUNDLE = /*__BUNDLE__*/{ "builtAt": "", "tools": [] }/*__END__*/;
+var SITE = 'https://socialcarekit.com/my-kit/';
+var BUNDLE = /*__BUNDLE__*/{ "builtAt": "", "shared": [], "tools": [] }/*__END__*/;
 
 (function () {
   var list = document.getElementById('tools');
@@ -86,7 +87,8 @@ var BUNDLE = /*__BUNDLE__*/{ "builtAt": "", "tools": [] }/*__END__*/;
   function openTool(i) {
     var t = BUNDLE.tools[i];
     document.getElementById('viewer-title').textContent = t.title;
-    frame.srcdoc = t.html;
+    var shared = BUNDLE.shared || [];
+    frame.srcdoc = t.html.replace(/<!--S(\d+)-->/g, function (m, n) { return shared[+n] || ''; });
     viewer.classList.add('open');
     history.pushState({ tool: i }, '');
   }

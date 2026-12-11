@@ -51,8 +51,22 @@ const offlineCss = `
   .breadcrumbs, .tool-share, [data-online-only] { display: none !important; }
 `;
 
+// Tools that keep a personal record are left out: this screen has its own storage, separate from
+// the site's, so a record typed here would not appear in the app once it is back online. In the app
+// they work offline anyway, through the site's service worker, once the app has been opened online.
+const RECORD_TOOLS = ['/tools/my-training-record/', '/tools/cpd-log/', '/tools/training-matrix/'];
+
+// CSS and scripts shared by every tool are stored once and put back when a tool opens (<!--S0--> etc.).
+const shared = [];
+const share = (chunk) => {
+  let i = shared.indexOf(chunk);
+  if (i === -1) { shared.push(chunk); i = shared.length - 1; }
+  return `<!--S${i}-->`;
+};
+
 const tools = [];
 for (const card of cards) {
+  if (RECORD_TOOLS.includes(card.path)) { console.log(`  – ${card.title} (record tool: not in the offline screen)`); continue; }
   const page = await get(card.path);
   const bodyClass = (page.match(/<body class="([^"]*)"/) || [, ''])[1];
   let main = (page.match(/<main[^>]*>([\s\S]*?)<\/main>/) || [, ''])[1];
@@ -78,10 +92,10 @@ for (const card of cards) {
   const html = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8">`
     + `<meta name="viewport" content="width=device-width, initial-scale=1">`
     + `<title>${card.title.replace(/</g, '&lt;')}</title>`
-    + `<style>${css}</style><style>${offlineCss}</style></head>`
+    + share(`<style>${css}</style><style>${offlineCss}</style>`) + `</head>`
     + `<body class="${bodyClass}"><main id="main">${main}</main>`
     + inline.map((js) => `<script>${safeScript(js)}</script>`).join('')
-    + scripts.map((js) => `<script>${safeScript(js)}</script>`).join('')
+    + scripts.map((js) => share(`<script>${safeScript(js)}</script>`)).join('')
     + `</body></html>`;
 
   tools.push({ path: card.path, title: card.title, summary: card.summary, icon: card.icon, html });
@@ -89,7 +103,7 @@ for (const card of cards) {
 }
 
 const builtAt = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-const bundle = JSON.stringify({ builtAt, source: source === LIVE ? LIVE : 'local build', tools })
+const bundle = JSON.stringify({ builtAt, source: source === LIVE ? LIVE : 'local build', shared, tools })
   .replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
 
 const template = await readFile(join(root, 'src', 'offline.template.html'), 'utf8');
