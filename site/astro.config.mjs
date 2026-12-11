@@ -42,6 +42,11 @@ for (const f of contentDir('src/content/templates').filter((f) => f.endsWith('.j
   if (t?.last_reviewed && !Number.isNaN(Date.parse(t.last_reviewed))) lastmod.set(`/templates/${f.slice(0, -5)}/`, new Date(t.last_reviewed).toISOString());
 }
 
+// Sections of the old PHP admin panel (app/Controllers/Admin), all replaced by /admin/.
+const OLD_ADMIN = ['2fa', 'acronyms', 'articles', 'audit', 'backup', 'documents', 'forgot', 'inbox', 'logout', 'logs',
+  'newsletter', 'rates', 'redirects', 'reset', 'review-queue', 'robots', 'searches', 'seo-check', 'seo', 'site',
+  'sitemap', 'templates', 'users'];
+
 /**
  * Writes dist/_redirects after each build: the editor's redirects, then /download/<slug>/ sends people to the
  * template's file, so download links from the old site keep working.
@@ -67,6 +72,13 @@ function templateDownloads() {
         }
         // Old PHP-only addresses.
         lines.push('/search/suggest/ /search/ 302', '/health/ /api/health 302');
+        // The old PHP admin panel. Bookmarks and browser autocomplete still send people
+        // there; send them to the new editor instead (/admin/login/ is a page of its own,
+        // public/admin/login/index.html, which also clears the browser's saved copies).
+        for (const old of OLD_ADMIN) {
+          const to = ['review-queue', 'seo-check'].includes(old) ? '/admin/report/' : '/admin/';
+          lines.push(`/admin/${old} ${to} 301`, `/admin/${old}/* ${to} 301`);
+        }
         fs.writeFileSync(path.join(out, '_redirects'), lines.join('\n') + '\n');
       },
     },
