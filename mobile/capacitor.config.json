@@ -22,6 +22,10 @@
       "launchAutoHide": true,
       "backgroundColor": "#ffffff",
       "showSpinner": false
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_notify",
+      "iconColor": "#0f5257"
     }
   }
 }

@@ -54,7 +54,7 @@ CHECK YOUR PAY AND RIGHTS
 • Working Time Regulations checker for your rota
 
 RECORDS THAT STAY YOURS
-• My training record, with reminders before courses run out
+• My training record, with phone reminders before courses run out
 • CPD log, including a summary for NMC revalidation
 • Training matrix for team leaders
 
@@ -83,7 +83,7 @@ First release.
 
 **App Review notes:**
 ```
-No login is needed. Open the app once with a connection, then switch on Airplane Mode: My Kit, all 20 tools, the training record, CPD log, saved pages and course modules keep working. My Kit is a personal home screen (training due, CPD hours, courses, certificates, chosen tools) with backup and restore. Downloads and exports go to the native share sheet, and printing uses native printing.
+No login is needed. Open the app once with a connection, then switch on Airplane Mode: My Kit, all 20 tools, the training record, CPD log, saved pages and course modules keep working. My Kit is a personal home screen (training due, CPD hours, courses, certificates, chosen tools) with backup and restore. Downloads and exports go to the native share sheet, and printing uses native printing. Training reminders: open My training record, tap "Turn on reminders" and allow notifications; the app schedules local notifications before each course is due.
 ```
 
 ## Google Play
@@ -104,7 +104,7 @@ Free tools, courses and records for UK care workers. Works offline.
 | Newsletter | Email address. Optional, double opt-in. Apple: Contact Info, linked, not tracking. |
 | Course certificate | Name and assessment answers are sent to be marked and signed, then discarded (not stored). Google: "processed ephemerally". Apple: Name, not linked (not stored), not tracking. |
 | Page counts | Cloudflare Web Analytics, anonymous page counts with no cookies or identifiers. Apple: Usage Data → Product Interaction, not linked, not tracking. Google: App activity → App interactions, Analytics, not shared. |
-| Records, CPD log, charts, My Kit | Not collected: stored only on the device. |
+| Records, CPD log, charts, My Kit, training reminders | Not collected: stored and scheduled only on the device. |
 | Encryption in transit | Yes (HTTPS only). |
 | Account deletion | No accounts. |
 | Tracking (Apple ATT) | No. |

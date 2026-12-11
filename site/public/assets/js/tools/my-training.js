@@ -22,7 +22,11 @@
     return { key: 'ok', label: 'Up to date', days: left };
   }
   function sorted() { return items.slice().sort(function (a, b) { return status(a).days - status(b).days || a.course.localeCompare(b.course); }); }
-  function persist() { if (!R.save(KEY, items)) window.alert("Your browser didn't let us save. Download a backup so you don't lose your record."); render(); }
+  function persist() {
+    if (!R.save(KEY, items)) window.alert("Your browser didn't let us save. Download a backup so you don't lose your record.");
+    render();
+    if (window.SCKReminders) window.SCKReminders.sync(); // phone reminders, in the app only
+  }
 
   function render() {
     var list = sorted();

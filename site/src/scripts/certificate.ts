@@ -150,6 +150,8 @@ function addToRecord(btn: HTMLElement, key: string, cert: Cert, course: Info | u
           learned: '', change: '', standard: (course?.standards?.[0] || '').slice(0, 120), evidence: ref }
       : { id, course: cert.t.slice(0, 100), done: cert.d, every: course?.refresh ?? 12, provider: `SocialCareKit online (${ref})`.slice(0, 80), hours: cert.h });
     try { localStorage.setItem(key, JSON.stringify(items)); } catch { btn.textContent = "Couldn't save on this device"; return; }
+    // In the app, update phone reminders for the new training record entry.
+    (window as unknown as { SCKReminders?: { sync: () => unknown } }).SCKReminders?.sync();
   }
   const link = document.createElement('a');
   link.href = kind === 'cpd' ? '/tools/cpd-log/' : '/tools/my-training-record/';
