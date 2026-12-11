@@ -28,6 +28,7 @@ const courses: [string, number][] = [
 
     <div class="tool-panel">
       <div id="tr-summary" aria-live="polite"></div>
+      <div data-app-reminders hidden></div>
       <h2 class="form-section" id="tr-form-title">Add training</h2>
       <form id="tr-form" class="chart-entry" novalidate>
         <div class="form-row" style="grid-column:span 2"><label for="tr-course">Course</label><input type="text" id="tr-course" list="tr-courses" maxlength="100" required autocomplete="off">
@@ -53,7 +54,7 @@ const courses: [string, number][] = [
     <section class="how-it-works">
       <h2>Tips</h2>
       <ul>
-        <li><strong>Add calendar reminders:</strong> tap "Remind me" on any course to download a calendar event for its due date, with an alert 30 days before. It opens in your phone's calendar.</li>
+        <li><strong>Add calendar reminders:</strong> tap "Remind me" on any course to download a calendar event for its due date, with an alert 30 days before. It opens in your phone's calendar. In the SocialCareKit app you can turn on reminders instead, and your phone notifies you before each course runs out.</li>
         <li><strong>Practical skills need practical training:</strong> moving and handling, first aid and medication competency can't be fully learned online. Your employer should observe and sign you off.</li>
         <li><strong>Keep your certificates:</strong> photograph each certificate and store it with your record, so you can show it to a new employer.</li>
         <li><strong>Registered in Scotland, Wales or Northern Ireland?</strong> Your regulator (SSSC, Social Care Wales or NISCC) asks you to keep up your learning to stay registered. This record and the <a href="/tools/cpd-log/">CPD Log</a> help you show it.</li>

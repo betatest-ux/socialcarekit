@@ -648,3 +648,9 @@ legend { font-weight: 700; padding: 0 .4rem; }
   .offline-list { columns: 1; }
   .kit-tools { grid-template-columns: 1fr 1fr; }
 }
+
+/* Training reminders (shown in the app only, by app-bridge.js) */
+.app-reminders { border: 1px solid var(--c-line); border-left: 5px solid var(--c-accent); border-radius: 0 var(--radius) var(--radius) 0; padding: .7rem 1rem; margin: .8rem 0; background: var(--c-bg-soft); }
+.app-reminders p { margin: .3rem 0; }
+.app-reminders select { width: auto; display: inline-block; margin: 0 .25rem; padding-right: 2rem; }
+.app-reminders label { display: inline; font-weight: 600; }

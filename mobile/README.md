@@ -14,6 +14,7 @@ On top of the website the app adds:
 | **Offline screen** for the very first launch with no signal | `www/offline.html`: 17 tools bundled into the app by `scripts/build-offline.mjs`. The record-keeping tools are left out because this screen has separate storage. |
 | **Downloads** (templates, CSV exports, backups) open the system viewer or share sheet | `site/public/assets/js/app-bridge.js` → in-app browser, Filesystem and Share plugins |
 | **Printing** (charts, body map, certificates, CPD log) uses native printing | `app-bridge.js` → `SCKPrint` plugin (`android/.../PrintPlugin.java`, `ios/App/App/CapacitorView.swift`) |
+| **Training reminders.** Phone notifications before courses in My training record run out, and on the day (the person turns them on) | `app-bridge.js` → Local Notifications plugin. The logic is in the website, so changes to it need no app update. The Android notification icon is `res/drawable/ic_stat_notify.xml`. |
 | **Back button** on Android goes to the previous page | `MainActivity.java` |
 | Links to other websites open in the phone's browser | Capacitor default |
 
@@ -27,6 +28,7 @@ mobile/
 ├── src/offline.template.html   the offline screen (edit this, not www/)
 ├── scripts/build-offline.mjs   captures the tools from the site → www/offline.html
 ├── tests/offline-check.mjs     browser test: tools work offline, bridge works
+├── tests/reminders-check.mjs   browser test: training reminders (needs the site running)
 ├── store/                  store listing text and screenshots
 ├── assets/                 icon + splash sources (regenerate with capacitor-assets)
 ├── android/                Android Studio project
@@ -105,17 +107,17 @@ the reviewer about the native features:
 > working. My Kit is a personal home screen (training due, CPD hours, courses,
 > certificates, chosen tools) with backup and restore. Downloads and exports go
 > to the native share sheet, printing uses native printing, and the Android back
-> button navigates within the app.
+> button navigates within the app. Training reminders: in My training record,
+> tap "Turn on reminders" to get notifications before each course runs out.
 
-If Apple still rejects it, the next step would be native training reminders
-(local notifications when something in My training record is due). Ask before
-building it.
+If Apple still asks for more, point to the training reminders: phone
+notifications scheduled from the training record, which a website can't do.
 
 **Privacy answers.** Both stores ask what data the app collects. Answer from
 `store/listing.md`, which has the questions and answers set out, and check them
 against the privacy policy (`https://socialcarekit.com/privacy/`) before you
 submit. In short:
-- The tools, My Kit and records collect nothing. They stay on the device.
+- The tools, My Kit, records and training reminders collect nothing. They stay on the device.
 - *Contact* and *Report an error*: name, email and message, sent only when the person sends them, to reply.
 - *Newsletter*: email address (double opt-in).
 - *Course certificates*: the name and assessment answers are sent to be marked and signed. They are not stored.

@@ -139,6 +139,7 @@
       catch (e) { window.alert("Your browser didn't let us save the backup."); return; }
       $('kit-backup-note').textContent = 'Backup restored.';
       renderAll();
+      if (window.SCKReminders) window.SCKReminders.sync();
     };
     r.readAsText(f);
   });
