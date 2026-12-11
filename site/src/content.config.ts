@@ -69,4 +69,32 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { guides, rights, templates, pages };
+// Free online courses: modules with a knowledge check each, then a final assessment
+// marked by the Worker, which issues a signed certificate of completion.
+const courses = defineCollection({
+  loader: glob({ base: './src/content/courses', pattern: '*.md' }),
+  schema: z.object({
+    title: z.string(),
+    meta_description: z.preprocess(blank, z.string().max(320).optional().default('')),
+    summary: optText,
+    level: z.preprocess(blank, z.string().optional().default('Awareness')),
+    audience: optText,
+    hours: z.coerce.number().min(0.25).max(20),
+    order: z.coerce.number().default(100),
+    version: z.preprocess(blank, z.coerce.string().optional().default('1.0')),
+    pass_mark: z.coerce.number().min(50).max(100).default(80),
+    reviewed_by: optText,
+    reviewer_role: optText,
+    last_reviewed: optDate,
+    review_due: optDate,
+    draft: z.boolean().default(false),
+    outcomes: z.array(z.string()).nullish().transform((v) => (v ?? []).filter((o) => o.trim())),
+    standards: z.array(z.string()).nullish().transform((v) => (v ?? []).filter((o) => o.trim())),
+    modules: z
+      .array(z.object({ title: z.string(), minutes: z.coerce.number().optional(), body: z.string(), check: quiz }))
+      .min(1),
+    assessment: quiz.refine((q) => q.length >= 5, 'The final assessment needs at least 5 questions'),
+  }),
+});
+
+export const collections = { guides, rights, templates, pages, courses };

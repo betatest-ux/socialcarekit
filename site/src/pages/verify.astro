@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Check a SocialCareKit certificate" description="Check that a SocialCareKit certificate of completion is genuine." robots="noindex"
+  breadcrumbs={[['Home', '/'], ['Courses', '/courses/'], ['Check a certificate', null]]}>
+<div class="section">
+  <div class="container" style="max-width:760px">
+    <h1>Check a certificate</h1>
+    <p class="lead">Every SocialCareKit certificate has a QR code and a link with a digital signature. Scanning the code opens this page and checks it automatically.</p>
+    <form class="tool-panel" data-verify-form>
+      <div class="form-row">
+        <label for="verify-link">Or paste the certificate link</label>
+        <p class="form-hint">It starts with socialcarekit.com/certificate/# or socialcarekit.com/verify/#</p>
+        <input type="text" id="verify-link" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="tool-actions"><button type="submit" class="btn btn-primary">Check certificate</button></div>
+    </form>
+    <div class="tool-result" data-verify-result hidden tabindex="-1" aria-live="polite"></div>
+    <p class="form-hint" style="margin-top:1.5rem">We don't keep a list of certificates or the names on them. This page checks the signature, which only our server can create, so a certificate that has been altered in any way fails the check. A certificate of completion shows someone passed an online awareness course; it doesn't assess practical skills.</p>
+  </div>
+</div>
+<script>
+  import { verifyPage } from '../scripts/certificate';
+  verifyPage();
+</script>
+</Base>

@@ -10,10 +10,12 @@
  *   GET  /api/health        quick check that the Worker is up
  *   GET  /api/auth          editor "Sign In with GitHub": sends you to GitHub
  *   GET  /api/callback      GitHub sends you back here; the token goes to the editor
+ *   POST /api/certificate         marks a course assessment; on a pass returns a signed certificate
+ *   POST /api/certificate/verify  checks a certificate's signature
  *
  * Nothing is stored here. Settings live in wrangler.jsonc ("vars") and, for the
  * Brevo key and the GitHub sign-in app, in secrets set in the Cloudflare dashboard
- * (BREVO_API_KEY, GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET).
+ * (BREVO_API_KEY, GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, CERT_SECRET).
  */
 
 const MIN_FILL_MS = 3000; // forms sent faster than this after the page loaded are treated as bots
@@ -25,7 +27,14 @@ export default {
     const path = url.pathname.replace(/\/+$/, '');
 
     if (path === '/api/health') {
-      return json({ ok: true, email: Boolean(env.EMAIL && env.FORM_TO), newsletter: newsletterMode(env) });
+      return json({ ok: true, email: Boolean(env.EMAIL && env.FORM_TO), newsletter: newsletterMode(env), certificates: Boolean(env.CERT_SECRET) });
+    }
+    // The course answer key is only for this Worker (read through env.ASSETS below).
+    if (path === ANSWER_KEY_PATH) return new Response('Not found', { status: 404 });
+    if (path === '/api/certificate' || path === '/api/certificate/verify') {
+      if (request.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: { Allow: 'POST' } });
+      if (!sameOrigin(request, url)) return new Response('Forbidden', { status: 403 });
+      return path === '/api/certificate' ? issueCertificate(request, env) : verifyCertificate(request, env);
     }
     if (path === '/api/auth') return githubAuth(request, env, url);
     if (path === '/api/callback') return githubCallback(request, env, url);
@@ -48,6 +57,89 @@ export default {
     return handler(form, env, url, ctx);
   },
 };
+
+// ---- Course certificates ----
+//
+// The assessment page sends the chosen answers; we mark them against the answer key that
+// the build writes to /course-answer-key.json (public requests for it get a 404 above).
+// On a pass we return a certificate token: the certificate's details as base64url JSON,
+// then an HMAC-SHA256 signature made with the CERT_SECRET secret. Nothing is stored:
+// the token itself is the certificate, and only this Worker can make a valid signature.
+
+const ANSWER_KEY_PATH = '/course-answer-key.json';
+let answerKey = null; // cached for the life of this Worker instance
+
+async function courseKey(env) {
+  if (answerKey) return answerKey;
+  const res = await env.ASSETS.fetch(new Request('https://assets.local' + ANSWER_KEY_PATH));
+  if (!res.ok) throw new Error('answer key missing');
+  answerKey = await res.json();
+  return answerKey;
+}
+
+async function issueCertificate(request, env) {
+  if (!env.CERT_SECRET) return json({ error: 'not-configured' }, 503);
+  let body;
+  try { body = await request.json(); } catch { return json({ error: 'bad-request' }, 400); }
+  const slug = typeof body?.course === 'string' ? body.course : '';
+  let key;
+  try { key = await courseKey(env); } catch { return json({ error: 'unavailable' }, 503); }
+  const course = Object.prototype.hasOwnProperty.call(key, slug) ? key[slug] : null;
+  if (!course) return json({ error: 'bad-request' }, 400);
+  const answers = Array.isArray(body.answers) ? body.answers : [];
+  if (answers.length !== course.answers.length) return json({ error: 'course-changed' }, 409);
+  const name = cleanName(body.name);
+  if (!name) return json({ error: 'name' }, 400);
+
+  const correct = course.answers.reduce((n, right, i) => n + (answers[i] === right ? 1 : 0), 0);
+  const total = course.answers.length;
+  const score = Math.floor((correct / total) * 100);
+  if (score < course.pass_mark) return json({ passed: false, score, correct, total, pass_mark: course.pass_mark });
+
+  const id = [...crypto.getRandomValues(new Uint8Array(6))].map((b) => b.toString(16).padStart(2, '0')).join('');
+  const cert = { v: 1, i: id, n: name, c: slug, t: course.title, h: course.hours, r: course.version, d: new Date().toISOString().slice(0, 10), s: score };
+  const payload = b64url(new TextEncoder().encode(JSON.stringify(cert)));
+  const sig = await hmac(env.CERT_SECRET, payload);
+  return json({ passed: true, score, correct, total, token: `${payload}.${b64url(sig)}` });
+}
+
+async function verifyCertificate(request, env) {
+  if (!env.CERT_SECRET) return json({ valid: false, error: 'unavailable' }, 503);
+  let body;
+  try { body = await request.json(); } catch { return json({ valid: false, error: 'bad-request' }, 400); }
+  const token = typeof body?.token === 'string' ? body.token : '';
+  const m = /^([A-Za-z0-9_-]{10,2000})\.([A-Za-z0-9_-]{43})$/.exec(token);
+  if (!m) return json({ valid: false });
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.CERT_SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['verify']);
+  let sig;
+  try { sig = fromB64url(m[2]); } catch { return json({ valid: false }); }
+  const valid = await crypto.subtle.verify('HMAC', key, sig, new TextEncoder().encode(m[1]));
+  return json({ valid });
+}
+
+/** Letters (any language), spaces, hyphens, apostrophes and full stops; 2 to 70 characters. */
+function cleanName(v) {
+  if (typeof v !== 'string') return '';
+  const s = v.normalize('NFC').replace(/\s+/g, ' ').trim();
+  if (s.length < 2 || s.length > 70) return '';
+  return /^[\p{L}\p{M}][\p{L}\p{M} '’.-]*$/u.test(s) ? s : '';
+}
+
+async function hmac(secret, data) {
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(data)));
+}
+
+function b64url(bytes) {
+  let bin = '';
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function fromB64url(s) {
+  const bin = atob(s.replace(/-/g, '+').replace(/_/g, '/'));
+  return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+}
 
 // ---- Editor sign-in with GitHub (the protocol Sveltia CMS and Decap CMS use) ----
 //
@@ -287,6 +379,6 @@ function back(url, to) {
   return new Response(null, { status: 303, headers: { Location: new URL(to, url.origin).toString(), 'Cache-Control': 'no-store' } });
 }
 
-function json(data) {
-  return new Response(JSON.stringify(data), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 }

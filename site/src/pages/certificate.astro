@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import { courses, certificateInfo } from '../lib/courses';
+const info = certificateInfo(await courses());
+---
+<Base title="Your certificate" description="Your SocialCareKit certificate of completion." robots="noindex" bodyClass="cert-page"
+  breadcrumbs={[['Home', '/'], ['Courses', '/courses/'], ['Certificate', null]]}>
+<div class="section">
+  <div class="container">
+    <div class="cert-tools no-print">
+      <p class="cert-status" data-cert-status aria-live="polite">Checking your certificate…</p>
+      <div class="tool-actions" data-cert-actions hidden>
+        <button type="button" class="btn btn-primary" data-cert-print>Print or save as PDF</button>
+        <button type="button" class="btn btn-outline" data-cert-copy>Copy the link to this certificate</button>
+        <a class="btn btn-ghost" href="/saved/#certificates">My certificates</a>
+      </div>
+      <p class="form-hint" data-cert-actions hidden>To save a PDF, choose <strong>Save as PDF</strong> in the print window, with <strong>landscape</strong> layout. Keep the link safe: it's your copy of the certificate, and we don't keep one.</p>
+    </div>
+    <div class="notice notice-warn" data-cert-missing hidden>
+      <p>We couldn't read a certificate from this link. Certificates open from the link you were given when you passed, or from <a href="/saved/#certificates">My certificates</a> on the device you used.</p>
+    </div>
+    <article class="certificate" data-cert hidden>
+      <div class="cert-inner">
+        <img class="cert-logo" src="/assets/img/logo.png" alt="SocialCareKit" width="180">
+        <p class="cert-kicker">Certificate of completion</p>
+        <p class="cert-small">This is to certify that</p>
+        <p class="cert-name" data-f="name"></p>
+        <p class="cert-small">completed the free online course</p>
+        <p class="cert-course" data-f="course"></p>
+        <p class="cert-line">on <strong data-f="date"></strong>, passing the final assessment with a score of <strong data-f="score"></strong>.</p>
+        <p class="cert-facts"><span>Suggested CPD time: <strong data-f="hours"></strong></span><span>Level: <strong data-f="level"></strong></span><span>Course version <strong data-f="version"></strong></span></p>
+        <div class="cert-outcomes" data-f="outcomes" hidden></div>
+        <div class="cert-foot">
+          <div class="cert-qr" data-f="qr" role="img" aria-label="QR code to check this certificate"></div>
+          <div>
+            <p><strong>Certificate ID:</strong> <span data-f="id"></span></p>
+            <p>Check that this certificate is genuine by scanning the QR code or at <strong>socialcarekit.com/verify</strong>.</p>
+            <p class="cert-note">An online, awareness-level course. It does not assess practical skills or competence, is not an accredited qualification and does not replace the training an employer requires. Employers decide whether it meets their training needs.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</div>
+<script type="application/json" id="course-info" set:html={JSON.stringify(info).replace(/</g, '\\u003c')} />
+<script>
+  import { renderCertificate } from '../scripts/certificate';
+  renderCertificate();
+</script>
+</Base>
