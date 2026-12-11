@@ -192,3 +192,32 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchSaved);
   else watchSaved();
 })();
+
+// ---- Wide tables scroll sideways in their own box on small screens ---------
+// Tools draw some tables after the page loads (charts, records), so new tables
+// are wrapped as they appear.
+(function () {
+  'use strict';
+  var main = document.getElementById('main') || document.querySelector('main');
+  if (!main) return;
+  function wrap(root) {
+    var tables = root.tagName === 'TABLE' ? [root] : root.querySelectorAll ? root.querySelectorAll('table') : [];
+    for (var i = 0; i < tables.length; i++) {
+      var t = tables[i], parent = t.parentNode;
+      if (!parent || (parent.classList && parent.classList.contains('table-scroll'))) continue;
+      var box = document.createElement('div');
+      box.className = 'table-scroll';
+      parent.insertBefore(box, t);
+      box.appendChild(t);
+    }
+  }
+  wrap(main);
+  if ('MutationObserver' in window) {
+    new MutationObserver(function (list) {
+      for (var i = 0; i < list.length; i++) for (var j = 0; j < list[i].addedNodes.length; j++) {
+        var n = list[i].addedNodes[j];
+        if (n.nodeType === 1 && (n.tagName === 'TABLE' || n.querySelector && n.querySelector('table'))) wrap(n);
+      }
+    }).observe(main, { childList: true, subtree: true });
+  }
+})();

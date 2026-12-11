@@ -533,9 +533,10 @@ legend { font-weight: 700; padding: 0 .4rem; }
 .topic-help li span { display: block; font-size: .95rem; margin-top: .15rem; }
 .topic-links li span { font-size: .95rem; color: var(--c-ink-soft); }
 .article-body .save-btn + .lead { margin-top: 1rem; }
-@media (max-width: 760px) {
-  .article-body table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-}
+/* Tables are wrapped in .table-scroll by site.js so a wide one scrolls inside its box, not the page. */
+.table-scroll { position: relative; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.article-body p a, .article-body li a { overflow-wrap: anywhere; }
+@media print { .table-scroll { overflow: visible; } }
 /* Courses */
 .course-meta { color: var(--c-ink-soft); font-size: .95rem; margin-bottom: .5rem; }
 .course-progress { font-weight: 600; color: var(--c-primary); }
