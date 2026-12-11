@@ -122,5 +122,60 @@
     "path": "/rights/payslips-what-to-check/",
     "title": "Payslips: Your Rights and What to Check",
     "og_title": "Your Right to a Payslip and What to Check on It"
+  },
+  {
+    "path": "/guides/child-exploitation-spotting-the-signs/",
+    "title": "Child Exploitation: Spotting the Signs",
+    "og_title": "Child Exploitation: Spotting the Signs and Acting Early"
+  },
+  {
+    "path": "/rights/disciplinary-hearings-your-rights/",
+    "title": "Disciplinary Hearings: Your Rights",
+    "og_title": "Disciplinary Investigations and Hearings: Your Rights"
+  },
+  {
+    "path": "/rights/home-care-travel-time-and-minimum-wage/",
+    "title": "Home Care Travel Time and Minimum Wage",
+    "og_title": "Home Care Workers: Travel Time and the Minimum Wage"
+  },
+  {
+    "path": "/guides/infection-prevention-and-control-basics/",
+    "title": "Infection Prevention and Control Basics",
+    "og_title": "Infection Prevention and Control: The Basics for Care Staff"
+  },
+  {
+    "path": "/guides/responding-to-self-harm/",
+    "title": "Responding to Self-Harm in Care",
+    "og_title": "Responding to Self-Harm: A Guide for Care Staff"
+  },
+  {
+    "path": "/rights/statutory-sick-pay-care-workers/",
+    "title": "Statutory Sick Pay for Care Workers",
+    "og_title": "Sick Pay for Care Workers: SSP and Your Contract"
+  },
+  {
+    "path": "/rights/suspension-during-an-investigation/",
+    "title": "Suspension During an Investigation",
+    "og_title": "Suspended from Work: What It Means and What to Do"
+  },
+  {
+    "path": "/rights/rest-breaks-and-long-shifts/",
+    "title": "Rest Breaks and Long Shifts in Care",
+    "og_title": "Rest Breaks, Daily Rest and Long Shifts in Care"
+  },
+  {
+    "path": "/guides/safeguarding-recognise-respond-record-refer/",
+    "title": "Safeguarding: Recognise, Respond, Refer",
+    "og_title": "Safeguarding on Shift: Recognise, Respond, Record, Refer"
+  },
+  {
+    "path": "/guides/visual-supports-picture-cards-timetables/",
+    "title": "Visual Supports and Picture Cards",
+    "og_title": "Visual Supports: Using Picture Cards, Timetables and Now/Next Boards"
+  },
+  {
+    "path": "/guides/when-someone-goes-missing/",
+    "title": "When Someone Goes Missing from Care",
+    "og_title": "When Someone Goes Missing: A Practical Guide for Care Staff"
   }
 ]

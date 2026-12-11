@@ -1,25 +1,28 @@
 ---
 title: Acas Early Conciliation and Tribunal Deadlines Explained
-meta_description: Most employment tribunal claims must start within three months less one day. Learn how Acas early conciliation works and how it pauses the deadline clock.
-summary: "Employment tribunal deadlines are short and strict: most claims must be started within three months less one day. Before you can bring most claims you must notify Acas for early conciliation, which pauses the clock while you try to settle. This article explains the deadlines, how the pause works and what the certificate is for."
+meta_description: Most tribunal claims about events from 1 October 2026 must start within six months less one day. How Acas early conciliation works and pauses the clock.
+summary: "Employment tribunal deadlines are strict. Since 1 October 2026 most claims must be started within six months less one day of the event (three months less one day for events before that date). Before you can bring most claims you must notify Acas for early conciliation, which pauses the clock while you try to settle. This article explains the deadlines, how the pause works and what the certificate is for."
 key_legislation:
   - Employment Tribunals Act 1996, section 18A (early conciliation)
   - Employment Rights Act 1996 (time limits for unfair dismissal and deductions claims)
   - Equality Act 2010, section 123 (discrimination time limits)
+  - Employment Rights Act 2025, Schedule 12 (longer time limits from 1 October 2026)
 draft: false
 published: 2026-08-16T09:58:59+02:00
-updated: 2026-08-16T09:58:59+02:00
+updated: 2026-12-11T09:00:00+00:00
 ---
 
-## The basic deadline: three months less one day
+## The basic deadline: six months less one day
 
-Most employment tribunal claims must be **started within three months less one day** of the event you are complaining about. For example:
+The Employment Rights Act 2025 doubled the usual time limit. For anything that happened **on or after 1 October 2026**, most employment tribunal claims must be **started within six months less one day** of the event you are complaining about. For example:
 
--   **Unfair dismissal:** three months less one day from the effective date of termination, usually your last day of employment.
--   **Unlawful deductions from wages** (including unpaid or underpaid wages, [sleep-in](/rights/sleep-in-pay-explained/) allowances and [holiday pay](/tools/holiday-accrual-calculator/)): three months less one day from the date of the payment the deduction was made from, or from the last in a series of deductions.
--   **Discrimination:** three months less one day from the act complained of, or from the end of continuing conduct.
+-   **Unfair dismissal:** six months less one day from the effective date of termination, usually your last day of employment.
+-   **Unlawful deductions from wages** (including unpaid or underpaid wages, [sleep-in](/rights/sleep-in-pay-explained/) allowances and [holiday pay](/tools/holiday-accrual-calculator/)): six months less one day from the date of the payment the deduction was made from, or from the last in a series of deductions.
+-   **Discrimination:** six months less one day from the act complained of, or from the end of continuing conduct.
 
-A small number of claims have longer limits, notably **statutory redundancy pay** and **equal pay**, which are six months. Tribunals can extend deadlines only in narrow circumstances, and you should never rely on getting an extension. If in doubt, treat the three-month rule as fixed and check the current rules on [gov.uk/employment-tribunals](https://www.gov.uk/employment-tribunals), as time limits can be changed by legislation.
+**If the event happened before 1 October 2026, the old limit of three months less one day still applies.** For example, if you were dismissed in September 2026, you had three months, not six. For a series of deductions or continuing conduct, the date of the last one usually decides which rule applies, so get advice if your case spans that date.
+
+Tribunals can extend deadlines only in narrow circumstances, and you should never rely on getting an extension. If in doubt, work to the shorter deadline and check the current rules on [gov.uk/employment-tribunals](https://www.gov.uk/employment-tribunals), as time limits can be changed by legislation.
 
 Two traps care staff often fall into: raising an internal **grievance or appeal does not pause the deadline**, and waiting for a final [payslip](/rights/payslips-what-to-check/) or P45 does not either. The clock runs from the event itself.
 
@@ -43,7 +46,7 @@ The time you spend in early conciliation does not count towards your tribunal de
 -   The period from the day after Day A to Day B is **added on** to your time limit, so the clock is effectively paused while Acas is involved.
 -   If your original deadline would fall within one month of Day B, you get **at least one month from Day B** to present your claim.
 
-The rules produce exact dates that are easy to miscalculate, especially if you notify Acas close to the deadline or have more than one claim arising on different dates. Treat any calculation you do yourself as provisional, and get it checked by an adviser. The safest approach is simple: **contact Acas early**, well before the three months are close to running out.
+The rules produce exact dates that are easy to miscalculate, especially if you notify Acas close to the deadline or have more than one claim arising on different dates. Treat any calculation you do yourself as provisional, and get it checked by an adviser. The safest approach is simple: **contact Acas early**, well before your time limit is close to running out.
 
 ## Which claims does this apply to?
 
@@ -55,7 +58,7 @@ Settlements reached through Acas are recorded on a form called a **COT3** and ar
 
 ## Key takeaways
 
--   Assume **three months less one day** for most claims, six months for redundancy pay and equal pay.
+-   For events on or after 1 October 2026, assume **six months less one day** for most claims. For earlier events, it is **three months less one day**.
 -   Grievances, appeals and negotiations **do not pause the clock**. Only early conciliation does.
 -   Notify Acas **as early as possible** and keep your certificate number safe.
 -   There is currently no fee to bring an employment tribunal claim.

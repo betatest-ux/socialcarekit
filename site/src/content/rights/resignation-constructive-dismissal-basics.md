@@ -8,7 +8,7 @@ key_legislation:
   - Employment Rights Act 1996, section 86 (minimum notice periods)
 draft: false
 published: 2026-08-16T09:58:59+02:00
-updated: 2026-08-16T09:58:59+02:00
+updated: 2026-12-11T09:00:00+00:00
 ---
 
 **Important:** this article is general information, not legal advice. Resigning is one of the most serious steps you can take at work and can rarely be undone. **Speak to Acas, your union or a solicitor before you resign**, however bad things feel today.
@@ -46,7 +46,7 @@ Middle paths exist. You can raise a [grievance](/rights/raising-a-grievance/) wh
 ## Qualifying service and time limits
 
 -   Constructive unfair dismissal claims normally require **two years' continuous service** with the employer, under section 108 of the Employment Rights Act 1996. Important exceptions need no qualifying service, including dismissals connected with whistleblowing, health and safety concerns, discrimination and asserting statutory rights. The rules on qualifying service are subject to change, so check the current position with Acas before relying on it.
--   The tribunal deadline is **three months less one day** from the date your employment ends, and you must go through [Acas early conciliation](https://www.acas.org.uk/early-conciliation) first.
+-   The tribunal deadline is **six months less one day** from the date your employment ends (three months less one day if it ended before 1 October 2026), and you must go through [Acas early conciliation](https://www.acas.org.uk/early-conciliation) first.
 -   Separate contract claims, for example for notice pay (wrongful dismissal), can sometimes run alongside.
 
 ## Practical basics if you do resign

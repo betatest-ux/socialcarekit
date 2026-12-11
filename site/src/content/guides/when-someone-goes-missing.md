@@ -7,7 +7,10 @@ key_legislation:
   - Children's Homes (England) Regulations 2015, regulations 12 and 40
   - Care Act 2014
   - Mental Capacity Act 2005
-draft: true
+draft: false
+review_due: 2027-12-11
+updated: 2026-12-11T09:00:00+00:00
+published: 2026-12-11T09:00:00+00:00
 quiz:
   - question: What should you do first when you realise someone isn't where they should be?
     answers:

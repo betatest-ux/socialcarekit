@@ -7,7 +7,10 @@ key_legislation:
   - Health and Social Care Act 2008 (Regulated Activities) Regulations 2014, regulation 12
   - Control of Substances Hazardous to Health Regulations 2002 (COSHH)
   - Health Protection (Notification) Regulations 2010
-draft: true
+draft: false
+review_due: 2027-12-11
+updated: 2026-12-11T09:00:00+00:00
+published: 2026-12-11T09:00:00+00:00
 quiz:
   - question: What is the single most effective way to prevent infections spreading?
     answers:
@@ -101,7 +104,7 @@ An outbreak is usually two or more people with similar symptoms, such as diarrho
 
 ## When to stay off work
 
-Follow your employer's sickness policy and current public health advice. As a general rule, stay off work if you have diarrhoea or vomiting until 48 hours after your symptoms have stopped, and don't come in with a high temperature or if you feel too unwell to work. Coming into work ill can spread infection to the people you support and your colleagues. Make sure you know your sick pay rights too.
+Follow your employer's sickness policy and current public health advice. As a general rule, stay off work if you have diarrhoea or vomiting until 48 hours after your symptoms have stopped, and don't come in with a high temperature or if you feel too unwell to work. Coming into work ill can spread infection to the people you support and your colleagues. Make sure you know your [sick pay](/rights/statutory-sick-pay-care-workers/) rights too.
 
 ## Dos and don'ts
 

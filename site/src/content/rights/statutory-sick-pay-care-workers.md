@@ -7,7 +7,10 @@ key_legislation:
   - Statutory Sick Pay (General) Regulations 1982
   - Employment Rights Act 2025
   - Equality Act 2010
-draft: true
+draft: false
+review_due: 2027-12-11
+updated: 2026-12-11T09:00:00+00:00
+published: 2026-12-11T09:00:00+00:00
 ---
 
 In care, coming to work ill can put vulnerable people at risk, and services often ask staff to stay off until they are clear of infection. That makes sick pay especially important. This guide explains the legal minimum, Statutory Sick Pay (SSP), and how it fits with any sick pay in your contract.
@@ -22,7 +25,7 @@ The Employment Rights Act 2025 changed SSP from April 2026:
 -   **The lower earnings limit has been removed,** so low-paid and part-time workers who previously earned too little to qualify can now get SSP.
 -   For lower earners, SSP is paid at **80% of your normal weekly earnings or the standard weekly rate, whichever is lower**.
 
-SSP can be paid for up to 28 weeks. Check GOV.UK for the current weekly rate.
+SSP can be paid for up to 28 weeks. The standard weekly rate is £123.25 from 6 April 2026; it usually changes each April, so check [GOV.UK](https://www.gov.uk/statutory-sick-pay) for the current figure.
 
 ## Telling your employer and fit notes
 
@@ -57,7 +60,7 @@ If your sickness is related to a disability, for example a long-term health cond
 -   Follow your employer's procedure for reporting sickness.
 -   Check your contract for sick pay above SSP.
 -   Get a fit note if you are off for more than 7 days.
--   Ask how you will be paid if you are told to stay off for infection control.
+-   Ask how you will be paid if you are told to stay off for [infection control](/guides/infection-prevention-and-control-basics/).
 -   Ask for form SSP1 if your employer says you don't qualify.
 
 ### Don'ts

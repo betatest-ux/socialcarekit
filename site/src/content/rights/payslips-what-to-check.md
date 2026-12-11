@@ -9,7 +9,7 @@ key_legislation:
   - Employment Rights Act 1996, section 13 (unlawful deductions from wages)
 draft: false
 published: 2026-08-16T09:58:59+02:00
-updated: 2026-08-16T09:58:59+02:00
+updated: 2026-12-11T09:00:00+00:00
 ---
 
 ## Your legal right to a payslip
@@ -61,7 +61,7 @@ If you are paid for annual leave, check that [holiday pay](/tools/holiday-accrua
 1.  **Keep evidence.** Save your rotas, timesheets, shift confirmations and payslips.
 2.  **Raise it early.** Ask your manager or payroll team to explain or correct the error in writing. Most payslip problems are genuine mistakes and are fixed quickly.
 3.  **Put it in writing.** If it is not resolved, raise a formal grievance following your employer's procedure.
-4.  **Enforce your rights.** If your employer does not give you a payslip, or the payslip does not show what the law requires, you can ask an employment tribunal for a declaration. Unlawful deductions and underpayment of wages can also be claimed in a tribunal, and strict time limits apply, usually three months less one day from the deduction. See [gov.uk guidance on employment tribunals](https://www.gov.uk/employment-tribunals).
+4.  **Enforce your rights.** If your employer does not give you a payslip, or the payslip does not show what the law requires, you can ask an employment tribunal for a declaration. Unlawful deductions and underpayment of wages can also be claimed in a tribunal, and strict time limits apply, usually six months less one day from the deduction (three months less one day for deductions before 1 October 2026). See [gov.uk guidance on employment tribunals](https://www.gov.uk/employment-tribunals).
 
 You can read the government's plain-English overview of payslip rights at [gov.uk/payslips](https://www.gov.uk/payslips).
 

@@ -7,7 +7,10 @@ key_legislation:
   - Children's Homes (England) Regulations 2015, regulations 10 and 12
   - Health and Social Care Act 2008 (Regulated Activities) Regulations 2014, regulation 12
   - Mental Capacity Act 2005
-draft: true
+draft: false
+review_due: 2027-12-11
+updated: 2026-12-11T09:00:00+00:00
+published: 2026-12-11T09:00:00+00:00
 quiz:
   - question: A young person has taken an overdose but says they feel fine. What should you do?
     answers:
@@ -91,11 +94,11 @@ Make sure the whole team knows the plan, and review it after every incident. For
 
 ## Recording
 
-Record what happened factually: what you saw, the injury and its treatment, what the person said in their own words, who you told and what advice you were given. Avoid labels and guesses about motive. Use a body map for injuries. Your service may also need to notify Ofsted or CQC if the person needed hospital treatment. The [Incident Assessor](/tools/incident-assessor/) can help you check who to tell.
+Record what happened factually: what you saw, the injury and its treatment, what the person said in their own words, who you told and what advice you were given. Avoid labels and guesses about motive. Use a [body map](/tools/body-map/) for injuries. Your service may also need to notify Ofsted or CQC if the person needed hospital treatment. The [Incident Assessor](/tools/incident-assessor/) can help you check who to tell.
 
 ## Looking after yourself
 
-Supporting someone who self-harms can be upsetting and draining. It is normal to feel shocked, sad, frustrated or helpless. Talk to your manager, use debriefs and supervision, and use your employee assistance programme if there is one. You can't support someone well if you are not supported yourself.
+Supporting someone who self-harms can be upsetting and draining. It is normal to feel shocked, sad, frustrated or helpless. Talk to your manager, use debriefs and [supervision](/rights/supervision-entitlements/), and use your employee assistance programme if there is one. You can't support someone well if you are not supported yourself.
 
 ## Dos and don'ts
 

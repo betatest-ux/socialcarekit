@@ -8,7 +8,10 @@ key_legislation:
   - Care Act 2014, sections 42 to 46
   - Children's Homes (England) Regulations 2015, regulation 12
   - Health and Social Care Act 2008 (Regulated Activities) Regulations 2014, regulation 13
-draft: true
+draft: false
+review_due: 2027-12-11
+updated: 2026-12-11T09:00:00+00:00
+published: 2026-12-11T09:00:00+00:00
 quiz:
   - question: What is your job when you have a safeguarding concern?
     answers:

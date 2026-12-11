@@ -8,7 +8,10 @@ key_legislation:
   - Flexible Working Regulations 2014 (as amended)
   - ACAS Code of Practice on requests for flexible working
   - Equality Act 2010
-draft: true
+draft: false
+review_due: 2027-12-11
+updated: 2026-12-11T09:00:00+00:00
+published: 2026-12-11T09:00:00+00:00
 ---
 
 Care rotas can be hard to fit around childcare, caring for a relative, study or your own health. The law gives employees a right to **ask** for flexible working, and requires employers to deal with requests properly. It isn't a right to get what you ask for, but a well-made request often succeeds, and a refusal has to be for a genuine business reason.
@@ -17,7 +20,7 @@ Care rotas can be hard to fit around childcare, caring for a relative, study or 
 
 Since 6 April 2024, all employees have the right to make a statutory flexible working request **from their first day** in the job. You can make **two requests in any 12-month period**. You don't have to be a parent or carer, and you don't have to give a reason, although explaining your situation can help.
 
-Agency workers don't have this statutory right with the agency's client, but many agencies will still try to accommodate requests.
+[Agency workers](/rights/agency-workers-rights-in-care/) don't have this statutory right with the agency's client, but many agencies will still try to accommodate requests.
 
 ## What you can ask for
 
@@ -41,13 +44,13 @@ Your request must be in writing (an email is fine). It must be dated, say that i
 -   Your employer must **consult you** before refusing a request. ACAS recommends a meeting to discuss it, and that you can bring a colleague or union rep.
 -   A request can only be refused for one or more of the reasons set out in law, such as extra costs, being unable to reorganise work among other staff, being unable to recruit extra staff, a detrimental effect on quality or performance, or not enough work during the hours requested.
 
-Employers can also agree a trial period, or offer a compromise, such as some set days but not all. Further reforms under the Employment Rights Act 2025 are expected to require refusals to be reasonable, so check the current position.
+Employers can also agree a trial period, or offer a compromise, such as some set days but not all. Under the Employment Rights Act 2025, employers will also have to show that a refusal is reasonable. This is expected to start in 2027, so check the current position on GOV.UK.
 
 ## If your request is refused
 
 1.  Ask for the reasons in writing, if they haven't been given.
 2.  Appeal, if your employer has an appeal process, explaining why the reasons don't apply or offering alternatives.
-3.  If your employer didn't follow the procedure, for example it didn't consult you, took too long, or refused for a reason not allowed by law, you may be able to bring an employment tribunal claim. Contact ACAS first.
+3.  If your employer didn't follow the procedure, for example it didn't consult you, took too long, or refused for a reason not allowed by law, you may be able to bring an [employment tribunal](/rights/acas-early-conciliation-tribunal-deadlines/) claim. Contact ACAS first.
 4.  If the refusal puts you at a disadvantage because of a protected characteristic, for example because most people with childcare responsibilities are women, or because of a disability, it could be discrimination under the Equality Act 2010. Get advice.
 
 ## Dos and don'ts

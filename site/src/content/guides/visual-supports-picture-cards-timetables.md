@@ -7,7 +7,10 @@ key_legislation:
   - Accessible Information Standard (NHS England)
   - Children's Homes (England) Regulations 2015, regulation 7
   - Health and Social Care Act 2008 (Regulated Activities) Regulations 2014, regulation 9
-draft: true
+draft: false
+review_due: 2027-12-11
+updated: 2026-12-11T09:00:00+00:00
+published: 2026-12-11T09:00:00+00:00
 quiz:
   - question: What is a Now/Next board?
     answers:
