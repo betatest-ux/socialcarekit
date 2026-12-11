@@ -1,0 +1,92 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolPrivacy from '../../components/ToolPrivacy.astro';
+import ToolFooter from '../../components/ToolFooter.astro';
+import { toolMeta } from '../../lib/tools';
+import { toolSchema } from '../../lib/faqs';
+import rules from '../../data/pay-rules.json';
+const slug = 'notice-and-redundancy-calculator';
+const meta = toolMeta(slug);
+const caps = rules.redundancy_cap;
+const today = new Date().toISOString().slice(0, 10);
+---
+<Base {...meta} schema={toolSchema(slug)}>
+<div class="section">
+  <div class="container">
+    <h1>Notice &amp; Redundancy Pay Calculator</h1>
+    <p class="lead" style="max-width:760px">Find out the minimum notice you must give or get, and the statutory redundancy pay you're owed if your job goes.</p>
+    <ToolPrivacy />
+
+    <div class="tool-panel">
+      <form id="nr-form" novalidate>
+        <div class="grid grid-2">
+          <div>
+            <div class="form-row">
+              <label for="nr-start">Date you started working for this employer</label>
+              <p class="form-hint">If your job moved to a new employer under TUPE, use your original start date.</p>
+              <input type="date" id="nr-start">
+            </div>
+            <div class="form-row">
+              <label for="nr-end">Date your job ends (or today, to check where you stand)</label>
+              <input type="date" id="nr-end" value={today}>
+            </div>
+            <div class="form-row">
+              <label for="nr-dob">Your date of birth</label>
+              <p class="form-hint">Redundancy pay depends on your age in each year you worked.</p>
+              <input type="date" id="nr-dob">
+            </div>
+          </div>
+          <div>
+            <div class="form-row">
+              <label for="nr-pay">Your normal weekly pay before tax (£)</label>
+              <p class="form-hint">If your hours vary, use your average weekly pay over the last 12 weeks you worked.</p>
+              <input type="number" id="nr-pay" min="0" step="0.01" inputmode="decimal">
+            </div>
+            <div class="form-row">
+              <label for="nr-where">Where you work</label>
+              <select id="nr-where"><option value="great_britain">England, Scotland or Wales</option><option value="northern_ireland">Northern Ireland</option></select>
+            </div>
+            <div class="form-row">
+              <label for="nr-contract">Notice in your contract, in weeks (optional)</label>
+              <p class="form-hint">For example 4 for "four weeks" or "one month".</p>
+              <input type="number" id="nr-contract" min="0" step="1" inputmode="numeric">
+            </div>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Calculate</button>
+      </form>
+      <div id="nr-result" class="tool-result" hidden aria-live="polite" tabindex="-1"></div>
+      <div class="tool-actions" id="nr-actions" hidden>
+        <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">Print / save as PDF</button>
+      </div>
+    </div>
+
+    <section class="how-it-works">
+      <h2>How this works</h2>
+      <h3>Notice</h3>
+      <ul>
+        <li><strong>Your employer must give you</strong> at least 1 week's notice after 1 month's work, then 1 week for each complete year of service once you've worked 2 years, up to 12 weeks.</li>
+        <li><strong>You must give</strong> at least 1 week's notice after 1 month's work, unless your contract says more.</li>
+        <li>If your contract gives a longer period, the longer period applies.</li>
+      </ul>
+      <h3>Statutory redundancy pay</h3>
+      <p>You need at least <strong>2 years' continuous service</strong>. For each complete year (counting back from the end, up to 20 years) you get:</p>
+      <ul>
+        <li>half a week's pay for each year you were under 22;</li>
+        <li>one week's pay for each year you were 22 to 40;</li>
+        <li>one and a half weeks' pay for each year you were 41 or older.</li>
+      </ul>
+      <p>A week's pay is capped. From 6 April 2026 the cap is £{caps[0].great_britain} (£{caps[0].northern_ireland} in Northern Ireland). Redundancy pay up to £30,000 is tax-free. Your contract may promise more ("enhanced" redundancy pay).</p>
+      <p>Not sure if it's a genuine redundancy or a fair process? Read <a href="/rights/resignation-constructive-dismissal-basics/">resignation and constructive dismissal</a> and <a href="/rights/acas-early-conciliation-tribunal-deadlines/">tribunal deadlines</a>, and call Acas on 0300&nbsp;123&nbsp;1100. Don't forget holiday pay you've built up: use the <a href="/tools/holiday-accrual-calculator/">Holiday Accrual Calculator</a>.</p>
+    </section>
+
+    <ToolFooter toolSlug={slug} lastReviewed="2026-12-11" related={[
+      { title: 'Acas early conciliation and tribunal deadlines', url: '/rights/acas-early-conciliation-tribunal-deadlines/', kind: 'Your rights' },
+      { title: 'Holiday Accrual Calculator', url: '/tools/holiday-accrual-calculator/', kind: 'Tool' },
+      { title: 'References: what employers can say', url: '/rights/references-what-employers-can-say/', kind: 'Your rights' },
+    ]} />
+  </div>
+</div>
+<script is:inline define:vars={{ caps }}>window.SCK_REDUNDANCY_CAPS = caps;</script>
+<script is:inline src="/assets/js/tools/notice-redundancy.js" defer></script>
+</Base>

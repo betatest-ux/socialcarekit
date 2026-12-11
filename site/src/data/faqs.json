@@ -136,5 +136,89 @@
         "answer": "Search for the cards you need and tap each one to add it to your board in order. Then choose Visual timetable under Print as, and print. Laminating the cards makes them last longer in daily use."
       }
     ]
+  },
+  {
+    "tool": "home-care-pay-checker",
+    "questions": [
+      {
+        "question": "Does travel time between home care visits count for the minimum wage?",
+        "answer": "Yes. Time spent travelling from one client to the next is working time under the National Minimum Wage Regulations 2015. Your total pay for the pay period, divided by all your working hours including that travel, must be at least the minimum wage."
+      },
+      {
+        "question": "Does mileage allowance count towards my minimum wage pay?",
+        "answer": "No. Mileage and fuel money repay your expenses, so they don't count as pay for minimum wage purposes. Only pay for your time counts."
+      },
+      {
+        "question": "Does my travel from home to my first visit count?",
+        "answer": "Usually not, in the same way an ordinary commute doesn't. It can be different if you have no fixed workplace and travelling is a core part of the job. Ask Acas if this affects you."
+      },
+      {
+        "question": "What can I do if I'm underpaid?",
+        "answer": "Raise it with your employer in writing first. You can also call Acas on 0300 123 1100 or complain to HMRC, which enforces the minimum wage and can make your employer pay arrears going back up to six years."
+      }
+    ]
+  },
+  {
+    "tool": "payslip-checker",
+    "questions": [
+      {
+        "question": "Why is my tax different from the payslip checker's estimate?",
+        "answer": "Most tax codes are cumulative: payroll looks at all your pay since 6 April. If your pay varies, or you started part-way through the year, the tax in a single period can be higher or lower than this estimate and still be right over the year."
+      },
+      {
+        "question": "What does the M1 or W1 at the end of my tax code mean?",
+        "answer": "It's an emergency or 'non-cumulative' basis. Each pay period is taxed on its own, ignoring earlier months, which can mean you pay too much. Check your code in the HMRC app or your personal tax account."
+      },
+      {
+        "question": "How much should I pay into my workplace pension?",
+        "answer": "The legal minimum is 8% of qualifying earnings in total, of which at least 3% must come from your employer. Most workers pay 5%, which includes tax relief."
+      },
+      {
+        "question": "Does the checker work for Scottish taxpayers?",
+        "answer": "Yes. Tax codes starting with S use Scottish income tax rates and bands. National Insurance is the same across the UK."
+      }
+    ]
+  },
+  {
+    "tool": "sick-pay-calculator",
+    "questions": [
+      {
+        "question": "Do I get Statutory Sick Pay from my first day off sick?",
+        "answer": "Yes. From 6 April 2026 there are no waiting days. SSP is paid from your first full day off sick on a day you would normally work."
+      },
+      {
+        "question": "How much is Statutory Sick Pay?",
+        "answer": "From 6 April 2026 it's £123.25 a week or 80% of your average weekly earnings, whichever is lower. There's no longer a minimum earnings level to qualify."
+      },
+      {
+        "question": "How long can I get SSP for?",
+        "answer": "Up to 28 weeks. If you're still unable to work, your employer should give you form SSP1, and you can apply for Universal Credit or Employment and Support Allowance."
+      },
+      {
+        "question": "Do I need a fit note?",
+        "answer": "For the first 7 days in a row (including non-working days) you can self-certify. After that your employer can ask for a fit note from a GP, nurse, pharmacist or other healthcare professional."
+      }
+    ]
+  },
+  {
+    "tool": "notice-and-redundancy-calculator",
+    "questions": [
+      {
+        "question": "How much notice does my employer have to give me?",
+        "answer": "At least 1 week if you've worked for them for 1 month to 2 years, then 1 week for each complete year of service, up to 12 weeks. If your contract says more, the contract applies."
+      },
+      {
+        "question": "How much notice do I have to give when I resign?",
+        "answer": "The legal minimum is 1 week once you've worked for 1 month, but most care contracts ask for more. Check your contract: the notice it gives applies to you."
+      },
+      {
+        "question": "Who gets statutory redundancy pay?",
+        "answer": "Employees with at least 2 years' continuous service who are dismissed because of redundancy. It's half a week's, one week's or one and a half weeks' pay for each year of service, depending on your age, for up to 20 years."
+      },
+      {
+        "question": "Is redundancy pay taxed?",
+        "answer": "Statutory and contractual redundancy pay is tax-free up to £30,000 in total. Notice pay and holiday pay are taxed as normal."
+      }
+    ]
   }
 ]

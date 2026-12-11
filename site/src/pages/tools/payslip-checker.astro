@@ -1,0 +1,107 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolPrivacy from '../../components/ToolPrivacy.astro';
+import ToolFooter from '../../components/ToolFooter.astro';
+import { toolMeta } from '../../lib/tools';
+import { toolSchema } from '../../lib/faqs';
+import rules from '../../data/pay-rules.json';
+const slug = 'payslip-checker';
+const meta = toolMeta(slug);
+const years = rules.tax_years;
+---
+<Base {...meta} schema={toolSchema(slug)}>
+<div class="section">
+  <div class="container">
+    <h1>Payslip Checker: tax, National Insurance and pension</h1>
+    <p class="lead" style="max-width:760px">Enter the figures from your payslip to see what income tax, National Insurance and pension you'd expect to pay, and whether anything looks wrong.</p>
+    <ToolPrivacy />
+
+    <div class="tool-panel">
+      <form id="ps-form" novalidate>
+        <div class="grid grid-2">
+          <div>
+            <h2 class="form-section">From your payslip</h2>
+            <div class="form-row">
+              <label for="ps-period">How often you're paid</label>
+              <select id="ps-period">
+                <option value="week">Weekly</option>
+                <option value="2weeks">Every 2 weeks</option>
+                <option value="4weeks">Every 4 weeks</option>
+                <option value="month" selected>Monthly</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="ps-gross">Gross pay for this period (£)</label>
+              <p class="form-hint">Total pay before anything is taken off, including overtime, sleep-ins and holiday pay.</p>
+              <input type="number" id="ps-gross" min="0" step="0.01" inputmode="decimal">
+            </div>
+            <div class="form-row">
+              <label for="ps-code">Tax code</label>
+              <p class="form-hint">For example 1257L, S1257L, C1257L, BR, 0T, K475 or 1257L M1.</p>
+              <input type="text" id="ps-code" value="1257L" autocomplete="off" spellcheck="false" style="text-transform:uppercase;max-width:14rem">
+            </div>
+            <div class="form-row">
+              <label class="check-row"><input type="checkbox" id="ps-spa"> I'm over State Pension age (no employee National Insurance)</label>
+            </div>
+          </div>
+          <div>
+            <h2 class="form-section">Workplace pension</h2>
+            <div class="form-row">
+              <label for="ps-pct">Your contribution (%)</label>
+              <p class="form-hint">5% is the usual minimum. Enter 0 if you've opted out.</p>
+              <input type="number" id="ps-pct" min="0" max="100" step="0.5" inputmode="decimal" value="5" style="max-width:8rem">
+            </div>
+            <div class="form-row">
+              <label for="ps-basis">Worked out on</label>
+              <p class="form-hint">Qualifying earnings means your pay between £{(years[0].pension_lower).toLocaleString('en-GB')} and £{(years[0].pension_upper).toLocaleString('en-GB')} a year.</p>
+              <select id="ps-basis">
+                <option value="qualifying" selected>Qualifying earnings (most schemes)</option>
+                <option value="all">All my pay</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="ps-method">How tax relief is given</label>
+              <p class="form-hint">Ask payroll if you're not sure. With relief at source, the government tops up your pension. NEST and many care providers' schemes use it.</p>
+              <select id="ps-method">
+                <option value="ras" selected>Relief at source (after tax)</option>
+                <option value="netpay">Net pay (before tax)</option>
+                <option value="sacrifice">Salary sacrifice (before tax and NI)</option>
+              </select>
+            </div>
+            <h2 class="form-section">To compare (optional)</h2>
+            <div class="grid grid-2">
+              <div class="form-row"><label for="ps-tax-actual">Tax on payslip (£)</label><input type="number" id="ps-tax-actual" min="0" step="0.01" inputmode="decimal"></div>
+              <div class="form-row"><label for="ps-ni-actual">NI on payslip (£)</label><input type="number" id="ps-ni-actual" min="0" step="0.01" inputmode="decimal"></div>
+            </div>
+            <div class="form-row"><label for="ps-other">Other deductions, such as student loan or union fees (£)</label><input type="number" id="ps-other" min="0" step="0.01" inputmode="decimal" value="0"></div>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Check my payslip</button>
+      </form>
+      <div id="ps-result" class="tool-result" hidden aria-live="polite" tabindex="-1"></div>
+      <div class="tool-actions" id="ps-actions" hidden>
+        <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">Print / save as PDF</button>
+      </div>
+    </div>
+
+    <section class="how-it-works">
+      <h2>How this works</h2>
+      <p>This checker works out tax for <strong>this pay period on its own</strong> (like an emergency "M1" or "W1" code). Most payslips use a <em>cumulative</em> code instead, which looks at your pay since 6 April. So if your pay changes a lot from one period to the next, or you started the job part-way through the year, your real tax can be higher or lower in a single month and still be right over the year.</p>
+      <ul>
+        <li><strong>Income tax</strong>: your tax code sets your tax-free pay. The number × 10 is roughly your tax-free allowance for the year (1257L = £12,570). S codes use Scottish rates and bands; C codes use Welsh rates, which are currently the same as England and Northern Ireland.</li>
+        <li><strong>National Insurance</strong>: {years[0].ni_rate}% on pay between £{years[0].ni_threshold_week} and £{years[0].ni_upper_week} a week (£{years[0].ni_threshold_month.toLocaleString('en-GB')} and £{years[0].ni_upper_month.toLocaleString('en-GB')} a month), then {years[0].ni_upper_rate}% above that. It's worked out for each pay period separately.</li>
+        <li><strong>Pension</strong>: you're automatically enrolled if you earn over £{years[0].pension_trigger.toLocaleString('en-GB')} a year and are aged 22 to State Pension age. Your employer must add at least 3% on top.</li>
+      </ul>
+      <p><strong>Common causes of wrong tax:</strong> an emergency code such as 1257L M1 or 0T, a BR code on your main job, or a code still including a past employer's benefits. Check your code in the HMRC app or your personal tax account, and read <a href="/rights/emergency-tax-codes/">emergency tax codes</a> and <a href="/rights/payslips-what-to-check/">payslips: what to check</a>.</p>
+    </section>
+
+    <ToolFooter toolSlug={slug} lastReviewed="2026-12-11" related={[
+      { title: 'Payslips: what to check', url: '/rights/payslips-what-to-check/', kind: 'Your rights' },
+      { title: 'Emergency tax codes', url: '/rights/emergency-tax-codes/', kind: 'Your rights' },
+      { title: 'Home Care Pay Checker', url: '/tools/home-care-pay-checker/', kind: 'Tool' },
+    ]} />
+  </div>
+</div>
+<script is:inline define:vars={{ years }}>window.SCK_TAX_YEARS = years;</script>
+<script is:inline src="/assets/js/tools/payslip.js" defer></script>
+</Base>
