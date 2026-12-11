@@ -1,0 +1,85 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartNotice from '../../components/ChartNotice.astro';
+import ToolFooter from '../../components/ToolFooter.astro';
+import { toolMeta } from '../../lib/tools';
+import { toolSchema } from '../../lib/faqs';
+const slug = 'bowel-chart';
+const meta = toolMeta(slug);
+const types = [
+  { n: 1, kind: 'hard', text: 'Separate hard lumps, like nuts (hard to pass)', means: 'Severe constipation' },
+  { n: 2, kind: 'hard', text: 'Sausage-shaped but lumpy', means: 'Mild constipation' },
+  { n: 3, kind: 'normal', text: 'Like a sausage but with cracks on the surface', means: 'Normal' },
+  { n: 4, kind: 'normal', text: 'Like a sausage or snake, smooth and soft', means: 'Normal' },
+  { n: 5, kind: 'loose', text: 'Soft blobs with clear-cut edges (passed easily)', means: 'Lacking fibre' },
+  { n: 6, kind: 'loose', text: 'Fluffy pieces with ragged edges, a mushy stool', means: 'Mild diarrhoea' },
+  { n: 7, kind: 'loose', text: 'Watery, no solid pieces, entirely liquid', means: 'Severe diarrhoea' },
+];
+---
+<Base {...meta} schema={toolSchema(slug)}>
+<div class="section">
+  <div class="container">
+    <h1>Bowel Chart with the Bristol Stool Scale</h1>
+    <p class="lead" style="max-width:760px">Record bowel movements using the Bristol Stool Scale, spot signs of constipation or diarrhoea early, and print a completed or blank chart.</p>
+    <ChartNotice />
+
+    <h2>The Bristol Stool Scale</h2>
+    <div class="bss">
+      {types.map((t) => <div class={`bss-type ${t.kind}`}><strong>Type {t.n}: {t.means}</strong>{t.text}</div>)}
+    </div>
+
+    <div class="tool-panel">
+      <div class="chart-head">
+        <div class="form-row"><label for="bc-who">Resident (initials or room)</label><input type="text" id="bc-who" maxlength="20" autocomplete="off"></div>
+        <div class="form-row"><label for="bc-usual">Usual pattern (from the care plan)</label><input type="text" id="bc-usual" maxlength="60" placeholder="e.g. every 1 to 2 days, type 4"></div>
+        <div class="form-row"><label for="bc-last">Last bowel movement before this chart</label><input type="date" id="bc-last"></div>
+      </div>
+      <h2 class="form-section">Add an entry</h2>
+      <form id="bc-form" class="chart-entry" novalidate>
+        <div class="form-row"><label for="bc-date">Date</label><input type="date" id="bc-date"></div>
+        <div class="form-row"><label for="bc-time">Time</label><input type="time" id="bc-time"></div>
+        <div class="form-row"><label for="bc-type">Stool type</label>
+          <select id="bc-type">{types.map((t) => <option value={t.n}>Type {t.n}: {t.means}</option>)}<option value="0">No bowel movement today</option></select></div>
+        <div class="form-row"><label for="bc-amount">Amount</label><select id="bc-amount"><option>Small</option><option selected>Medium</option><option>Large</option><option value="">Not seen</option></select></div>
+        <div class="form-row"><label for="bc-by">Staff initials</label><input type="text" id="bc-by" maxlength="6" autocomplete="off"></div>
+      </form>
+      <fieldset class="form-row" style="border:0;padding:0;margin:0 0 .8rem">
+        <legend class="field-label">Also noticed (tick any)</legend>
+        <div class="chart-quick" id="bc-notes">
+          <label class="check-row"><input type="checkbox" value="Blood"> Blood</label>
+          <label class="check-row"><input type="checkbox" value="Black or tarry"> Black or tarry</label>
+          <label class="check-row"><input type="checkbox" value="Mucus"> Mucus</label>
+          <label class="check-row"><input type="checkbox" value="Pain or straining"> Pain or straining</label>
+          <label class="check-row"><input type="checkbox" value="Incontinent"> Incontinent</label>
+          <label class="check-row"><input type="checkbox" value="Laxative given"> Laxative given (as prescribed)</label>
+        </div>
+      </fieldset>
+      <div class="tool-actions"><button type="submit" form="bc-form" class="btn btn-primary">Add entry</button></div>
+      <div class="chart-flags" id="bc-flags" aria-live="polite"></div>
+      <table class="chart-table"><thead><tr><th>Date</th><th>Time</th><th>Type</th><th>Amount</th><th>Notes</th><th>By</th><th><span class="visually-hidden">Remove</span></th></tr></thead><tbody id="bc-rows"></tbody></table>
+      <div class="tool-actions">
+        <button type="button" class="btn btn-primary" id="bc-print">Print this chart</button>
+        <button type="button" class="btn btn-outline" id="bc-blank">Print a blank 7-day chart</button>
+      </div>
+    </div>
+
+    <section class="how-it-works">
+      <h2>When to tell someone</h2>
+      <ul>
+        <li><strong>Constipation:</strong> no bowel movement for longer than is usual for the person (often 3 days), hard stools (types 1 to 2), straining, pain, a swollen tummy, or new confusion or agitation. Follow the care plan, encourage fluids, fibre and movement, and tell the nurse or senior. Only give laxatives as prescribed.</li>
+        <li><strong>Diarrhoea:</strong> two or more loose stools (types 6 to 7) in 24 hours that aren't normal for the person. It may be an infection such as norovirus or C. difficile: wear gloves and an apron, wash hands with soap and water (alcohol gel doesn't work against these), clean the toilet and commode, and follow your infection control policy. Report it, and keep recording. Watch for dehydration.</li>
+        <li><strong>Get urgent advice</strong> for blood in the stool, black or tarry stools, severe tummy pain, vomiting with no bowel movement, or a person who seems very unwell.</li>
+        <li><strong>Overflow:</strong> loose stool leaking in someone who is constipated can look like diarrhoea. Always check the chart for the days before.</li>
+      </ul>
+    </section>
+
+    <ToolFooter toolSlug={slug} lastReviewed="2026-12-11" related={[
+      { title: 'Fluid Balance Chart', url: '/tools/fluid-balance-chart/', kind: 'Tool' },
+      { title: 'Infection prevention and control basics', url: '/guides/infection-prevention-and-control-basics/', kind: 'Guide' },
+      { title: 'NEWS2 Calculator', url: '/tools/news2-calculator/', kind: 'Tool' },
+    ]} />
+  </div>
+</div>
+<script is:inline src="/assets/js/tools/chart-common.js" defer></script>
+<script is:inline src="/assets/js/tools/bowel-chart.js" defer></script>
+</Base>

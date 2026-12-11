@@ -220,5 +220,89 @@
         "answer": "Statutory and contractual redundancy pay is tax-free up to £30,000 in total. Notice pay and holiday pay are taxed as normal."
       }
     ]
+  },
+  {
+    "tool": "fluid-balance-chart",
+    "questions": [
+      {
+        "question": "How much should an older person drink a day?",
+        "answer": "NHS guidance suggests most adults need about 6 to 8 drinks a day, roughly 1.5 to 2 litres, including water in food. The right target for each person is in their care plan, and some people have a fluid restriction that must never be changed without a clinician."
+      },
+      {
+        "question": "Does food count on a fluid chart?",
+        "answer": "Yes. Jelly, ice cream, soup, yoghurt and custard are mostly water, so record them as intake with an estimated amount."
+      },
+      {
+        "question": "What if someone refuses a drink?",
+        "answer": "Record it as 0 ml with 'refused', offer again later and try drinks they like. Tell the senior if refusals continue or intake is falling behind the target."
+      },
+      {
+        "question": "Is anything I enter saved?",
+        "answer": "No. Nothing is saved or sent, not even on your device. Print the chart or copy it into your care records before you close the page."
+      }
+    ]
+  },
+  {
+    "tool": "repositioning-chart",
+    "questions": [
+      {
+        "question": "How often should someone be repositioned?",
+        "answer": "As often as their care plan says, based on their pressure ulcer risk assessment, skin and mattress. For people at high risk it's often every 2 to 4 hours, but it varies, so never change the frequency yourself."
+      },
+      {
+        "question": "What does non-blanching redness mean?",
+        "answer": "If you press gently on a red area and it stays red instead of going pale, the redness doesn't blanch. This can be a category 1 pressure ulcer and must be reported straight away and recorded on a body map."
+      },
+      {
+        "question": "What should I do if the person refuses to be repositioned?",
+        "answer": "Explain why it matters, try again later or offer small changes in position, and record each refusal. People with capacity can refuse, but the risk must be shared with the nurse or senior so the care plan can be reviewed."
+      },
+      {
+        "question": "Why a 30 degree tilt?",
+        "answer": "A 30 degree tilt takes pressure off the hip bone and sacrum better than lying fully on one side. Use pillows or wedges as the care plan says, and keep heels off the mattress."
+      }
+    ]
+  },
+  {
+    "tool": "bowel-chart",
+    "questions": [
+      {
+        "question": "What is the Bristol Stool Scale?",
+        "answer": "A chart of seven stool types used to describe bowel movements consistently. Types 1 and 2 suggest constipation, 3 and 4 are normal, and 6 and 7 suggest diarrhoea."
+      },
+      {
+        "question": "How long without a bowel movement is a concern?",
+        "answer": "It depends on the person's usual pattern, which should be in their care plan. Many services act after 3 days. Report it, encourage fluids and movement, and only give laxatives as prescribed."
+      },
+      {
+        "question": "What should I do if someone has diarrhoea?",
+        "answer": "Two or more loose stools in 24 hours that aren't normal for the person may be an infection. Wear gloves and an apron, wash hands with soap and water, follow your infection control policy, report it and watch for dehydration."
+      },
+      {
+        "question": "When is a bowel problem urgent?",
+        "answer": "Blood in the stool, black or tarry stools, severe tummy pain, or vomiting with no bowel movement need urgent clinical advice. Call 999 if the person is very unwell."
+      }
+    ]
+  },
+  {
+    "tool": "news2-calculator",
+    "questions": [
+      {
+        "question": "What is NEWS2?",
+        "answer": "The National Early Warning Score 2, developed by the Royal College of Physicians. It turns seven routine observations into a score from 0 to 20 that helps staff spot when someone is becoming unwell and decide how quickly to get help."
+      },
+      {
+        "question": "What NEWS2 score needs action?",
+        "answer": "A total of 1 to 4 should be reported to the nurse or senior. A score of 3 in any one measurement, or a total of 5 or 6, needs an urgent clinical review. A total of 7 or more is an emergency: call 999. Always escalate if you're worried, whatever the score."
+      },
+      {
+        "question": "When should SpO2 scale 2 be used?",
+        "answer": "Only when a doctor or nurse has documented a target oxygen saturation of 88 to 92%, usually for some people with COPD. Everyone else uses scale 1."
+      },
+      {
+        "question": "Can care workers use NEWS2?",
+        "answer": "Yes, if they have been trained to take observations and their service uses it, often as part of a tool such as RESTORE2. It isn't for children under 16 or during pregnancy, and it never replaces calling 999 when someone is seriously unwell."
+      }
+    ]
   }
 ]

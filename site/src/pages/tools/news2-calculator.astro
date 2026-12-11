@@ -1,0 +1,96 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartNotice from '../../components/ChartNotice.astro';
+import ToolFooter from '../../components/ToolFooter.astro';
+import { toolMeta } from '../../lib/tools';
+import { toolSchema } from '../../lib/faqs';
+const slug = 'news2-calculator';
+const meta = toolMeta(slug);
+---
+<Base {...meta} schema={toolSchema(slug)}>
+<div class="section">
+  <div class="container">
+    <h1>NEWS2 Calculator for Care Homes</h1>
+    <p class="lead" style="max-width:760px">Enter a set of observations to get the NEWS2 score, what it means and who to call. Also check for soft signs and sepsis red flags.</p>
+    <div class="notice notice-danger" style="max-width:860px">
+      <p><strong>If someone is seriously unwell, call 999 now. Don't wait to work out a score.</strong> Only take observations if you have been trained to, and always follow your service's escalation policy (for example RESTORE2) and the person's care plan, including any end-of-life or treatment escalation plan. NEWS2 isn't for children under 16 or during pregnancy.</p>
+    </div>
+    <ChartNotice />
+
+    <div class="tool-panel">
+      <form id="nw-form" novalidate>
+        <div class="chart-head">
+          <div class="form-row"><label for="nw-who">Resident (initials or room)</label><input type="text" id="nw-who" maxlength="20" autocomplete="off"></div>
+          <div class="form-row"><label for="nw-time">Time</label><input type="time" id="nw-time"></div>
+          <div class="form-row"><label for="nw-by">Staff initials</label><input type="text" id="nw-by" maxlength="6" autocomplete="off"></div>
+        </div>
+        <div class="news-grid">
+          <div class="form-row"><label for="nw-rr">Respiration rate (breaths a minute)</label><input type="number" id="nw-rr" min="0" max="80" step="1" inputmode="numeric" required></div>
+          <div class="form-row"><label for="nw-spo2">Oxygen saturation, SpO₂ (%)</label><input type="number" id="nw-spo2" min="50" max="100" step="1" inputmode="numeric" required></div>
+          <div class="form-row"><label for="nw-scale">SpO₂ scale</label>
+            <select id="nw-scale"><option value="1" selected>Scale 1 (most people)</option><option value="2">Scale 2: a clinician has set a target of 88–92%</option></select>
+            <p class="form-hint">Use scale 2 only if a doctor or nurse has documented it, usually for some people with COPD.</p></div>
+          <div class="form-row"><label for="nw-o2">Air or oxygen?</label><select id="nw-o2"><option value="air">Breathing room air</option><option value="oxygen">On oxygen</option></select></div>
+          <div class="form-row"><label for="nw-sbp">Systolic blood pressure (top number, mmHg)</label><input type="number" id="nw-sbp" min="40" max="300" step="1" inputmode="numeric" required></div>
+          <div class="form-row"><label for="nw-hr">Pulse (beats a minute)</label><input type="number" id="nw-hr" min="20" max="250" step="1" inputmode="numeric" required></div>
+          <div class="form-row"><label for="nw-acvpu">Consciousness</label>
+            <select id="nw-acvpu"><option value="A">Alert</option><option value="C">New confusion (or confusion getting worse)</option><option value="V">Responds only to voice</option><option value="P">Responds only to pain</option><option value="U">Unresponsive</option></select></div>
+          <div class="form-row"><label for="nw-temp">Temperature (°C)</label><input type="number" id="nw-temp" min="30" max="45" step="0.1" inputmode="decimal" required></div>
+        </div>
+        <fieldset class="form-row" style="border:0;padding:0">
+          <legend class="field-label">Soft signs: is the person…</legend>
+          <div class="chart-quick" id="nw-soft">
+            <label class="check-row"><input type="checkbox" value="more sleepy than usual"> More sleepy than usual</label>
+            <label class="check-row"><input type="checkbox" value="not eating or drinking"> Not eating or drinking</label>
+            <label class="check-row"><input type="checkbox" value="less mobile or falling"> Less mobile or falling</label>
+            <label class="check-row"><input type="checkbox" value="newly incontinent"> Newly incontinent</label>
+            <label class="check-row"><input type="checkbox" value="in new pain"> In new pain</label>
+            <label class="check-row"><input type="checkbox" value="'not themselves' (staff or family say)"> "Not themselves"</label>
+          </div>
+        </fieldset>
+        <fieldset class="form-row" style="border:0;padding:0">
+          <legend class="field-label">Sepsis red flags (tick any)</legend>
+          <div class="chart-quick" id="nw-red">
+            <label class="check-row"><input type="checkbox" value="mottled, ashen or blue skin, lips or tongue"> Mottled, ashen or blue skin, lips or tongue</label>
+            <label class="check-row"><input type="checkbox" value="a rash that doesn't fade when pressed"> Rash that doesn't fade when pressed</label>
+            <label class="check-row"><input type="checkbox" value="no urine for 18 hours"> No urine for 18 hours</label>
+            <label class="check-row"><input type="checkbox" value="a possible infection"> Possible infection (chest, urine, wound, other)</label>
+          </div>
+        </fieldset>
+        <button type="submit" class="btn btn-primary">Work out the NEWS2 score</button>
+      </form>
+      <div id="nw-result" class="tool-result" hidden aria-live="polite" tabindex="-1"></div>
+      <div class="tool-actions" id="nw-actions" hidden>
+        <button type="button" class="btn btn-outline btn-sm" id="nw-print">Print this record</button>
+      </div>
+    </div>
+
+    <section class="how-it-works">
+      <h2>How NEWS2 works</h2>
+      <p>The National Early Warning Score 2 (NEWS2) was developed by the Royal College of Physicians to spot people who are becoming unwell. Each of seven measurements scores 0 to 3, and the scores are added up:</p>
+      <table>
+        <thead><tr><th>Measurement</th><th>3</th><th>2</th><th>1</th><th>0</th><th>1</th><th>2</th><th>3</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Respiration rate</th><td>≤8</td><td></td><td>9–11</td><td>12–20</td><td></td><td>21–24</td><td>≥25</td></tr>
+          <tr><th scope="row">SpO₂ scale 1 (%)</th><td>≤91</td><td>92–93</td><td>94–95</td><td>≥96</td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">SpO₂ scale 2 (%)</th><td>≤83</td><td>84–85</td><td>86–87</td><td>88–92, or ≥93 on air</td><td>93–94 on O₂</td><td>95–96 on O₂</td><td>≥97 on O₂</td></tr>
+          <tr><th scope="row">Air or oxygen</th><td></td><td>Oxygen</td><td></td><td>Air</td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Systolic BP</th><td>≤90</td><td>91–100</td><td>101–110</td><td>111–219</td><td></td><td></td><td>≥220</td></tr>
+          <tr><th scope="row">Pulse</th><td>≤40</td><td></td><td>41–50</td><td>51–90</td><td>91–110</td><td>111–130</td><td>≥131</td></tr>
+          <tr><th scope="row">Consciousness</th><td></td><td></td><td></td><td>Alert</td><td></td><td></td><td>New confusion, V, P or U</td></tr>
+          <tr><th scope="row">Temperature (°C)</th><td>≤35.0</td><td></td><td>35.1–36.0</td><td>36.1–38.0</td><td>38.1–39.0</td><td>≥39.1</td><td></td></tr>
+        </tbody>
+      </table>
+      <p><strong>What the total means:</strong> 0 is low risk. 1 to 4 is low. A score of 3 in any one measurement, or a total of 5 or 6, needs an urgent review by a clinician. 7 or more is an emergency. A low score never overrides your concern: if the person seems unwell or "not themselves", say so and escalate.</p>
+    </section>
+
+    <ToolFooter toolSlug={slug} lastReviewed="2026-12-11" related={[
+      { title: 'Fluid Balance Chart', url: '/tools/fluid-balance-chart/', kind: 'Tool' },
+      { title: 'Handovers that keep people safe', url: '/guides/handovers-that-keep-people-safe/', kind: 'Guide' },
+      { title: 'Incident Assessor', url: '/tools/incident-assessor/', kind: 'Tool' },
+    ]} />
+  </div>
+</div>
+<script is:inline src="/assets/js/tools/chart-common.js" defer></script>
+<script is:inline src="/assets/js/tools/news2.js" defer></script>
+</Base>

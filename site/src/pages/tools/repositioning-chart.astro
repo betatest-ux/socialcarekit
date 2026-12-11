@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChartNotice from '../../components/ChartNotice.astro';
+import ToolFooter from '../../components/ToolFooter.astro';
+import { toolMeta } from '../../lib/tools';
+import { toolSchema } from '../../lib/faqs';
+const slug = 'repositioning-chart';
+const meta = toolMeta(slug);
+---
+<Base {...meta} schema={toolSchema(slug)}>
+<div class="section">
+  <div class="container">
+    <h1>Repositioning Chart (Turning Chart)</h1>
+    <p class="lead" style="max-width:760px">Set the repositioning schedule from the care plan, record each turn and skin check, and see straight away when the next one is due or overdue.</p>
+    <ChartNotice />
+
+    <div class="tool-panel">
+      <div class="chart-head">
+        <div class="form-row"><label for="rp-who">Resident (initials or room)</label><input type="text" id="rp-who" maxlength="20" autocomplete="off"></div>
+        <div class="form-row"><label for="rp-date">Date</label><input type="date" id="rp-date"></div>
+        <div class="form-row"><label for="rp-every">Reposition every</label>
+          <select id="rp-every"><option value="1">1 hour</option><option value="2" selected>2 hours</option><option value="3">3 hours</option><option value="4">4 hours</option><option value="6">6 hours</option></select></div>
+        <div class="form-row"><label for="rp-start">First turn due at</label><input type="time" id="rp-start" value="08:00">
+          <p class="form-hint">Starts at the current hour. Change it to match the care plan.</p></div>
+        <div class="form-row"><label for="rp-kit">Mattress / equipment</label><input type="text" id="rp-kit" maxlength="60" placeholder="e.g. air mattress, heel boots"></div>
+      </div>
+      <div class="tool-actions"><button type="button" class="btn btn-outline btn-sm" id="rp-make">Make the schedule</button></div>
+      <div class="chart-flags" id="rp-next" aria-live="polite"></div>
+      <table class="chart-table"><thead><tr><th>Due</th><th>Done at</th><th>Position</th><th>Skin check</th><th>By</th><th><span class="visually-hidden">Record</span></th></tr></thead><tbody id="rp-rows"></tbody></table>
+      <div class="chart-flags" id="rp-flags" aria-live="polite"></div>
+
+      <dialog id="rp-dialog" class="tool-panel" style="max-width:520px">
+        <form method="dialog" id="rp-form">
+          <h2 class="form-section" id="rp-dialog-title">Record repositioning</h2>
+          <div class="form-row"><label for="rp-time">Time done</label><input type="time" id="rp-time"></div>
+          <div class="form-row"><label for="rp-pos">New position</label>
+            <select id="rp-pos"><option>Back (30° tilt)</option><option>Left side (30° tilt)</option><option>Right side (30° tilt)</option><option>Sitting up in bed</option><option>Sitting in chair</option><option>Declined</option><option>Other</option></select></div>
+          <div class="form-row"><label for="rp-skin">Skin check (heels, sacrum, hips, elbows, ears, back of head)</label>
+            <select id="rp-skin"><option>Skin intact</option><option>Redness that fades when pressed</option><option>Redness that does not fade when pressed</option><option>Broken skin or blister</option><option>Not checked</option></select></div>
+          <div class="form-row"><label for="rp-by">Staff initials</label><input type="text" id="rp-by" maxlength="6" autocomplete="off"></div>
+          <div class="tool-actions"><button type="submit" value="save" class="btn btn-primary">Save</button><button type="submit" value="cancel" class="btn btn-ghost" formnovalidate>Cancel</button></div>
+        </form>
+      </dialog>
+
+      <div class="tool-actions">
+        <button type="button" class="btn btn-primary" id="rp-print">Print this chart</button>
+        <button type="button" class="btn btn-outline" id="rp-blank">Print a blank chart</button>
+      </div>
+    </div>
+
+    <section class="how-it-works">
+      <h2>Preventing pressure ulcers</h2>
+      <ul>
+        <li><strong>Follow the care plan</strong> for how often to reposition. It's based on the person's risk assessment (for example Waterlow or Purpose T), their skin and their mattress.</li>
+        <li><strong>Use a 30° tilt</strong> rather than lying fully on one side, and keep heels off the mattress. Use slide sheets and the right equipment, never drag.</li>
+        <li><strong>Check the skin at every turn</strong>, especially over bony areas. Press gently on any red area: if the redness doesn't fade (non-blanching), it may be a category 1 pressure ulcer.</li>
+        <li><strong>Report straight away</strong> any redness that doesn't fade, any broken skin or blisters, or a person who keeps declining to move. Record it on a body map and follow your service's escalation and safeguarding policies.</li>
+        <li><strong>If the person declines,</strong> explain why repositioning matters, try again later, offer small shifts in position, and record each time. People with capacity can refuse, but the risk must be shared with the nurse or senior.</li>
+      </ul>
+    </section>
+
+    <ToolFooter toolSlug={slug} lastReviewed="2026-12-11" related={[
+      { title: 'Body Map Recorder', url: '/tools/body-map/', kind: 'Tool' },
+      { title: 'Fluid Balance Chart', url: '/tools/fluid-balance-chart/', kind: 'Tool' },
+      { title: 'Mental Capacity Act in everyday practice', url: '/guides/mental-capacity-act-everyday-practice/', kind: 'Guide' },
+    ]} />
+  </div>
+</div>
+<script is:inline src="/assets/js/tools/chart-common.js" defer></script>
+<script is:inline src="/assets/js/tools/repositioning-chart.js" defer></script>
+</Base>

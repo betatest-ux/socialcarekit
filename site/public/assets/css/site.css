@@ -471,3 +471,42 @@ legend { font-weight: 700; padding: 0 .4rem; }
 /* Section headings inside tool forms */
 .form-section { font-size: 1.05rem; margin: 0 0 .8rem; color: var(--c-primary); }
 .form-section:not(:first-child) { margin-top: 1.4rem; }
+
+/* Care charts (fluid, repositioning, bowel, NEWS2) */
+.chart-head { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0 1rem; }
+.chart-quick { display: flex; flex-wrap: wrap; gap: .5rem; margin: .3rem 0 1rem; }
+.chart-entry { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0 .8rem; align-items: end; }
+.chart-entry .form-row { margin-bottom: .8rem; }
+.chart-totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .8rem; margin: 1rem 0; }
+.chart-total { border: 1px solid var(--c-line); border-radius: var(--radius); padding: .7rem .9rem; background: #fff; }
+.chart-total span { display: block; font-size: .85rem; color: var(--c-ink-soft); }
+.chart-total strong { font-size: 1.35rem; }
+.chart-table { font-size: .95rem; }
+.chart-table td .btn { padding: .15rem .5rem; }
+.chart-table tr.is-overdue td { background: var(--rag-red-bg); }
+.chart-table tr.is-due td { background: var(--rag-amber-bg); }
+.chart-table tr.is-done td { background: var(--rag-green-bg); }
+.chart-flags p { margin: .5rem 0; }
+.chart-empty { color: var(--c-ink-soft); }
+.bss { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .6rem; margin: 0 0 1.25rem; }
+.bss-type { border: 2px solid var(--c-line); border-radius: var(--radius); padding: .6rem .8rem; background: #fff; }
+.bss-type strong { display: block; }
+.bss-type.hard { border-color: var(--rag-amber); }
+.bss-type.normal { border-color: var(--rag-green); }
+.bss-type.loose { border-color: var(--rag-red); }
+.news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0 1.2rem; }
+.news-score { display: inline-block; min-width: 2rem; text-align: center; font-weight: 700; border-radius: 6px; padding: .1rem .4rem; }
+.news-score.s0 { background: #fff; border: 1px solid var(--c-line); }
+.news-score.s1 { background: #fff3b0; }
+.news-score.s2 { background: #ffc98a; }
+.news-score.s3 { background: #f28b82; }
+#chart-print { display: none; }
+@media print {
+  body.chart-printing main > *:not(#chart-print), body.chart-printing .site-header, body.chart-printing .site-footer { display: none !important; }
+  body.chart-printing #chart-print { display: block !important; }
+  #chart-print h1 { font-size: 16pt; margin: 0 0 .3rem; }
+  #chart-print .print-meta { display: flex; flex-wrap: wrap; gap: .3rem 2rem; margin: 0 0 .6rem; }
+  #chart-print table { font-size: 9.5pt; }
+  #chart-print th, #chart-print td { border: 1px solid #777; padding: .25rem .4rem; height: 1.6em; }
+  #chart-print .print-foot { font-size: 8pt; margin-top: .5rem; }
+}
