@@ -304,5 +304,47 @@
         "answer": "Yes, if they have been trained to take observations and their service uses it, often as part of a tool such as RESTORE2. It isn't for children under 16 or during pregnancy, and it never replaces calling 999 when someone is seriously unwell."
       }
     ]
+  },
+  {
+    "tool": "my-training-record",
+    "questions": [
+      {
+        "question": "Where is my training record saved?",
+        "answer": "Only on the device and browser you use. There's no account and nothing is sent to our servers. Download a backup now and then, because clearing your browser data deletes the record, and restore it on a new phone from the backup file."
+      },
+      {
+        "question": "How often does care training need refreshing?",
+        "answer": "It depends on your employer's training policy. Moving and handling, basic life support, fire safety and infection control are often yearly, and safeguarding, first aid and food hygiene often every 3 years. The tool suggests typical periods, which you can change."
+      },
+      {
+        "question": "Can I get reminders when training is due?",
+        "answer": "Yes. Tap 'Remind me' to download a calendar event for the due date, with an alert 30 days before. It works with the calendar on most phones and computers."
+      },
+      {
+        "question": "Can I show this to a new employer?",
+        "answer": "Yes. Print it or download it as a spreadsheet. Employers will usually also want to see your certificates, so keep copies of those too."
+      }
+    ]
+  },
+  {
+    "tool": "cpd-log",
+    "questions": [
+      {
+        "question": "What counts as CPD for care workers?",
+        "answer": "Any learning that helps you do your job better: courses and e-learning, but also supervision, shadowing, reading a new policy, team learning sessions and reflecting on your practice. What matters is what you learned and how it changed your practice."
+      },
+      {
+        "question": "How many CPD hours do nurses need for NMC revalidation?",
+        "answer": "35 hours over the 3 years since your last renewal, of which at least 20 must be participatory (learning with other people), plus 5 written reflective accounts and a reflective discussion. Always check the NMC's current guidance."
+      },
+      {
+        "question": "How do I write a good reflection?",
+        "answer": "Try 'What? So what? Now what?': what happened or what you learned, why it matters for the people you support, and what you'll do differently. Never include details that could identify a person you support."
+      },
+      {
+        "question": "Is my CPD log private?",
+        "answer": "Yes. It's saved only on your device, and nothing is sent to our servers. You choose what to print or share. Download a backup now and then so you don't lose it."
+      }
+    ]
   }
 ]

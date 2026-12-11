@@ -87,6 +87,16 @@ export const tools: Record<string, Tool> = {
     blurb: 'Enter observations to get the NEWS2 score, what it means and who to call, with soft signs, sepsis red flags and an SBAR prompt.',
     icon: 'pulse',
   },
+  'my-training-record': {
+    title: 'My Training Record',
+    blurb: 'Your own record of the training you have done, with due dates, out-of-date warnings and calendar reminders. Saved on your device only.',
+    icon: 'cap',
+  },
+  'cpd-log': {
+    title: 'CPD Log',
+    blurb: 'Record your learning and reflections, total your CPD hours, track NMC revalidation and print a portfolio for supervision or appraisal.',
+    icon: 'notebook',
+  },
   'incident-assessor': {
     title: 'Incident Assessor',
     blurb: 'Answer a few questions about an incident and get a severity rating, immediate actions, who to tell and what to record.',

@@ -217,5 +217,15 @@
     "path": "/tools/news2-calculator/",
     "title": "NEWS2 calculator for care homes",
     "description": "Free NEWS2 calculator for care homes. Enter observations to get the score, what it means and who to call, with soft signs, sepsis red flags and an SBAR prompt."
+  },
+  {
+    "path": "/tools/my-training-record/",
+    "title": "My training record: due dates & reminders",
+    "description": "Free personal training record for care workers. See what's due or out of date, add calendar reminders, and print your record. Saved on your device only."
+  },
+  {
+    "path": "/tools/cpd-log/",
+    "title": "CPD log for care workers and nurses",
+    "description": "Free CPD log for care staff. Record learning and reflections, total your CPD hours, track NMC revalidation and print a portfolio for supervision or appraisal."
   }
 ]

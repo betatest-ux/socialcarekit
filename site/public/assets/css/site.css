@@ -510,3 +510,12 @@ legend { font-weight: 700; padding: 0 .4rem; }
   #chart-print th, #chart-print td { border: 1px solid #777; padding: .25rem .4rem; height: 1.6em; }
   #chart-print .print-foot { font-size: 8pt; margin-top: .5rem; }
 }
+
+/* CPD log */
+.cpd-entry { border: 1px solid var(--c-line); border-radius: var(--radius); padding: .8rem 1rem; margin: .7rem 0; background: #fff; }
+.cpd-entry header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; margin-bottom: .3rem; }
+.cpd-entry header span { color: var(--c-ink-soft); font-size: .92rem; }
+.cpd-entry p { margin: .3rem 0; }
+.meter { height: 8px; background: var(--c-line); border-radius: 4px; overflow: hidden; margin-top: .4rem; }
+.meter > div { height: 100%; background: var(--c-primary); }
+@media print { .cpd-print-entry { break-inside: avoid; border-top: 1px solid #999; padding-top: .3rem; } .cpd-print-entry h2 { font-size: 11pt; margin: .4rem 0 .2rem; } }

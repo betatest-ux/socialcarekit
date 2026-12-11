@@ -1,0 +1,95 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolFooter from '../../components/ToolFooter.astro';
+import { toolMeta } from '../../lib/tools';
+import { toolSchema } from '../../lib/faqs';
+const slug = 'cpd-log';
+const meta = toolMeta(slug);
+---
+<Base {...meta} schema={toolSchema(slug)}>
+<div class="section">
+  <div class="container">
+    <h1>CPD Log for Care Workers</h1>
+    <p class="lead" style="max-width:760px">Record your learning and what it changed in your practice, keep a running total of your CPD hours, and print a tidy portfolio for supervision, appraisal or revalidation.</p>
+    <p class="privacy-note">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex:none;margin-top:.15rem"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><strong>Saved on this device only.</strong> No account, and nothing is sent to our servers. Download a backup now and then. Never write anything that could identify a person you support: use "a resident" or "a young person".</span>
+    </p>
+
+    <div class="tool-panel">
+      <div class="chart-head">
+        <div class="form-row"><label for="cp-period">Show</label>
+          <select id="cp-period"><option value="12">Last 12 months</option><option value="36">Last 3 years</option><option value="all">Everything</option></select></div>
+        <div class="form-row"><label class="check-row" style="margin-top:1.9rem"><input type="checkbox" id="cp-nmc"> I'm revalidating with the NMC</label></div>
+      </div>
+      <div id="cp-summary" aria-live="polite"></div>
+
+      <details id="cp-add" open>
+        <summary><strong id="cp-form-title">Add learning</strong></summary>
+        <form id="cp-form" novalidate style="margin-top:1rem">
+          <div class="chart-entry">
+            <div class="form-row" style="grid-column:span 2"><label for="cp-title">What was it?</label><input type="text" id="cp-title" maxlength="120" required placeholder="e.g. Dementia awareness e-learning"></div>
+            <div class="form-row"><label for="cp-date">Date</label><input type="date" id="cp-date" required></div>
+            <div class="form-row"><label for="cp-hours">Hours</label><input type="number" id="cp-hours" min="0" max="200" step="0.25" inputmode="decimal" required></div>
+          </div>
+          <div class="chart-entry">
+            <div class="form-row"><label for="cp-type">Type</label>
+              <select id="cp-type">
+                <option>Course or workshop</option><option>E-learning</option><option>Supervision or coaching</option><option>Shadowing or observation</option>
+                <option>Reading or research</option><option>Team meeting or learning event</option><option>Conference or webinar</option><option>Reflective practice</option><option>Qualification work</option><option>Other</option>
+              </select></div>
+            <div class="form-row"><label for="cp-provider">Provider or who with (optional)</label><input type="text" id="cp-provider" maxlength="80"></div>
+            <div class="form-row"><label class="check-row" style="margin-top:1.9rem"><input type="checkbox" id="cp-part"> Learning with other people</label></div>
+          </div>
+          <div class="form-row"><label for="cp-learned">What did I learn?</label><textarea id="cp-learned" rows="3" maxlength="2000"></textarea></div>
+          <div class="form-row"><label for="cp-change">How has it changed, or how will it change, my practice?</label><textarea id="cp-change" rows="3" maxlength="2000"></textarea></div>
+          <div class="form-row"><label for="cp-standard">Which standard or code does it link to? (optional)</label>
+            <input type="text" id="cp-standard" list="cp-standards" maxlength="120">
+            <datalist id="cp-standards">
+              <option value="Care Certificate Standard 1: Understand your role" /><option value="Care Certificate Standard 5: Work in a person-centred way" />
+              <option value="Care Certificate Standard 10: Safeguarding adults" /><option value="Care Certificate Standard 11: Safeguarding children" />
+              <option value="Care Certificate Standard 15: Infection prevention and control" /><option value="Code of Conduct for Healthcare Support Workers and Adult Social Care Workers" />
+              <option value="NMC Code: Prioritise people" /><option value="NMC Code: Practise effectively" /><option value="NMC Code: Preserve safety" /><option value="NMC Code: Promote professionalism and trust" />
+              <option value="SSSC Codes of Practice" /><option value="Social Care Wales Code of Professional Practice" /><option value="NISCC Standards of Conduct and Practice" />
+              <option value="Children's Homes Quality Standards" />
+            </datalist></div>
+          <div class="form-row"><label for="cp-evidence">Evidence (optional)</label><input type="text" id="cp-evidence" maxlength="120" placeholder="e.g. certificate in my training file, supervision notes 3 March"></div>
+          <div class="tool-actions"><button type="submit" class="btn btn-primary" id="cp-save">Add to my log</button><button type="button" class="btn btn-ghost" id="cp-cancel" hidden>Cancel</button></div>
+        </form>
+      </details>
+
+      <div id="cp-list"></div>
+      <div class="tool-actions">
+        <button type="button" class="btn btn-primary" id="cp-print">Print my CPD portfolio</button>
+        <button type="button" class="btn btn-outline" id="cp-csv">Download as spreadsheet (CSV)</button>
+        <button type="button" class="btn btn-outline" id="cp-backup">Download backup</button>
+        <label class="btn btn-outline" for="cp-restore">Restore from backup</label><input type="file" id="cp-restore" accept=".json,application/json" class="visually-hidden">
+        <button type="button" class="btn btn-ghost" id="cp-clear">Delete all</button>
+      </div>
+    </div>
+
+    <section class="how-it-works">
+      <h2>Making CPD count</h2>
+      <p>CPD (continuing professional development) is any learning that helps you do your job well. It isn't only courses: supervision, shadowing a colleague, reading a new policy and reflecting on a difficult shift all count. What matters most is <strong>what changed</strong> because of it.</p>
+      <h3>A simple way to reflect: What? So what? Now what?</h3>
+      <ul>
+        <li><strong>What?</strong> What happened, or what did I learn?</li>
+        <li><strong>So what?</strong> Why does it matter for the people I support? What did it make me think or feel?</li>
+        <li><strong>Now what?</strong> What will I do differently, and how will I know it's working?</li>
+      </ul>
+      <h3>Nurses and nursing associates</h3>
+      <p>NMC revalidation every 3 years asks for 35 hours of CPD, of which at least 20 must be participatory (learning with other people), plus 5 written reflective accounts and a reflective discussion. Tick "I'm revalidating with the NMC" to see your progress. Always check the NMC's current guidance.</p>
+      <h3>Social care workers in Scotland, Wales and Northern Ireland</h3>
+      <p>Registered workers must keep up their learning to stay registered with the SSSC, Social Care Wales or NISCC. Check your regulator's current requirements; this log gives you a record to show them.</p>
+    </section>
+
+    <ToolFooter toolSlug={slug} lastReviewed="2026-12-11" related={[
+      { title: 'My Training Record', url: '/tools/my-training-record/', kind: 'Tool' },
+      { title: 'Supervision entitlements', url: '/rights/supervision-entitlements/', kind: 'Your rights' },
+      { title: 'Reflective practice log template', url: '/templates/reflective-practice-log/', kind: 'Template' },
+    ]} />
+  </div>
+</div>
+<script is:inline src="/assets/js/tools/records-common.js" defer></script>
+<script is:inline src="/assets/js/tools/cpd-log.js" defer></script>
+</Base>
