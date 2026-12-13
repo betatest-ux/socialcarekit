@@ -96,6 +96,30 @@ const ok = (cond, label) => {
   const cards = await page.$$eval('#pc-grid > *', (e) => e.length);
   ok(cards > 50, `picture cards grid shows ${cards} cards`);
 
+  // 8a. Now/Next board: library pictures, categories, search, words fill in, print views.
+  await page.goto(`${BASE}/tools/visual-timer/`);
+  await page.waitForSelector('#vt-icons button');
+  const vtCats = await page.$$eval('#vt-cats button', (e) => e.map((b) => b.dataset.cat));
+  ok(vtCats.includes('transitions') && vtCats.includes('calm') && vtCats.length >= 18, 'timer picker shows the picture categories');
+  await page.click('#vt-cats button[data-cat="food"]');
+  ok(await page.$$eval('#vt-icons button', (e) => e.length > 30) &&
+     await page.$('#vt-icons button[data-id="pizza"]') && !(await page.$('#vt-icons button[data-id="bus"]')), 'a category shows only its own pictures');
+  await page.click('#vt-icons button[data-id="pizza"]');
+  ok(await page.inputValue('#vt-now-label') === 'Pizza' && await page.getAttribute('#vt-pick-next', 'aria-pressed') === 'true', 'choosing a picture fills in the words and moves on to Next');
+  await page.fill('#vt-search', 'ear defenders');
+  await page.waitForFunction(() => document.querySelectorAll('#vt-icons button').length === 1);
+  ok(await page.$('#vt-icons button[data-id="ear-defenders"]'), 'timer search finds a picture by name');
+  await page.evaluate(() => { window.print = () => {}; });
+  await page.click('#vt-print-cards');
+  ok(await page.$$eval('#vt-print-area .vt-pr-card', (e) => e.length) > 600, 'print cards builds every picture by default');
+  await page.uncheck('#vt-pr-all');
+  await page.check('#vt-pr-cats input[value="calm"]');
+  await page.click('#vt-print-cards');
+  ok(await page.$$eval('#vt-print-area .vt-pr-cat', (e) => e.length) === 1 && /Calm/.test(await page.textContent('#vt-print-area h2')), 'print cards can be limited to chosen categories');
+  await page.click('#vt-print-board');
+  ok(await page.$$eval('#vt-print-area .vt-pr-pane', (e) => e.length) === 2, 'print board builds a Now and Next sheet');
+  await page.evaluate(() => document.body.classList.remove('vt-printing'));
+
   // 8. Incident assessor.
   await page.goto(`${BASE}/tools/incident-assessor/`);
   ok(await page.$('#ia-form'), 'incident assessor form present');
@@ -268,7 +292,8 @@ const ok = (cond, label) => {
   const man = await fetch(`${BASE}/tools/visual-timer/manifest.json`);
   ok(man.ok && (await man.json()).short_name === 'Visual Timer', 'timer manifest served');
   const sw = await fetch(`${BASE}/tools/visual-timer/sw.js`);
-  ok(sw.ok && sw.headers.get('service-worker-allowed') === '/tools/visual-timer/', 'timer service worker served with its scope header');
+  const swText = sw.ok ? await sw.text() : '';
+  ok(sw.ok && sw.headers.get('service-worker-allowed') === '/tools/visual-timer/' && swText.includes('picture-cards-data.js'), 'timer service worker served with its scope header and caches the pictures');
 
   // 14. Editor checklist: loads, noindex, and the in-browser statuses are filled in.
   const rep = await page.goto(`${BASE}/admin/report/`);

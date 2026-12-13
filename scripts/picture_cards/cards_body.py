@@ -38,3 +38,15 @@ CARDS = [
     ('weigh', 'Weigh', ['scales', 'weight'], [r(10, 34, 44, 18, 'grey', 4), c(32, 26, 12, 'white'), s('M32 26 l6 -6', 3)]),
     ('private-parts', 'Private parts', ['privates', 'pants rule', 'body safety', 'private'], [f('M10 18 h44 v10 q-10 4 -14 18 h-16 q-4 -14 -14 -18 z', 'lblue'), c(50, 14, 10, 'red'), s('M44 8 l12 12', 3.5, '#ffffff')]),
 ]
+
+# ---- Added for the Now/Next board ----
+CARDS += [
+    ('thermometer', 'Thermometer', ['temperature', 'take temperature', 'hot'], [g([r(-6, -24, 12, 40, 'white', 6), c(0, 22, 9, 'red'), r(-2.5, -4, 5, 22, 'red', 2, 0)], 'translate(32 30) rotate(30)'), s('M44 10 h6 M46 18 h6', 2.5)]),
+    ('cream', 'Cream', ['ointment', 'moisturiser', 'lotion', 'sun cream'], [g([f('M-22 -8 h36 l6 -4 v24 l-6 -4 h-36 z', 'white'), r(20, -6, 8, 12, 'blue', 2), s('M-14 -3 v14 M-18 -3 v14', 2)], 'translate(26 30) rotate(-20)'), f('M44 46 q-6 8 0 12 q6 -4 0 -12 z', 'white', 2.5)]),
+    ('eye-drops', 'Eye drops', ['drops', 'eye medicine'], [r(10, 20, 14, 26, 'white', 3), f('M12 20 l5 -12 5 12 z', 'blue', 2.5), e(44, 36, 14, 8, 'white'), c(44, 36, 5, 'blue', 2.5), f('M44 14 q-4 6 0 8 q4 -2 0 -8 z', 'lblue', 2)]),
+    ('blood-pressure', 'Blood pressure', ['BP', 'check-up', 'cuff'], [r(8, 14, 22, 32, 'lblue', 4), s('M12 24 q4 -4 7 2 t7 0', 2), r(12, 32, 14, 8, 'white', 1, 2), s('M30 30 q12 0 12 10', 3), r(36, 40, 24, 16, 'blue', 4)]),
+    ('x-ray', 'X-ray', ['hospital', 'bones', 'scan'], [r(10, 6, 44, 52, 'black', 3), s('M32 14 v34 M24 20 q8 4 16 0 M22 28 q10 4 20 0 M22 36 q10 4 20 0 M24 44 q8 4 16 0', 3, '#ffffff')]),
+    ('crutches', 'Crutches', ['broken leg', 'walking aid', 'injury'], [s('M20 10 L16 58 M28 10 L32 58 M20 10 h8 M17 36 h14', 3.5), s('M40 10 L36 58 M48 10 L52 58 M40 10 h8 M37 36 h14', 3.5)]),
+    ('sling', 'Sling', ['broken arm', 'injury', 'arm sling'], person(32, 14, .9, 'teal', 'short', legs=True) + [f('M20 30 L40 44 h8 V36 L28 26 z', 'white', 2.5)]),
+    ('check-up', 'Check-up', ['doctor check', 'listen to chest', 'stethoscope', 'appointment'], [s('M18 8 v14 a10 10 0 0 0 20 0 V8', 3.5), s('M28 32 v8 q0 14 14 14 q8 0 8 -10', 3.5), c(50, 40, 6, 'grey'), dot(18, 8, 2.6), dot(38, 8, 2.6)]),
+]

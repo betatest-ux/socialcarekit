@@ -34,7 +34,7 @@ export const tools: Record<string, Tool> = {
   },
   'visual-timer': {
     title: 'Visual Timer & Now/Next Board',
-    blurb: 'A calm, full-screen now-and-next board with a visual countdown. Works offline on a tablet once loaded.',
+    blurb: 'A calm, full-screen now-and-next board with a visual countdown and 600+ printable pictures. Works offline on a tablet.',
     icon: 'timer',
   },
   'training-matrix': {

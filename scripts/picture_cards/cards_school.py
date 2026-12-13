@@ -29,3 +29,20 @@ CARDS = [
     ('computer-lesson', 'Computing', ['ICT', 'IT', 'coding'], [r(10, 10, 44, 30, 'black', 3), r(14, 14, 36, 22, 'lblue', 1, 2), s('M22 22 l-4 3 4 3 M42 22 l4 3 -4 3 M34 20 l-4 10', 2.5), f('M6 46 h52 l-4 8 H10 z', 'grey')]),
     ('science', 'Science', ['experiment', 'lab'], [f('M26 8 h12 v14 l14 26 q2 6 -4 6 H16 q-6 0 -4 -6 l14 -26 z', 'white'), f('M18 40 h28 l4 8 q0 4 -4 4 H18 q-4 0 -4 -4 z', 'green', 2.5), c(30, 46, 2, 'white', 1.5), c(38, 44, 2.5, 'white', 1.5)]),
 ]
+
+# ---- Added for the Now/Next board ----
+CARDS += [
+    ('register', 'Register', ['registration', 'here', 'attendance', 'morning register'], [r(14, 8, 36, 50, 'white', 3), r(24, 4, 16, 8, 'grey', 2), tick(22, 22, .3), tick(22, 34, .3), tick(22, 46, .3), s('M28 22 h14 M28 34 h14 M28 46 h14', 3)]),
+    ('coat-peg', 'Coat peg', ['hang up coat', 'cloakroom', 'peg'], [r(4, 6, 56, 8, 'lbrown', 2), s('M20 14 v6 q0 4 4 4 M44 14 v6 q0 4 4 4', 3), f('M12 24 h18 l4 32 H8 z', 'red'), f('M36 24 h18 l4 32 H32 z', 'blue')]),
+    ('whiteboard', 'Whiteboard', ['board', 'look at the board', 'interactive whiteboard'], [r(6, 8, 52, 36, 'white', 3), s('M14 18 q6 -6 12 0 t12 0 M14 30 h24', 3, '#6fa8dc'), s('M24 44 l-6 14 M40 44 l6 14', 3.5), r(44, 26, 10, 4, 'red', 1, 2)]),
+    ('calculator', 'Calculator', ['maths', 'sums', 'numbers'], [r(14, 4, 36, 56, 'dgrey', 5), r(18, 9, 28, 12, 'lblue', 2, 2), r(18, 26, 7, 6, 'white', 1, 2), r(28.5, 26, 7, 6, 'white', 1, 2), r(39, 26, 7, 6, 'amber', 1, 2), r(18, 36, 7, 6, 'white', 1, 2), r(28.5, 36, 7, 6, 'white', 1, 2), r(39, 36, 7, 6, 'amber', 1, 2), r(18, 46, 7, 6, 'white', 1, 2), r(28.5, 46, 7, 6, 'white', 1, 2), r(39, 46, 7, 6, 'green', 1, 2)]),
+    ('rubber', 'Rubber', ['eraser', 'rub out', 'mistake'], [g([r(-20, -9, 40, 18, 'pink', 3), r(6, -9, 14, 18, 'blue', 3)], 'translate(32 30) rotate(-20)'), s('M10 52 q6 4 12 0 q6 -4 12 0', 2.5, '#c9d3d3')]),
+    ('sharpener', 'Sharpener', ['pencil sharpener', 'sharpen'], [r(30, 20, 26, 22, 'red', 3), c(38, 31, 4, 'white', 2.5), f('M6 26 h20 l6 5 -6 5 h-20 z', 'yellow', 2.5), f('M26 26 l6 5 -6 5 z', 'lbrown', 2)]),
+    ('crayons', 'Crayons', ['colouring', 'colours', 'crayon'], [f('M10 56 V20 l5 -10 5 10 v36 z', 'red'), f('M24 56 V20 l5 -10 5 10 v36 z', 'blue'), f('M38 56 V20 l5 -10 5 10 v36 z', 'green'), s('M10 26 h10 M24 26 h10 M38 26 h10 M10 48 h10 M24 48 h10 M38 48 h10', 2)]),
+    ('lunchbox', 'Lunchbox', ['packed lunch', 'lunch', 'school dinner'], [r(6, 24, 52, 32, 'blue', 4), s('M6 34 h52', 3), s('M24 24 v-8 q0 -4 4 -4 h8 q4 0 4 4 v8', 3.5), c(32, 45, 5, 'red', 2.5), f('M32 40 q2 -4 4 -3', 'none', 2)]),
+    ('school-bus', 'School bus', ['bus to school', 'minibus', 'school transport'], [r(4, 14, 56, 32, 'yellow', 5), r(8, 18, 10, 10, 'lblue', 1, 2), r(21, 18, 10, 10, 'lblue', 1, 2), r(34, 18, 10, 10, 'lblue', 1, 2), r(47, 18, 9, 18, 'lblue', 1, 2), s('M4 36 h43', 3), c(16, 48, 6, 'dgrey'), c(48, 48, 6, 'dgrey')]),
+    ('music-lesson', 'Music lesson', ['music', 'singing', 'instruments'], [s('M20 46 V14 l30 -6 v32', 4), e(14, 46, 7, 5, 'purple'), e(44, 40, 7, 5, 'purple'), s('M20 22 l30 -6', 4)]),
+    ('art-lesson', 'Art lesson', ['art', 'painting', 'easel'], [s('M14 58 L28 6 M50 58 L36 6 M32 6 v52', 3.5), r(10, 12, 44, 30, 'white', 2), c(24, 24, 5, 'yellow', 2.5), f('M14 40 l12 -10 8 6 8 -8 10 12 z', 'green', 2.5)]),
+    ('dinner-hall', 'Dinner hall', ['lunch hall', 'canteen', 'school dinner', 'lunchtime'], [r(4, 22, 56, 30, 'grey', 4)] + plate(26, 37, 14, 6) + [s('M50 28 v18 M47 28 v5 M53 28 v5 M47 33 h6', 2.5), r(8, 28, 6, 10, 'white', 2, 2.5)]),
+    ('reading-time', 'Reading time', ['read', 'quiet reading', 'library time', 'book corner'], [f('M32 18 q-12 -8 -26 -4 v38 q14 -4 26 4 z', 'white'), f('M32 18 q12 -8 26 -4 v38 q-14 -4 -26 4 z', 'white'), s('M32 18 v38', 2.5), s('M12 24 q8 -2 14 2 M12 32 q8 -2 14 2 M38 26 q6 -4 14 -2 M38 34 q6 -4 14 -2', 2)]),
+]

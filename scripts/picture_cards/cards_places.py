@@ -84,3 +84,19 @@ CARDS = [
     ('town', 'Town', ['town centre', 'city', 'high street'],
      [r(4, 26, 16, 30, 'cream', 1), r(20, 14, 18, 42, 'lblue', 1), r(38, 30, 22, 26, 'amber', 1), s('M8 32 h8 M8 40 h8 M24 22 h10 M24 30 h10 M24 38 h10 M42 38 h14 M42 46 h14', 2.5)]),
 ]
+
+# ---- Added for the Now/Next board ----
+CARDS += [
+    ('bus-stop', 'Bus stop', ['wait for the bus', 'bus shelter'], [s('M14 58 V10', 4), c(14, 12, 9, 'red'), c(14, 12, 4, 'white', 2), f('M28 22 h30 v6 H28 z', 'grey'), s('M30 28 v30 M56 28 v30', 3.5), r(32, 30, 22, 16, 'lblue', 1, 2.5), s('M30 50 h26', 3)]),
+    ('train-station', 'Train station', ['station', 'platform', 'trains'], [f('M4 20 L32 6 L60 20 Z', 'grey'), s('M10 20 v14 M54 20 v14', 3.5), r(14, 26, 36, 18, 'red', 6), r(18, 30, 10, 8, 'lblue', 1, 2), r(32, 30, 14, 8, 'lblue', 1, 2), s('M4 50 h56 M10 54 h44', 3), s('M14 48 v8 M24 48 v8 M34 48 v8 M44 48 v8', 2)]),
+    ('airport', 'Airport', ['plane', 'holiday', 'flight', 'travel'], [r(6, 36, 52, 20, 'grey', 2), r(10, 40, 44, 8, 'lblue', 1, 2), s('M6 56 h52', 3), f('M14 20 l40 -8 q4 0 2 4 l-36 12 -8 -2 z', 'white', 2.5), f('M32 15 l-4 -10 6 0 8 8 z', 'white', 2.5)]),
+    ('soft-play', 'Soft play', ['play centre', 'ball pit', 'indoor play'], [r(6, 30, 52, 26, 'lblue', 4), c(14, 42, 5, 'red', 2.5), c(24, 46, 5, 'yellow', 2.5), c(34, 42, 5, 'green', 2.5), c(44, 46, 5, 'blue', 2.5), c(52, 40, 4, 'red', 2.5), f('M20 30 q0 -22 20 -22 h14 v8 h-14 q-12 0 -12 14 z', 'purple', 2.5)]),
+    ('museum', 'Museum', ['gallery', 'exhibition', 'day out'], [f('M4 22 L32 6 L60 22 Z', 'cream'), r(6, 22, 52, 5, 'cream', 1), s('M14 28 v22 M26 28 v22 M38 28 v22 M50 28 v22', 5), r(6, 50, 52, 6, 'cream', 1)]),
+    ('post-office', 'Post office', ['post', 'letter', 'parcel', 'post box'], [r(18, 16, 28, 42, 'red', 4), f('M18 22 q0 -14 14 -14 q14 0 14 14 z', 'red'), r(22, 24, 20, 4, 'black', 1, 0), r(24, 36, 16, 10, 'white', 1, 2)]),
+    ('pharmacy', 'Pharmacy', ['chemist', 'medicine', 'prescription'], building('green', 'cream', [r(22, 14, 20, 20, 'white', 2, 2), s('M32 18 v12 M26 24 h12', 4, '#3f8f4f')], flat=True)),
+    ('opticians', 'Opticians', ['eye test', 'glasses', 'eyes'], [c(18, 32, 12, 'lblue'), c(46, 32, 12, 'lblue'), s('M30 32 q2 -4 4 0 M6 30 l-2 -6 M58 30 l2 -6', 3.5)]),
+    ('vets', 'Vets', ['vet', 'pet doctor', 'animal doctor'], [f('M10 56 V26 L32 10 l22 16 v30 z', 'lblue'), c(32, 38, 6, 'brown', 2.5), c(24, 28, 3.5, 'brown', 2.5), c(30, 25, 3.5, 'brown', 2.5), c(36, 25, 3.5, 'brown', 2.5), c(42, 28, 3.5, 'brown', 2.5)]),
+    ('nursery', 'Nursery', ['preschool', 'playgroup', 'childcare'], building('yellow', 'cream', [r(20, 14, 8, 8, 'red', 1, 2), r(28, 14, 8, 8, 'blue', 1, 2), r(36, 14, 8, 8, 'green', 1, 2)], flat=True)),
+    ('funfair', 'Funfair', ['fair', 'rides', 'theme park', 'big wheel'], [c(32, 28, 20, None, 3.5), s('M32 8 v40 M12 28 h40 M18 14 l28 28 M46 14 l-28 28', 2), c(32, 8, 4, 'red', 2), c(52, 28, 4, 'yellow', 2), c(32, 48, 4, 'blue', 2), c(12, 28, 4, 'green', 2), s('M32 28 L20 58 M32 28 L44 58 M14 58 h36', 3.5)]),
+    ('car-park', 'Car park', ['parking', 'park the car'], [r(4, 8, 56, 50, 'dgrey', 4), s('M18 12 v42 M46 12 v42', 3, '#ffffff'), f('M22 50 v-24 q0 -6 10 -6 q10 0 10 6 v24 z', 'red', 2.5), r(25, 26, 14, 8, 'lblue', 1, 2)]),
+]
