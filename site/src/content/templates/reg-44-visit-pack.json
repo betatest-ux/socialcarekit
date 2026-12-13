@@ -1,6 +1,9 @@
 {
   "title": "Reg 44 Independent Visitor Preparation Pack",
   "regulator": "ofsted",
+  "settings": [
+    "childrens-homes"
+  ],
   "category": "quality-audit",
   "format": "docx",
   "file": "/files/templates/reg-44-visit-pack.docx",

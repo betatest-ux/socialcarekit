@@ -1,6 +1,10 @@
 {
   "title": "Friendship & Associates Log",
   "regulator": "ofsted",
+  "settings": [
+    "childrens-homes",
+    "fostering-supported"
+  ],
   "category": "safeguarding",
   "format": "docx",
   "file": "/files/templates/friendship-associates-log.docx",

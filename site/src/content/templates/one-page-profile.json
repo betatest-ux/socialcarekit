@@ -1,6 +1,10 @@
 {
   "title": "One-Page Profile",
   "regulator": "cqc",
+  "settings": [
+    "adults",
+    "children"
+  ],
   "category": "care-planning",
   "format": "docx",
   "file": "/files/templates/one-page-profile.docx",

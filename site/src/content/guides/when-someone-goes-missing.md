@@ -1,5 +1,10 @@
 ---
 title: "When Someone Goes Missing: A Practical Guide for Care Staff"
+settings:
+  - care-homes
+  - supported-living
+  - childrens-homes
+  - fostering-supported
 meta_description: "What to do when a child or adult you support goes missing: searching, reporting to police, who to tell, what to record and how to welcome them back."
 summary: "When someone you support is not where they should be, the first hour matters. This guide covers how to act on a missing episode in children's and adult services: using the risk assessment, searching and calling round, reporting to the police, who else to tell, what to record, and how to welcome the person back and learn from what happened."
 key_legislation:

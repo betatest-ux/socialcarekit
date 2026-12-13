@@ -1,5 +1,9 @@
 ---
 title: Positive Behaviour Support in Practice
+settings:
+  - care-homes
+  - supported-living
+  - childrens-homes
 meta_description: What positive behaviour support (PBS) is, how to use a PBS plan on shift, primary, secondary and reactive strategies, and reducing restrictive practice.
 summary: Positive behaviour support (PBS) is a person-centred way of understanding and supporting people whose behaviour challenges services. This guide explains what PBS is and isn't, how to read a PBS plan, the difference between primary, secondary and reactive strategies, how to collect useful data, and how PBS helps reduce restrictive practices.
 key_legislation:

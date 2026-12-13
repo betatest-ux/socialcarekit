@@ -1,6 +1,9 @@
 {
   "title": "Shift Handover Sheet",
   "regulator": "ofsted",
+  "settings": [
+    "childrens-homes"
+  ],
   "category": "recording",
   "format": "docx",
   "file": "/files/templates/handover-sheet.docx",

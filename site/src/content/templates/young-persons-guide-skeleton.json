@@ -1,6 +1,9 @@
 {
   "title": "Young Person's Guide (Skeleton)",
   "regulator": "ofsted",
+  "settings": [
+    "childrens-homes"
+  ],
   "category": "care-planning",
   "format": "docx",
   "file": "/files/templates/young-persons-guide-skeleton.docx",

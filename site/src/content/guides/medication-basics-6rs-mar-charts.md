@@ -1,5 +1,8 @@
 ---
 title: "Medication Basics: The 6 Rs, MAR Charts and Common Errors"
+settings:
+  - care-homes
+  - supported-living
 meta_description: "Medication administration basics for adult social care: the 6 Rs, completing MAR charts correctly, PRN protocols and how to handle errors."
 summary: "Safe medication practice rests on a small number of disciplined habits: the 6 Rs, accurate MAR charts and honest error reporting. This guide covers each of them for adult social care staff, including PRN protocols and what to do when something goes wrong."
 key_legislation:
