@@ -7,7 +7,7 @@ import sitemap from '@astrojs/sitemap';
 import { checkRedirects, redirectLines } from './src/lib/redirects.mjs';
 
 // Pages that should not be in the sitemap (they are noindex too).
-const NOINDEX = ['/saved/', '/my-kit/', '/offline/', '/search/', '/admin/', '/404/', '/newsletter/', '/certificate/', '/verify/', '/course-answer-key'];
+const NOINDEX = ['/saved/', '/my-kit/', '/offline/', '/search/', '/admin/', '/404/', '/newsletter/', '/certificate/', '/verify/', '/course-answer-key', '/my-settings/'];
 
 const readJson = (f) => { try { return JSON.parse(fs.readFileSync(path.resolve(f), 'utf8')); } catch { return null; } };
 const frontmatter = (file) => {

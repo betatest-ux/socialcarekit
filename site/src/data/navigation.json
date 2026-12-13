@@ -71,6 +71,10 @@
   ],
   "footer_site": [
     {
+      "label": "My settings",
+      "url": "/my-settings/"
+    },
+    {
       "label": "About",
       "url": "/about/"
     },

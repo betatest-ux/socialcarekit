@@ -67,6 +67,17 @@ const toolNames = Object.fromEntries(Object.entries(tools).map(([slug, t]) => [s
       <p class="kit-more"><a href="/tools/">All tools →</a></p>
     </section>
 
+    <section class="kit-panel" aria-labelledby="kit-pref-h">
+      <h2 id="kit-pref-h">Your setting</h2>
+      <p id="kit-pref-summary">Tell us where you work, and guides, templates and tools for your setting come first.</p>
+      <p class="kit-actions"><a class="btn btn-outline btn-sm" href="/my-settings/" id="kit-pref-link">Choose my setting</a></p>
+      <div data-for-you="4" hidden>
+        <h3 style="font-size:1.05rem">Picked for you</h3>
+        <p class="form-hint" data-for-you-sub></p>
+        <div class="grid grid-2" data-for-you-list></div>
+      </div>
+    </section>
+
     <section class="kit-panel" id="kit-recent-box" aria-labelledby="kit-recent-h" hidden>
       <h2 id="kit-recent-h">Recently used</h2>
       <ul class="kit-links" id="kit-recent"></ul>

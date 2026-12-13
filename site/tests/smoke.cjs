@@ -19,6 +19,8 @@ const ok = (cond, label) => {
 (async () => {
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  // The first-visit welcome card is tested on its own (section 17); keep it out of the way here.
+  await ctx.addInitScript(() => { try { localStorage.setItem('sck_prefs_seen_v1', '1'); } catch (e) {} });
   const page = await ctx.newPage();
   const problems = [];
   page.on('pageerror', (e) => problems.push(`${page.url()} pageerror: ${e.message}`));
@@ -336,6 +338,36 @@ const ok = (cond, label) => {
   await op.goto(`${BASE}/guides/no-reply-and-missed-visits/`);
   ok(/offline/i.test(await op.textContent('h1')), 'a page not stored yet shows the offline page');
   await octx.close();
+
+  // 17. Setting preferences: welcome card on a first visit, own setting first, notes and Picked for you.
+  const pctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const pp = await pctx.newPage();
+  pp.on('pageerror', (e) => problems.push(`${pp.url()} pageerror: ${e.message}`));
+  await pp.goto(`${BASE}/guides/`);
+  await pp.waitForSelector('#pref-card', { timeout: 5000 }).catch(() => {});
+  ok(await pp.isVisible('#pref-card'), 'a first visit shows the welcome card');
+  await pp.click('#pref-card label:has-text("Home care")');
+  await pp.click('[data-pref-next]');
+  await pp.click('#pref-card label:has-text("Wales")');
+  await pp.click('[data-pref-next]');
+  await pp.click('#pref-card label:has-text("No, only show")');
+  await pp.click('[data-pref-save]');
+  const firstGuide = await pp.$eval('[data-tailor] > a:not(.pref-hidden) h2', (e) => e.textContent);
+  ok(/Home Care|Missed Visits/i.test(firstGuide) && (await pp.$$('.pref-hidden')).length > 0, 'guides for home care come first and other settings are hidden');
+  await pp.reload();
+  ok(!(await pp.$('#pref-card')) && /home care/.test(await pp.textContent('.pref-note')), 'the choice is remembered and the card does not come back');
+  await pp.goto(`${BASE}/guides/childrens-homes-quality-standards/`);
+  ok(/children.s homes/i.test(await pp.textContent('#pref-page-note')) && /Wales/.test(await pp.textContent('#pref-page-note')), 'a page for another setting and country says so');
+  await pp.goto(`${BASE}/`);
+  await pp.waitForSelector('#for-you:not([hidden])', { timeout: 5000 }).catch(() => {});
+  ok((await pp.$$('#for-you .card')).length >= 3, 'home page shows Picked for you');
+  await pp.goto(`${BASE}/my-settings/`);
+  await pp.waitForSelector('#prefs-page form');
+  ok(await pp.isChecked('#prefs-page input[name="p-mine"][value="home-care"]'), 'My settings shows the saved choices');
+  await pp.click('[data-pref-clear]');
+  await pp.goto(`${BASE}/guides/`);
+  ok(!(await pp.$('.pref-note')) && !(await pp.$('#pref-card')), 'clearing settings restores the usual order without asking again');
+  await pctx.close();
 
   ok(problems.length === 0, 'no script errors during the interactions' + (problems.length ? '\n  ' + [...new Set(problems)].slice(0, 10).join('\n  ') : ''));
   await browser.close();
