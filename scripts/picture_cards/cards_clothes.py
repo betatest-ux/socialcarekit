@@ -26,3 +26,13 @@ CARDS = [
     ('pyjama-top', 'Nightwear', ['nightie', 'dressing gown'], [f('M22 8 l10 4 10 -4 l12 8 2 38 H8 l2 -38 z', 'lblue'), s('M22 8 l10 20 10 -20 M14 36 h36', 2.5)]),
     ('sunglasses', 'Sunglasses', ['sun', 'shades'], [r(8, 26, 20, 14, 'black', 6), r(36, 26, 20, 14, 'black', 6), s('M28 30 q4 -3 8 0', 3)]),
 ]
+
+# ---- Added for the Now/Next board ----
+CARDS += [
+    ('hoodie', 'Hoodie', ['hooded top', 'sweatshirt', 'jumper'], [f('M24 12 q8 -10 16 0 l14 6 6 22 -8 2 -4 -10 v28 H16 V32 l-4 10 -8 -2 6 -22 z', 'green'), f('M24 12 q8 8 16 0', 'none', 3), r(22, 38, 20, 10, 'dgreen', 3, 2.5), s('M30 16 v8 M34 16 v8', 2)]),
+    ('vest', 'Vest', ['top', 'underwear', 'vest top'], [f('M20 8 h6 q2 10 6 10 q4 0 6 -10 h6 v12 q6 4 6 12 v24 H14 V32 q0 -8 6 -12 z', 'white')]),
+    ('sandals', 'Sandals', ['summer shoes', 'flip flops'], [e(20, 34, 10, 22, 'lbrown'), e(44, 34, 10, 22, 'lbrown'), s('M12 26 q8 6 16 0 M36 26 q8 6 16 0 M14 38 h12 M38 38 h12', 3.5, '#a86b3c')]),
+    ('slippers', 'Slippers', ['indoor shoes', 'bedtime'], [f('M4 44 q0 -14 14 -16 h12 q20 0 26 10 q4 8 -4 10 H8 q-4 0 -4 -4 z', 'pink'), f('M28 28 q16 0 24 10 q-12 2 -24 -2 z', 'purple', 2.5), c(50, 32, 4, 'white', 2.5)]),
+    ('dressing-gown', 'Dressing gown', ['robe', 'bathrobe', 'bedtime'], [f('M22 6 l10 10 10 -10 12 6 4 30 -8 0 -2 -16 v34 H16 V26 l-2 16 -8 0 4 -30 z', 'lblue'), s('M22 6 l14 24 v28 M16 34 h32', 3), s('M30 34 l-4 10 M34 34 l4 10', 2.5)]),
+    ('boots', 'Boots', ['winter boots', 'walking boots'], [f('M10 8 h18 v30 l14 4 q8 2 8 10 v4 H10 z', 'brown'), s('M10 50 h40', 3), s('M14 16 h10 M14 24 h10 M14 32 h10', 2.5)]),
+]

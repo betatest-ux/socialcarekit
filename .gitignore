@@ -10,3 +10,4 @@ public/sitemap.xml
 !storage/logs/.gitkeep
 !storage/backups/.gitkeep
 storage/cache/cards-preview/
+__pycache__/

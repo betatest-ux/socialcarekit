@@ -46,3 +46,23 @@ CARDS = [
     ('dinner', 'Dinner', ['meal', 'tea', 'lunch', 'eat'], plate(32, 40, 26, 10) + [c(24, 38, 5, 'lbrown', 2), e(38, 38, 7, 4, 'green', 2), s('M4 14 V34 M0 14 v8 M8 14 v8', 3), s('M60 14 c3 0 4 5 4 10 s-2 7 -4 8 v6', 3)]),
     ('snack', 'Snack', ['treat', 'something to eat'], [c(22, 36, 14, 'lbrown'), dot(18, 32, 1.8, '#5a3a20'), dot(26, 38, 1.8, '#5a3a20'), f('M34 46 L42 14 h10 l-6 32 z', 'red'), r(36, 38, 12, 4, 'white', 1, 2)]),
 ]
+
+# ---- Added for the Now/Next board ----
+CARDS += [
+    ('kiwi', 'Kiwi', ['fruit', 'kiwi fruit'], [c(32, 32, 22, 'brown'), c(32, 32, 17, 'green', 0), c(32, 32, 7, 'cream', 0), dot(32, 22, 1.4), dot(41, 28, 1.4), dot(40, 38, 1.4), dot(24, 38, 1.4), dot(23, 27, 1.4), dot(32, 42, 1.4), c(32, 32, 22, None)]),
+    ('pineapple', 'Pineapple', ['fruit'], [e(32, 40, 15, 19, 'yellow'), s('M22 30 l20 20 M42 30 l-20 20 M20 42 l12 12 M44 42 l-12 12 M24 24 l16 0', 2), f('M32 22 l-10 -14 8 6 2 -10 2 10 8 -6 z', 'green', 2.5)]),
+    ('lemon', 'Lemon', ['fruit', 'sour'], [f('M8 32 q4 -18 24 -18 q20 0 24 18 q-4 18 -24 18 q-20 0 -24 -18 z', 'yellow'), s('M18 26 q4 -4 10 -4', 2.5, '#ffffff')]),
+    ('cherries', 'Cherries', ['fruit', 'cherry'], [c(20, 46, 10, 'red'), c(44, 44, 10, 'red'), s('M20 36 Q24 14 38 8 M44 34 Q42 20 38 8', 3), f('M38 8 q10 -4 16 4 q-10 4 -16 -4 z', 'green', 2.5)]),
+    ('cucumber', 'Cucumber', ['vegetable', 'salad'], [g([r(-26, -8, 52, 16, 'dgreen', 8)], 'translate(32 32) rotate(-30)'), c(44, 50, 9, 'green'), c(44, 50, 5, 'cream', 0), dot(42, 48, 1), dot(46, 52, 1)]),
+    ('sweetcorn', 'Sweetcorn', ['corn', 'vegetable', 'corn on the cob'], [e(32, 30, 11, 22, 'yellow'), s('M24 18 h16 M22 26 h20 M22 34 h20 M24 42 h16 M32 10 v42', 2), f('M20 30 q-6 20 12 28 q-10 -14 -4 -26 z M44 30 q6 20 -12 28 q10 -14 4 -26 z', 'green', 2.5)]),
+    ('mushroom', 'Mushroom', ['vegetable'], [f('M8 32 a24 20 0 0 1 48 0 z', 'lbrown'), f('M24 32 h16 l2 22 q-10 4 -20 0 z', 'cream')]),
+    ('jacket-potato', 'Jacket potato', ['baked potato', 'potato'], plate(32, 46, 26, 9) + [e(32, 34, 20, 13, 'brown'), f('M20 32 q12 -10 24 0 q-12 8 -24 0 z', 'cream', 2.5), r(28, 26, 8, 6, 'yellow', 1, 2)]),
+    ('fish-fingers', 'Fish fingers', ['fish', 'dinner', 'tea'], plate(32, 44, 26, 9) + [r(14, 24, 36, 7, 'orange', 3, 2.5), r(14, 32, 36, 7, 'orange', 3, 2.5), r(14, 16, 36, 7, 'orange', 3, 2.5)]),
+    ('curry', 'Curry', ['rice and curry', 'dinner', 'spicy'], [f('M6 30 h52 q0 22 -26 22 q-26 0 -26 -22 z', 'white'), f('M10 30 q4 -10 20 -8 q2 8 0 8 z', 'cream', 2), f('M30 30 q8 -12 24 0 z', 'orange', 2.5), s('M24 20 q-2 -6 2 -10 M36 18 q-2 -6 2 -10', 2.5, '#c9d3d3')]),
+    ('roast-dinner', 'Roast dinner', ['Sunday dinner', 'roast', 'dinner'], plate(32, 40, 28, 12) + [e(22, 38, 9, 6, 'brown'), c(38, 34, 5, 'amber', 2.5), c(44, 40, 5, 'amber', 2.5), c(34, 42, 4, 'green', 2.5), f('M14 34 l4 -6 4 6 z', 'orange', 2)]),
+    ('jelly', 'Jelly', ['pudding', 'dessert'], [f('M14 52 l4 -30 q2 -6 14 -6 q12 0 14 6 l4 30 z', 'red'), s('M24 22 v26 M32 18 v30 M40 22 v26', 2.5, '#ffffff'), s('M8 54 h48', 4)]),
+    ('crackers', 'Crackers', ['snack', 'rice cakes'], [r(10, 12, 30, 30, 'lbrown', 3), r(24, 24, 30, 30, 'lbrown', 3), dot(32, 32, 1.6), dot(40, 32, 1.6), dot(48, 32, 1.6), dot(32, 40, 1.6), dot(40, 40, 1.6), dot(48, 40, 1.6), dot(32, 48, 1.6), dot(40, 48, 1.6), dot(48, 48, 1.6)]),
+    ('wrap', 'Wrap', ['tortilla', 'lunch', 'burrito'], [f('M10 46 L40 10 q12 4 14 14 L18 54 z', 'cream'), f('M40 10 q12 4 14 14 q-6 -2 -14 -14 z', 'green', 2.5), dot(36, 26, 2, '#e4572e'), dot(30, 34, 2, '#e4572e')]),
+    ('nuggets', 'Chicken nuggets', ['nuggets', 'chicken', 'dinner'], plate(32, 44, 26, 9) + [f('M14 34 q0 -10 10 -10 q8 0 8 8 q0 8 -10 8 q-8 0 -8 -6 z', 'amber', 2.5), f('M32 30 q2 -10 12 -8 q8 2 6 10 q-2 8 -10 6 q-10 -2 -8 -8 z', 'amber', 2.5), f('M24 20 q2 -8 10 -6 q6 2 4 8 q-2 4 -8 4 q-8 0 -6 -6 z', 'amber', 2.5)]),
+    ('muffin', 'Muffin', ['cake', 'cupcake', 'treat'], [f('M16 34 h32 l-4 22 H20 z', 'red'), s('M24 34 l2 22 M32 34 v22 M40 34 l-2 22', 2), f('M12 34 q0 -24 20 -24 q20 0 20 24 z', 'lbrown'), dot(24, 24, 1.8, '#5a3a20'), dot(34, 20, 1.8, '#5a3a20'), dot(40, 28, 1.8, '#5a3a20')]),
+]

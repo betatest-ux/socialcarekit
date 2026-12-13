@@ -42,3 +42,16 @@ CARDS = [
     ('umbrella', 'Umbrella', ['rain'], [f('M6 32 a26 22 0 0 1 52 0 q-6 -4 -13 0 q-6 -4 -13 0 q-6 -4 -13 0 q-7 -4 -13 0 z', 'red'), s('M32 32 v20 a5 5 0 0 1 -10 0', 3.5)]),
     ('rainbow', 'Rainbow', ['weather', 'colours'], [s('M8 48 a24 24 0 0 1 48 0', 5, '#e4572e'), s('M14 48 a18 18 0 0 1 36 0', 5, '#ffd166'), s('M20 48 a12 12 0 0 1 24 0', 5, '#7bb662'), s('M26 48 a6 6 0 0 1 12 0', 5, '#6fa8dc')]),
 ]
+
+# ---- Added for the Now/Next board ----
+CARDS += [
+    ('calendar', 'Calendar', ['date', 'month', 'plan', 'diary'], calendar([dot(18, 32), dot(28, 32), dot(38, 32), dot(48, 32), dot(18, 42), dot(28, 42), c(38, 42, 4.5, 'amber', 2.5), dot(48, 42), dot(18, 50), dot(28, 50)], 'blue')),
+    ('spring', 'Spring', ['season', 'flowers', 'March April May'], [s('M20 58 V34 M44 58 V30', 3.5, '#3f8f4f'), c(20, 28, 7, 'pink'), c(20, 28, 3, 'yellow', 2), c(44, 24, 7, 'yellow'), c(44, 24, 3, 'orange', 2), f('M20 46 q-10 -2 -10 -10 q10 0 10 10 z M44 44 q10 -2 10 -10 q-10 0 -10 10 z', 'green', 2.5), s('M4 58 h56', 3)]),
+    ('summer', 'Summer', ['season', 'hot', 'sunshine', 'June July August'], SUN + [f('M10 58 q22 -10 44 0 z', 'cream', 2.5)]),
+    ('autumn', 'Autumn', ['season', 'leaves', 'fall', 'September October November'], [f('M32 6 q20 10 14 34 q-6 10 -14 10 q-8 0 -14 -10 q-6 -24 14 -34 z', 'orange'), s('M32 12 V58 M32 26 l-8 -6 M32 26 l8 -6 M32 38 l-10 -6 M32 38 l10 -6', 3)]),
+    ('winter', 'Winter', ['season', 'cold', 'snowman', 'December January February'], [c(32, 44, 14, 'white'), c(32, 20, 10, 'white'), dot(28, 18, 1.8), dot(36, 18, 1.8), f('M32 22 l8 2 -8 2 z', 'orange', 1.5), r(18, 28, 28, 5, 'red', 2, 2.5), dot(32, 40, 2), dot(32, 48, 2), f('M22 10 h20 v-2 h-4 V2 h-12 v6 h-4 z', 'black', 2)]),
+    ('hot-day', 'Hot', ['hot weather', 'heat', 'sun cream'], SUN + [f('M48 46 q-4 6 0 10 q4 -4 0 -10 z', 'lblue', 2), f('M54 38 q-3 5 0 8 q3 -3 0 -8 z', 'lblue', 2)]),
+    ('foggy', 'Foggy', ['fog', 'mist', 'weather'], [s('M8 18 h40 M16 28 h40 M8 38 h40 M16 48 h40', 4, '#7d8b8c')]),
+    ('school-day', 'School day', ['go to school', 'weekday'], calendar([g([f('M0 12 L16 0 L32 12 Z', 'red'), r(4, 12, 24, 16, 'cream', 0), r(13, 18, 6, 10, 'amber', 1, 2)], 'translate(16 26)')], 'blue')),
+    ('no-school', 'No school today', ['day off', 'holiday', 'inset day', 'weekend'], calendar([g([f('M0 12 L16 0 L32 12 Z', 'red'), r(4, 12, 24, 16, 'cream', 0), r(13, 18, 6, 10, 'amber', 1, 2)], 'translate(16 26)'), cross(32, 40, .7)], 'green')),
+]

@@ -60,3 +60,13 @@ CARDS = [
     ('team', 'Team', ['staff team', 'colleagues', 'shift'],
      person(16, 18, .65, 'teal', 'short') + person(32, 14, .65, 'teal', 'bun') + person(48, 18, .65, 'teal', 'long')),
 ]
+
+# ---- Added for the Now/Next board ----
+CARDS += [
+    ('therapist', 'Therapist', ['counsellor', 'play therapist', 'talking', 'CAMHS'], bust(22, 22, 9, 'purple', 'long') + [f('M36 12 q0 -6 6 -6 h14 q6 0 6 6 v10 q0 6 -6 6 h-8 l-6 6 v-6 q-6 0 -6 -6 z', 'white', 2.5), heart(49, 17, .3, 'pink')]),
+    ('driver', 'Driver', ['taxi driver', 'escort', 'lift'], bust(32, 22, 11, 'blue', 'short') + [c(32, 48, 12, None, 4), s('M20 48 h24 M32 48 v12', 3)]),
+    ('cook', 'Cook', ['chef', 'dinner lady', 'kitchen'], [f('M12 58 V46 q0 -8 8 -8 h24 q8 0 8 8 v12 z', 'white')] + head(32, 28, 11, expr='happy') + [f('M20 18 q-6 -10 4 -12 q4 -6 8 -2 q4 -4 8 2 q10 2 4 12 z', 'white', 2.5)]),
+    ('cleaner', 'Cleaner', ['housekeeper', 'cleaning'], person(22, 14, .8, 'green', 'bun') + [s('M38 4 V50', 3.5), f('M30 50 h16 l2 8 H28 z', 'amber', 2.5)]),
+    ('coach', 'Coach', ['sports coach', 'PE teacher', 'trainer'], bust(28, 22, 11, 'red', 'short') + [s('M28 38 l8 8', 2), f('M36 46 a5 5 0 1 0 8 4 h6 v-4 z', 'grey', 2.5)]),
+    ('neighbour', 'Neighbour', ['next door', 'people nearby'], house(30, 18, 30, 34) + person(14, 22, .7, 'amber', 'short')),
+]

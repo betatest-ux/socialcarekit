@@ -43,3 +43,13 @@ CARDS = [
     ('emergency', 'Emergency', ['999', 'call for help', 'ambulance'], [r(4, 22, 44, 26, 'white', 4), f('M48 30 h8 l6 8 v10 H48 z', 'white'), c(16, 50, 6, 'dgrey'), c(48, 50, 6, 'dgrey'), s('M18 30 v12 M12 36 h12', 4, '#e4572e'), r(28, 14, 8, 8, 'blue', 2, 2)]),
     ('fire-drill', 'Fire drill', ['fire alarm', 'evacuate', 'fire exit'], [r(6, 10, 52, 44, 'dgreen', 4), c(20, 22, 5, 'white', 0), s('M20 28 l-2 10 6 6 M18 32 l-6 4 M20 30 l8 2 M18 38 l-6 8', 3.5, '#ffffff'), f('M34 18 h18 v30 H34 z', 'white', 2.5), arrow(36, 34, 48, 34, 3)]),
 ]
+
+# ---- Added for the Now/Next board ----
+CARDS += [
+    ('thumbs-up', 'Good', ['thumbs up', 'yes', 'like', 'okay', 'great'], [f('M14 30 h10 v26 H14 z', 'blue'), f('M24 32 l8 -14 q2 -10 8 -8 q4 2 2 12 l-2 6 h12 q6 0 5 6 l-3 18 q-1 4 -6 4 H24 z', 'skin')]),
+    ('thumbs-down', 'Not good', ['thumbs down', 'no', 'dislike', 'not okay'], [g([f('M14 30 h10 v26 H14 z', 'blue'), f('M24 32 l8 -14 q2 -10 8 -8 q4 2 2 12 l-2 6 h12 q6 0 5 6 l-3 18 q-1 4 -6 4 H24 z', 'skin')], 'translate(0 64) scale(1 -1)')]),
+    ('high-five', 'High five', ['well done', 'great job', 'celebrate'], hand(22, 36, .85) + [g(hand(0, 0, .85), 'translate(42 36) scale(-1 1)'), s('M32 6 v6 M24 8 l2 4 M40 8 l-2 4', 2.5)]),
+    ('quiet-voice', 'Quiet voice', ['inside voice', 'whisper', 'talk quietly'], [c(28, 32, 22, 'yellow'), dot(20, 28, 2.4), dot(36, 28, 2.4), e(28, 42, 3, 2.5, 'white', 2), s('M52 22 q4 4 0 8 M56 18 q8 8 0 16', 2.5, '#c9d3d3')]),
+    ('listen-to-adult', 'Listen to the adult', ['listen', 'good listening', 'pay attention'], bust(20, 22, 10, 'purple', 'long', 'open') + [s('M36 16 q4 6 0 12 M41 12 q7 10 0 20', 2.5)] + person(52, 30, .55, 'teal', 'short')),
+    ('good-choice', 'Good choice', ['right choice', 'well chosen', 'safe choice'], [r(6, 18, 22, 28, 'green', 3), tick(17, 32, .5, '#ffffff'), r(36, 18, 22, 28, 'grey', 3), s('M24 54 q8 6 16 0', 3), arrow(32, 58, 18, 50, 3)]),
+]

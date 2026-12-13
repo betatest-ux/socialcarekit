@@ -20,3 +20,10 @@ CARDS = [
     ('cup', 'Cup', ['beaker', 'drink'], cup(16, 16, 28, 36, 'amber')),
     ('straw', 'Straw', ['drink with straw'], glass('lblue', [s('M36 2 L30 34', 3.5, '#e4572e')])),
 ]
+
+# ---- Added for the Now/Next board ----
+CARDS += [
+    ('milkshake', 'Milkshake', ['shake', 'drink', 'treat'], [s('M38 4 l-4 14', 3.5)] + glass('pink') + [f('M14 10 q4 -8 18 -6 q14 -2 18 6 z', 'white', 2.5), c(32, 4, 3, 'red', 2)]),
+    ('sippy-cup', 'Beaker', ['sippy cup', 'drink', 'baby cup'], [f('M18 22 h28 v30 q0 6 -6 6 H24 q-6 0 -6 -6 z', 'lblue'), f('M18 22 q0 -6 6 -6 h16 q6 0 6 6 z', 'blue'), f('M28 16 l2 -10 h4 l2 10 z', 'blue', 2.5), s('M18 30 h-6 v12 h6 M46 30 h6 v12 h-6', 3)]),
+    ('ice-lolly', 'Ice lolly', ['lolly', 'ice pop', 'cold treat'], [f('M20 8 q12 -6 24 0 v34 H20 z', 'orange'), fo('M20 26 h24 v8 h-24 z', 'yellow'), f('M20 8 q12 -6 24 0 v34 H20 z', None), r(28, 42, 8, 16, 'lbrown', 3, 2.5)]),
+]

@@ -18,3 +18,14 @@ CARDS = [
     ('wait-cross', 'Cross the road', ['crossing', 'road', 'look both ways'], [r(0, 20, 64, 26, 'dgrey', 0, 0), r(6, 24, 8, 18, 'white', 1, 0), r(20, 24, 8, 18, 'white', 1, 0), r(34, 24, 8, 18, 'white', 1, 0), r(48, 24, 8, 18, 'white', 1, 0), f('M20 10 l-8 4 8 4 z M44 10 l8 4 -8 4 z', 'amber', 2)]),
     ('journey', 'Journey', ['trip', 'travel', 'outing', 'day out'], [c(12, 48, 6, 'green'), c(52, 14, 6, 'red'), s('M12 42 q0 -16 20 -16 q20 0 20 -6', 3.5, dash='4 6')]),
 ]
+
+# ---- Added for the Now/Next board ----
+CARDS += [
+    ('tram', 'Tram', ['metro', 'Metrolink', 'light rail'], [s('M32 4 v8 M24 4 h16', 3), r(6, 12, 52, 34, 'purple', 6), r(10, 18, 12, 12, 'lblue', 1, 2), r(26, 18, 12, 12, 'lblue', 1, 2), r(42, 18, 12, 12, 'lblue', 1, 2), c(18, 50, 4, 'dgrey'), c(46, 50, 4, 'dgrey'), s('M2 56 h60', 3)]),
+    ('lorry', 'Lorry', ['truck', 'van', 'delivery'], [r(4, 14, 36, 30, 'green', 2), f('M40 22 h12 l8 10 v12 H40 z', 'red'), r(44, 25, 7, 7, 'lblue', 1, 2), c(14, 46, 6, 'dgrey'), c(48, 46, 6, 'dgrey')]),
+    ('ambulance', 'Ambulance', ['emergency', 'hospital', '999', 'paramedic'], [r(4, 18, 38, 28, 'white', 3), f('M42 26 h10 l8 10 v10 H42 z', 'white'), r(46, 28, 7, 7, 'lblue', 1, 2), s('M23 24 v16 M15 32 h16', 4, '#e4572e'), r(16, 12, 10, 6, 'blue', 2, 2.5), c(14, 48, 6, 'dgrey'), c(48, 48, 6, 'dgrey')]),
+    ('fire-engine', 'Fire engine', ['fire', 'firefighters', '999'], [r(4, 20, 40, 24, 'red', 3), f('M44 24 h8 l8 10 v10 H44 z', 'red'), r(47, 27, 7, 7, 'lblue', 1, 2), s('M8 14 L40 6 M10 18 L42 10 M14 16 l-1 -5 M22 14 l-1 -5 M30 12 l-1 -5', 2.5), c(14, 46, 6, 'dgrey'), c(46, 46, 6, 'dgrey')]),
+    ('police-car', 'Police car', ['police', '999'], [f('M4 44 v-10 l8 -10 h36 l10 10 v10 z', 'white'), fo('M5 34 h53 v5 H5 z', 'blue'), f('M4 44 v-10 l8 -10 h36 l10 10 v10 z', None), r(26, 16, 10, 7, 'blue', 2, 2.5), c(16, 46, 6, 'dgrey'), c(46, 46, 6, 'dgrey')]),
+    ('tractor', 'Tractor', ['farm', 'farmer'], [r(8, 26, 30, 16, 'green', 2), f('M24 26 V10 h16 v16 z', 'green'), r(28, 14, 8, 8, 'lblue', 1, 2), c(16, 46, 10, 'dgrey'), c(16, 46, 4, 'yellow', 2), c(48, 48, 8, 'dgrey'), c(48, 48, 3, 'yellow', 2), r(38, 30, 18, 10, 'green', 2)]),
+    ('helicopter', 'Helicopter', ['air ambulance', 'fly'], [s('M8 10 h48 M32 10 v8', 3.5), e(28, 30, 18, 12, 'yellow'), f('M12 28 q8 -8 14 0 v6 H14 z', 'lblue', 2.5), s('M44 28 h14 M58 22 v12', 3.5), s('M16 42 v6 M36 42 v6 M10 48 h32', 3)]),
+]
