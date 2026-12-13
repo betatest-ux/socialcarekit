@@ -77,9 +77,18 @@ const safeLinks = (links: { label?: string; url?: string }[] | undefined) =>
 const year = new Date().getFullYear();
 import audienceData from '../data/audience.json';
 import { audAttrs } from '../lib/audience';
+import themeSettings from '../data/theme.json';
+import { normaliseTheme, themeCss, themeFonts, buildPalette } from '../lib/theme-engine.js';
+
+// Theme from the editor (Site settings → Theme, colours & fonts). "Classic" is the original design, kept as a backup.
+const theme = normaliseTheme(themeSettings);
+const modern = theme.design !== 'classic';
+const darkOn = modern && theme.dark_mode === 'auto';
+const motion = theme.animation;
+const palette = modern ? buildPalette(theme) : null;
 ---
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB" class={modern ? `design-modern motion-${motion}` : undefined}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -105,15 +114,19 @@ import { audAttrs } from '../lib/audience';
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
 <meta name="apple-mobile-web-app-title" content="SocialCareKit">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#0f5257">
+{modern ? <meta name="theme-color" content={palette!.light['c-header']} data-dynamic> : <meta name="theme-color" content="#0f5257">}
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/site.css">
+{darkOn && <script is:inline>try{var s=localStorage.getItem('sck_scheme_v1'),d=document.documentElement;if(s==='dark'||s==='light')d.setAttribute('data-scheme',s);d.setAttribute('data-scheme-now',s==='dark'||s==='light'?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))}catch(e){}</script>}
+{modern && themeFonts(theme).map((f) => <link rel="preload" href={f.url} as="font" type="font/woff2" crossorigin>)}
+{modern ? <link rel="stylesheet" href="/assets/css/site.css"> : <link rel="stylesheet" href="/assets/css/site-classic.css">}
+{modern && <style id="sck-theme" set:html={themeCss(theme) + (motion !== 'none' ? '@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}' : '')} />}
 {schemas.map((s) => <script type="application/ld+json" set:html={ld(s)} />)}
 <slot name="head" />
 <script is:inline src="/assets/js/saved.js" defer></script>
 </head>
 <body class={bodyClass}>
 <a class="skip-link" href="#main">Skip to main content</a>
+{modern && motion === 'rich' && <div class="scroll-progress" aria-hidden="true"></div>}
 
 {bannerOn && (
   <div class={`site-banner site-banner-${settings.banner_style === 'warning' ? 'warning' : 'info'}`} role="region" aria-label="Site notice" data-banner-until={bannerUntil || undefined}>
@@ -127,9 +140,18 @@ import { audAttrs } from '../lib/audience';
       <svg class="brand-mark" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" focusable="false"><rect width="34" height="34" rx="8" fill="#0f5257"/><path d="M17 8c-3 3.2-7 3.8-7 8.2 0 4.8 3.4 8.3 7 9.8 3.6-1.5 7-5 7-9.8C24 11.8 20 11.2 17 8z" fill="#f4a259"/><circle cx="17" cy="17" r="3" fill="#fff"/></svg>
       <span class="brand-name">SocialCare<span class="brand-accent">Kit</span></span>
     </a>
+    {darkOn && (
+    <button class="scheme-toggle" type="button" data-scheme-toggle aria-pressed="false" title="Switch to dark mode">
+      <span class="visually-hidden">Dark mode</span>
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>
+    </button>
+    )}
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
       <span class="visually-hidden">Menu</span>
-      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      {modern
+        ? <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        : <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>}
     </button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <ul>
@@ -194,6 +216,13 @@ import { audAttrs } from '../lib/audience';
 <script is:inline src="/assets/js/search.js" defer></script>
 <script is:inline src="/assets/js/site.js" defer></script>
 <script is:inline src="/assets/js/app-bridge.js" defer></script>
+{modern && (
+  <button class="to-top" type="button" data-to-top>
+    <span class="visually-hidden">Back to top</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
+  </button>
+)}
+{modern && <script is:inline src="/assets/js/ui.js" defer></script>}
 <slot name="end" />
 </body>
 </html>

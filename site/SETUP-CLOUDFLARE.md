@@ -194,6 +194,16 @@ menu, both footer link lists and the footer text. **Site settings → Home page 
 banner** sets the site-wide notice: its text, a link, red or amber, and an optional
 **Show notice until** date after which it disappears by itself.
 
+**Theme, colours & fonts:** **Site settings → Theme, colours & fonts** sets the
+look of the whole site: a ready-made colour palette or your own colours, the
+heading and body fonts, dark mode, and how much animation there is. Try them first
+on real pages at **/admin/theme/** (the theme playground): nothing changes for
+visitors until you pick the same settings in the editor and publish. Colours that
+would be hard to read are adjusted automatically, and the playground shows what
+changed. **To go back to the original design**, set **Design** to **Classic** and
+publish: the original stylesheet is kept unchanged as `site-classic.css`. The code
+as it was before the new theme is commit `91eef39` on `main`.
+
 **Search & sharing:** **Site settings → Search & sharing** sets the default image
 used when pages are shared, your social media profiles (so Google links them to the
 site), and verification codes for Google Search Console and Bing Webmaster Tools.

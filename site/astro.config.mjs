@@ -95,6 +95,7 @@ function templateDownloads() {
  * for offline use and a version that changes whenever any of them changes (so phones pick up the
  * new service worker straight away).
  */
+const theme = readJson('src/data/theme.json');
 function serviceWorker() {
   return {
     name: 'service-worker',
@@ -117,6 +118,9 @@ function serviceWorker() {
           ...walk(path.join(out, '_astro')).filter((f) => /\.(js|css)$/.test(f)).map(rel),
           '/search-index.json', '/assets/img/favicon.svg', '/assets/img/logo.png', '/assets/img/icon-180.png',
           '/assets/img/icon-192.png', '/assets/img/icon-512.png',
+          // The theme's stylesheet and fonts (src/data/theme.json), so pages look right offline.
+          '/assets/css/site-classic.css',
+          ...[...new Set([theme?.heading_font, theme?.body_font])].filter(Boolean).map((f) => `/assets/fonts/${f}.woff2`),
         ];
         const missing = core.filter((u) => !exists(u));
         if (missing.length) throw new Error(`[service-worker] missing core files: ${missing.join(', ')}`);
