@@ -1,5 +1,7 @@
 ---
 title: No Reply at the Door and Missed Visits
+settings:
+  - home-care
 meta_description: What to do when a person doesn't answer the door on a home care visit, when you're running late, and why missed or cut-short visits must always be reported.
 summary: Arriving at a visit and getting no answer is one of the most worrying moments in home care. This guide sets out the usual "no reply" steps, how to handle running late, why visits should never be cut short without telling anyone, and how to record it all.
 key_legislation:

@@ -1,5 +1,6 @@
 ---
 import fs from 'node:fs';
+import { templateAudience } from '../../lib/audience';
 import path from 'node:path';
 import Base from '../../layouts/Base.astro';
 import SaveButton from '../../components/SaveButton.astro';
@@ -40,6 +41,7 @@ const fits = (s: string) => s.length + ' — SocialCareKit'.length <= 60;
 const pageTitle = [`${t.title} — free template`, `${t.title} template`].find(fits) ?? t.title;
 ---
 <Base
+  aud={templateAudience(t.regulator, t.settings)}
   title={pageTitle}
   description={metaDescription(t.description)}
   breadcrumbs={[['Home', '/'], ['Templates', '/templates/'], [t.title, null]]}

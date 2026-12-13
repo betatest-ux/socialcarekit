@@ -19,8 +19,13 @@ const quiz = z
   .nullish()
   .transform((v) => v ?? []);
 
+// Who the content is for (see src/lib/audience.ts). Empty means everyone.
+const audList = z.array(z.string()).nullish().transform((v) => (v ?? []).filter((s) => s && s.trim()));
+
 const articleSchema = z.object({
     title: z.string(),
+    settings: audList,
+    nations: audList,
     meta_description: z.preprocess(blank, z.string().max(320).optional().default('')),
     summary: optText,
     key_legislation: z.array(z.string()).nullish().transform((v) => v ?? []),
@@ -44,6 +49,7 @@ const templates = defineCollection({
   schema: z.object({
     title: z.string(),
     regulator: z.enum(['ofsted', 'cqc', 'both']),
+    settings: audList,
     category: z.string(),
     format: z.enum(['docx', 'pdf', 'xlsx']),
     file: z.string().startsWith('/files/'),
@@ -76,6 +82,8 @@ const topics = defineCollection({
   loader: glob({ base: './src/content/topics', pattern: '*.md' }),
   schema: z.object({
     title: z.string(),
+    settings: audList,
+    nations: audList,
     meta_description: z.preprocess(blank, z.string().max(320).optional().default('')),
     summary: optText,
     order: z.preprocess(blank, z.coerce.number().optional().default(50)),
@@ -98,6 +106,8 @@ const courses = defineCollection({
   loader: glob({ base: './src/content/courses', pattern: '*.md' }),
   schema: z.object({
     title: z.string(),
+    settings: audList,
+    nations: audList,
     meta_description: z.preprocess(blank, z.string().max(320).optional().default('')),
     summary: optText,
     level: z.preprocess(blank, z.string().optional().default('Awareness')),

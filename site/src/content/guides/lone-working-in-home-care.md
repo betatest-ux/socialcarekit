@@ -1,5 +1,7 @@
 ---
 title: Lone Working in Home Care
+settings:
+  - home-care
 meta_description: Staying safe when you visit people's homes alone. Risk assessment, check-in calls, dogs, key safes, aggression and what your employer must do for you.
 summary: Most home care visits are made alone, often early in the morning or late at night. This guide explains what your employer must do to keep you safe as a lone worker, how check-in systems should work, and practical steps for dogs, key safes, unsafe homes, aggression and travelling between visits.
 key_legislation:

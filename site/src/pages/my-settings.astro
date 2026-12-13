@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+const title = 'My settings';
+const description = 'Tell SocialCareKit where you work so guides, templates and tools for your setting come first. Saved on your device only.';
+---
+<Base title={title} description={description} robots="noindex" breadcrumbs={[['Home', '/'], [title, null]]}>
+<div class="section">
+  <div class="container" style="max-width:760px">
+    <h1>My settings</h1>
+    <p class="lead">Tell us where you work, and guides, templates, tools and courses for your setting come first across the site. You can still see everything.</p>
+    <p>Your answers are kept <strong>on this device only</strong>. There is no account, and nothing is sent to our servers. They are included in your <a href="/my-kit/">My Kit</a> backup.</p>
+    <div id="prefs-page"></div>
+    <noscript><p class="notice notice-warn">My settings needs JavaScript turned on.</p></noscript>
+  </div>
+</div>
+</Base>

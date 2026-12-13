@@ -10,7 +10,7 @@
   var KIT = 'sck_kit_v1';
   // Everything My Kit backs up. Only these keys are ever restored.
   var BACKUP_KEYS = ['sck_my_training_v1', 'sck_cpd_v1', 'sck_cpd_prefs_v1', 'sck_certs_v1', 'sck_cert_name', 'sck_courses_v1',
-    'sck_saved_v1', 'sck_kit_v1', 'sck-training-matrix-v1', 'sck_pc_board_v1'];
+    'sck_saved_v1', 'sck_kit_v1', 'sck-training-matrix-v1', 'sck_pc_board_v1', 'sck_prefs_v1'];
 
   function load(key, fallback) { try { var v = JSON.parse(localStorage.getItem(key)); return v == null ? fallback : v; } catch (e) { return fallback; } }
   function arr(v) { return Array.isArray(v) ? v : []; }

@@ -1,5 +1,8 @@
 ---
 title: Mental Capacity Act awareness
+settings:
+  - adults
+  - fostering-supported
 meta_description: 'Free Mental Capacity Act course for care workers: the five principles, assessing capacity, best interests, restrictions and DoLS. Free certificate.'
 summary: Understand the five principles, how capacity is assessed, how best interests decisions are made and when restrictions need legal authority.
 level: Awareness

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { templates } from '../../lib/content';
+import { templateAttrs } from '../../lib/audience';
 import { regulatorLabel, trimWidth, TEMPLATE_CATEGORIES } from '../../lib/util';
 const list = await templates();
 const categories = [...new Set(list.map((t) => t.data.category))];
@@ -29,9 +30,9 @@ const categories = [...new Set(list.map((t) => t.data.category))];
     </div>
     <p id="tpl-count" aria-live="polite" class="form-hint"></p>
 
-    <div class="grid grid-3">
+    <div class="grid grid-3" data-tailor>
       {list.map((t) => (
-      <a class="card-wrap" href={`/templates/${t.id}/`} data-template-card data-filter-tags={`${t.data.regulator} ${t.data.category}`}>
+      <a class="card-wrap" href={`/templates/${t.id}/`} data-template-card data-filter-tags={`${t.data.regulator} ${t.data.category}`} {...templateAttrs(t.data.regulator, t.data.settings)}>
         <div class="card">
           <div>
             <span class={`tag tag-${t.data.regulator}`}>{regulatorLabel(t.data.regulator).toUpperCase()}</span>

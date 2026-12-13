@@ -1,5 +1,9 @@
 ---
 title: What Ofsted Inspectors Actually Ask Frontline Staff
+settings:
+  - children
+nations:
+  - england
 meta_description: Realistic questions Ofsted inspectors ask residential childcare staff during inspection, and principles for answering honestly, confidently and well.
 summary: Ofsted inspectors routinely speak to frontline staff during children's home inspections, and those conversations carry real weight. This guide sets out the questions staff are most often asked, what inspectors are listening for, and how to answer honestly without rehearsed scripts.
 key_legislation:

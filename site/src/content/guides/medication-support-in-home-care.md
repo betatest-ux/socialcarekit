@@ -1,5 +1,7 @@
 ---
 title: Medication Support in Home Care
+settings:
+  - home-care
 meta_description: Prompting, assisting and administering medicines in someone's own home. What you can and can't do, MAR charts, time-critical medicines and errors.
 summary: Supporting people with medicines at home is one of the highest-risk parts of home care. This guide explains the difference between prompting, assisting and administering, what the care plan must say, how to record on a MAR chart, which medicines are time-critical, and what to do if something goes wrong.
 key_legislation:

@@ -41,12 +41,16 @@
     list.forEach(function (item) {
       var inTitle = has(item.t, q);
       var sc = titlesOnly ? 0 : score(item, ws, { x: true });
-      if (inTitle || sc > 0) out.push({ item: item, inTitle: inTitle, pre: starts(item.t, q), sc: sc });
+      // Content for the person's own setting ranks higher; other settings and countries lower (prefs.js).
+      var rel = window.SCKPrefs ? window.SCKPrefs.rank(item.a, item.n) : 1;
+      if (sc) sc = sc * (rel >= 2 ? 1.6 : rel < 1 ? 0.6 : 1);
+      if (inTitle || sc > 0) out.push({ item: item, inTitle: inTitle, pre: starts(item.t, q), sc: sc, rel: rel });
     });
     out.sort(function (a, b) {
       if (prefixFirst && a.pre !== b.pre) return a.pre ? -1 : 1;
       if (a.inTitle !== b.inTitle) return a.inTitle ? -1 : 1;
       if (b.sc !== a.sc) return b.sc - a.sc;
+      if (b.rel !== a.rel) return b.rel - a.rel;
       return a.item.t.localeCompare(b.item.t, 'en', { sensitivity: 'base' });
     });
     return out.map(function (o) { return o.item; });

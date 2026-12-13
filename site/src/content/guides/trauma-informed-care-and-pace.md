@@ -1,5 +1,7 @@
 ---
 title: Trauma-Informed Care and PACE in Everyday Interactions
+settings:
+  - children
 meta_description: What trauma-informed care and Dan Hughes's PACE approach (Playfulness, Acceptance, Curiosity, Empathy) look like in real interactions with children.
 summary: Trauma-informed care means understanding behaviour as communication shaped by a child's earlier experiences, and responding in ways that build safety rather than shame. This guide explains the thinking behind it and shows how Dan Hughes's PACE approach works in ordinary moments on shift.
 key_legislation:

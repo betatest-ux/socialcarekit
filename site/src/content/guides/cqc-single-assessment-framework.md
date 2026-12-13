@@ -1,5 +1,9 @@
 ---
 title: What CQC Looks for Under the Single Assessment Framework
+settings:
+  - adults
+nations:
+  - england
 meta_description: "How CQC's single assessment framework works: the five key questions, quality statements, evidence categories and what they mean for care staff."
 summary: CQC now assesses services through its single assessment framework, built on the five key questions, a set of quality statements written as we statements, and defined evidence categories. This guide explains the structure and what frontline staff and managers should expect.
 key_legislation:

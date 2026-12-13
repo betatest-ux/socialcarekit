@@ -1,5 +1,7 @@
 ---
 title: Working in Social Care in Wales
+nations:
+  - wales
 meta_description: Registering with Social Care Wales, the Code of Professional Practice, Care Inspectorate Wales, the Real Living Wage and the Welsh laws behind care.
 summary: Social care in Wales has its own laws, regulators and expectations of the workforce. This guide explains who must register with Social Care Wales, the Code of Professional Practice, how Care Inspectorate Wales inspects services, the induction framework, the Real Living Wage commitment and the Welsh language active offer.
 key_legislation:

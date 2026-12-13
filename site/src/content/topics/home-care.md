@@ -1,5 +1,7 @@
 ---
 title: Home Care (Domiciliary Care)
+settings:
+  - home-care
 meta_description: Everything for home care workers in one place, from travel time pay, mileage and lone working to medicines, missed visits, charts and your rights on zero hours.
 summary: Guidance, rights and tools for care workers who visit people in their own homes, including travel time and mileage, lone working, medicines and missed visits.
 order: 10

@@ -107,6 +107,8 @@ for (const set of SETS) {
   const pageDpr = set.pageDpr || set.dpr;
   const inner = { width: Math.round((set.w - pad * 2) * set.dpr / pageDpr), height: Math.round(set.h * set.dpr / pageDpr) };
   const ctx = await browser.newContext({ viewport: inner, deviceScaleFactor: pageDpr, isMobile: set.w < 700, hasTouch: true, locale: 'en-GB', timezoneId: 'Europe/London' });
+  // Keep the first-visit welcome card out of the store screenshots.
+  await ctx.addInitScript(() => { try { localStorage.setItem('sck_prefs_seen_v1', '1'); } catch (e) {} });
   const page = await ctx.newPage();
   await seed(page);
   if (!certUrl) {

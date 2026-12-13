@@ -1,0 +1,19 @@
+{
+  "settings": [
+    { "id": "care-homes", "name": "Care homes (residential and nursing)", "short": "care homes", "group": "adults" },
+    { "id": "home-care", "name": "Home care (domiciliary care)", "short": "home care", "group": "adults" },
+    { "id": "supported-living", "name": "Supported living and extra care", "short": "supported living", "group": "adults" },
+    { "id": "childrens-homes", "name": "Children's homes", "short": "children's homes", "group": "children" },
+    { "id": "fostering-supported", "name": "Fostering and supported accommodation (16 to 17)", "short": "fostering or supported accommodation", "group": "children" }
+  ],
+  "groups": {
+    "adults": { "name": "Adult social care", "regulators": { "england": "CQC", "wales": "Care Inspectorate Wales (CIW)", "scotland": "the Care Inspectorate", "ni": "RQIA" } },
+    "children": { "name": "Children's services", "regulators": { "england": "Ofsted", "wales": "Care Inspectorate Wales (CIW)", "scotland": "the Care Inspectorate", "ni": "RQIA" } }
+  },
+  "nations": [
+    { "id": "england", "name": "England", "guide": "" },
+    { "id": "wales", "name": "Wales", "guide": "/guides/working-in-social-care-in-wales/" },
+    { "id": "scotland", "name": "Scotland", "guide": "/guides/working-in-social-care-in-scotland/" },
+    { "id": "ni", "name": "Northern Ireland", "guide": "/guides/working-in-social-care-in-northern-ireland/" }
+  ]
+}

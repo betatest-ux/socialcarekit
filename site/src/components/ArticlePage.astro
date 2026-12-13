@@ -36,7 +36,7 @@ const schema: object[] = [{
 }];
 if (a.faqs.length) schema.push(faqSchema(a.faqs.map((f) => ({ q: f.question, a: f.answer }))));
 ---
-<Base title={a.title} description={a.meta_description} breadcrumbs={[['Home', '/'], [sectionTitle, `/${section}/`], [a.title, null]]} schema={schema} ogType="article" articlePublished={a.published ? a.published.toISOString() : null} articleModified={updated ? updated.toISOString() : null}>
+<Base aud={a} title={a.title} description={a.meta_description} breadcrumbs={[['Home', '/'], [sectionTitle, `/${section}/`], [a.title, null]]} schema={schema} ogType="article" articlePublished={a.published ? a.published.toISOString() : null} articleModified={updated ? updated.toISOString() : null}>
 <div class="section">
   <div class="container">
     <article class="article-body">
