@@ -1,11 +1,12 @@
 // Service worker for the Visual Timer — caches the page so it runs offline.
-var CACHE = 'sck-timer-v3';
+var CACHE = 'sck-timer-v4';
 var ASSETS = [
   '/tools/visual-timer/',
   '/assets/css/site.css',
   '/assets/js/site.js',
   '/assets/js/search.js',
   '/assets/js/saved.js',
+  '/assets/js/ui.js',
   '/assets/js/tools/picture-cards-data.js',
   '/assets/js/tools/visual-timer.js',
   '/assets/img/favicon.svg',

@@ -28,7 +28,7 @@ const strip = (s) => decode(s.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim
 
 // ---- Tool list from /tools/ ---------------------------------------------------
 const index = await get('/tools/');
-const cards = [...index.matchAll(/<a class="card-wrap" href="(\/tools\/[^"]+\/)">([\s\S]*?)<\/a>/g)].map((m) => ({
+const cards = [...index.matchAll(/<a class="card-wrap" href="(\/tools\/[^"]+\/)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => ({
   path: m[1],
   icon: (m[2].match(/<div class="card-icon">([\s\S]*?)<\/div>/) || [, ''])[1].trim(),
   title: strip((m[2].match(/<h2[^>]*>([\s\S]*?)<\/h2>/) || [, ''])[1]),
@@ -41,7 +41,11 @@ const asset = async (p) => {
   if (!assetCache.has(p)) assetCache.set(p, await get(p));
   return assetCache.get(p);
 };
-const css = await asset('/assets/css/site.css');
+// The stylesheet the site uses (Modern, or Classic if the editor switched back) and the theme colours from the page head.
+const sheet = (index.match(/<link rel="stylesheet" href="(\/assets\/css\/[^"]+\.css)"/) || [, '/assets/css/site.css'])[1];
+const themeStyle = ((index.match(/<style id="sck-theme">([\s\S]*?)<\/style>/) || [, ''])[1])
+  .replace(/@font-face\{[^}]*\}/g, ''); // fonts are not stored in the offline screen: the device font is used
+const css = (await asset(sheet)) + themeStyle.replace(/@media \(prefers-reduced-motion:no-preference\)\{@view-transition\{navigation:auto\}\}/, '');
 const safeScript = (js) => js.replace(/<\/script/gi, '<\\/script');
 
 // Inside the offline screen the page has no site header, and links to other

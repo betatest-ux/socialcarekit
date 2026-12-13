@@ -13,6 +13,10 @@ const guides = (await articles('guides'))
   .sort((a, b) => (b.data.published?.getTime() ?? 0) - (a.data.published?.getTime() ?? 0) || a.data.title.localeCompare(b.data.title))
   .slice(0, 3);
 const templateCount = (await templates()).length;
+const toolCount = Object.keys(tools).length;
+const guideCount = (await articles('guides')).length;
+import themeSettings from '../data/theme.json';
+const modern = (themeSettings as { design?: string }).design !== 'classic';
 const schema = [
   {
     '@context': 'https://schema.org', '@type': 'Organization', '@id': SITE + '/#organization', name: 'SocialCareKit', url: SITE + '/',
@@ -35,6 +39,33 @@ const courseList = await courses();
   description="Free interactive tools, downloadable templates and plain-English guides for children's homes and adult social care staff. Sleep-in pay checker, training matrix, body maps and more."
   schema={schema}
 >
+{modern ? (
+<section class="hero">
+  <div class="hero-fx" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="dots"></span></div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="hero-eyebrow"><span class="pulse" aria-hidden="true"></span>Free · No sign-up · Works offline</p>
+      <h1>{settings.hero_heading}</h1>
+      <p class="lead">{settings.hero_lead}</p>
+      <p class="hero-ctas"><a class="btn btn-accent" href="/tools/">Explore the tools</a>
+         <a class="btn btn-glass" href="/templates/">Browse {templateCount}+ templates</a></p>
+      <ul class="hero-stats" aria-label="What's on SocialCareKit">
+        <li><strong data-count={toolCount}>{toolCount}</strong><span>free tools</span></li>
+        <li><strong data-count={templateCount}>{templateCount}</strong><span>templates</span></li>
+        <li><strong data-count={guideCount}>{guideCount}</strong><span>guides</span></li>
+        {courseList.length > 0 && <li><strong data-count={courseList.length}>{courseList.length}</strong><span>courses</span></li>}
+      </ul>
+    </div>
+    <div class="hero-tiles" aria-hidden="true">
+      <div class="hero-tile-wrap">
+        {featured.slice(0, 3).map(([slug, tool]) => (
+          <a class="hero-tile" href={`/tools/${slug}/`} tabindex="-1"><span class="card-icon"><Icon name={tool.icon} /></span><span>{tool.title}<small>Runs in your browser</small></span></a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+) : (
 <section class="hero">
   <div class="container">
     <h1>{settings.hero_heading}</h1>
@@ -43,10 +74,11 @@ const courseList = await courses();
        <a class="btn btn-outline" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.6)" href="/templates/">Browse {templateCount}+ templates</a></p>
   </div>
 </section>
+)}
 
 <section class="section section-soft for-you" id="for-you" data-for-you="6" hidden aria-labelledby="for-you-h">
   <div class="container">
-    <h2 id="for-you-h" style="margin-top:0">Picked for you</h2>
+    <h2 id="for-you-h" class="home-section-h" style="margin-top:0">Picked for you</h2>
     <p class="for-you-sub" data-for-you-sub></p>
     <div class="grid grid-3" data-for-you-list></div>
   </div>
@@ -54,7 +86,7 @@ const courseList = await courses();
 
 <section class="section">
   <div class="container">
-    <h2 style="margin-top:0">Tools that respect your data</h2>
+    <h2 class="home-section-h" style="margin-top:0">Tools that respect your data</h2>
     <p style="max-width:680px">Every calculator and recorder on this site runs <strong>entirely in your browser</strong>. Nothing you type is sent to or stored on our servers — so you can use them with real rotas, real payslips and real records.</p>
     <div class="grid grid-3" data-tailor="sort">
       {featured.map(([slug, tool]) => (
@@ -75,7 +107,7 @@ const courseList = await courses();
 {courseList.length > 0 && (
 <section class="section section-soft">
   <div class="container">
-    <h2 style="margin-top:0">Free online courses with certificates</h2>
+    <h2 class="home-section-h" style="margin-top:0">Free online courses with certificates</h2>
     <p style="max-width:720px">Short awareness courses you can do on your phone. Pass the assessment and print a free certificate of completion, with a QR code anyone can check. No account needed.</p>
     <div class="grid grid-3" style="margin-top:1rem" data-tailor="sort">
       {courseList.slice(0, 6).map((c) => (
@@ -95,7 +127,7 @@ const courseList = await courses();
 {topicList.length > 0 && (
 <section class="section">
   <div class="container">
-    <h2 style="margin-top:0">Find help by topic</h2>
+    <h2 class="home-section-h" style="margin-top:0">Find help by topic</h2>
     <div class="grid grid-3" style="margin-top:1rem">
       {topicList.map((t) => (
       <a class="card-wrap" href={`/topics/${t.id}/`}>
@@ -115,12 +147,12 @@ const courseList = await courses();
   <div class="container">
     <div class="grid grid-2">
       <div>
-        <h2 style="margin-top:0">The template library</h2>
+        <h2 class="home-section-h" style="margin-top:0">The template library</h2>
         <p>Placement plans, MCA capacity assessments, supervision records, Reg 44 packs, MAR audits — {templateCount}+ professionally structured documents, tagged Ofsted / CQC / both, free to download and use in your organisation.</p>
         <p><a class="btn btn-primary" href="/templates/">Browse the library</a></p>
       </div>
       <div>
-        <h2 style="margin-top:0">Know where you stand</h2>
+        <h2 class="home-section-h" style="margin-top:0">Know where you stand</h2>
         <p>Sleep-in pay after <em>Mencap</em>, holiday for irregular hours, the 48-hour week, grievances and tribunal deadlines — our <a href="/rights/">staff rights section</a> explains it in plain English, with signposts to ACAS and HMRC when you need more than information.</p>
         <p><a class="btn btn-outline" href="/rights/">Your rights, explained</a></p>
       </div>
@@ -131,7 +163,7 @@ const courseList = await courses();
 {guides.length > 0 && (
 <section class="section">
   <div class="container">
-    <h2 style="margin-top:0">Latest practice guides</h2>
+    <h2 class="home-section-h" style="margin-top:0">Latest practice guides</h2>
     <div class="grid grid-3">
       {guides.map((g) => (
       <a class="card-wrap" href={`/guides/${g.id}/`}>
@@ -150,7 +182,7 @@ const courseList = await courses();
 
 <section class="section section-soft">
   <div class="container" style="max-width:720px;text-align:center">
-    <h2 style="margin-top:0">Visual Story Builder — coming soon</h2>
+    <h2 class="home-section-h is-centred" style="margin-top:0">Visual Story Builder — coming soon</h2>
     <p>A companion app for building personalised <strong>visual stories</strong>: pick a template, swap in names and photos, print a ready-to-use booklet. <a href="/story-builder/">Find out more and join the launch list →</a></p>
   </div>
 </section>

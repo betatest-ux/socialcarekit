@@ -358,7 +358,8 @@ const ok = (cond, label) => {
   const folded = await pp.$$eval('details.pref-more a.card-wrap', (e) => e.length);
   ok(/Home Care|Missed Visits/i.test(firstGuide) && folded > 0 && !(await pp.$eval('details.pref-more', (d) => d.open)), 'guides for home care come first and other settings are folded at the bottom');
   await pp.click('details.pref-more > summary');
-  ok(await pp.isVisible('details.pref-more a.card-wrap'), 'content for other settings opens with one tap');
+  // The fold opens with a short animation in the Modern theme.
+  ok(await pp.waitForSelector('details.pref-more a.card-wrap', { state: 'visible', timeout: 3000 }).then(() => true, () => false), 'content for other settings opens with one tap');
   await pp.reload();
   ok(!(await pp.$('#pref-card')) && /home care/.test(await pp.textContent('.pref-note')), 'the choice is remembered and the card does not come back');
   await pp.goto(`${BASE}/guides/childrens-homes-quality-standards/`);

@@ -712,6 +712,81 @@ collections:
           - { name: banner_link_text, label: Notice link text, widget: string, required: false, hint: Defaults to "Find out more". }
           - { name: banner_until, label: Show notice until, widget: datetime, type: date, required: false, hint: Optional. The notice disappears by itself after this day. }
 
+      - name: theme
+        label: Theme, colours & fonts
+        file: /site/src/data/theme.json
+        description: 'Try colours, fonts and dark mode live first at /admin/theme/ (nothing changes for visitors until you publish here). Changes go live about two minutes after you publish.'
+        fields:
+          - name: design
+            label: Design
+            widget: select
+            default: modern
+            hint: 'Classic brings back the original 2026 SocialCareKit look exactly (your backup). The settings below are only used by the Modern design.'
+            options:
+              - { label: 'Modern (animated, with dark mode)', value: modern }
+              - { label: 'Classic (the original design: backup)', value: classic }
+          - name: palette
+            label: Colour palette
+            widget: select
+            default: teal
+            hint: 'Pick a ready-made palette, or choose Custom and set your own colours below.'
+            options:
+              - { label: 'Teal & amber (original SocialCareKit colours)', value: teal }
+              - { label: 'Ocean blue & sunshine', value: ocean }
+              - { label: 'Forest green & honey', value: forest }
+              - { label: 'Heather purple & coral', value: heather }
+              - { label: 'Midnight navy & mint', value: midnight }
+              - { label: 'Berry & blush', value: berry }
+              - { label: 'Slate & marigold', value: slate }
+              - { label: 'Custom (use the colours below)', value: custom }
+          - name: custom
+            label: Custom colours
+            widget: object
+            collapsed: true
+            hint: 'Only used when the palette is Custom. Colours that would be hard to read are adjusted automatically; the playground at /admin/theme/ shows what changes.'
+            fields:
+              - { name: primary, label: 'Main colour (header, buttons, links)', widget: color, allowInput: true, default: '#0f5257' }
+              - { name: accent, label: 'Accent colour (highlights, main call-to-action buttons)', widget: color, allowInput: true, default: '#f4a259' }
+              - { name: background, label: 'Page background (light mode)', widget: color, allowInput: true, default: '#f6f9f9' }
+              - { name: text, label: 'Text colour (light mode)', widget: color, allowInput: true, default: '#1c2b2d' }
+          - name: heading_font
+            label: Heading font
+            widget: select
+            default: plus-jakarta-sans
+            options: &fontoptions
+              - { label: 'Plus Jakarta Sans', value: plus-jakarta-sans }
+              - { label: 'Inter', value: inter }
+              - { label: 'Atkinson Hyperlegible Next (designed for low vision)', value: atkinson-hyperlegible-next }
+              - { label: 'DM Sans', value: dm-sans }
+              - { label: 'Figtree', value: figtree }
+              - { label: 'Lexend (designed for easier reading)', value: lexend }
+              - { label: 'Manrope', value: manrope }
+              - { label: 'Nunito (rounded)', value: nunito }
+              - { label: 'Outfit', value: outfit }
+              - { label: 'Source Sans 3', value: source-sans-3 }
+              - { label: 'Device font (fastest)', value: system }
+          - name: body_font
+            label: Body text font
+            widget: select
+            default: inter
+            options: *fontoptions
+          - name: dark_mode
+            label: Dark mode
+            widget: select
+            default: auto
+            options:
+              - { label: 'Follow the device, with a light/dark switch in the header', value: auto }
+              - { label: 'Off (always light)', value: 'off' }
+          - name: animation
+            label: Animation
+            widget: select
+            default: rich
+            hint: 'Visitors whose device is set to reduce motion never see animation, whatever you pick.'
+            options:
+              - { label: 'Rich (moving hero, scroll effects, page transitions)', value: rich }
+              - { label: 'Subtle (gentle hover effects and page transitions only)', value: subtle }
+              - { label: 'Off', value: none }
+
       - name: navigation
         label: Menus & footer
         file: /site/src/data/navigation.json

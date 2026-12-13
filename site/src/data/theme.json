@@ -1,0 +1,14 @@
+{
+  "design": "modern",
+  "palette": "teal",
+  "custom": {
+    "primary": "#0f5257",
+    "accent": "#f4a259",
+    "background": "#f6f9f9",
+    "text": "#1c2b2d"
+  },
+  "heading_font": "plus-jakarta-sans",
+  "body_font": "inter",
+  "dark_mode": "auto",
+  "animation": "rich"
+}
