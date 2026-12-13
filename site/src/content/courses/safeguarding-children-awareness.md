@@ -1,5 +1,7 @@
 ---
 title: Safeguarding children awareness
+settings:
+  - children
 meta_description: 'Free safeguarding children course for care workers: types of abuse, exploitation, responding to a disclosure, allegations and reporting. Free certificate.'
 summary: Recognise abuse, neglect and exploitation, respond well when a child tells you something, and know how to record and report, including concerns about staff.
 level: Awareness

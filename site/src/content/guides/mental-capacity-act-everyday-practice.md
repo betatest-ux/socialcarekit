@@ -1,5 +1,11 @@
 ---
 title: The Mental Capacity Act 2005 in Everyday Practice
+settings:
+  - adults
+  - fostering-supported
+nations:
+  - england
+  - wales
 meta_description: The five principles of the Mental Capacity Act 2005 in everyday adult care, with worked examples covering meals, medication, money and relationships.
 summary: "The Mental Capacity Act 2005 shapes hundreds of small decisions on every shift, not just the big formal ones. This guide walks through the five statutory principles and shows how they apply to everyday situations in adult care: meals, medication, money and relationships."
 key_legislation:

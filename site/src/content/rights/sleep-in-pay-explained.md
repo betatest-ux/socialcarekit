@@ -1,5 +1,10 @@
 ---
 title: Sleep-In Pay Explained
+settings:
+  - care-homes
+  - supported-living
+  - childrens-homes
+  - fostering-supported
 meta_description: Sleep-in shifts are paid differently from waking nights. Understand the Mencap Supreme Court ruling, minimum wage rules and how to check your sleep-in pay.
 summary: Sleep-in shifts are a normal part of residential care, but the pay rules confuse many staff. This article explains the Supreme Court's decision in Mencap v Tomlinson-Blake, when the minimum wage applies during a sleep-in, the difference between contractual pay and the legal minimum, and how to check you are being paid correctly.
 key_legislation:

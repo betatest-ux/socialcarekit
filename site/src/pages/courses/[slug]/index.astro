@@ -20,7 +20,7 @@ const schema = [{
   hasCourseInstance: [{ '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: isoDuration(d.hours) }],
 }];
 ---
-<Base title={fitTitle(`${d.title}: free online course`, `${d.title}: free course`, d.title)} description={d.meta_description || d.summary} schema={schema}
+<Base aud={d} title={fitTitle(`${d.title}: free online course`, `${d.title}: free course`, d.title)} description={d.meta_description || d.summary} schema={schema}
   breadcrumbs={[['Home', '/'], ['Courses', '/courses/'], [d.title, null]]}>
 <div class="section">
   <div class="container article-body course" data-course={course.id} data-modules={d.modules.length}>

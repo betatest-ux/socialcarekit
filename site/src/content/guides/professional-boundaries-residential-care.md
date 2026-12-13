@@ -1,5 +1,9 @@
 ---
 title: "Safer Working Practice: Professional Boundaries in Residential Care"
+settings:
+  - care-homes
+  - supported-living
+  - childrens-homes
 meta_description: "Professional boundaries for residential care staff: gifts, touch, social media, self-disclosure, favouritism and how allegations are managed."
 summary: Professional boundaries protect the people you care for, and they protect you. This guide covers the everyday boundary areas in residential work, including gifts, touch, social media, self-disclosure and favouritism, and explains how allegations against staff are managed.
 key_legislation:

@@ -23,6 +23,8 @@ interface Props {
   articleModified?: string | null;
   /** False on pages with a manifest of their own (the visual timer). */
   siteManifest?: boolean;
+  /** Who the page is for (src/lib/audience.ts); prefs.js adds a note when it is for another setting or nation. */
+  aud?: { settings?: string[]; nations?: string[] };
 }
 
 const path = Astro.url.pathname;
@@ -73,6 +75,8 @@ const ogType = Astro.props.ogType ?? 'website';
 const safeLinks = (links: { label?: string; url?: string }[] | undefined) =>
   (links ?? []).filter((l) => l?.label?.trim() && l?.url?.trim());
 const year = new Date().getFullYear();
+import audienceData from '../data/audience.json';
+import { audAttrs } from '../lib/audience';
 ---
 <!DOCTYPE html>
 <html lang="en-GB">
@@ -158,7 +162,7 @@ const year = new Date().getFullYear();
 </nav>
 )}
 
-<main id="main">
+<main id="main" {...(Astro.props.aud ? { 'data-page-aud': '', ...audAttrs(Astro.props.aud.settings, Astro.props.aud.nations) } : {})}>
 <slot />
 </main>
 
@@ -185,6 +189,8 @@ const year = new Date().getFullYear();
     <p>&copy; <span data-year>{year}</span> SocialCareKit.{nav.copyright_note && ` ${nav.copyright_note}`}</p>
   </div>
 </footer>
+<script type="application/json" id="sck-audience" set:html={JSON.stringify(audienceData)} />
+<script is:inline src="/assets/js/prefs.js" defer></script>
 <script is:inline src="/assets/js/search.js" defer></script>
 <script is:inline src="/assets/js/site.js" defer></script>
 <script is:inline src="/assets/js/app-bridge.js" defer></script>

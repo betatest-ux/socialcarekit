@@ -1,5 +1,7 @@
 ---
 title: Mileage and Car Costs in Home Care
+settings:
+  - home-care
 meta_description: Using your own car for home care? How mileage allowances work, claiming tax relief from HMRC, business car insurance and the minimum wage.
 summary: Many home care workers drive their own car between visits. This article explains HMRC's approved mileage rates, how to claim tax relief if your employer pays less, why you need business-use car insurance, and how unpaid car costs can take your pay below the minimum wage.
 key_legislation:

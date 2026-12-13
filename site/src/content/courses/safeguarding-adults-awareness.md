@@ -1,5 +1,7 @@
 ---
 title: Safeguarding adults awareness
+settings:
+  - adults
 meta_description: "Free safeguarding adults course for care workers: types of abuse, the Care Act principles, responding to a disclosure and reporting. Free certificate."
 summary: Recognise abuse and neglect, respond well when someone tells you something, and know exactly how to record and report a concern.
 level: Awareness

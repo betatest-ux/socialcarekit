@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { audAttrs } from '../../lib/audience';
 import Icon from '../../components/Icon.astro';
 import { tools } from '../../lib/tools';
 import { numberWord, ucfirst } from '../../lib/util';
@@ -14,9 +15,9 @@ const count = Object.keys(tools).length;
   <div class="container">
     <h1>Interactive tools</h1>
     <p class="lead" style="max-width:680px">{ucfirst(numberWord(count))} free, browser-based tools built for the realities of shift work in children's homes and adult services. <strong>Everything runs on your device</strong> — nothing you type is sent to or stored on our servers.</p>
-    <div class="grid grid-2" style="margin-top:1.5rem">
+    <div class="grid grid-2" style="margin-top:1.5rem" data-tailor>
       {Object.entries(tools).map(([slug, tool]) => (
-      <a class="card-wrap" href={`/tools/${slug}/`}>
+      <a class="card-wrap" href={`/tools/${slug}/`} {...audAttrs(tool.settings, tool.nations)}>
         <div class="card">
           <div class="card-icon"><Icon name={tool.icon} /></div>
           <h2 style="font-size:1.2rem">{tool.title}</h2>

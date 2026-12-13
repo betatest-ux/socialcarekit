@@ -50,6 +50,31 @@ collections:
       - { label: Published, field: draft, pattern: false }
     fields:
       - { name: title, label: Title, widget: string }
+      - name: settings
+        label: Who is this for?
+        hint: Pick the care settings this is written for. Leave empty if it is for everyone. People who choose these settings see it first.
+        widget: select
+        multiple: true
+        required: false
+        options:
+          - { label: All adult social care (CQC), value: adults }
+          - { label: All children's services (Ofsted), value: children }
+          - { label: Care homes, value: care-homes }
+          - { label: Home care (domiciliary), value: home-care }
+          - { label: Supported living and extra care, value: supported-living }
+          - { label: Children's homes, value: childrens-homes }
+          - { label: Fostering and supported accommodation, value: fostering-supported }
+      - name: nations
+        label: Which UK countries?
+        hint: Leave empty if it applies across the UK. Pick England for content about CQC or Ofsted.
+        widget: select
+        multiple: true
+        required: false
+        options:
+          - { label: England, value: england }
+          - { label: Wales, value: wales }
+          - { label: Scotland, value: scotland }
+          - { label: Northern Ireland, value: ni }
       - name: meta_description
         label: Search engine description
         hint: About 150 characters. Shown under the title in Google.
@@ -117,6 +142,31 @@ collections:
       - { label: Published, field: draft, pattern: false }
     fields:
       - { name: title, label: Title, widget: string }
+      - name: settings
+        label: Who is this for?
+        hint: Pick the care settings this is written for. Leave empty if it is for everyone. People who choose these settings see it first.
+        widget: select
+        multiple: true
+        required: false
+        options:
+          - { label: All adult social care (CQC), value: adults }
+          - { label: All children's services (Ofsted), value: children }
+          - { label: Care homes, value: care-homes }
+          - { label: Home care (domiciliary), value: home-care }
+          - { label: Supported living and extra care, value: supported-living }
+          - { label: Children's homes, value: childrens-homes }
+          - { label: Fostering and supported accommodation, value: fostering-supported }
+      - name: nations
+        label: Which UK countries?
+        hint: Leave empty if it applies across the UK. Pick England for content about CQC or Ofsted.
+        widget: select
+        multiple: true
+        required: false
+        options:
+          - { label: England, value: england }
+          - { label: Wales, value: wales }
+          - { label: Scotland, value: scotland }
+          - { label: Northern Ireland, value: ni }
       - name: meta_description
         label: Search engine description
         hint: About 150 characters. Shown under the title in Google.
@@ -188,6 +238,20 @@ collections:
           - { label: Ofsted, value: ofsted }
           - { label: CQC, value: cqc }
           - { label: Ofsted + CQC, value: both }
+      - name: settings
+        label: Who is this for?
+        hint: "Usually leave empty, because the regulator above decides (CQC means adult settings, Ofsted means children's). Pick settings only to narrow it, for example to home care."
+        widget: select
+        multiple: true
+        required: false
+        options:
+          - { label: All adult social care (CQC), value: adults }
+          - { label: All children's services (Ofsted), value: children }
+          - { label: Care homes, value: care-homes }
+          - { label: Home care (domiciliary), value: home-care }
+          - { label: Supported living and extra care, value: supported-living }
+          - { label: Children's homes, value: childrens-homes }
+          - { label: Fostering and supported accommodation, value: fostering-supported }
       - name: category
         label: Category
         widget: select
@@ -254,6 +318,31 @@ collections:
     sortable_fields: [order, title, last_reviewed]
     fields:
       - { name: title, label: Title, widget: string }
+      - name: settings
+        label: Who is this for?
+        hint: Pick the care settings this is written for. Leave empty if it is for everyone. People who choose these settings see it first.
+        widget: select
+        multiple: true
+        required: false
+        options:
+          - { label: All adult social care (CQC), value: adults }
+          - { label: All children's services (Ofsted), value: children }
+          - { label: Care homes, value: care-homes }
+          - { label: Home care (domiciliary), value: home-care }
+          - { label: Supported living and extra care, value: supported-living }
+          - { label: Children's homes, value: childrens-homes }
+          - { label: Fostering and supported accommodation, value: fostering-supported }
+      - name: nations
+        label: Which UK countries?
+        hint: Leave empty if it applies across the UK. Pick England for content about CQC or Ofsted.
+        widget: select
+        multiple: true
+        required: false
+        options:
+          - { label: England, value: england }
+          - { label: Wales, value: wales }
+          - { label: Scotland, value: scotland }
+          - { label: Northern Ireland, value: ni }
       - name: meta_description
         label: Search engine description
         hint: Aim for 120–160 characters.
@@ -353,6 +442,31 @@ collections:
     sortable_fields: [order, title, updated]
     fields:
       - { name: title, label: Title, widget: string, hint: Also the page heading. }
+      - name: settings
+        label: Who is this for?
+        hint: Pick the care settings this is written for. Leave empty if it is for everyone. People who choose these settings see it first.
+        widget: select
+        multiple: true
+        required: false
+        options:
+          - { label: All adult social care (CQC), value: adults }
+          - { label: All children's services (Ofsted), value: children }
+          - { label: Care homes, value: care-homes }
+          - { label: Home care (domiciliary), value: home-care }
+          - { label: Supported living and extra care, value: supported-living }
+          - { label: Children's homes, value: childrens-homes }
+          - { label: Fostering and supported accommodation, value: fostering-supported }
+      - name: nations
+        label: Which UK countries?
+        hint: Leave empty if it applies across the UK. Pick England for content about CQC or Ofsted.
+        widget: select
+        multiple: true
+        required: false
+        options:
+          - { label: England, value: england }
+          - { label: Wales, value: wales }
+          - { label: Scotland, value: scotland }
+          - { label: Northern Ireland, value: ni }
       - name: meta_description
         label: Search engine description
         hint: Aim for 120–160 characters.

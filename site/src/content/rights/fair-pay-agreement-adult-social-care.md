@@ -1,5 +1,9 @@
 ---
 title: The Fair Pay Agreement for Care Workers
+settings:
+  - adults
+nations:
+  - england
 meta_description: What the adult social care Fair Pay Agreement in England is, who it covers, how the negotiating body works and when the first agreement is due.
 summary: The Employment Rights Act 2025 creates a new way to set minimum pay and terms for adult social care workers in England. This article explains the Adult Social Care Negotiating Body, who will be covered, what a Fair Pay Agreement could include, the expected timetable and what you can do now.
 key_legislation:

@@ -1,5 +1,9 @@
 ---
 title: Understanding the Children's Homes Quality Standards
+settings:
+  - childrens-homes
+nations:
+  - england
 meta_description: What each of the nine quality standards in the Children's Homes (England) Regulations 2015 means for residential staff on an ordinary shift.
 summary: The nine quality standards in regulations 6 to 14 of the Children's Homes (England) Regulations 2015 describe the outcomes every children's home must deliver. This guide explains each standard in plain English and shows what it looks like in practice on shift.
 key_legislation:

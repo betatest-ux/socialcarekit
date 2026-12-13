@@ -1,11 +1,13 @@
 /** Static catalogue of the tools: same order, titles and blurbs as the PHP site. */
-export interface Tool { title: string; blurb: string; icon: string }
+/** settings / nations: who the tool is for (src/lib/audience.ts); left out means everyone. */
+export interface Tool { title: string; blurb: string; icon: string; settings?: string[]; nations?: string[] }
 
 export const tools: Record<string, Tool> = {
   'sleep-in-pay-checker': {
     title: 'Sleep-in Pay & Minimum Wage Checker',
     blurb: 'Check whether your sleep-in shifts take your pay below the National Minimum Wage, using the Mencap v Tomlinson-Blake rules.',
     icon: 'moon',
+    settings: ['care-homes', 'supported-living', 'childrens-homes', 'fostering-supported'],
   },
   'holiday-accrual-calculator': {
     title: 'Holiday Accrual Calculator',
@@ -21,6 +23,7 @@ export const tools: Record<string, Tool> = {
     title: 'Notification Decision Tool',
     blurb: 'Ofsted Reg 40 and CQC Regs 16–18: answer a few questions and find out whether an incident is notifiable, to whom, and how fast.',
     icon: 'bell',
+    settings: ['adults', 'children'], nations: ['england'],
   },
   'acronym-decoder': {
     title: 'Acronym Decoder',
@@ -51,6 +54,7 @@ export const tools: Record<string, Tool> = {
     title: 'Home Care Pay Checker',
     blurb: 'Check your pay still reaches the minimum wage once travel time between visits, unpaid meetings and uniform costs are counted.',
     icon: 'car',
+    settings: ['home-care'],
   },
   'payslip-checker': {
     title: 'Payslip Checker',
@@ -71,21 +75,25 @@ export const tools: Record<string, Tool> = {
     title: 'Fluid Balance Chart',
     blurb: 'Record drinks and output with one tap, see totals against the target, get prompts for dehydration, and print a completed or blank fluid chart.',
     icon: 'drop',
+    settings: ['adults'],
   },
   'repositioning-chart': {
     title: 'Repositioning Chart',
     blurb: 'A turning chart that builds the schedule from the care plan, records positions and skin checks, and flags overdue turns and skin damage.',
     icon: 'bed',
+    settings: ['adults'],
   },
   'bowel-chart': {
     title: 'Bowel Chart (Bristol Stool Scale)',
     blurb: 'Record bowel movements with the Bristol Stool Scale and get prompts for constipation, diarrhoea and infection control. Print completed or blank.',
     icon: 'list',
+    settings: ['adults'],
   },
   'news2-calculator': {
     title: 'NEWS2 Calculator',
     blurb: 'Enter observations to get the NEWS2 score, what it means and who to call, with soft signs, sepsis red flags and an SBAR prompt.',
     icon: 'pulse',
+    settings: ['adults'],
   },
   'my-training-record': {
     title: 'My Training Record',
@@ -112,6 +120,7 @@ export function toolMeta(slug: string) {
   return {
     title: t.title,
     description: t.blurb,
+    aud: { settings: t.settings, nations: t.nations },
     breadcrumbs: [['Home', '/'], ['Tools', '/tools/'], [t.title, null]] as Crumb[],
   };
 }

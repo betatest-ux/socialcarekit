@@ -1,5 +1,7 @@
 ---
 title: Working in Social Care in Northern Ireland
+nations:
+  - ni
 meta_description: Registering with NISCC, the Standards of Conduct and Practice, RQIA inspections, AccessNI checks and the Mental Capacity Act (Northern Ireland) 2016.
 summary: Northern Ireland has an integrated health and social care system, with its own regulators and laws. This guide explains NISCC registration, the Standards of Conduct and Practice, how RQIA inspects services, AccessNI checks, adult safeguarding and the Northern Ireland capacity law.
 key_legislation:

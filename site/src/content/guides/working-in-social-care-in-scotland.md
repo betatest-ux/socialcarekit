@@ -1,5 +1,7 @@
 ---
 title: Working in Social Care in Scotland
+nations:
+  - scotland
 meta_description: Registering with the SSSC, the Codes of Practice, the Care Inspectorate, Health and Social Care Standards, PVG checks and pay in Scotland.
 summary: Scotland has its own care laws, regulators and standards. This guide explains SSSC registration and qualification conditions, the Codes of Practice, the Health and Social Care Standards, Care Inspectorate inspections, PVG checks and the Real Living Wage for care workers.
 key_legislation:

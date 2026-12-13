@@ -1,5 +1,7 @@
 ---
 title: "Home Care Workers: Travel Time and the Minimum Wage"
+settings:
+  - home-care
 meta_description: "How the minimum wage applies to home care workers: travel time between visits, gaps, training, uniforms, mileage, and checking you're paid enough."
 summary: Home care workers are among the most likely to be underpaid, often because travel time between visits isn't counted. This guide explains which hours count for the National Minimum Wage, how travel time, waiting time, training and uniform costs affect your pay, how to check your own pay, and what to do if you're underpaid.
 key_legislation:

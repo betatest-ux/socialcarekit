@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { audAttrs } from '../../lib/audience';
 import { topics } from '../../lib/content';
 const list = await topics();
 ---
@@ -12,9 +13,9 @@ const list = await topics();
   <div class="container">
     <h1>Topics</h1>
     <p class="lead" style="max-width:680px">Guides, rights, tools and templates gathered by subject, with the places to go for help.</p>
-    <div class="grid grid-2" style="margin-top:1.5rem">
+    <div class="grid grid-2" style="margin-top:1.5rem" data-tailor>
       {list.map((t) => (
-      <a class="card-wrap" href={`/topics/${t.id}/`}>
+      <a class="card-wrap" href={`/topics/${t.id}/`} {...audAttrs(t.data.settings, t.data.nations)}>
         <div class="card">
           <h2 style="font-size:1.2rem">{t.data.title}</h2>
           <p>{t.data.summary}</p>

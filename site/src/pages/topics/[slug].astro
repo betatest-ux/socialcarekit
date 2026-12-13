@@ -1,6 +1,7 @@
 ---
 /** A topic hub: introduction, then the guides, rights articles, tools and templates picked for it. */
 import { getCollection, render } from 'astro:content';
+import { audAttrs } from '../../lib/audience';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import SaveButton from '../../components/SaveButton.astro';
@@ -38,7 +39,7 @@ const schema = [{
   hasPart: [...reading.map((r) => SITE + `/${r.s}/${r.e.id}/`), ...toolList.map((x) => SITE + `/tools/${x.slug}/`)],
 }];
 ---
-<Base title={t.title} description={t.meta_description} breadcrumbs={[['Home', '/'], ['Topics', '/topics/'], [t.title, null]]} schema={schema} articleModified={t.updated ? t.updated.toISOString() : null}>
+<Base aud={t} title={t.title} description={t.meta_description} breadcrumbs={[['Home', '/'], ['Topics', '/topics/'], [t.title, null]]} schema={schema} articleModified={t.updated ? t.updated.toISOString() : null}>
 <div class="section">
   <div class="container">
     <div class="article-body">
@@ -52,9 +53,9 @@ const schema = [{
     {reading.length > 0 && (
     <section class="topic-block" aria-labelledby="t-read">
       <h2 id="t-read">Read</h2>
-      <div class="grid grid-2">
+      <div class="grid grid-2" data-tailor="sort">
         {reading.map((r) => (
-        <a class="card-wrap" href={`/${r.s}/${r.e.id}/`}>
+        <a class="card-wrap" href={`/${r.s}/${r.e.id}/`} {...audAttrs(r.e.data.settings, r.e.data.nations)}>
           <div class="card">
             <span class="topic-kind">{r.k}</span>
             <h3 style="font-size:1.1rem">{r.e.data.title}</h3>
@@ -70,9 +71,9 @@ const schema = [{
     {toolList.length > 0 && (
     <section class="topic-block" aria-labelledby="t-tools">
       <h2 id="t-tools">Tools</h2>
-      <div class="grid grid-2">
+      <div class="grid grid-2" data-tailor="sort">
         {toolList.map((x) => (
-        <a class="card-wrap" href={`/tools/${x.slug}/`}>
+        <a class="card-wrap" href={`/tools/${x.slug}/`} {...audAttrs(x.settings, x.nations)}>
           <div class="card">
             <div class="card-icon"><Icon name={x.icon} /></div>
             <h3 style="font-size:1.1rem">{x.title}</h3>
