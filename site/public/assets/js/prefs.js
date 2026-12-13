@@ -38,7 +38,8 @@
         mine: ids(p.mine, settingById),
         also: ids(p.also, settingById),
         nation: nationById[p.nation] ? p.nation : '',
-        show: p.show === 'only' ? 'only' : 'all',
+        // 'only' (from the first version) now folds other settings away instead of hiding them.
+        show: p.show === 'fold' || p.show === 'only' ? 'fold' : 'all',
       };
     } catch (e) { return null; }
   }
@@ -51,7 +52,6 @@
     applyAll();
   }
   var prefs = load();
-  var showAllThisPage = false;
 
   /**
    * How relevant content is to this person:
@@ -94,31 +94,52 @@
   }
 
   // ---- Lists: own setting first ------------------------------------------------------
+  // Nothing is ever hidden. Content for other settings either follows the person's own
+  // (show: 'all') or is gathered into a folded "Content for other settings" section at
+  // the bottom of the list (show: 'fold'), one tap away.
   function tailor(box) {
     var full = box.getAttribute('data-tailor') !== 'sort';
-    var items = Array.prototype.slice.call(box.children).filter(function (el) { return el.hasAttribute('data-aud'); });
-    if (!items.length) return;
-    if (!box._sckOrder) box._sckOrder = items.slice();
-    var hidden = 0;
+    if (!box._sckOrder) {
+      box._sckOrder = Array.prototype.slice.call(box.children).filter(function (el) { return el.hasAttribute('data-aud'); });
+    }
+    if (!box._sckOrder.length) return;
+    // Start again from the page's own order, with anything folded moved back.
+    var fold = box._sckFold;
+    if (fold) { fold.remove(); box._sckFold = null; }
+    var later = [];
     var scored = box._sckOrder.map(function (el, i) {
       var r = rank(el.getAttribute('data-aud'), el.getAttribute('data-nat'));
       var card = el.querySelector('.card') || el;
       var old = card.querySelector('.pref-tag');
       if (old) old.remove();
-      el.classList.remove('pref-hidden');
       if (prefs && r >= 2) card.insertAdjacentHTML('afterbegin', '<span class="pref-tag pref-tag-you">For you</span>');
       else if (prefs && r === 0.5) {
         var nm = words(el.getAttribute('data-nat')).map(function (id) { return nationById[id].name; });
         card.insertAdjacentHTML('afterbegin', '<span class="pref-tag">' + esc(listText(nm)) + ' only</span>');
+      } else if (prefs && r === 0) {
+        card.insertAdjacentHTML('afterbegin', '<span class="pref-tag">' + esc(cap(settingText(words(el.getAttribute('data-aud'))))) + '</span>');
       }
-      if (full && prefs && prefs.show === 'only' && r === 0 && !showAllThisPage) { el.classList.add('pref-hidden'); hidden++; }
       return { el: el, r: r, i: i };
     });
     if (prefs) scored.sort(function (x, y) { return y.r - x.r || x.i - y.i; });
     else scored.sort(function (x, y) { return x.i - y.i; });
-    scored.forEach(function (s) { box.appendChild(s.el); });
+    scored.forEach(function (s) {
+      if (full && prefs && prefs.show === 'fold' && s.r === 0) later.push(s.el);
+      else box.appendChild(s.el);
+    });
+    if (later.length) {
+      fold = document.createElement('details');
+      fold.className = 'pref-more';
+      fold.innerHTML = '<summary>Content for other settings <span class="pref-more-count">(' + later.length + ')</span><span class="pref-more-hint">Tap to show guides, templates and tools written for other settings.</span></summary>';
+      var inner = document.createElement('div');
+      inner.className = box.className;
+      later.forEach(function (el) { inner.appendChild(el); });
+      fold.appendChild(inner);
+      box.insertAdjacentElement('afterend', fold);
+      box._sckFold = fold;
+    }
 
-    // One short line above full lists saying what changed, with a way out.
+    // One short line above full lists saying what changed.
     var note = box.previousElementSibling && box.previousElementSibling.classList.contains('pref-note') ? box.previousElementSibling : null;
     if (!full) return;
     var tailored = prefs && (prefs.mine.length || prefs.also.length || prefs.nation);
@@ -130,14 +151,11 @@
     }
     var what = mineText(prefs);
     var html = what ? 'Showing content for <strong>' + esc(what) + '</strong> first.' : 'Showing content for <strong>' + esc(nationById[prefs.nation].name) + '</strong> first.';
-    if (hidden) html += ' ' + hidden + (hidden === 1 ? ' item' : ' items') + ' for other settings hidden. <button type="button" class="link-btn" data-pref-showall>Show everything</button> ·';
+    if (later.length) html += ' Content for other settings is in a section at the bottom.';
     html += ' <a href="/my-settings/">Change my settings</a>';
     note.innerHTML = html;
   }
-
-  document.addEventListener('click', function (ev) {
-    if (ev.target.closest('[data-pref-showall]')) { showAllThisPage = true; tailorAll(); }
-  });
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
   function tailorAll() {
     document.querySelectorAll('[data-tailor]').forEach(tailor);
@@ -208,30 +226,49 @@
   }
 
   // ---- The form: welcome card (one step at a time) and My settings page (all at once) ----
+  function regulatorFor(group, nation) {
+    var g = CFG.groups[group];
+    if (!g) return '';
+    return nation ? g.regulators[nation] : g.regulators.england + ' in England';
+  }
+
+  // Settings grouped under Adults and Children, each with an "Any ... service" option.
+  function groupedChips(name, chosen, prefix) {
+    return Object.keys(CFG.groups).map(function (g) {
+      var members = CFG.settings.filter(function (s) { return s.group === g; });
+      var all = members.every(function (s) { return chosen.indexOf(s.id) !== -1; });
+      return '<div class="pref-group" data-group="' + g + '">' +
+        '<p class="pref-group-h">' + (g === 'children' ? 'Children and young people' : 'Adults') +
+          ' <span class="pref-reg">regulated by <span data-reg="' + g + '"></span></span></p>' +
+        '<div class="pref-chips">' +
+          '<label class="pref-chip pref-chip-any"><input type="checkbox" name="' + prefix + name + '-any" value="' + g + '"' + (all ? ' checked' : '') + '> <span>' + (g === 'children' ? "Any children's service" : 'Any adult service') + '</span></label>' +
+          members.map(function (s) {
+            return '<label class="pref-chip"><input type="checkbox" name="' + prefix + name + '" value="' + s.id + '" data-group="' + g + '"' + (chosen.indexOf(s.id) !== -1 ? ' checked' : '') + '> <span>' + esc(s.name) + '</span></label>';
+          }).join('') +
+        '</div></div>';
+    }).join('');
+  }
+
   function formHtml(p, prefix) {
     p = p || { mine: [], also: [], nation: '', show: 'all' };
     var none = p.mine.length === 0 && load() !== null;
-    var chk = function (name, id, on) {
-      return '<label class="pref-chip"><input type="checkbox" name="' + prefix + name + '" value="' + id + '"' + (on ? ' checked' : '') + '> <span>' + esc(settingById[id] ? settingById[id].name : id) + '</span></label>';
-    };
     return '' +
-      '<fieldset class="pref-step" data-step="1"><legend>Where do you work?</legend><p class="pref-hint">Pick all that apply, for example if you do bank shifts.</p><div class="pref-chips">' +
-        CFG.settings.map(function (s) { return chk('mine', s.id, p.mine.indexOf(s.id) !== -1); }).join('') +
-        '<label class="pref-chip"><input type="checkbox" name="' + prefix + 'none" value="none"' + (none ? ' checked' : '') + '> <span>Somewhere else, or not working in care yet</span></label>' +
-      '</div></fieldset>' +
-      '<fieldset class="pref-step" data-step="2"><legend>Which part of the UK?</legend><p class="pref-hint">Rules and regulators differ in each country.</p><div class="pref-chips">' +
+      '<fieldset class="pref-step" data-step="1"><legend>Which part of the UK do you work in?</legend><p class="pref-hint">Rules and regulators differ in each country.</p><div class="pref-chips">' +
         CFG.nations.map(function (n) {
           return '<label class="pref-chip"><input type="radio" name="' + prefix + 'nation" value="' + n.id + '"' + (p.nation === n.id ? ' checked' : '') + '> <span>' + esc(n.name) + '</span></label>';
         }).join('') +
       '</div></fieldset>' +
+      '<fieldset class="pref-step" data-step="2"><legend>Who do you care for, and where?</legend><p class="pref-hint">Pick all that apply, for example if you do bank or agency shifts.</p>' +
+        groupedChips('mine', p.mine, prefix) +
+        '<div class="pref-chips pref-chips-other"><label class="pref-chip"><input type="checkbox" name="' + prefix + 'none" value="none"' + (none ? ' checked' : '') + '> <span>Somewhere else, or not working in care yet</span></label></div>' +
+      '</fieldset>' +
       '<fieldset class="pref-step" data-step="3"><legend>Content for other settings</legend>' +
-        '<p class="pref-hint">Would you like to see guides, templates and tools for other settings too?</p>' +
+        '<p class="pref-hint">Everything stays on the site. Your own setting always comes first. Are you also interested in any of these?</p>' +
+        '<div data-also>' + groupedChips('also', p.also, prefix) + '</div>' +
+        '<p class="pref-hint" style="margin-top:.7rem">In lists of guides, templates and tools, content for other settings should be:</p>' +
         '<div class="pref-radios">' +
-          '<label class="check-row"><input type="radio" name="' + prefix + 'show" value="all"' + (p.show !== 'only' ? ' checked' : '') + '> Yes, show everything, with mine first</label>' +
-          '<label class="check-row"><input type="radio" name="' + prefix + 'show" value="only"' + (p.show === 'only' ? ' checked' : '') + '> No, only show my settings and content for everyone</label>' +
-        '</div>' +
-        '<p class="pref-hint" style="margin-top:.7rem">I am also interested in:</p><div class="pref-chips" data-also>' +
-          CFG.settings.map(function (s) { return chk('also', s.id, p.also.indexOf(s.id) !== -1); }).join('') +
+          '<label class="check-row"><input type="radio" name="' + prefix + 'show" value="all"' + (p.show !== 'fold' ? ' checked' : '') + '> Shown after mine</label>' +
+          '<label class="check-row"><input type="radio" name="' + prefix + 'show" value="fold"' + (p.show === 'fold' ? ' checked' : '') + '> Tucked into a folded section at the bottom, which I can open</label>' +
         '</div>' +
       '</fieldset>';
   }
@@ -245,26 +282,45 @@
       mine: mine,
       also: val('also').filter(function (id) { return mine.indexOf(id) === -1; }),
       nation: val('nation')[0] || '',
-      show: val('show')[0] === 'only' ? 'only' : 'all',
+      show: val('show')[0] === 'fold' ? 'fold' : 'all',
     };
   }
 
   function wireForm(form, prefix) {
-    // "Somewhere else" and the settings exclude each other; "also" never repeats "mine".
     form.addEventListener('change', function (ev) {
       var t = ev.target;
-      if (t.name === prefix + 'none' && t.checked) form.querySelectorAll('input[name="' + prefix + 'mine"]').forEach(function (i) { i.checked = false; });
-      if (t.name === prefix + 'mine' && t.checked) { var n = form.querySelector('input[name="' + prefix + 'none"]'); if (n) n.checked = false; }
-      syncAlso(form, prefix);
+      ['mine', 'also'].forEach(function (name) {
+        // "Any ... service" ticks or clears every setting in its group.
+        if (t.name === prefix + name + '-any') {
+          form.querySelectorAll('input[name="' + prefix + name + '"][data-group="' + t.value + '"]').forEach(function (i) { if (!i.closest('.pref-chip').hidden) i.checked = t.checked; });
+        }
+      });
+      // "Somewhere else" and the settings exclude each other.
+      if (t.name === prefix + 'none' && t.checked) form.querySelectorAll('input[name^="' + prefix + 'mine"]').forEach(function (i) { i.checked = false; });
+      if ((t.name === prefix + 'mine' || t.name === prefix + 'mine-any') && t.checked) { var n = form.querySelector('input[name="' + prefix + 'none"]'); if (n) n.checked = false; }
+      sync(form, prefix);
     });
-    syncAlso(form, prefix);
+    sync(form, prefix);
   }
-  function syncAlso(form, prefix) {
+
+  // Keep the form consistent: regulator names follow the country, "also" never repeats
+  // "mine", and each "Any ... service" box shows whether its whole group is ticked.
+  function sync(form, prefix) {
+    var nation = (form.querySelector('input[name="' + prefix + 'nation"]:checked') || {}).value || '';
+    form.querySelectorAll('[data-reg]').forEach(function (el) { el.textContent = regulatorFor(el.getAttribute('data-reg'), nation); });
     var mine = readForm(form, prefix).mine;
     form.querySelectorAll('input[name="' + prefix + 'also"]').forEach(function (i) {
       var own = mine.indexOf(i.value) !== -1;
       i.closest('.pref-chip').hidden = own;
       if (own) i.checked = false;
+    });
+    ['mine', 'also'].forEach(function (name) {
+      form.querySelectorAll('input[name="' + prefix + name + '-any"]').forEach(function (any) {
+        var boxes = Array.prototype.slice.call(form.querySelectorAll('input[name="' + prefix + name + '"][data-group="' + any.value + '"]'))
+          .filter(function (i) { return !i.closest('.pref-chip').hidden; });
+        any.closest('.pref-chip').hidden = boxes.length < 2;
+        any.checked = boxes.length > 0 && boxes.every(function (i) { return i.checked; });
+      });
     });
   }
 
@@ -273,7 +329,7 @@
     if (p.mine.length) bits.push('You work in ' + mineText({ mine: p.mine, also: [] }) + '.');
     if (p.nation) bits.push('In ' + nationById[p.nation].name + '.');
     if (p.also.length) bits.push('Also interested in ' + settingText(p.also) + '.');
-    bits.push(p.show === 'only' ? 'Only your settings are shown.' : 'Everything is shown, with yours first.');
+    bits.push(p.show === 'fold' ? 'Content for other settings is tucked into a folded section at the bottom of lists.' : 'Everything is shown, with yours first.');
     return bits.join(' ');
   }
 
@@ -353,7 +409,7 @@
       try { localStorage.removeItem(KEY); } catch (e) { /* fine */ }
       prefs = null;
       form.querySelectorAll('input').forEach(function (i) { i.checked = i.type === 'radio' && i.value === 'all'; });
-      syncAlso(form, 'p-');
+      sync(form, 'p-');
       status.textContent = 'Cleared. Everything is shown in the usual order.';
       applyAll();
     });
