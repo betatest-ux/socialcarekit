@@ -1,6 +1,9 @@
 {
   "title": "Induction Checklist (Care Certificate)",
   "regulator": "both",
+  "nations": [
+    "england"
+  ],
   "category": "hr-staffing",
   "format": "docx",
   "file": "/files/templates/induction-checklist-care-certificate.docx",

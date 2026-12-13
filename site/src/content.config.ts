@@ -50,6 +50,7 @@ const templates = defineCollection({
     title: z.string(),
     regulator: z.enum(['ofsted', 'cqc', 'both']),
     settings: audList,
+    nations: audList,
     category: z.string(),
     format: z.enum(['docx', 'pdf', 'xlsx']),
     file: z.string().startsWith('/files/'),

@@ -32,7 +32,7 @@ const categories = [...new Set(list.map((t) => t.data.category))];
 
     <div class="grid grid-3" data-tailor>
       {list.map((t) => (
-      <a class="card-wrap" href={`/templates/${t.id}/`} data-template-card data-filter-tags={`${t.data.regulator} ${t.data.category}`} {...templateAttrs(t.data.regulator, t.data.settings)}>
+      <a class="card-wrap" href={`/templates/${t.id}/`} data-template-card data-filter-tags={`${t.data.regulator} ${t.data.category}`} {...templateAttrs(t.data)}>
         <div class="card">
           <div>
             <span class={`tag tag-${t.data.regulator}`}>{regulatorLabel(t.data.regulator).toUpperCase()}</span>

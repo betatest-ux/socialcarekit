@@ -1,6 +1,10 @@
 {
   "title": "Safer Recruitment Checklist",
   "regulator": "both",
+  "nations": [
+    "england",
+    "wales"
+  ],
   "category": "hr-staffing",
   "format": "docx",
   "file": "/files/templates/safer-recruitment-checklist.docx",

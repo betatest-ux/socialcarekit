@@ -252,6 +252,17 @@ collections:
           - { label: Supported living and extra care, value: supported-living }
           - { label: Children's homes, value: childrens-homes }
           - { label: Fostering and supported accommodation, value: fostering-supported }
+      - name: nations
+        label: Which UK countries?
+        hint: "Leave empty to use the default: CQC and Ofsted templates count as England, and Ofsted + CQC templates as UK-wide. Pick countries if the template follows one country's rules, for example the Care Certificate (England)."
+        widget: select
+        multiple: true
+        required: false
+        options:
+          - { label: England, value: england }
+          - { label: Wales, value: wales }
+          - { label: Scotland, value: scotland }
+          - { label: Northern Ireland, value: ni }
       - name: category
         label: Category
         widget: select

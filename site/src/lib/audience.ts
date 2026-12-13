@@ -26,12 +26,21 @@ export function cleanNations(tags: string[] = []): string[] {
   return tags.filter((t) => NATION_IDS.has(t));
 }
 
-/** Templates: the regulator decides the settings (and England) unless the entry names its own. */
-export function templateAudience(regulator: string, settings: string[] = []) {
-  if (settings.length) return { settings: expandSettings(settings), nations: ['england'] };
-  if (regulator === 'cqc') return { settings: expandSettings(['adults']), nations: ['england'] };
-  if (regulator === 'ofsted') return { settings: expandSettings(['children']), nations: ['england'] };
-  return { settings: [], nations: [] };
+type TemplateAud = { regulator: string; settings?: string[]; nations?: string[] };
+
+/**
+ * Templates: the regulator decides the settings unless the entry names its own.
+ * Countries: the entry's own list if it has one; otherwise CQC and Ofsted templates
+ * (and any narrowed to settings) are England, and "both" templates apply UK-wide.
+ */
+export function templateAudience(d: TemplateAud) {
+  const own = cleanNations(d.nations ?? []);
+  const settings = d.settings?.length ? expandSettings(d.settings)
+    : d.regulator === 'cqc' ? expandSettings(['adults'])
+    : d.regulator === 'ofsted' ? expandSettings(['children'])
+    : [];
+  const fallback = d.regulator === 'both' && !d.settings?.length ? [] : ['england'];
+  return { settings, nations: own.length ? own : fallback };
 }
 
 /** data-aud / data-nat attributes for a card or page. */
@@ -47,7 +56,7 @@ export function settingNames(settings: string[] = []): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
-export function templateAttrs(regulator: string, settings: string[] = []) {
-  const a = templateAudience(regulator, settings);
+export function templateAttrs(d: TemplateAud) {
+  const a = templateAudience(d);
   return audAttrs(a.settings, a.nations);
 }

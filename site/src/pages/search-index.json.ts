@@ -38,7 +38,7 @@ export async function GET() {
     }))],
     templates: (await templates())
       .sort((a, b) => a.data.title.localeCompare(b.data.title, 'en', { sensitivity: 'base' }))
-      .map((t) => ({ t: t.data.title, s: t.data.description, u: `/templates/${t.id}/`, ...((au) => aud(au.settings, au.nations))(templateAudience(t.data.regulator, t.data.settings)) })),
+      .map((t) => ({ t: t.data.title, s: t.data.description, u: `/templates/${t.id}/`, ...((au) => aud(au.settings, au.nations))(templateAudience(t.data)) })),
     acronyms: [...acronyms]
       .sort((x, y) => x.acronym.localeCompare(y.acronym, 'en', { sensitivity: 'base' }))
       .map((a) => ({ a: a.acronym, f: a.full_term, m: a.meaning })),
