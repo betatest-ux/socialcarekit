@@ -1,6 +1,9 @@
 {
   "title": "Physical Intervention Record",
   "regulator": "ofsted",
+  "settings": [
+    "childrens-homes"
+  ],
   "category": "safeguarding",
   "format": "docx",
   "file": "/files/templates/physical-intervention-record.docx",

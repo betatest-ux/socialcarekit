@@ -1,6 +1,9 @@
 {
   "title": "Behaviour Support Plan (PBS)",
   "regulator": "ofsted",
+  "settings": [
+    "childrens-homes"
+  ],
   "category": "care-planning",
   "format": "docx",
   "file": "/files/templates/behaviour-support-plan.docx",

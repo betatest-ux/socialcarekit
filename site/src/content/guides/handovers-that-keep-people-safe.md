@@ -1,5 +1,9 @@
 ---
 title: Handovers That Keep People Safe
+settings:
+  - care-homes
+  - supported-living
+  - childrens-homes
 meta_description: "How to give and receive a good shift handover in residential and adult care: what to cover, a simple structure, common pitfalls and how to record it."
 summary: Handover is when information is most likely to be lost. This guide explains what a good shift handover covers, offers a simple structure to follow, lists the common pitfalls, and shows how to make sure important information is recorded and acted on, not just mentioned.
 key_legislation:

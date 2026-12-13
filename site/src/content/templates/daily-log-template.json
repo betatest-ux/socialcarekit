@@ -1,6 +1,10 @@
 {
   "title": "Daily Log",
   "regulator": "ofsted",
+  "settings": [
+    "childrens-homes",
+    "fostering-supported"
+  ],
   "category": "recording",
   "format": "docx",
   "file": "/files/templates/daily-log-template.docx",

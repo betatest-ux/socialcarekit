@@ -1,6 +1,9 @@
 {
   "title": "Reg 45 Quality of Care Review",
   "regulator": "ofsted",
+  "settings": [
+    "childrens-homes"
+  ],
   "category": "quality-audit",
   "format": "docx",
   "file": "/files/templates/reg-45-quality-review.docx",

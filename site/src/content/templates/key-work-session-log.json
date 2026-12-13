@@ -1,6 +1,10 @@
 {
   "title": "Key Work Session Log",
   "regulator": "ofsted",
+  "settings": [
+    "childrens-homes",
+    "fostering-supported"
+  ],
   "category": "recording",
   "format": "docx",
   "file": "/files/templates/key-work-session-log.docx",

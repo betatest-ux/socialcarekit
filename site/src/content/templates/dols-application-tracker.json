@@ -1,6 +1,9 @@
 {
   "title": "DoLS Application Tracker",
   "regulator": "cqc",
+  "settings": [
+    "care-homes"
+  ],
   "category": "safeguarding",
   "format": "xlsx",
   "file": "/files/templates/dols-application-tracker.xlsx",

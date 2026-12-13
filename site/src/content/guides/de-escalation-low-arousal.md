@@ -1,5 +1,10 @@
 ---
 title: De-escalation and Low-Arousal Approaches
+settings:
+  - care-homes
+  - supported-living
+  - childrens-homes
+  - fostering-supported
 meta_description: "Practical de-escalation and low-arousal techniques for care settings: body language, environment, timing, what to say, and how to debrief afterwards."
 summary: De-escalation is a set of learnable skills, not a personality trait. This guide covers low-arousal principles, body language, the environment, what to say and not say during an incident, and why debriefing afterwards matters as much as the incident itself.
 key_legislation:
