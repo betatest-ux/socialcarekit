@@ -12,29 +12,45 @@ const meta = toolMeta(slug);
 <div class="section">
   <div class="container">
     <h1>Visual Timer &amp; Now/Next Board</h1>
-    <ToolPrivacy />    <p style="max-width:680px">A calm, tablet-friendly now-and-next board with a visual countdown. Choose picture cards, set a time, and press <strong>Full screen</strong>. Once the page has loaded it works offline — add it to your tablet's home screen.</p>
+    <ToolPrivacy />    <p style="max-width:680px">A calm, tablet-friendly now-and-next board with a visual countdown. Choose from over 600 pictures, set a time, and press <strong>Start in full screen</strong>. You can also print the pictures as cut-out cards. Once the page has loaded it works offline — add it to your tablet's home screen.</p>
 
     <div class="tool-panel" id="vt-setup">
-      <div class="grid grid-2">
-        <fieldset>
-          <legend>NOW</legend>
+      <div class="vt-slots">
+        <div class="vt-slot" data-slot="now">
+          <button type="button" class="vt-slot-pick" id="vt-pick-now" aria-pressed="true" aria-describedby="vt-pick-help">
+            <span class="vt-slot-name">NOW</span>
+            <span class="vt-slot-img" id="vt-now-preview"></span>
+            <span class="vt-slot-hint">Choosing</span>
+          </button>
           <div class="form-row">
-            <label for="vt-now-label">Label</label>
+            <label for="vt-now-label">Words for Now</label>
             <input type="text" id="vt-now-label" value="Play time" autocomplete="off">
           </div>
-          <div class="field-label">Picture</div>
-          <div class="vt-icon-grid" id="vt-now-icons" role="listbox" aria-label="Choose a picture for Now"></div>
-        </fieldset>
-        <fieldset>
-          <legend>NEXT</legend>
+        </div>
+        <div class="vt-slot" data-slot="next">
+          <button type="button" class="vt-slot-pick" id="vt-pick-next" aria-pressed="false" aria-describedby="vt-pick-help">
+            <span class="vt-slot-name">NEXT</span>
+            <span class="vt-slot-img" id="vt-next-preview"></span>
+            <span class="vt-slot-hint">Tap to choose</span>
+          </button>
           <div class="form-row">
-            <label for="vt-next-label">Label</label>
+            <label for="vt-next-label">Words for Next</label>
             <input type="text" id="vt-next-label" value="Tidy up" autocomplete="off">
           </div>
-          <div class="field-label">Picture</div>
-          <div class="vt-icon-grid" id="vt-next-icons" role="listbox" aria-label="Choose a picture for Next"></div>
-        </fieldset>
+        </div>
       </div>
+      <p class="vt-help" id="vt-pick-help">Tap NOW or NEXT, then pick a picture below. The words fill in for you, and you can change them.</p>
+
+      <div class="vt-picker">
+        <div class="form-row vt-search-row">
+          <label for="vt-search">Find a picture</label>
+          <input type="search" id="vt-search" placeholder="Search, for example bath, park, calm" autocomplete="off">
+        </div>
+        <div class="vt-cats" id="vt-cats" role="group" aria-label="Picture categories"></div>
+        <div class="vt-icon-grid" id="vt-icons" role="listbox" aria-label="Pictures"></div>
+        <p class="vt-count" id="vt-count" aria-live="polite"></p>
+      </div>
+
       <div class="grid grid-3">
         <div class="form-row">
           <label for="vt-minutes">Timer length</label>
@@ -86,6 +102,41 @@ const meta = toolMeta(slug);
       </div>
     </div>
 
+    <section class="tool-panel vt-print-panel" aria-labelledby="vt-print-h">
+      <h2 id="vt-print-h">Print picture cards</h2>
+      <p>Print every picture, or only the categories you need, as cards to cut out and laminate. Or print the Now/Next board you have set up as an A4 sheet.</p>
+      <fieldset class="vt-pr-fieldset">
+        <legend>Which pictures?</legend>
+        <label class="check-row"><input type="checkbox" id="vt-pr-all" checked> <strong>All categories</strong> <span id="vt-pr-all-count"></span></label>
+        <div class="vt-pr-cats" id="vt-pr-cats"></div>
+      </fieldset>
+      <div class="grid grid-3">
+        <div class="form-row">
+          <label for="vt-pr-size">Card size</label>
+          <select id="vt-pr-size">
+            <option value="s">Small: 4 cm (35 a page)</option>
+            <option value="m" selected>Medium: 6 cm (12 a page)</option>
+            <option value="l">Large: 9 cm (6 a page)</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="vt-pr-words">Words</label>
+          <select id="vt-pr-words">
+            <option value="yes" selected>Words under each picture</option>
+            <option value="no">Pictures only</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label class="check-row" style="margin-top:1.9rem"><input type="checkbox" id="vt-pr-newpage" checked> New page for each category</label>
+        </div>
+      </div>
+      <p class="vt-pr-summary" id="vt-pr-summary" aria-live="polite"></p>
+      <div class="tool-actions">
+        <button type="button" class="btn btn-primary" id="vt-print-cards">Print cards</button>
+        <button type="button" class="btn btn-outline" id="vt-print-board">Print my Now/Next board</button>
+      </div>
+    </section>
+
     <section class="how-it-works">
       <h2>Why now-and-next boards help</h2>
       <p>Visual structure reduces anxiety for many autistic children and adults, people with learning disabilities, and anyone who finds transitions hard. Seeing what is happening <em>now</em> and what comes <em>next</em> — with a predictable, non-startling countdown — makes transitions feel safe rather than sudden.</p>
@@ -93,18 +144,64 @@ const meta = toolMeta(slug);
         <li>The countdown shrinks gently and shifts colour gradually — <strong>no flashing</strong> (photosensitivity-safe), and the optional chime is soft.</li>
         <li>Keep language on the cards short and concrete ("Snack", "Bus", "Quiet time").</li>
         <li>Swap the NEXT card in as soon as the activity changes, and involve the person in choosing cards where possible.</li>
+        <li>Give a warning before a change: the <em>Five more minutes</em>, <em>Nearly finished</em> and <em>Sand timer</em> pictures help with this.</li>
+        <li>Print and laminate the cards you use most, so the person can hold, point to or swap them away from the screen.</li>
       </ul>
     </section>
 
-    <ToolFooter {...{"toolSlug":"visual-timer","lastReviewed":"2026-07-01","related":[{"title":"De-escalation and low-arousal approaches","url":"/guides/de-escalation-low-arousal/","kind":"Guide"},{"title":"Visual Story Builder (coming soon)","url":"/story-builder/","kind":"App"}]}} />
+    <ToolFooter {...{"toolSlug":"visual-timer","lastReviewed":"2026-12-13","related":[{"title":"De-escalation and low-arousal approaches","url":"/guides/de-escalation-low-arousal/","kind":"Guide"},{"title":"Visual Story Builder (coming soon)","url":"/story-builder/","kind":"App"}]}} />
   </div>
 </div>
 <style is:inline>
-.vt-icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: .4rem; max-height: 240px; overflow-y: auto; padding: .3rem; border: 1px solid var(--c-line); border-radius: 8px; }
-.vt-icon-grid button { background: #fff; border: 2px solid var(--c-line); border-radius: 8px; padding: .35rem; cursor: pointer; }
-.vt-icon-grid button[aria-selected="true"] { border-color: var(--c-primary); background: var(--c-primary-tint); }
+.vt-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.vt-slot-pick { width: 100%; display: flex; flex-direction: column; align-items: center; gap: .2rem; padding: .6rem; border-radius: 14px; background: #fff; border: 3px solid var(--c-line); cursor: pointer; font: inherit; color: inherit; }
+.vt-slot[data-slot="now"] .vt-slot-pick[aria-pressed="true"] { border-color: #0f5257; background: #e6f0f0; }
+.vt-slot[data-slot="next"] .vt-slot-pick[aria-pressed="true"] { border-color: #c97b2d; background: #fdf3df; border-style: dashed; }
+.vt-slot-name { font-weight: 800; letter-spacing: .1em; }
+.vt-slot-img svg { width: 96px; height: 96px; display: block; }
+.vt-slot-hint { font-size: .8rem; color: var(--c-ink-soft); }
+.vt-slot-pick[aria-pressed="true"] .vt-slot-hint { font-weight: 700; color: var(--c-ink); }
+.vt-slot .form-row { margin: .5rem 0 0; }
+.vt-help { font-size: .9rem; color: var(--c-ink-soft); margin: .6rem 0 1rem; }
+.vt-picker { border: 1px solid var(--c-line); border-radius: 12px; padding: .8rem; margin-bottom: 1rem; background: #fbfdfd; }
+.vt-search-row { margin-bottom: .6rem; }
+.vt-cats { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .7rem; }
+.vt-cats button { font: inherit; font-size: .85rem; padding: .3rem .7rem; border-radius: 999px; border: 2px solid var(--c-line); background: #fff; color: var(--c-ink); cursor: pointer; }
+.vt-cats button[aria-pressed="true"] { background: var(--c-primary); border-color: var(--c-primary); color: #fff; }
+.vt-icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: .45rem; max-height: 380px; overflow-y: auto; padding: .2rem; }
+.vt-icon-grid button { background: #fff; border: 2px solid var(--c-line); border-radius: 10px; padding: .3rem .25rem .35rem; cursor: pointer; font: inherit; color: inherit; }
+.vt-icon-grid button:hover { border-color: var(--c-primary); }
+.vt-icon-grid button[aria-selected="true"] { border-color: var(--c-primary); background: var(--c-primary-tint); box-shadow: 0 0 0 2px var(--c-primary); }
 .vt-icon-grid svg { width: 100%; height: auto; display: block; }
-.vt-icon-grid .vt-icon-name { font-size: .62rem; display: block; color: var(--c-ink-soft); }
+.vt-icon-name { font-size: .72rem; line-height: 1.2; display: block; margin-top: .15rem; overflow-wrap: anywhere; }
+.vt-count { font-size: .85rem; color: var(--c-ink-soft); margin: .5rem 0 0; }
+.vt-pr-fieldset { border: 1px solid var(--c-line); border-radius: 10px; padding: .6rem .9rem .8rem; margin-bottom: 1rem; }
+.vt-pr-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .2rem 1rem; margin-top: .4rem; }
+.vt-pr-cats label { font-size: .92rem; }
+.vt-pr-summary { font-weight: 600; }
+.vt-print-area { display: none; }
+@media (max-width: 640px) { .vt-cats { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .4rem; scrollbar-width: thin; } .vt-cats button { flex: 0 0 auto; white-space: nowrap; } .vt-slot-img svg { width: 72px; height: 72px; } .vt-icon-grid { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); max-height: 330px; } }
+@media print {
+  body.vt-printing > :not(#vt-print-area) { display: none !important; }
+  body.vt-printing #vt-print-area { display: block !important; }
+  body.vt-printing { margin: 0; background: #fff; }
+  .vt-pr-cat + .vt-pr-cat.vt-pr-break { break-before: page; }
+  .vt-pr-cat h2 { font-size: 13pt; margin: 0 0 3mm; break-after: avoid; color: #0f5257; }
+  .vt-pr-grid { display: flex; flex-wrap: wrap; gap: 3mm; margin-bottom: 5mm; }
+  .vt-pr-card { box-sizing: border-box; border: .35mm dashed #8a9a9b; border-radius: 3mm; padding: 2mm; text-align: center; break-inside: avoid; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .vt-pr-card svg { display: block; width: 100%; height: auto; }
+  .vt-pr-card span { display: block; font-weight: 700; line-height: 1.1; margin-top: 1mm; color: #1c2b2d; }
+  .vt-pr-s .vt-pr-card { width: 36mm; height: 40mm; } .vt-pr-s .vt-pr-card span { font-size: 9pt; } .vt-pr-s.vt-pr-nowords .vt-pr-card { height: 36mm; }
+  .vt-pr-m .vt-pr-card { width: 59mm; height: 64mm; } .vt-pr-m .vt-pr-card span { font-size: 14pt; } .vt-pr-m.vt-pr-nowords .vt-pr-card { height: 59mm; }
+  .vt-pr-l .vt-pr-card { width: 90mm; height: 86mm; } .vt-pr-l .vt-pr-card svg { width: 72mm; } .vt-pr-l .vt-pr-card span { font-size: 20pt; } .vt-pr-l.vt-pr-nowords .vt-pr-card { height: 86mm; }
+  .vt-pr-s .vt-pr-card svg { width: 30mm; } .vt-pr-m .vt-pr-card svg { width: 48mm; }
+  .vt-pr-board { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; height: 180mm; }
+  .vt-pr-pane { border: 1.2mm solid #0f5257; border-radius: 6mm; display: flex; flex-direction: column; align-items: center; padding: 6mm; }
+  .vt-pr-pane.vt-pr-next { border-style: dashed; border-color: #c97b2d; }
+  .vt-pr-pane h2 { margin: 0 0 4mm; font-size: 30pt; letter-spacing: .12em; color: #1c2b2d; }
+  .vt-pr-pane svg { width: 105mm; height: 105mm; }
+  .vt-pr-pane p { font-size: 26pt; font-weight: 800; margin: 4mm 0 0; text-align: center; }
+}
 .vt-board { position: fixed; inset: 0; background: #f7fafa; z-index: 60; display: flex; flex-direction: column; padding: 1rem; }
 .vt-panes { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; min-height: 0; }
 .vt-pane { border-radius: 16px; padding: 1rem; display: flex; flex-direction: column; align-items: center; min-height: 0; }
@@ -120,5 +217,6 @@ const meta = toolMeta(slug);
 @media (max-width: 640px) { .vt-panes { grid-template-columns: 1fr; } .vt-card svg { height: 22vh; } }
 @media print { .vt-board { position: static; } }
 </style>
+<script is:inline src="/assets/js/tools/picture-cards-data.js" defer></script>
 <script is:inline src="/assets/js/tools/visual-timer.js" defer></script>
 </Base>

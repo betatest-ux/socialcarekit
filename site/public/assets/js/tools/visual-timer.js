@@ -1,80 +1,156 @@
 // Visual Timer / Now-and-Next board — client-side, offline-capable (PWA).
+// Pictures come from the shared picture-card library (picture-cards-data.js).
 (function () {
   'use strict';
   var setup = document.getElementById('vt-setup');
   if (!setup) return;
 
-  // ---- Icon library: ~40 simple, calm SVG picture cards -------------------
-  // Each icon is drawn in a 64x64 viewBox with thick friendly strokes.
-  var S = 'fill="none" stroke="#0f5257" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"';
-  var A = 'fill="#f4a259" stroke="#0f5257" stroke-width="3"';
-  var ICONS = {
-    'eat':        '<circle cx="32" cy="34" r="16" ' + S + '/><path d="M12 12v14M8 12v8M16 12v8M12 26v10" ' + S + '/><path d="M52 12c3 0 4 4 4 8s-2 6-4 8v10" ' + S + '/>',
-    'drink':      '<path d="M20 12h24l-3 38a4 4 0 0 1-4 4H27a4 4 0 0 1-4-4z" ' + S + '/><path d="M22 24h20" ' + S + '/>',
-    'snack':      '<path d="M14 30a18 14 0 0 1 36 0z" ' + A + '/><path d="M14 34h36M20 42h24" ' + S + '/>',
-    'breakfast':  '<circle cx="30" cy="36" r="14" ' + S + '/><circle cx="30" cy="36" r="6" ' + A + '/><path d="M50 22v22" ' + S + '/>',
-    'school':     '<path d="M12 28l20-12 20 12v22H12z" ' + S + '/><rect x="27" y="36" width="10" height="14" ' + A + '/>',
-    'home':       '<path d="M12 32L32 14l20 18" ' + S + '/><path d="M18 30v20h28V30" ' + S + '/>',
-    'car':        '<path d="M12 36l4-12a4 4 0 0 1 4-3h24a4 4 0 0 1 4 3l4 12v10H12z" ' + S + '/><circle cx="22" cy="46" r="5" ' + A + '/><circle cx="42" cy="46" r="5" ' + A + '/>',
-    'bus':        '<rect x="12" y="14" width="40" height="34" rx="6" ' + S + '/><path d="M12 34h40" ' + S + '/><circle cx="22" cy="52" r="4" ' + A + '/><circle cx="42" cy="52" r="4" ' + A + '/>',
-    'walk':       '<circle cx="34" cy="12" r="6" ' + S + '/><path d="M34 18l-4 14 8 8 2 12M30 32l-8 6-2 10M34 26l10 4 6-2" ' + S + '/>',
-    'bath':       '<path d="M12 34h40v6a10 10 0 0 1-10 10H22a10 10 0 0 1-10-10z" ' + S + '/><path d="M16 34V16a6 6 0 0 1 12 0" ' + S + '/><circle cx="36" cy="26" r="2" fill="#0f5257"/><circle cx="42" cy="20" r="2" fill="#0f5257"/>',
-    'shower':     '<path d="M32 10v8M20 26a12 12 0 0 1 24 0z" ' + S + '/><path d="M22 34v4M28 36v6M34 36v6M40 34v4" ' + S + '/>',
-    'teeth':      '<path d="M18 16c6-6 22-6 28 0 4 4 2 14-2 22-2 4-6 4-7 0l-2-6h-6l-2 6c-1 4-5 4-7 0-4-8-6-18-2-22z" ' + S + '/>',
-    'toilet':     '<path d="M20 12h14v16H20z" ' + S + '/><path d="M16 28h28a14 12 0 0 1-14 14h0l2 10h-10l2-10a14 12 0 0 1-8-14z" ' + S + '/>',
-    'wash-hands': '<path d="M14 30h22M14 38h22M14 46h20" ' + S + '/><path d="M44 18c4 8 8 14 8 20a8 8 0 0 1-16 0c0-6 4-12 8-20z" ' + A + '/>',
-    'bed':        '<path d="M10 44V22M10 36h44v8M10 32h44" ' + S + '/><circle cx="20" cy="28" r="4" ' + A + '/>',
-    'sleep':      '<path d="M40 14a18 18 0 1 0 12 26 16 16 0 0 1-12-26z" ' + A + '/><path d="M14 16h10l-10 10h10" ' + S + '/>',
-    'wake-up':    '<circle cx="32" cy="36" r="12" ' + A + '/><path d="M32 16v-6M14 36H8M56 36h-6M18 22l-4-4M46 22l4-4" ' + S + '/>',
-    'dressed':    '<path d="M24 12l8 6 8-6 10 8-6 8-4-2v24H24V26l-4 2-6-8z" ' + S + '/>',
-    'play':       '<rect x="12" y="24" width="40" height="24" rx="8" ' + S + '/><circle cx="24" cy="36" r="3" fill="#0f5257"/><path d="M40 32v8M36 36h8" ' + S + '/>',
-    'outside':    '<circle cx="20" cy="20" r="8" ' + A + '/><path d="M8 52c8-12 16-16 24-10 6 4 14 4 24-4" ' + S + '/>',
-    'park':       '<circle cx="24" cy="22" r="10" ' + S + '/><path d="M24 32v20M16 52h16" ' + S + '/><path d="M44 30l8 22M52 30l-8 22" ' + S + '/>',
-    'swimming':   '<path d="M8 44c4-3 8-3 12 0s8 3 12 0 8-3 12 0 8 3 12 0" ' + S + '/><circle cx="26" cy="24" r="6" ' + S + '/><path d="M32 34l10-6 8 4" ' + S + '/>',
-    'tablet':     '<rect x="16" y="10" width="32" height="44" rx="4" ' + S + '/><circle cx="32" cy="48" r="2" fill="#0f5257"/>',
-    'tv':         '<rect x="10" y="16" width="44" height="30" rx="4" ' + S + '/><path d="M24 54h16" ' + S + '/>',
-    'music':      '<path d="M24 46V16l24-6v30" ' + S + '/><circle cx="18" cy="46" r="6" ' + A + '/><circle cx="42" cy="40" r="6" ' + A + '/>',
-    'reading':    '<path d="M32 16c-6-4-14-4-20-2v34c6-2 14-2 20 2 6-4 14-4 20-2V14c-6-2-14-2-20 2z" ' + S + '/><path d="M32 16v34" ' + S + '/>',
-    'drawing':    '<path d="M14 50l4-12L44 12l8 8-26 26z" ' + S + '/><path d="M40 16l8 8" ' + S + '/>',
-    'quiet-time': '<path d="M20 26a12 12 0 0 1 24 0v10l4 8H16l4-8z" ' + S + '/><path d="M26 50a6 6 0 0 0 12 0" ' + S + '/><path d="M10 10l44 44" stroke="#c97b2d" stroke-width="3.5" stroke-linecap="round"/>',
-    'sensory':    '<circle cx="32" cy="32" r="6" ' + A + '/><circle cx="32" cy="32" r="14" ' + S + '/><circle cx="32" cy="32" r="22" ' + S + ' stroke-dasharray="4 6"/>',
-    'medicine':   '<rect x="18" y="22" width="28" height="30" rx="6" ' + S + '/><path d="M24 22v-8h16v8" ' + S + '/><path d="M32 30v14M25 37h14" stroke="#c97b2d" stroke-width="3.5" stroke-linecap="round"/>',
-    'doctor':     '<circle cx="32" cy="20" r="8" ' + S + '/><path d="M16 52c2-10 8-14 16-14s14 4 16 14" ' + S + '/><path d="M32 38v8M28 42h8" stroke="#c97b2d" stroke-width="3" stroke-linecap="round"/>',
-    'brush-hair': '<path d="M20 14h8v36a4 4 0 0 1-8 0z" ' + S + '/><path d="M36 14h4v10M44 14h4v10" ' + S + '/><path d="M34 30c8 0 14 4 16 12" ' + S + '/>',
-    'shopping':   '<path d="M16 22h32l-4 28H20z" ' + S + '/><path d="M24 22a8 8 0 0 1 16 0" ' + S + '/>',
-    'cooking':    '<path d="M14 30h36v8a14 12 0 0 1-14 12h-8a14 12 0 0 1-14-12z" ' + S + '/><path d="M24 22v-4M32 22v-6M40 22v-4" ' + S + '/>',
-    'helping':    '<path d="M20 30a8 8 0 1 1 8-8" ' + S + '/><path d="M44 30a8 8 0 1 0-8-8" ' + S + '/><path d="M12 52c2-8 8-12 20-12s18 4 20 12" ' + S + '/>',
-    'friends':    '<circle cx="22" cy="22" r="7" ' + S + '/><circle cx="42" cy="22" r="7" ' + S + '/><path d="M10 50c2-8 6-12 12-12s10 4 12 12M34 46c2-5 5-8 8-8 4 0 8 4 10 12" ' + S + '/>',
-    'talk':       '<path d="M12 14h28v20H24l-8 8v-8h-4z" ' + S + '/><path d="M46 26h8v16h-4v6l-6-6h-8" ' + S + '/>',
-    'calm':       '<circle cx="32" cy="32" r="20" ' + S + '/><path d="M24 30h.1M40 30h.1" stroke="#0f5257" stroke-width="4" stroke-linecap="round"/><path d="M24 40q8 5 16 0" ' + S + '/>',
-    'stop':       '<path d="M22 10h20l12 12v20L42 54H22L10 42V22z" ' + S + '/><path d="M22 32h20" stroke="#c97b2d" stroke-width="4" stroke-linecap="round"/>',
-    'choice':     '<rect x="10" y="18" width="18" height="28" rx="4" ' + S + '/><rect x="36" y="18" width="18" height="28" rx="4" ' + S + '/><path d="M19 40h.1M45 40h.1" stroke="#c97b2d" stroke-width="5" stroke-linecap="round"/>',
-    'finished':   '<circle cx="32" cy="32" r="20" ' + S + '/><path d="M22 32l7 7 13-14" stroke="#106934" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
-  };
+  var LIB = window.SCK_CARDS || { categories: [], cards: [] };
+  var byId = {};
+  LIB.cards.forEach(function (c) { byId[c.id] = c; });
+  var catName = {};
+  LIB.categories.forEach(function (c) { catName[c.id] = c.name; });
+  var FALLBACK = '<circle cx="32" cy="32" r="22" fill="#e6f0f0" stroke="#0f5257" stroke-width="3"/>';
 
-  function iconSvg(name, big) {
-    return '<svg viewBox="0 0 64 64" ' + (big ? '' : 'width="52" height="52"') + ' aria-hidden="true">' + (ICONS[name] || ICONS['play']) + '</svg>';
+  function iconSvg(id, big) {
+    var c = byId[id];
+    return '<svg viewBox="0 0 64 64" ' + (big ? '' : 'width="52" height="52"') + ' aria-hidden="true">' + (c ? c.svg : FALLBACK) + '</svg>';
+  }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
   }
 
-  var chosen = { now: 'play', next: 'finished' };
+  // ---- Choosing pictures -----------------------------------------------------
+  // Only picture ids are remembered (recently used), never labels or names.
+  var RECENT_KEY = 'sck_vt_recent_v1';
+  var chosen = { now: 'play', next: 'tidy-up' };
+  var autoLabel = { now: 'Play time', next: 'Tidy up' };
+  var active = 'now';
+  var view = { cat: 'transitions', q: '' };
+  var recent = [];
+  try { recent = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]').filter(function (id) { return byId[id]; }); } catch (e) { recent = []; }
+  if (recent.length) view.cat = 'recent';
 
-  ['now', 'next'].forEach(function (slot) {
-    var grid = document.getElementById('vt-' + slot + '-icons');
-    Object.keys(ICONS).forEach(function (name) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.setAttribute('role', 'option');
-      btn.setAttribute('aria-selected', chosen[slot] === name ? 'true' : 'false');
-      btn.setAttribute('aria-label', name.replace(/-/g, ' '));
-      btn.innerHTML = iconSvg(name) + '<span class="vt-icon-name">' + name.replace(/-/g, ' ') + '</span>';
-      btn.addEventListener('click', function () {
-        chosen[slot] = name;
-        grid.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-selected', 'false'); });
-        btn.setAttribute('aria-selected', 'true');
-      });
-      grid.appendChild(btn);
+  var labelEl = { now: document.getElementById('vt-now-label'), next: document.getElementById('vt-next-label') };
+  var pickBtn = { now: document.getElementById('vt-pick-now'), next: document.getElementById('vt-pick-next') };
+  var grid = document.getElementById('vt-icons');
+  var catsEl = document.getElementById('vt-cats');
+  var searchEl = document.getElementById('vt-search');
+  var countEl = document.getElementById('vt-count');
+
+  function rememberRecent(id) {
+    recent = [id].concat(recent.filter(function (x) { return x !== id; })).slice(0, 18);
+    try { localStorage.setItem(RECENT_KEY, JSON.stringify(recent)); } catch (e) { /* storage full or blocked: fine */ }
+  }
+
+  function renderSlots() {
+    ['now', 'next'].forEach(function (slot) {
+      document.getElementById('vt-' + slot + '-preview').innerHTML = iconSvg(chosen[slot], true);
+      pickBtn[slot].setAttribute('aria-pressed', active === slot ? 'true' : 'false');
+      pickBtn[slot].querySelector('.vt-slot-hint').textContent = active === slot ? 'Choosing' : 'Tap to choose';
+      pickBtn[slot].setAttribute('aria-label', slot.toUpperCase() + ': ' + (byId[chosen[slot]] ? byId[chosen[slot]].label : 'no picture') + (active === slot ? ' (choosing now)' : ''));
     });
+  }
+
+  function renderCats() {
+    var list = [];
+    if (recent.length) list.push(['recent', 'Recently used']);
+    // Transition and calming pictures first: they are what a Now/Next board needs most.
+    var first = ['transitions', 'calm'];
+    LIB.categories.filter(function (c) { return first.indexOf(c.id) !== -1; })
+      .concat(LIB.categories.filter(function (c) { return first.indexOf(c.id) === -1; }))
+      .forEach(function (c) { list.push([c.id, c.name]); });
+    list.push(['all', 'All pictures']);
+    catsEl.innerHTML = list.map(function (c) {
+      var on = !view.q && view.cat === c[0];
+      return '<button type="button" data-cat="' + c[0] + '" aria-pressed="' + on + '">' + escapeHtml(c[1]) + '</button>';
+    }).join('');
+  }
+
+  function matches(c, words) {
+    var hay = (c.label + ' ' + c.tags.join(' ') + ' ' + c.id.replace(/-/g, ' ') + ' ' + (catName[c.cat] || '')).toLowerCase();
+    return words.every(function (w) { return hay.indexOf(w) !== -1; });
+  }
+
+  function currentCards() {
+    if (view.q) {
+      var words = view.q.toLowerCase().split(/\s+/).filter(Boolean);
+      return LIB.cards.filter(function (c) { return matches(c, words); });
+    }
+    if (view.cat === 'recent') return recent.map(function (id) { return byId[id]; });
+    if (view.cat === 'all') return LIB.cards;
+    return LIB.cards.filter(function (c) { return c.cat === view.cat; });
+  }
+
+  function renderGrid() {
+    var cards = currentCards();
+    grid.innerHTML = cards.map(function (c) {
+      return '<button type="button" role="option" data-id="' + c.id + '" aria-selected="' + (chosen[active] === c.id) + '">' +
+        iconSvg(c.id) + '<span class="vt-icon-name">' + escapeHtml(c.label) + '</span></button>';
+    }).join('');
+    var where = view.q ? 'matching “' + view.q + '”' : (view.cat === 'recent' ? 'used recently' : view.cat === 'all' ? 'in all categories' : 'in ' + (catName[view.cat] || ''));
+    countEl.textContent = cards.length ? cards.length + (cards.length === 1 ? ' picture ' : ' pictures ') + where + '.' :
+      'No pictures ' + where + '. Try a shorter word, or pick a category.';
+  }
+
+  function setActive(slot) {
+    active = slot;
+    renderSlots();
+    renderGrid();
+  }
+
+  function choose(id) {
+    var card = byId[id];
+    if (!card) return;
+    chosen[active] = id;
+    var input = labelEl[active];
+    // Fill the words in unless the carer has typed their own.
+    if (!input.value.trim() || input.value === autoLabel[active]) {
+      input.value = card.label;
+      autoLabel[active] = card.label;
+    }
+    rememberRecent(id);
+    // After choosing NOW, move straight on to NEXT.
+    if (active === 'now') active = 'next';
+    renderSlots();
+    renderCats();
+    renderGrid();
+  }
+
+  pickBtn.now.addEventListener('click', function () { setActive('now'); });
+  pickBtn.next.addEventListener('click', function () { setActive('next'); });
+  catsEl.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-cat]');
+    if (!b) return;
+    view.cat = b.getAttribute('data-cat');
+    view.q = '';
+    searchEl.value = '';
+    renderCats();
+    renderGrid();
+    grid.scrollTop = 0;
   });
+  var searchTimer = null;
+  searchEl.addEventListener('input', function () {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function () {
+      view.q = searchEl.value.trim();
+      renderCats();
+      renderGrid();
+      grid.scrollTop = 0;
+    }, 120);
+  });
+  grid.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-id]');
+    if (b) choose(b.getAttribute('data-id'));
+  });
+
+  var params = new URLSearchParams(location.search);
+  if (params.get('cat') && (catName[params.get('cat')] || params.get('cat') === 'all')) view.cat = params.get('cat');
+  renderSlots();
+  renderCats();
+  renderGrid();
 
   // ---- Board & timer -------------------------------------------------------
   var board = document.getElementById('vt-board');
@@ -82,13 +158,8 @@
   var state = { total: 0, left: 0, running: false, tick: null };
 
   function card(slot) {
-    var label = document.getElementById('vt-' + slot + '-label').value || '';
+    var label = labelEl[slot].value || '';
     return '<div>' + iconSvg(chosen[slot], true) + '</div><div class="vt-label">' + escapeHtml(label) + '</div>';
-  }
-  function escapeHtml(s) {
-    return s.replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
   }
 
   function startBoard(fullscreen) {
@@ -173,10 +244,12 @@
   document.getElementById('vt-swap').addEventListener('click', function () {
     // NEXT becomes NOW; NEXT clears to a "choose" placeholder.
     chosen.now = chosen.next;
-    document.getElementById('vt-now-label').value = document.getElementById('vt-next-label').value;
+    labelEl.now.value = labelEl.next.value;
+    autoLabel.now = autoLabel.next;
     document.getElementById('vt-card-now').innerHTML = card('now');
-    document.getElementById('vt-next-label').value = '';
-    chosen.next = 'choice';
+    labelEl.next.value = '';
+    autoLabel.next = '';
+    chosen.next = 'next-thing';
     document.getElementById('vt-card-next').innerHTML = card('next');
     state.left = state.total;
     state.running = true;
@@ -196,6 +269,90 @@
     state.running = false;
     clearInterval(state.tick);
     if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+    active = 'next';
+    renderSlots();
+    renderGrid();
+  });
+
+  // ---- Printing ----------------------------------------------------------------
+  var prAll = document.getElementById('vt-pr-all');
+  var prCats = document.getElementById('vt-pr-cats');
+  var prSize = document.getElementById('vt-pr-size');
+  var prWords = document.getElementById('vt-pr-words');
+  var prNewPage = document.getElementById('vt-pr-newpage');
+  var prSummary = document.getElementById('vt-pr-summary');
+  var PER_PAGE = { s: 35, m: 12, l: 6 };
+  var counts = {};
+  LIB.cards.forEach(function (c) { counts[c.cat] = (counts[c.cat] || 0) + 1; });
+  document.getElementById('vt-pr-all-count').textContent = '(' + LIB.cards.length + ' pictures)';
+  prCats.innerHTML = LIB.categories.map(function (c) {
+    return '<label class="check-row"><input type="checkbox" value="' + c.id + '" checked> ' + escapeHtml(c.name) + ' (' + (counts[c.id] || 0) + ')</label>';
+  }).join('');
+  var catBoxes = Array.prototype.slice.call(prCats.querySelectorAll('input'));
+
+  function selectedCats() {
+    return catBoxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; });
+  }
+  function updateSummary() {
+    var cats = selectedCats();
+    var n = 0, pages = 0, per = PER_PAGE[prSize.value];
+    cats.forEach(function (id) {
+      n += counts[id] || 0;
+      if (prNewPage.checked) pages += Math.ceil((counts[id] || 0) / per);
+    });
+    if (!prNewPage.checked) pages = Math.ceil(n / per);
+    prSummary.textContent = n ? 'This prints ' + n + ' cards on about ' + pages + (pages === 1 ? ' page' : ' pages') + ' of A4.' : 'Choose at least one category.';
+  }
+  prAll.addEventListener('change', function () {
+    catBoxes.forEach(function (b) { b.checked = prAll.checked; });
+    updateSummary();
+  });
+  prCats.addEventListener('change', function () {
+    var on = selectedCats().length;
+    prAll.checked = on === catBoxes.length;
+    prAll.indeterminate = on > 0 && on < catBoxes.length;
+    updateSummary();
+  });
+  [prSize, prNewPage].forEach(function (el) { el.addEventListener('change', updateSummary); });
+  updateSummary();
+
+  var printArea = document.createElement('div');
+  printArea.id = 'vt-print-area';
+  printArea.className = 'vt-print-area';
+  printArea.setAttribute('aria-hidden', 'true');
+  var pageStyle = document.createElement('style');
+  document.head.appendChild(pageStyle);
+
+  function doPrint(html, cls, landscape) {
+    printArea.className = 'vt-print-area ' + cls;
+    printArea.innerHTML = html;
+    pageStyle.textContent = '@page { size: A4 ' + (landscape ? 'landscape' : 'portrait') + '; margin: 10mm; }';
+    document.body.appendChild(printArea);
+    document.body.classList.add('vt-printing');
+    window.print();
+  }
+  window.addEventListener('afterprint', function () { document.body.classList.remove('vt-printing'); });
+
+  document.getElementById('vt-print-cards').addEventListener('click', function () {
+    var cats = selectedCats();
+    if (!cats.length) { window.alert('Choose at least one category to print.'); return; }
+    var words = prWords.value === 'yes';
+    var html = cats.map(function (id) {
+      var cards = LIB.cards.filter(function (c) { return c.cat === id; });
+      return '<section class="vt-pr-cat' + (prNewPage.checked ? ' vt-pr-break' : '') + '"><h2>' + escapeHtml(catName[id]) + '</h2><div class="vt-pr-grid">' +
+        cards.map(function (c) {
+          return '<div class="vt-pr-card">' + iconSvg(c.id, true) + (words ? '<span>' + escapeHtml(c.label) + '</span>' : '') + '</div>';
+        }).join('') + '</div></section>';
+    }).join('');
+    doPrint(html, 'vt-pr-' + prSize.value + (words ? '' : ' vt-pr-nowords'), false);
+  });
+
+  document.getElementById('vt-print-board').addEventListener('click', function () {
+    var html = '<div class="vt-pr-board">' + ['now', 'next'].map(function (slot) {
+      return '<div class="vt-pr-pane vt-pr-' + slot + '"><h2>' + slot.toUpperCase() + '</h2>' + iconSvg(chosen[slot], true) +
+        '<p>' + escapeHtml(labelEl[slot].value || '') + '</p></div>';
+    }).join('') + '</div>';
+    doPrint(html, '', true);
   });
 
   // ---- PWA: register the service worker for offline use -------------------
