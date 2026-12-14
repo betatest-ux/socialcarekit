@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { templates } from '../../lib/content';
 import { templateAttrs } from '../../lib/audience';
 import { regulatorLabel, trimWidth, TEMPLATE_CATEGORIES } from '../../lib/util';
+import PremiumPromo from '../../components/PremiumPromo.astro';
 const list = await templates();
 const categories = [...new Set(list.map((t) => t.data.category))];
 ---
@@ -11,10 +12,12 @@ const categories = [...new Set(list.map((t) => t.data.category))];
   description="Free, professionally structured DOCX templates for children's homes and adult social care: care plans, MCA assessments, supervision records, Reg 44 packs and more."
   breadcrumbs={[['Home', '/'], ['Templates', null]]}
 >
+<link slot="head" rel="stylesheet" href="/assets/css/premium.css">
 <div class="section">
   <div class="container">
     <h1>Template library</h1>
     <p class="lead" style="max-width:680px">{list.length} professionally structured templates, mapped to the regulations they support. Free to use within your organisation — <a href="/terms/">licence</a>. Review each one against your own policies before use.</p>
+    <PremiumPromo heading="Need the complete set for a children's home?" compact />
 
     <div class="filter-bar" data-filter-bar="[data-template-card]" data-filter-live="tpl-count">
       <span class="field-label" style="margin:0">Regulator:</span>

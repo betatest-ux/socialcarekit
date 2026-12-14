@@ -1,0 +1,20 @@
+---
+// A box advertising the premium document pack (/premium/). Shown only while the pack is on sale.
+// The page using it must load /assets/css/premium.css (pass it in the "head" slot).
+import { PREMIUM, totalCount, policyCount, tiers, price } from '../lib/premium';
+interface Props { heading?: string; compact?: boolean }
+const { heading = 'Opening or running a children\'s home?', compact = false } = Astro.props;
+const from = Math.min(...tiers.map((t) => t.price));
+---
+{PREMIUM.enabled && (
+<aside class="pm-promo" aria-label="Premium document pack">
+  <div>
+    <p class="pm-promo-kicker">Premium · {PREMIUM.product_name}</p>
+    <h2>{heading}</h2>
+    <p>{compact
+      ? `Get all ${totalCount()} policies, forms and registration documents, tailored to your company. From ${price(from)}, one-off.`
+      : `Statement of Purpose, Children's Guide, ${policyCount()} policies, every day-to-day record, HR, recruitment and business templates: ${totalCount()} documents in one consistent set, tailored to your company. From ${price(from)}, one-off.`}</p>
+  </div>
+  <a class="btn btn-accent" href="/premium/">See what's included</a>
+</aside>
+)}

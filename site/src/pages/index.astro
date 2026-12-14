@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { audAttrs } from '../lib/audience';
 import Icon from '../components/Icon.astro';
+import PremiumPromo from '../components/PremiumPromo.astro';
 import settings from '../data/settings.json';
 import siteSeo from '../data/site-seo.json';
 import { tools } from '../lib/tools';
@@ -39,6 +40,7 @@ const courseList = await courses();
   description="Free interactive tools, downloadable templates and plain-English guides for children's homes and adult social care staff. Sleep-in pay checker, training matrix, body maps and more."
   schema={schema}
 >
+<link slot="head" rel="stylesheet" href="/assets/css/premium.css">
 {modern ? (
 <section class="hero">
   <div class="hero-fx" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="dots"></span></div>
@@ -157,6 +159,7 @@ const courseList = await courses();
         <p><a class="btn btn-outline" href="/rights/">Your rights, explained</a></p>
       </div>
     </div>
+    <div style="margin-top:2rem"><PremiumPromo /></div>
   </div>
 </section>
 

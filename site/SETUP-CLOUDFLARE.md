@@ -129,6 +129,54 @@ Nothing about the learner is stored on the server. The name, course, date and sc
 travel inside the certificate link itself; the learner's copy is saved on their device
 under **Saved → My certificates**.
 
+## 5c. Selling the document pack (Stripe)
+
+The paid **Children's Home Document Pack** is at `/premium/`. Everything on it (prices,
+what each pack includes, the full contents list, questions, and the seller details in
+the terms of sale) is in the editor under **Site settings → Premium document pack**.
+The document counts on the page are worked out from the contents list, so add or remove
+documents there and every number updates.
+
+Until a pack has a Stripe link, its button says **Order** and opens the enquiry form, so
+the page works before Stripe is set up. Enquiries and order details are emailed to
+`FORM_TO` (step 3), with Reply going to the buyer.
+
+1. **Seller details first.** In the editor fill in **Seller details**: your legal name (or
+   your company's), a postal address and an order email. The law expects a business selling
+   online to show these, and they appear in the terms of sale at `/premium/terms/`.
+2. **Make a Stripe account** at stripe.com (UK). Finish the business verification and add
+   the bank account for payouts. Under **Settings → Customer emails**, turn on
+   **Successful payments** so buyers get a receipt.
+3. **Make one Payment Link per pack.** Stripe dashboard → **Payment Links → New**:
+   - Product: e.g. "Children's Home Document Pack: Complete", **one-off** price £850 (no tax).
+   - **Add custom field** → Text → "Organisation name".
+   - **After payment** → **Don't show confirmation page** → redirect to:
+     `https://socialcarekit.com/premium/thank-you/?tier=complete&session_id={CHECKOUT_SESSION_ID}`
+     (use `tier=essentials` and `tier=bespoke` for the other two links; type
+     `{CHECKOUT_SESSION_ID}` exactly as shown and Stripe fills it in).
+   - Create the link and copy its `https://buy.stripe.com/…` address.
+4. **Try it in test mode first.** Make the links with Stripe's **Test mode** switched on, paste
+   them into the editor, and buy each pack with card `4242 4242 4242 4242` (any future date,
+   any CVC). You should land on the thank-you page, and its form should email you the order
+   with the `cs_test_…` reference. Then make the real (live mode) links and paste those in.
+5. **Paste each link** into the editor: **Premium document pack → Packs and prices →** the
+   pack → **Stripe Payment Link**. Publish. The button changes to **Buy {pack} · £{price}**.
+
+**When an order arrives** you get two emails: Stripe's payment notice and the order details
+from the thank-you page. Match them with the checkout reference (`cs_…`): search for it in
+Stripe → **Payments**. If someone pays but doesn't send the form, email them the link
+`https://socialcarekit.com/premium/thank-you/?tier=complete`.
+
+**Invoices:** for "pay by invoice" enquiries, send a Stripe invoice (**Invoices → New**)
+or your own, and start the work when it is paid.
+
+**VAT:** the page and terms say no VAT is charged. If you register for VAT (it's compulsory
+once your taxable turnover passes the threshold, £90,000 a year at the time of writing), change the prices,
+the "no VAT" wording in **Questions**, and the terms (`src/pages/premium/terms.astro`).
+
+**To stop selling** for a while, untick **On sale**: the promo boxes disappear, search
+engines are told not to list the page, and it says the pack isn't on sale.
+
 ## 6. The editor at /admin/
 
 Open `https://socialcarekit.com/admin/`. You can edit guides, rights articles,

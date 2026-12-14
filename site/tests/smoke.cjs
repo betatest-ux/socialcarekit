@@ -290,6 +290,56 @@ const ok = (cond, label) => {
   await page.waitForURL(/\/story-builder\/\?subscribed=1/);
   ok(await page.isVisible('[data-show-if="subscribed"]'), 'newsletter sign-up shows the confirmation message');
 
+  // 12b. Premium document pack: counts match the contents list, search and filter, enquiry and order forms.
+  const premium = require('../src/data/premium.json');
+  const groupsIn = (tier) => premium.sections.flatMap((s) => s.groups).filter((g) => tier === 'all' || g.tier === 'essentials');
+  const countDocs = (tier) => groupsIn(tier).flatMap((g) => g.docs).reduce((n, d) => n + (d.count || 1), 0);
+  await page.goto(`${BASE}/premium/`);
+  const heroTotal = await page.textContent('.hero-stats li:first-child strong');
+  ok(Number(heroTotal) === countDocs('all') && countDocs('all') > 200, `premium page shows all ${countDocs('all')} documents`);
+  ok((await page.$$('[data-pm-doc]')).length === premium.sections.flatMap((s) => s.groups).flatMap((g) => g.docs).length, 'every document in the contents list is on the page');
+  ok((await page.$$('.pm-tier')).length === premium.tiers.length, 'premium page shows every pack');
+  const essentialsCard = await page.textContent('#tier-essentials .pm-count');
+  ok(essentialsCard.includes(String(countDocs('essentials'))), `Essentials card shows ${countDocs('essentials')} documents`);
+  await page.fill('#pm-q', 'medication');
+  await page.waitForTimeout(300);
+  const medLive = await page.textContent('#pm-live');
+  const medShown = await page.$$eval('[data-pm-doc]:not([hidden])', (e) => e.length);
+  ok(medShown > 2 && medShown < 20 && /match "medication"/.test(medLive) && (await page.$('[data-pm-doc]:not([hidden]) mark')), `searching "medication" shows ${medShown} documents, highlighted`);
+  await page.fill('#pm-q', '');
+  await page.click('[data-pm-tier="essentials"]');
+  await page.waitForTimeout(100);
+  ok(await page.$eval('#sec-policies', (d) => d.hidden) && (await page.$$eval('[data-pm-doc]:not([hidden])', (e) => e.length)) > 50, 'Essentials only hides the policies folder');
+  await page.click('[data-pm-tier="bespoke"]');
+  await page.click('[data-pm-expand]');
+  ok(await page.$$eval('[data-pm-section]', (s) => s.every((d) => d.open)), 'Open all folders opens every folder');
+  if (premium.tiers.every((t) => !t.stripe_link)) {
+    ok((await page.$$('[data-buy]')).length === 0, 'with no Stripe links set, the packs are ordered through the enquiry form');
+  }
+  await page.click('#tier-bespoke a[data-enquire="bespoke"]:has-text("Ask a question")');
+  ok((await page.$eval('#pe-tier', (s) => s.value)) === 'bespoke', '"Ask a question" chooses the pack on the enquiry form');
+  await page.fill('#pe-name', 'Smoke Test');
+  await page.fill('#pe-email', 'someone@example.org');
+  await page.check('input[name="sample"]');
+  await page.waitForTimeout(3100);
+  await page.click('form[action="/api/premium-enquiry"] button[type="submit"]');
+  await page.waitForURL(/\/premium\/\?sent=1/);
+  ok(await page.isVisible('[data-show-if="sent"]') && !(await page.isVisible('#pe-name')), 'premium enquiry shows the thank-you message');
+
+  await page.goto(`${BASE}/premium/thank-you/?tier=complete&session_id=cs_test_a1B2c3D4e5`);
+  ok((await page.$eval('#po-tier', (s) => s.value)) === 'complete', 'thank-you page chooses the pack bought');
+  ok((await page.$eval('[data-session]', (i) => i.value)) === 'cs_test_a1B2c3D4e5', 'thank-you page keeps the Stripe checkout reference');
+  ok(/noindex/.test(await page.$eval('meta[name="robots"]', (m) => m.content).catch(() => '')), 'thank-you page is noindex');
+  await page.fill('#po-name', 'Smoke Test');
+  await page.fill('#po-email', 'someone@example.org');
+  await page.fill('#po-company', 'Example Care Ltd');
+  await page.waitForTimeout(3100);
+  await page.click('form[action="/api/premium-order"] button[type="submit"]');
+  await page.waitForURL(/\/premium\/thank-you\/\?sent=1/);
+  ok(await page.isVisible('[data-show-if="sent"]'), 'tailoring details form shows the thank-you message');
+  await page.goto(`${BASE}/premium/terms/`);
+  ok(/Cancellations and refunds/.test(await page.textContent('main, body')), 'terms of sale page loads');
+
   // 13. Visual timer manifest and service worker.
   const man = await fetch(`${BASE}/tools/visual-timer/manifest.json`);
   ok(man.ok && (await man.json()).short_name === 'Visual Timer', 'timer manifest served');

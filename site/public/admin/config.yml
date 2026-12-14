@@ -787,6 +787,103 @@ collections:
               - { label: 'Subtle (gentle hover effects and page transitions only)', value: subtle }
               - { label: 'Off', value: none }
 
+      - name: premium
+        label: Premium document pack
+        file: /site/src/data/premium.json
+        description: 'The paid Children''s Home Document Pack at /premium/. Prices, Stripe links, the contents list and the questions are all here. The document counts on the page are worked out from the contents list.'
+        fields:
+          - { name: enabled, label: On sale, widget: boolean, default: true, hint: 'Untick to hide the pack from search engines and the promo boxes, and show "not on sale at the moment".' }
+          - { name: product_name, label: Product name, widget: string }
+          - { name: headline, label: Page heading, widget: string }
+          - { name: lead, label: Introduction, widget: text }
+          - { name: audience_note, label: Who it's for (small print under the highlights), widget: text }
+          - name: highlights
+            label: Highlights
+            label_singular: Highlight
+            widget: list
+            field: { name: item, label: Highlight, widget: string }
+          - name: tiers
+            label: Packs and prices
+            label_singular: Pack
+            widget: list
+            summary: '{{fields.name}}: £{{fields.price}}'
+            hint: 'Keep the IDs essentials, complete and bespoke: the contents list and the order form use them.'
+            fields:
+              - { name: id, label: ID, widget: select, options: [essentials, complete, bespoke] }
+              - { name: name, label: Name, widget: string }
+              - { name: price, label: Price (£), widget: number, value_type: int, min: 0 }
+              - { name: tagline, label: One-line summary, widget: string }
+              - { name: featured, label: Highlight as "Most popular", widget: boolean, default: false }
+              - name: includes
+                label: What's included
+                label_singular: Line
+                widget: list
+                field: { name: item, label: Line, widget: string }
+              - { name: delivery_days, label: Ready within (working days), widget: number, value_type: int, min: 1 }
+              - name: stripe_link
+                label: Stripe Payment Link
+                widget: string
+                required: false
+                hint: 'Paste the https://buy.stripe.com/… link for this pack. Leave empty and the button becomes "Order", which opens the enquiry form instead.'
+          - name: sections
+            label: Contents list (folders)
+            label_singular: Folder
+            widget: list
+            summary: '{{fields.name}}'
+            fields:
+              - { name: id, label: Short ID (no spaces), widget: string, hint: 'Used in links such as /premium/#sec-policies. Keep "policies" for the policies folder: the headline policy count uses it.' }
+              - { name: name, label: Folder name, widget: string }
+              - { name: intro, label: Introduction, widget: text, required: false }
+              - name: groups
+                label: Groups
+                label_singular: Group
+                widget: list
+                summary: '{{fields.name}} ({{fields.tier}})'
+                fields:
+                  - { name: name, label: Group name, widget: string }
+                  - name: tier
+                    label: Included from
+                    widget: select
+                    options:
+                      - { label: 'Essentials (in every pack)', value: essentials }
+                      - { label: 'Complete (Complete and Bespoke only)', value: complete }
+                  - name: docs
+                    label: Documents
+                    label_singular: Document
+                    widget: list
+                    summary: '{{fields.title}}'
+                    fields:
+                      - { name: title, label: Title, widget: string }
+                      - { name: desc, label: Short description, widget: string, required: false }
+                      - { name: format, label: File type, widget: select, required: false, default: docx, options: [{ label: Word, value: docx }, { label: Excel, value: xlsx }, { label: PDF, value: pdf }] }
+                      - { name: count, label: Number of files (if this line covers more than one), widget: number, value_type: int, min: 1, required: false }
+          - name: how_it_works
+            label: How it works
+            label_singular: Step
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - { name: title, label: Step, widget: string }
+              - { name: text, label: Text, widget: text }
+          - name: faqs
+            label: Questions
+            label_singular: Question
+            widget: list
+            summary: '{{fields.question}}'
+            fields:
+              - { name: question, label: Question, widget: string }
+              - { name: answer, label: Answer, widget: text }
+          - name: seller
+            label: Seller details (shown in the terms of sale)
+            widget: object
+            hint: 'The law expects a business selling online to give its name, a postal address and an email address.'
+            fields:
+              - { name: trading_name, label: Trading name, widget: string }
+              - { name: legal_name, label: Legal name (your name if a sole trader, or the company's), widget: string, required: false }
+              - { name: address, label: Postal address, widget: string, required: false }
+              - { name: email, label: Email for orders, widget: string, required: false }
+          - { name: terms_updated, label: Terms of sale last updated, widget: datetime, type: date }
+
       - name: navigation
         label: Menus & footer
         file: /site/src/data/navigation.json
