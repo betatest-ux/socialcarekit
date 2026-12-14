@@ -180,6 +180,16 @@ const ok = (cond, label) => {
   await page.fill('#cp-hours', '2.5');
   await page.click('#cp-form button[type="submit"]');
   ok((await page.textContent('#cp-summary')).includes('2.5'), 'CPD log totals hours');
+  page.once('dialog', (d) => d.accept()); // "fill your rota automatically?"
+  await page.goto(`${BASE}/tools/shift-rota/`);
+  await page.click('[data-preset="four"]');
+  await page.click('#ro-pat-save');
+  await page.waitForFunction(() => (JSON.parse(localStorage.getItem('sck_rota_v1')) || { shifts: [] }).shifts.length > 0);
+  const rota = await page.evaluate(() => JSON.parse(localStorage.getItem('sck_rota_v1')));
+  const nextMonth = new Date(new Date().getFullYear(), new Date().getMonth() + 1, 1);
+  ok(rota.filled === `${nextMonth.getFullYear()}-${String(nextMonth.getMonth() + 1).padStart(2, '0')}`, 'shift rota fills this month and next from the pattern');
+  await page.reload();
+  ok((await page.$$('#ro-cal .rota-chip')).length > 0 && /Your next shift/.test(await page.textContent('#ro-next')), 'shift rota shows the shifts and the next one after a reload');
 
   // 8e. Topic hubs: index, a hub with its linked guides and tools, and search.
   await page.goto(`${BASE}/topics/`);

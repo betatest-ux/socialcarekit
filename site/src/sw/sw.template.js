@@ -9,6 +9,7 @@
 //     so they work offline from the first visit.
 //   - Pages the person saves (☆ Save) are kept for offline reading.
 //   - Nothing a person types is cached: forms and /api/ always go to the network.
+//   - Tapping a shift reminder (rota-core.js) opens the rota.
 'use strict';
 
 var VERSION = '__VERSION__';
@@ -149,4 +150,21 @@ self.addEventListener('message', function (ev) {
   } else if (d.type === 'version') {
     reply({ version: VERSION });
   }
+});
+
+// Shift reminders shown in the browser (rota-core.js): tapping one opens the rota,
+// in a SocialCareKit tab that is already open if there is one.
+self.addEventListener('notificationclick', function (ev) {
+  ev.notification.close();
+  var url = ev.notification.data && ev.notification.data.url;
+  if (typeof url !== 'string' || url.charAt(0) !== '/' || url.charAt(1) === '/') url = '/';
+  var target = new URL(url, self.location.origin).href;
+  ev.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].url.indexOf(self.location.origin) === 0 && 'focus' in list[i]) {
+        return list[i].focus().then(function (c) { return c && c.url !== target && 'navigate' in c ? c.navigate(target) : c; });
+      }
+    }
+    return self.clients.openWindow(target);
+  }));
 });

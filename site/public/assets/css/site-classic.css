@@ -702,3 +702,44 @@ legend { font-weight: 700; padding: 0 .4rem; }
 }
 @media print { .pref-card, .pref-note, .pref-page-note, .pref-tag { display: none !important; } .pref-more > summary { display: none; } }
 .card > .tag, .card > .pref-tag { align-self: flex-start; }
+
+/* ---- Shift Rota (/tools/shift-rota/) and My Kit shifts ---- */
+.rota-c-teal { --rc: #0f7b83; } .rota-c-amber { --rc: #c26a00; } .rota-c-blue { --rc: #2563b8; }
+.rota-c-purple { --rc: #6b46c1; } .rota-c-green { --rc: #1f7a3d; } .rota-c-red { --rc: #c0263a; }
+.rota-nav { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin: .5rem 0 .8rem; }
+.rota-nav h2 { margin: 0; min-width: 11ch; text-align: center; font-size: 1.3rem; }
+.rota-cal { border: 1px solid var(--c-line); border-radius: var(--radius, 8px); overflow: hidden; background: var(--c-surface, #fff); }
+.rota-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.rota-row > * { min-width: 0; border-right: 1px solid var(--c-line); border-bottom: 1px solid var(--c-line); }
+.rota-row > *:nth-child(7n) { border-right: 0; }
+.rota-wd { padding: .35rem; text-align: center; font-size: .8rem; font-weight: 700; color: var(--c-ink-soft); background: var(--c-bg-soft); }
+.rota-day { display: flex; flex-direction: column; align-items: stretch; gap: .2rem; width: 100%; min-height: 4.6rem; padding: .3rem; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.rota-day:hover { background: var(--c-bg-soft); }
+.rota-day:focus-visible { outline: 3px solid var(--c-focus); outline-offset: -3px; }
+.rota-blank { background: var(--c-bg-soft); opacity: .5; cursor: default; }
+.rota-day.is-past { opacity: .6; }
+.rota-day.is-today .rota-n { background: var(--c-primary); color: #fff; border-radius: 999px; padding: 0 .45rem; }
+.rota-n { align-self: flex-start; font-size: .85rem; font-weight: 700; }
+.rota-chip { display: block; font-size: .75rem; line-height: 1.25; padding: .1rem .3rem; border-radius: 4px; border-left: 3px solid var(--rc); background: color-mix(in srgb, var(--rc) 16%, transparent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rota-dot { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; background: var(--rc); margin-right: .4rem; vertical-align: middle; }
+.rota-next { display: flex; flex-direction: column; gap: .15rem; padding: .8rem 1rem; margin: 0 0 1rem; border-radius: var(--radius-sm, 6px); border-left: 6px solid var(--rc); background: color-mix(in srgb, var(--rc) 12%, transparent); }
+.rota-next span { font-size: .9rem; color: var(--c-ink-soft); }
+.rota-next strong { font-size: 1.15rem; }
+.rota-presets { display: flex; flex-wrap: wrap; gap: .4rem; }
+.rota-days { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0 .8rem; }
+.rota-days .form-row { margin-bottom: .6rem; }
+.rota-days small { font-weight: 400; color: var(--c-ink-soft); }
+.rota-plist { list-style: none; padding: 0; margin: 0 0 1rem; }
+.rota-plist li { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; padding: .6rem .8rem; border: 1px solid var(--c-line); border-radius: var(--radius-sm, 6px); margin: .4rem 0; }
+.rota-badge { display: inline-block; font-size: .75rem; font-weight: 700; padding: .05rem .5rem; border-radius: 999px; background: var(--rag-green-bg); color: var(--rag-green); }
+.rota-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .05em; }
+.rota-rem { border: 1px solid var(--c-line); border-left: 5px solid var(--c-accent); border-radius: 0 var(--radius-sm, 6px) var(--radius-sm, 6px) 0; padding: .7rem 1rem; margin: .8rem 0; background: var(--c-bg-soft); }
+.rota-rem p { margin: .3rem 0; }
+.rota-types summary { cursor: pointer; }
+.kit-shift { border-left: 5px solid var(--rc); background: color-mix(in srgb, var(--rc) 12%, transparent); }
+@media (max-width: 560px) {
+  .rota-day { min-height: 3.4rem; padding: .2rem; }
+  .rota-chip span { display: none; }
+  .rota-chip { text-align: center; padding: .1rem; }
+}
+@media print { .rota-cal, .rota-nav { display: none; } }

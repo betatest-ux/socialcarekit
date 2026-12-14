@@ -121,6 +121,42 @@ console.log('In the app');
   await ctx.close();
 }
 
+console.log('Shift reminders (Shift Rota)');
+{
+  const ctx = await browser.newContext({ locale: 'en-GB', timezoneId: 'Europe/London' });
+  await ctx.addInitScript(mock, true);
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('dialog', (d) => d.accept()); // "fill your rota automatically?"
+  await page.goto(RECORD);
+  await page.evaluate((s) => { localStorage.setItem('sck_my_training_v1', JSON.stringify(s)); }, SEED);
+  await page.reload();
+  await page.click('[data-rem-on]');
+  await page.waitForFunction(() => window.__ln().pending.length === 4, null, { timeout: 5000 }).catch(() => {});
+
+  await page.goto(`${BASE}/tools/shift-rota/`);
+  ok(await page.locator('#ro-app').isVisible() && await page.locator('#ro-web').isHidden(), 'the rota shows phone reminder controls, not browser ones');
+  await page.click('[data-preset="four"]');
+  await page.click('#ro-pat-save');
+  await page.click('#ro-app-btn');
+  await page.waitForFunction(() => window.__ln().pending.some((n) => n.extra.url === '/tools/shift-rota/'), null, { timeout: 5000 }).catch(() => {});
+  let st = await page.evaluate(() => window.__ln());
+  const shifts = st.pending.filter((n) => n.extra.url === '/tools/shift-rota/');
+  ok(shifts.length > 0 && st.pending.length === shifts.length + 4, `shift reminders sit alongside the training ones (${shifts.length} + ${st.pending.length - shifts.length})`);
+  ok(st.pending.length <= 60, 'within the iOS limit');
+  const rota = await page.evaluate(() => JSON.parse(localStorage.getItem('sck_rota_v1')));
+  const first = rota.shifts.find((s) => new Date(`${s.date}T${s.start}:00`).getTime() - 3600000 > Date.now());
+  ok(shifts.some((n) => new Date(n.at).getTime() === new Date(`${first.date}T${first.start}:00`).getTime() - 3600000), 'a reminder 1 hour before the next shift');
+
+  await page.click('#ro-app-btn');
+  await page.waitForTimeout(500);
+  st = await page.evaluate(() => window.__ln());
+  ok(st.pending.length === 4 && st.pending.every((n) => n.extra.url === '/tools/my-training-record/'), 'turning shift reminders off keeps the training reminders');
+  ok(errors.length === 0, `no script errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
+  await ctx.close();
+}
+
 console.log('Permission refused');
 {
   const ctx = await browser.newContext();

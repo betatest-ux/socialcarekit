@@ -1,0 +1,143 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolFooter from '../../components/ToolFooter.astro';
+import { toolMeta } from '../../lib/tools';
+import { toolSchema } from '../../lib/faqs';
+const slug = 'shift-rota';
+const meta = toolMeta(slug);
+---
+<Base {...meta} schema={toolSchema(slug)}>
+<div class="section">
+  <div class="container">
+    <h1>Shift Rota &amp; Reminders</h1>
+    <p class="lead" style="max-width:760px">Set up your shift pattern once and your rota fills itself in, month after month. See your shifts on a calendar, total your hours, spot short rest breaks, and get a reminder before each shift: in your browser, in your phone's calendar, or as a notification in the SocialCareKit app.</p>
+    <p class="privacy-note">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex:none;margin-top:.15rem"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><strong>Saved on this device only.</strong> No account, and nothing is sent to our servers. Download a backup now and then: clearing your browser data deletes your rota.</span>
+    </p>
+
+    <div class="tool-panel">
+      <div id="ro-next" aria-live="polite"></div>
+      <div class="rota-nav">
+        <button type="button" class="btn btn-outline btn-sm" id="ro-prev" aria-label="Previous month">‹ <span class="visually-hidden">Previous month</span></button>
+        <h2 id="ro-month" aria-live="polite">Month</h2>
+        <button type="button" class="btn btn-outline btn-sm" id="ro-nextm" aria-label="Next month"><span class="visually-hidden">Next month</span> ›</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="ro-today">This month</button>
+      </div>
+      <div class="rota-cal" id="ro-cal" role="grid" aria-labelledby="ro-month"></div>
+      <div id="ro-totals"></div>
+
+      <h2 class="form-section" id="ro-form-title">Add a shift</h2>
+      <form id="ro-form" class="chart-entry" novalidate>
+        <div class="form-row"><label for="ro-date">Date</label><input type="date" id="ro-date" required></div>
+        <div class="form-row"><label for="ro-type">Shift</label><select id="ro-type"></select></div>
+        <div class="form-row"><label for="ro-start">Starts</label><input type="time" id="ro-start" required></div>
+        <div class="form-row"><label for="ro-end">Ends</label><input type="time" id="ro-end" required></div>
+        <div class="form-row"><label for="ro-brk">Unpaid break (mins)</label><input type="number" id="ro-brk" min="0" max="240" step="5" inputmode="numeric"></div>
+        <div class="form-row"><label for="ro-note">Note (optional)</label><input type="text" id="ro-note" maxlength="120" placeholder="e.g. covering for Sam"></div>
+        <div class="form-row"><button type="submit" class="btn btn-primary" id="ro-save">Add</button> <button type="button" class="btn btn-ghost" id="ro-cancel" hidden>Cancel</button></div>
+      </form>
+      <p class="form-hint">Tap a day on the calendar to add a shift on it. A shift that ends before it starts (like a night) runs past midnight.</p>
+      <table class="chart-table"><caption class="visually-hidden">Shifts this month</caption><thead><tr><th>Date</th><th>Shift</th><th>Times</th><th>Paid hours</th><th><span class="visually-hidden">Actions</span></th></tr></thead><tbody id="ro-rows"></tbody></table>
+      <div class="tool-actions">
+        <button type="button" class="btn btn-primary" id="ro-print">Print this month</button>
+        <button type="button" class="btn btn-outline" id="ro-ics-month">Add this month to my calendar</button>
+        <button type="button" class="btn btn-outline" id="ro-csv">Download as spreadsheet (CSV)</button>
+        <button type="button" class="btn btn-ghost" id="ro-clear-month">Clear this month</button>
+      </div>
+    </div>
+
+    <div class="tool-panel" id="ro-pattern-panel">
+      <h2 id="ro-pat-title">Your shift pattern</h2>
+      <p>Pick a common pattern to start from, or build your own. A pattern repeats from the day it starts: a 7-day pattern every week, an 8-day pattern like 4 on, 4 off, and so on.</p>
+      <p class="rota-presets" id="ro-presets">
+        <button type="button" class="btn btn-outline btn-sm" data-preset="weekdays">Mon–Fri earlies</button>
+        <button type="button" class="btn btn-outline btn-sm" data-preset="four">4 on, 4 off (long days)</button>
+        <button type="button" class="btn btn-outline btn-sm" data-preset="dn">2 days, 2 nights, 4 off</button>
+        <button type="button" class="btn btn-outline btn-sm" data-preset="alt">Earlies and lates, week about</button>
+        <button type="button" class="btn btn-outline btn-sm" data-preset="nights">3 nights on, 4 off</button>
+      </p>
+      <form id="ro-pat-form" novalidate>
+        <div class="chart-entry">
+          <div class="form-row"><label for="ro-pat-name">Name</label><input type="text" id="ro-pat-name" maxlength="60" placeholder="e.g. My rota"></div>
+          <div class="form-row"><label for="ro-pat-start">Day 1 of the pattern</label><input type="date" id="ro-pat-start" required></div>
+          <div class="form-row"><label for="ro-pat-len">Repeats every (days)</label><input type="number" id="ro-pat-len" min="1" max="56" value="7" inputmode="numeric"></div>
+        </div>
+        <fieldset class="rota-days-box"><legend>What you work on each day of the pattern</legend><div class="rota-days" id="ro-days"></div></fieldset>
+        <p><button type="submit" class="btn btn-primary" id="ro-pat-save">Save pattern</button> <button type="button" class="btn btn-ghost" id="ro-pat-cancel" hidden>Cancel</button></p>
+      </form>
+      <div id="ro-patterns"></div>
+
+      <h3>Automatic monthly shifts</h3>
+      <div class="chart-entry">
+        <div class="form-row"><label for="ro-auto">Fill my rota from</label><select id="ro-auto"><option value="">Off: I'll add shifts myself</option></select></div>
+      </div>
+      <p class="form-hint" id="ro-auto-hint">When this is on, this month and next month are always filled from your pattern, and each new month is added as it comes round. Shifts you remove or change (swaps, holidays) stay as you left them.</p>
+    </div>
+
+    <div class="tool-panel">
+      <h2>Reminders</h2>
+      <div class="chart-entry">
+        <div class="form-row"><label for="ro-lead">Remind me</label><select id="ro-lead"></select></div>
+      </div>
+      <div class="rota-rem" id="ro-web" hidden>
+        <p><strong>Notifications in this browser</strong></p>
+        <p id="ro-web-msg" role="status"></p>
+        <p><button type="button" class="btn btn-primary btn-sm" id="ro-web-btn">Turn on browser notifications</button></p>
+        <p class="form-hint">Browsers only let a website notify you while it's open in a tab (it can be in the background). For reminders when the browser is closed, add your shifts to your calendar below, or use the SocialCareKit app.</p>
+      </div>
+      <div class="rota-rem" id="ro-app" hidden>
+        <p><strong>Notifications on this phone</strong></p>
+        <p id="ro-app-msg" role="status"></p>
+        <p><button type="button" class="btn btn-primary btn-sm" id="ro-app-btn">Turn on shift reminders</button></p>
+      </div>
+      <div class="rota-rem">
+        <p><strong>Your phone or computer calendar</strong></p>
+        <p>Download your upcoming shifts as calendar events with an alarm before each one. They open in Google Calendar, Apple Calendar or Outlook. Download again after your rota changes: the events update rather than doubling up.</p>
+        <p><button type="button" class="btn btn-outline btn-sm" id="ro-ics">Add upcoming shifts to my calendar</button></p>
+      </div>
+    </div>
+
+    <details class="tool-panel rota-types">
+      <summary><h2 style="display:inline">Shift types and times</h2></summary>
+      <p>Change these to match your employer's shift times. Changes apply to shifts added from now on; shifts already on your rota keep their times.</p>
+      <table class="chart-table"><thead><tr><th>Shift</th><th>Code</th><th>Times</th><th>Unpaid break</th><th><span class="visually-hidden">Actions</span></th></tr></thead><tbody id="ro-type-rows"></tbody></table>
+      <h3 id="ro-tf-title">Add a shift type</h3>
+      <form id="ro-tf" class="chart-entry" novalidate>
+        <div class="form-row"><label for="ro-tf-name">Name</label><input type="text" id="ro-tf-name" maxlength="40" required placeholder="e.g. Twilight"></div>
+        <div class="form-row"><label for="ro-tf-code">Code</label><input type="text" id="ro-tf-code" maxlength="3" placeholder="e.g. T"></div>
+        <div class="form-row"><label for="ro-tf-start">Starts</label><input type="time" id="ro-tf-start" required></div>
+        <div class="form-row"><label for="ro-tf-end">Ends</label><input type="time" id="ro-tf-end" required></div>
+        <div class="form-row"><label for="ro-tf-brk">Unpaid break (mins)</label><input type="number" id="ro-tf-brk" min="0" max="240" step="5" value="0" inputmode="numeric"></div>
+        <div class="form-row"><label for="ro-tf-colour">Colour</label><select id="ro-tf-colour"><option value="teal">Teal</option><option value="amber">Amber</option><option value="blue">Blue</option><option value="purple">Purple</option><option value="green">Green</option><option value="red">Red</option></select></div>
+        <div class="form-row"><button type="submit" class="btn btn-primary" id="ro-tf-save">Add</button> <button type="button" class="btn btn-ghost" id="ro-tf-cancel" hidden>Cancel</button></div>
+      </form>
+    </details>
+
+    <div class="tool-actions">
+      <button type="button" class="btn btn-outline" id="ro-backup">Download backup</button>
+      <label class="btn btn-outline" for="ro-restore">Restore from backup</label><input type="file" id="ro-restore" accept=".json,application/json" class="visually-hidden">
+      <button type="button" class="btn btn-ghost" id="ro-clear">Delete my whole rota</button>
+    </div>
+
+    <section class="how-it-works">
+      <h2>Tips</h2>
+      <ul>
+        <li><strong>Swaps, holidays and extra shifts:</strong> remove a shift, change its times, or tap a day to add one. Automatic monthly shifts never put back a shift you have removed.</li>
+        <li><strong>Rest between shifts:</strong> the Working Time Regulations give most adult workers 11 hours' rest between working days. The rota flags gaps shorter than that. Some care roles can be asked to take "compensatory rest" instead: check with the <a href="/tools/working-time-checker/">Working Time Regulations Checker</a>.</li>
+        <li><strong>48-hour weeks:</strong> a week over 48 hours is flagged. The legal limit is an average over 17 weeks, so one long week is fine unless it keeps happening, or you have opted out in writing.</li>
+        <li><strong>Check your pay:</strong> use your paid hours here with the <a href="/tools/payslip-checker/">Payslip Checker</a>, and the <a href="/tools/sleep-in-pay-checker/">Sleep-in Pay Checker</a> for sleep-ins.</li>
+        <li><strong>Your employer's rota is the one that counts.</strong> This is your own copy, to plan your life and check your hours and pay.</li>
+      </ul>
+    </section>
+
+    <ToolFooter toolSlug={slug} lastReviewed="2026-12-14" related={[
+      { title: 'Working Time Regulations Checker', url: '/tools/working-time-checker/', kind: 'Tool' },
+      { title: 'Holiday Accrual Calculator', url: '/tools/holiday-accrual-calculator/', kind: 'Tool' },
+      { title: 'Sleep-in Pay & Minimum Wage Checker', url: '/tools/sleep-in-pay-checker/', kind: 'Tool' },
+    ]} />
+  </div>
+</div>
+<script is:inline src="/assets/js/tools/records-common.js" defer></script>
+<script is:inline src="/assets/js/tools/shift-rota.js" defer></script>
+</Base>

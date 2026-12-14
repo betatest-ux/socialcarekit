@@ -15,6 +15,7 @@ On top of the website the app adds:
 | **Downloads** (templates, CSV exports, backups) open the system viewer or share sheet | `site/public/assets/js/app-bridge.js` → in-app browser, Filesystem and Share plugins |
 | **Printing** (charts, body map, certificates, CPD log) uses native printing | `app-bridge.js` → `SCKPrint` plugin (`android/.../PrintPlugin.java`, `ios/App/App/CapacitorView.swift`) |
 | **Training reminders.** Phone notifications before courses in My training record run out, and on the day (the person turns them on) | `app-bridge.js` → Local Notifications plugin. The logic is in the website, so changes to it need no app update. The Android notification icon is `res/drawable/ic_stat_notify.xml`. |
+| **Shift reminders.** A phone notification before each shift on the Shift Rota (the person turns them on and picks how long before) | `app-bridge.js` → Local Notifications plugin, with the rota rules in `site/public/assets/js/rota-core.js`. Training and shift reminders are scheduled as one list, soonest first (iOS keeps at most 64). Each time the app opens, automatic monthly shifts are topped up and the list is refreshed. |
 | **Back button** on Android goes to the previous page | `MainActivity.java` |
 | Links to other websites open in the phone's browser | Capacitor default |
 

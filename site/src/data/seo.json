@@ -224,6 +224,11 @@
     "description": "Free personal training record for care workers. See what's due or out of date, add calendar reminders, and print your record. Saved on your device only."
   },
   {
+    "path": "/tools/shift-rota/",
+    "title": "Shift rota planner with reminders for care workers",
+    "description": "Free shift rota for care workers. Set your shift pattern, fill each month automatically, total your hours, check rest breaks and get reminders before every shift."
+  },
+  {
     "path": "/tools/cpd-log/",
     "title": "CPD log for care workers and nurses",
     "description": "Free CPD log for care staff. Record learning and reflections, total your CPD hours, track NMC revalidation and print a portfolio for supervision or appraisal."

@@ -9,7 +9,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var KIT = 'sck_kit_v1';
   // Everything My Kit backs up. Only these keys are ever restored.
-  var BACKUP_KEYS = ['sck_scheme_v1', 'sck_my_training_v1', 'sck_cpd_v1', 'sck_cpd_prefs_v1', 'sck_certs_v1', 'sck_cert_name', 'sck_courses_v1',
+  var BACKUP_KEYS = ['sck_scheme_v1', 'sck_my_training_v1', 'sck_rota_v1', 'sck_cpd_v1', 'sck_cpd_prefs_v1', 'sck_certs_v1', 'sck_cert_name', 'sck_courses_v1',
     'sck_saved_v1', 'sck_kit_v1', 'sck-training-matrix-v1', 'sck_pc_board_v1', 'sck_prefs_v1'];
 
   function load(key, fallback) { try { var v = JSON.parse(localStorage.getItem(key)); return v == null ? fallback : v; } catch (e) { return fallback; } }
@@ -35,6 +35,19 @@
     }).join('');
     $('kit-due-none').hidden = items.length > 0;
     $('kit-due-empty').hidden = !(items.length > 0 && rows.length === 0);
+  }
+
+  // ---- Shifts coming up (Shift Rota, rota-core.js) --------------------------
+  function renderRota() {
+    var K = window.SCKRota;
+    if (!K) return;
+    var d = K.load();
+    var next = K.upcoming(d, 4);
+    $('kit-rota').innerHTML = next.map(function (s) {
+      return '<li class="kit-shift rota-c-' + esc(s.colour) + '"><strong>' + esc(s.name) + '</strong><span>' + esc(K.dayLabel(s.date)) + ', ' + esc(s.start) + '–' + esc(s.end) + '</span></li>';
+    }).join('');
+    $('kit-rota-none').hidden = d.shifts.length > 0 || d.patterns.length > 0;
+    $('kit-rota-empty').hidden = !(d.shifts.length > 0 || d.patterns.length > 0) || next.length > 0;
   }
 
   // ---- Numbers --------------------------------------------------------------
@@ -173,9 +186,10 @@
   window.addEventListener('online', offlineStatus);
   window.addEventListener('offline', offlineStatus);
 
-  function renderAll() { renderDue(); renderStats(); renderTools(); renderLearning(); renderSaved(); }
+  function renderAll() { renderDue(); renderRota(); renderStats(); renderTools(); renderLearning(); renderSaved(); }
   window.addEventListener('storage', renderAll);
   renderAll();
+  document.addEventListener('DOMContentLoaded', renderRota); // rota-core.js loads after this file
   showInstall();
   offlineStatus();
 })();
