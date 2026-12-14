@@ -1,0 +1,275 @@
+---
+import Base from '../../layouts/Base.astro';
+import SpamFields from '../../components/SpamFields.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE } from '../../lib/util';
+import {
+  PREMIUM, sections, tiers, totalCount, sectionCount, groupCount, policyCount, docCount,
+  formatLabel, price, buyLink, tierName, inTier,
+} from '../../lib/premium';
+
+const p = PREMIUM;
+const total = totalCount();
+const policies = policyCount();
+const essentialsTotal = totalCount('essentials');
+const tierDocs = (id: string) => totalCount(id);
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: p.product_name,
+    description: p.lead,
+    brand: { '@type': 'Brand', name: 'SocialCareKit' },
+    url: `${SITE}/premium/`,
+    offers: tiers.map((t) => ({
+      '@type': 'Offer',
+      name: `${p.product_name}: ${t.name}`,
+      price: String(t.price),
+      priceCurrency: 'GBP',
+      availability: 'https://schema.org/InStock',
+      url: `${SITE}/premium/#tier-${t.id}`,
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: p.faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+  },
+];
+const highlightIcons = ['list', 'book', 'notebook', 'pound'];
+---
+<Base
+  title="Children's home policies and documents pack"
+  description={`${total} tailored policies, procedures, forms and registration documents for Ofsted children's homes in England. One-off price from ${price(tiers[0].price)}.`}
+  breadcrumbs={[['Home', '/'], ['Premium document pack', null]]}
+  schema={schema}
+  robots={p.enabled ? null : 'noindex'}
+  aud={{ settings: ['childrens-homes'], nations: ['england'] }}
+>
+<link slot="head" rel="stylesheet" href="/assets/css/premium.css">
+
+<section class="hero pm-hero">
+  <div class="hero-fx" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="dots"></span></div>
+  <div class="container">
+    <p class="hero-eyebrow"><span class="pm-star" aria-hidden="true">★</span>Premium · Children's homes in England</p>
+    <h1>{p.headline}</h1>
+    <p class="lead">{p.lead}</p>
+    <p class="hero-ctas">
+      <a class="btn btn-accent" href="#pricing">See prices</a>
+      <a class="btn btn-glass" href="#contents">See all {total} documents</a>
+    </p>
+    <ul class="hero-stats" aria-label="The pack in numbers">
+      <li><strong>{total}</strong><span>documents</span></li>
+      <li><strong>{policies}</strong><span>policies</span></li>
+      <li><strong>{sections.length}</strong><span>organised folders</span></li>
+      <li><strong>{price(tiers[0].price)}</strong><span>one-off, from</span></li>
+    </ul>
+  </div>
+</section>
+
+{!p.enabled && (
+<div class="container"><div class="notice notice-warn" style="margin-top:1.5rem"><p><strong>This pack isn't on sale at the moment.</strong> <a href="/contact/">Contact us</a> if you'd like to hear when it's available again.</p></div></div>
+)}
+
+<section class="section">
+  <div class="container">
+    <h2 class="home-section-h" style="margin-top:0">A complete, joined-up set, not a folder of odds and ends</h2>
+    <p class="pm-intro">Written while setting up a real children's home, every document uses the same house style and reference numbers, and points to the policies and forms it relies on. So your procedures match your forms, your forms match your Statement of Purpose, and inspectors see one consistent system.</p>
+    <div class="grid grid-2 pm-highlights">
+      {p.highlights.map((h, i) => (
+        <div class="card pm-highlight"><div class="card-icon"><Icon name={highlightIcons[i % highlightIcons.length]} /></div><p>{h}</p></div>
+      ))}
+    </div>
+    <p class="form-hint pm-scope">{p.audience_note}</p>
+  </div>
+</section>
+
+<section class="section section-soft" id="pricing" aria-labelledby="pricing-h">
+  <div class="container">
+    <h2 id="pricing-h" class="home-section-h" style="margin-top:0">Choose your pack</h2>
+    <p class="pm-intro">One-off prices per organisation. No subscription, and no VAT to add. Every pack is tailored to your company before we send it.</p>
+    <div class="pm-tiers">
+      {tiers.map((t) => {
+        const link = buyLink(t);
+        return (
+        <article class={`pm-tier${t.featured ? ' is-featured' : ''}`} id={`tier-${t.id}`} aria-labelledby={`tier-${t.id}-h`}>
+          {t.featured && <p class="pm-ribbon">Most popular</p>}
+          <h3 id={`tier-${t.id}-h`}>{t.name}</h3>
+          <p class="pm-tagline">{t.tagline}</p>
+          <p class="pm-price"><span class="pm-amount">{price(t.price)}</span> <span class="pm-per">one-off</span></p>
+          <p class="pm-count"><strong>{tierDocs(t.id)} documents</strong>{t.id === 'bespoke' ? ' plus tailoring services' : ''}</p>
+          <ul class="pm-includes">
+            {t.includes.map((line) => <li>{line}</li>)}
+          </ul>
+          <p class="pm-delivery"><Icon name="clock" /> Ready within {t.delivery_days} working days of your details</p>
+          <div class="pm-actions">
+            {link
+              ? <a class={`btn ${t.featured ? 'btn-accent' : 'btn-primary'}`} href={link} rel="noopener" data-buy={t.id}>Buy {t.name} · {price(t.price)}</a>
+              : <a class={`btn ${t.featured ? 'btn-accent' : 'btn-primary'}`} href={`/premium/?tier=${t.id}#enquire`} data-enquire={t.id}>Order {t.name}</a>}
+            <a class="btn btn-outline" href={`/premium/?tier=${t.id}#enquire`} data-enquire={t.id}>Ask a question</a>
+          </div>
+        </article>
+        );
+      })}
+    </div>
+    <p class="form-hint pm-pay-note">{tiers.some((t) => buyLink(t)) ? 'Secure card payment by Stripe (Visa, Mastercard, Amex, Apple Pay and Google Pay). ' : ''}Prefer an invoice or bank transfer? <a href="/premium/?pay=invoice#enquire" data-enquire="invoice">Send an enquiry</a>. By buying you agree to the <a href="/premium/terms/">terms of sale</a>.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="how-h">
+  <div class="container">
+    <h2 id="how-h" class="home-section-h" style="margin-top:0">How it works</h2>
+    <ol class="pm-steps">
+      {p.how_it_works.map((s, i) => (
+        <li><span class="pm-step-n" aria-hidden="true">{i + 1}</span><h3>{s.title}</h3><p>{s.text}</p></li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<section class="section section-soft" id="contents" aria-labelledby="contents-h">
+  <div class="container">
+    <h2 id="contents-h" class="home-section-h" style="margin-top:0">Everything in the pack</h2>
+    <p class="pm-intro">The full list of all {total} documents, in the folders you'll receive. <strong>Essentials</strong> includes the {essentialsTotal} documents marked Essentials; <strong>Complete</strong> and <strong>Bespoke</strong> include every document.</p>
+
+    <nav class="pm-jump" aria-label="Folders in the pack">
+      {sections.map((s, i) => (
+        <a href={`#sec-${s.id}`}><span class="pm-jump-n">{String(i + 1).padStart(2, '0')}</span><span class="pm-jump-name">{s.name}</span><span class="pm-jump-c">{sectionCount(s)}</span></a>
+      ))}
+    </nav>
+
+    <div class="pm-tools" data-pm-tools hidden>
+      <div class="pm-search">
+        <label for="pm-q" class="visually-hidden">Search the documents</label>
+        <input type="search" id="pm-q" placeholder="Search the documents, e.g. missing, medication, Reg 44" autocomplete="off">
+      </div>
+      <div class="filter-bar pm-filter" role="group" aria-label="Show documents in">
+        <button type="button" class="chip" data-pm-tier="bespoke" aria-pressed="true">All documents</button>
+        <button type="button" class="chip" data-pm-tier="essentials" aria-pressed="false">Essentials only</button>
+      </div>
+      <div class="pm-tool-btns">
+        <button type="button" class="btn btn-sm btn-outline" data-pm-expand>Open all folders</button>
+        <button type="button" class="btn btn-sm btn-outline" data-pm-print>Print the list</button>
+      </div>
+      <p class="form-hint pm-live" id="pm-live" aria-live="polite"></p>
+    </div>
+
+    <div class="pm-sections">
+      {sections.map((s, i) => (
+      <details class="pm-section" id={`sec-${s.id}`} data-pm-section open={i === 0}>
+        <summary>
+          <span class="pm-sec-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <span class="pm-sec-title">{s.name}</span>
+          <span class="pm-sec-count" data-pm-count>{sectionCount(s)} documents</span>
+        </summary>
+        <div class="pm-sec-body">
+          {s.intro && <p class="pm-sec-intro">{s.intro}</p>}
+          {s.groups.map((g) => (
+          <div class="pm-group" data-pm-group data-tier={g.tier}>
+            <h3 class="pm-group-h">
+              <span>{g.name}</span>
+              <span class={`pm-badge pm-badge-${g.tier}`}>{g.tier === 'essentials' ? 'All packs' : `${tierName('complete')} & ${tierName('bespoke')}`}</span>
+              <span class="pm-group-c" data-pm-gcount>{groupCount(g)}</span>
+            </h3>
+            <ul class="pm-docs">
+              {g.docs.map((d) => (
+              <li data-pm-doc data-search={`${d.title} ${d.desc ?? ''} ${g.name} ${s.name}`.toLowerCase()}>
+                <span class={`pm-fmt pm-fmt-${d.format ?? 'docx'}`}>{formatLabel(d.format)}</span>
+                <span class="pm-doc-text"><strong>{d.title}</strong>{docCount(d) > 1 && <span class="pm-multi">{docCount(d)} documents</span>}{d.desc && <span class="pm-doc-desc">{d.desc}</span>}</span>
+              </li>
+              ))}
+            </ul>
+          </div>
+          ))}
+        </div>
+      </details>
+      ))}
+    </div>
+    <p class="pm-none" data-pm-none hidden>No documents match your search. Try another word, or <a href="#enquire">ask us</a> whether the pack covers it.</p>
+    <p class="form-hint">Every document comes as an editable file with your logo, a reference number, version control and a review date. Templates on the free <a href="/templates/">template library</a> stay free.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="faq-h">
+  <div class="container pm-narrow">
+    <h2 id="faq-h" class="home-section-h" style="margin-top:0">Questions</h2>
+    <div class="pm-faqs">
+      {p.faqs.map((f) => (
+        <details class="pm-faq"><summary>{f.question}</summary><p>{f.answer}</p></details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft" id="enquire" aria-labelledby="enquire-h">
+  <div class="container pm-narrow">
+    <h2 id="enquire-h" class="home-section-h" style="margin-top:0">Ask us about the pack</h2>
+    <div class="notice notice-success" data-show-if="sent" hidden><p><strong>Thank you, we've got your enquiry.</strong> We'll reply by email within one working day.</p></div>
+    <div data-hide-if="sent">
+    <p>Have a question, want a sample, need an invoice, or ready to order without paying online? Send us a few details and we'll reply within one working day.</p>
+    <form method="post" action="/api/premium-enquiry" class="pm-form">
+      <SpamFields />
+      <div class="pm-form-grid">
+        <div class="form-row">
+          <label for="pe-name">Your name</label>
+          <input type="text" id="pe-name" name="name" required maxlength="120" autocomplete="name">
+        </div>
+        <div class="form-row">
+          <label for="pe-email">Email</label>
+          <input type="email" id="pe-email" name="email" required maxlength="190" autocomplete="email">
+        </div>
+        <div class="form-row">
+          <label for="pe-org">Organisation (optional)</label>
+          <input type="text" id="pe-org" name="organisation" maxlength="190" autocomplete="organization">
+        </div>
+        <div class="form-row">
+          <label for="pe-phone">Phone (optional)</label>
+          <input type="tel" id="pe-phone" name="phone" maxlength="40" autocomplete="tel">
+        </div>
+        <div class="form-row">
+          <label for="pe-tier">Which pack?</label>
+          <select id="pe-tier" name="tier">
+            <option value="">Not sure yet</option>
+            {tiers.map((t) => <option value={t.id}>{t.name} ({price(t.price)})</option>)}
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="pe-stage">Where are you up to?</label>
+          <select id="pe-stage" name="stage">
+            <option value="">Choose one (optional)</option>
+            <option>Planning a new children's home</option>
+            <option>Applying to register with Ofsted</option>
+            <option>Already registered, updating our documents</option>
+            <option>Consultant buying for a client</option>
+            <option>Something else</option>
+          </select>
+        </div>
+      </div>
+      <fieldset class="form-row pm-checks">
+        <legend class="visually-hidden">Options</legend>
+        <label><input type="checkbox" name="sample" value="yes"> Send me a sample document</label>
+        <label><input type="checkbox" name="invoice" value="yes" id="pe-invoice"> I'd like to pay by invoice or bank transfer</label>
+      </fieldset>
+      <div class="form-row">
+        <label for="pe-message">Your message (optional)</label>
+        <textarea id="pe-message" name="message" maxlength="4000" rows="5"></textarea>
+        <p class="form-hint">Please don't include any information about children or young people.</p>
+      </div>
+      <button type="submit" class="btn btn-primary">Send enquiry</button>
+      <p class="form-hint">We use your details only to reply to you. See our <a href="/privacy/">privacy notice</a>.</p>
+    </form>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container pm-narrow pm-smallprint">
+    <h2 class="visually-hidden">Before you buy</h2>
+    <p><strong>Before you use the documents:</strong> the pack is a professionally drafted starting point, not legal advice. Your Registered Manager should read and adopt every policy, and we recommend an HR adviser or solicitor checks the employment contracts and placement terms. The licence covers every home run by the company that buys it. <a href="/premium/terms/">Terms of sale</a>.</p>
+  </div>
+</section>
+
+<script is:inline src="/assets/js/form-status.js" defer slot="end"></script>
+<script is:inline src="/assets/js/premium.js" defer slot="end"></script>
+</Base>

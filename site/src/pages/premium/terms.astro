@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import { PREMIUM, tiers, price } from '../../lib/premium';
+import { formatDate as formatDateLong } from '../../lib/util';
+const p = PREMIUM;
+const s = p.seller;
+const sellerName = s.legal_name?.trim() ? `${s.legal_name.trim()}${s.trading_name?.trim() ? `, trading as ${s.trading_name.trim()}` : ''}` : (s.trading_name || 'SocialCareKit');
+const bespoke = tiers.find((t) => t.id === 'bespoke');
+---
+<Base title="Terms of sale: document pack" description={`Terms of sale for the ${p.product_name}: what you buy, delivery, refunds and the licence.`} breadcrumbs={[['Home', '/'], ['Premium document pack', '/premium/'], ['Terms of sale', null]]}>
+<link slot="head" rel="stylesheet" href="/assets/css/premium.css">
+<div class="section">
+  <div class="container pm-narrow pm-terms">
+    <h1>Terms of sale: {p.product_name}</h1>
+    <p class="meta-line">Last updated: {formatDateLong(p.terms_updated)}</p>
+    <p>These terms apply when you buy the {p.product_name} (“the pack”) from {sellerName} (“we”, “us”). They sit alongside our general <a href="/terms/">terms of use</a>. Please read them before you buy.</p>
+
+    <h2>1. Who we are</h2>
+    <p>{sellerName}.{s.address?.trim() && <> Address: {s.address.trim()}.</>} Contact us {s.email?.trim() ? <>at <a href={`mailto:${s.email.trim()}`}>{s.email.trim()}</a> or </> : ''}through our <a href="/contact/">contact form</a>. We are not registered for VAT, so no VAT is charged.</p>
+
+    <h2>2. What you are buying</h2>
+    <p>A one-off purchase of editable Word and Excel documents for a children's home in England, tailored with the details you give us. The documents in each pack ({tiers.map((t, i) => <>{i > 0 && (i === tiers.length - 1 ? ' and ' : ', ')}{t.name} at {price(t.price)}</>)}) are listed on the <a href="/premium/#contents">pack page</a>.{bespoke && <> The {bespoke.name} pack also includes a one-hour planning call, one round of changes requested within 30 days of delivery, and updated documents for 12 months when the law or statutory guidance changes.</>}</p>
+
+    <h2>3. Ordering and payment</h2>
+    <ul>
+      <li>You can pay by card through Stripe, or ask for an invoice. Prices are shown on the pack page and are the full price: there is no VAT or delivery charge.</li>
+      <li>A contract is formed when your payment is taken or, for invoices, when we confirm your order in writing.</li>
+      <li>Invoices are payable within 14 days. We start work when the invoice is paid, unless we agree otherwise.</li>
+    </ul>
+
+    <h2>4. Tailoring and delivery</h2>
+    <ul>
+      <li>After paying, you give us your company details through the form we link to. We tailor the documents using only what you give us; anything you haven't decided is left as a clearly marked [placeholder].</li>
+      <li>We aim to deliver within the working days shown for your pack, counted from the day we have your details and logo. We'll tell you straight away if we expect a delay.</li>
+      <li>We deliver the pack by email, as a download link or attachment. Please download and keep a copy.</li>
+      <li>You are responsible for the accuracy of the details you give us.</li>
+    </ul>
+
+    <h2>5. Cancellations and refunds</h2>
+    <ul>
+      <li>You can cancel for a full refund at any time before we start tailoring your pack, which is when we receive your details.</li>
+      <li>Because the pack is digital content made to your specification, once we have started tailoring it you can't cancel for a refund. If you are buying as a consumer rather than a business, you agree to this when you send us your details, and you accept that you lose your right to cancel under the Consumer Contracts Regulations 2013 at that point.</li>
+      <li>If a document is faulty, incomplete or doesn't match the description on the pack page, tell us within 30 days of delivery and we'll correct it free of charge. If we can't, we'll refund the price of the pack, in full or in part.</li>
+    </ul>
+
+    <h2>6. Your licence to use the documents</h2>
+    <p>When you have paid, we give your company a permanent, non-exclusive licence to use, copy, adapt and print the documents in every children's home it runs. You may share them with your staff, and with your independent person, placing authorities, Ofsted and your professional advisers in the course of running your homes. You may not:</p>
+    <ul>
+      <li>sell, give away, publish or share the documents, adapted or not, outside your company or group;</li>
+      <li>use them to make a document pack, template library or similar product for others;</li>
+      <li>if you are a consultant, use them for more than the one client organisation named on the order.</li>
+    </ul>
+    <p>We keep the copyright in the documents. Our general template licence still applies to the free templates in the <a href="/templates/">template library</a>.</p>
+
+    <h2>7. Using the documents responsibly</h2>
+    <p>The pack is a professionally drafted starting point, not legal advice. You are responsible for checking that the documents suit your homes and the children you care for, for adopting them through your own governance, and for keeping them up to date. Your Registered Manager should read and approve every policy. We recommend an HR adviser or solicitor checks the employment contracts and placement terms before you use them. Buying the pack doesn't guarantee Ofsted registration or any inspection outcome.</p>
+
+    <h2>8. Our liability</h2>
+    <p>Nothing in these terms limits our liability for death or personal injury caused by our negligence, for fraud, or for anything else the law doesn't allow us to limit. If you buy as a business, we aren't liable for loss of profit, business or contracts, or for indirect loss, and our total liability for the pack is limited to the price you paid for it. If you buy as a consumer, you have legal rights in relation to digital content that isn't as described or of satisfactory quality, and these terms don't affect them.</p>
+
+    <h2>9. Your information</h2>
+    <p>We use the details you give us only to prepare and deliver your pack, to keep records for tax and accounting, and to contact you about your order. Stripe processes card payments; we never see your full card details. See our <a href="/privacy/">privacy notice</a>.</p>
+
+    <h2>10. General</h2>
+    <p>These terms are the whole agreement for the pack. If any part is found to be unenforceable, the rest still applies. They are governed by the law of England and Wales, and the courts of England and Wales have jurisdiction.</p>
+  </div>
+</div>
+</Base>

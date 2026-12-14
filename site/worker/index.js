@@ -7,6 +7,8 @@
  *   POST /api/contact       contact form          → email to FORM_TO
  *   POST /api/report-error  "report an error" form → email to FORM_TO
  *   POST /api/newsletter    newsletter sign-up     → Brevo double opt-in, or email to FORM_TO
+ *   POST /api/premium-enquiry  document pack enquiry           → email to FORM_TO
+ *   POST /api/premium-order    document pack tailoring details → email to FORM_TO
  *   GET  /api/health        quick check that the Worker is up
  *   GET  /api/auth          editor "Sign In with GitHub": sends you to GitHub
  *   GET  /api/callback      GitHub sends you back here; the token goes to the editor
@@ -38,7 +40,13 @@ export default {
     }
     if (path === '/api/auth') return githubAuth(request, env, url);
     if (path === '/api/callback') return githubCallback(request, env, url);
-    const handler = { '/api/contact': contact, '/api/report-error': reportError, '/api/newsletter': newsletter }[path];
+    const handler = {
+      '/api/contact': contact,
+      '/api/report-error': reportError,
+      '/api/newsletter': newsletter,
+      '/api/premium-enquiry': premiumEnquiry,
+      '/api/premium-order': premiumOrder,
+    }[path];
     if (!handler) {
       return env.ASSETS ? env.ASSETS.fetch(request) : new Response('Not found', { status: 404 });
     }
@@ -318,6 +326,79 @@ async function newsletter(form, env, url) {
   return back(url, ret + '?subscribed=1');
 }
 
+// ---- Premium document pack (/premium/) ----
+//
+// Nothing is stored: both forms are emailed to FORM_TO, with Reply-To set to the buyer.
+// Card payments happen on Stripe's own checkout page (Payment Links); Stripe sends the
+// buyer to /premium/thank-you/, whose form is premiumOrder below.
+
+const PREMIUM_TIERS = { essentials: 'Essentials', complete: 'Complete', bespoke: 'Bespoke' };
+const tierLabel = (v) => PREMIUM_TIERS[v] || '(not chosen)';
+
+async function premiumEnquiry(form, env, url) {
+  const done = '/premium/?sent=1#enquire';
+  if (looksLikeSpam(form)) return back(url, done);
+  const email = validEmail(field(form, 'email', 190));
+  const name = field(form, 'name', 120);
+  if (!email || !name) return back(url, '/premium/#enquire');
+  const wants = [form.get('sample') === 'yes' && 'a sample document', form.get('invoice') === 'yes' && 'to pay by invoice'].filter(Boolean);
+  const tier = tierLabel(field(form, 'tier', 20));
+  await notify(env, {
+    subject: `Document pack enquiry: ${tier}${wants.length ? ` (wants ${wants.join(' and ')})` : ''}`,
+    replyTo: email,
+    lines: [
+      ['Name', name],
+      ['Email', email],
+      ['Organisation', field(form, 'organisation', 190) || '(not given)'],
+      ['Phone', field(form, 'phone', 40) || '(not given)'],
+      ['Pack', tier],
+      ['Stage', field(form, 'stage', 120) || '(not given)'],
+      ['Sample document', form.get('sample') === 'yes' ? 'Yes, please send one' : 'No'],
+      ['Pay by invoice', form.get('invoice') === 'yes' ? 'Yes' : 'No'],
+      ['Timing check', timingNote(form)],
+    ],
+    message: field(form, 'message', 4000),
+  });
+  return back(url, done);
+}
+
+const ORDER_FIELDS = [
+  ['Your order', [['receipt', 'Stripe receipt number', 60], ['session_id', 'Stripe checkout reference', 260]]],
+  ['About you', [['name', 'Name', 120], ['role', 'Role', 120], ['email', 'Email', 190], ['phone', 'Phone', 40]]],
+  ['Company', [['company', 'Legal name', 190], ['company_number', 'Company number', 20], ['brand_name', 'Name on documents', 190],
+    ['website_url', 'Website', 190], ['office', 'Registered office', 300], ['colours', 'Brand colours', 120], ['doc_contact', 'Contact details for documents', 190]]],
+  ['Home', [['home_name', 'Home name', 120], ['homes', 'Homes using the pack', 20], ['beds', 'Beds', 20], ['ages', 'Age range', 40],
+    ['needs', 'Children cared for', 1000], ['local_authority', 'Host local authority', 120], ['registration', 'Registration status', 60]]],
+  ['Team and approach', [['ri_name', 'Responsible Individual', 120], ['rm_name', 'Registered Manager', 120], ['staffing', 'Staffing pattern', 300],
+    ['therapeutic_model', 'Therapeutic model', 190], ['pi_model', 'Physical intervention model', 120], ['recording_system', 'Recording system', 120]]],
+];
+
+async function premiumOrder(form, env, url) {
+  const done = '/premium/thank-you/?sent=1';
+  if (looksLikeSpam(form)) return back(url, done);
+  const email = validEmail(field(form, 'email', 190));
+  const name = field(form, 'name', 120);
+  const company = field(form, 'company', 190);
+  const tierId = field(form, 'tier', 20);
+  if (!email || !name || !company || !PREMIUM_TIERS[tierId]) return back(url, '/premium/thank-you/');
+  const lines = [['Pack', tierLabel(tierId)]];
+  for (const [heading, fields] of ORDER_FIELDS) {
+    lines.push(['', ''], [`== ${heading}`, '']);
+    for (const [key, label, max] of fields) {
+      const v = key === 'email' ? email : field(form, key, max).replace(/\n+/g, ' / ');
+      lines.push([label, v || '-']);
+    }
+  }
+  lines.push(['', ''], ['Timing check', timingNote(form)]);
+  await notify(env, {
+    subject: `Document pack order: ${tierLabel(tierId)} for ${company}`,
+    replyTo: email,
+    lines,
+    message: field(form, 'message', 4000),
+  });
+  return back(url, done);
+}
+
 // ---- Helpers ----------------------------------------------------------------
 
 function newsletterMode(env) {
@@ -326,7 +407,7 @@ function newsletterMode(env) {
 
 /** Sends a plain-text email to the site owner through Cloudflare Email Service. */
 async function notify(env, { subject, replyTo, lines, message }) {
-  const body = lines.map(([k, v]) => `${k}: ${v}`).join('\n') + (message ? `\n\n${message}\n` : '\n');
+  const body = lines.map(([k, v]) => (k ? (v ? `${k}: ${v}` : k) : '')).join('\n') + (message ? `\n\n${message}\n` : '\n');
   if (!env.EMAIL || !env.FORM_TO) {
     console.error('Form email not sent: EMAIL binding or FORM_TO is missing.', subject);
     return false;

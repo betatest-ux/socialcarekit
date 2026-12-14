@@ -1,0 +1,184 @@
+---
+import Base from '../../layouts/Base.astro';
+import SpamFields from '../../components/SpamFields.astro';
+import { PREMIUM, tiers, price } from '../../lib/premium';
+// Stripe sends buyers here after paying (see SETUP-CLOUDFLARE.md, "Selling the document pack"):
+// /premium/thank-you/?tier=complete&session_id={CHECKOUT_SESSION_ID}
+---
+<Base title="Thank you for your order" description="Tell us about your company so we can tailor your document pack." robots="noindex" breadcrumbs={[['Home', '/'], ['Premium document pack', '/premium/'], ['Your details', null]]}>
+<link slot="head" rel="stylesheet" href="/assets/css/premium.css">
+<div class="section">
+  <div class="container pm-narrow">
+    <div class="notice notice-success" data-show-if="sent" hidden>
+      <p><strong>Thank you, we've got your details.</strong> We'll email you within one working day to confirm, and again when your pack is ready. If you haven't already, please email your logo to {PREMIUM.seller.email ? <a href={`mailto:${PREMIUM.seller.email}`}>{PREMIUM.seller.email}</a> : 'us in reply to our email'}.</p>
+      <p><a href="/">Back to SocialCareKit</a></p>
+    </div>
+    <div data-hide-if="sent">
+    <h1>Thank you for your order</h1>
+    <p class="lead" style="max-width:700px">Your payment has gone through and Stripe has emailed you a receipt. Now tell us about your company, so we can tailor every document before we send it.</p>
+    <div class="notice"><p>It takes about 10 minutes. If you don't know something yet, such as a manager's name, leave it blank and we'll leave a clearly marked [placeholder] for you to fill in later. <strong>Please don't include the home's address, or any information about children or young people.</strong></p></div>
+
+    <form method="post" action="/api/premium-order" class="pm-form">
+      <SpamFields />
+      <input type="hidden" name="session_id" value="" data-session>
+
+      <fieldset class="pm-fieldset">
+        <legend>Your order</legend>
+        <div class="pm-form-grid">
+          <div class="form-row">
+            <label for="po-tier">Pack you bought</label>
+            <select id="po-tier" name="tier" required data-tier-select>
+              <option value="">Choose your pack</option>
+              {tiers.map((t) => <option value={t.id}>{t.name} ({price(t.price)})</option>)}
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="po-receipt">Stripe receipt number (optional)</label>
+            <input type="text" id="po-receipt" name="receipt" maxlength="60" placeholder="e.g. 1234-5678">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="pm-fieldset">
+        <legend>About you</legend>
+        <div class="pm-form-grid">
+          <div class="form-row">
+            <label for="po-name">Your name</label>
+            <input type="text" id="po-name" name="name" required maxlength="120" autocomplete="name">
+          </div>
+          <div class="form-row">
+            <label for="po-role">Your role (optional)</label>
+            <input type="text" id="po-role" name="role" maxlength="120" placeholder="e.g. Director, Responsible Individual">
+          </div>
+          <div class="form-row">
+            <label for="po-email">Email</label>
+            <input type="email" id="po-email" name="email" required maxlength="190" autocomplete="email">
+          </div>
+          <div class="form-row">
+            <label for="po-phone">Phone (optional)</label>
+            <input type="tel" id="po-phone" name="phone" maxlength="40" autocomplete="tel">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="pm-fieldset">
+        <legend>Your company</legend>
+        <p class="form-hint">These go on every document: the header, the policies and the contracts.</p>
+        <div class="pm-form-grid">
+          <div class="form-row">
+            <label for="po-company">Company's legal name</label>
+            <input type="text" id="po-company" name="company" required maxlength="190" autocomplete="organization" placeholder="e.g. Example Care Ltd">
+          </div>
+          <div class="form-row">
+            <label for="po-number">Company number (optional)</label>
+            <input type="text" id="po-number" name="company_number" maxlength="20">
+          </div>
+          <div class="form-row">
+            <label for="po-brand">Name on the documents, if different (optional)</label>
+            <input type="text" id="po-brand" name="brand_name" maxlength="190">
+          </div>
+          <div class="form-row">
+            <label for="po-web">Website (optional)</label>
+            <input type="url" id="po-web" name="website_url" maxlength="190" placeholder="https://">
+          </div>
+          <div class="form-row pm-wide">
+            <label for="po-office">Registered office address (optional)</label>
+            <input type="text" id="po-office" name="office" maxlength="300">
+            <p class="form-hint">Your company's registered office, as on Companies House. Not the children's home.</p>
+          </div>
+          <div class="form-row">
+            <label for="po-colours">Brand colours (optional)</label>
+            <input type="text" id="po-colours" name="colours" maxlength="120" placeholder="e.g. navy #1F3A5F and gold">
+          </div>
+          <div class="form-row">
+            <label for="po-contact">Phone and email to print on documents (optional)</label>
+            <input type="text" id="po-contact" name="doc_contact" maxlength="190">
+          </div>
+        </div>
+        <p class="form-hint">We'll ask you to email your logo after you send this form.</p>
+      </fieldset>
+
+      <fieldset class="pm-fieldset">
+        <legend>Your home</legend>
+        <div class="pm-form-grid">
+          <div class="form-row">
+            <label for="po-home">Home name (optional)</label>
+            <input type="text" id="po-home" name="home_name" maxlength="120">
+          </div>
+          <div class="form-row">
+            <label for="po-homes">How many homes will use the pack?</label>
+            <input type="text" id="po-homes" name="homes" maxlength="20" inputmode="numeric" placeholder="e.g. 1">
+          </div>
+          <div class="form-row">
+            <label for="po-beds">Number of beds</label>
+            <input type="text" id="po-beds" name="beds" maxlength="20" inputmode="numeric" placeholder="e.g. 3">
+          </div>
+          <div class="form-row">
+            <label for="po-ages">Age range</label>
+            <input type="text" id="po-ages" name="ages" maxlength="40" placeholder="e.g. 8 to 17">
+          </div>
+          <div class="form-row pm-wide">
+            <label for="po-needs">The children you will care for</label>
+            <textarea id="po-needs" name="needs" maxlength="1000" rows="3" placeholder="e.g. emotional and behavioural difficulties; autism, ADHD or learning disabilities"></textarea>
+          </div>
+          <div class="form-row">
+            <label for="po-la">Host local authority (county or council)</label>
+            <input type="text" id="po-la" name="local_authority" maxlength="120" placeholder="e.g. Kent County Council">
+          </div>
+          <div class="form-row">
+            <label for="po-status">Registration status</label>
+            <select id="po-status" name="registration">
+              <option value="">Choose one</option>
+              <option>Not yet applied</option>
+              <option>Application sent to Ofsted</option>
+              <option>Registered</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="pm-fieldset">
+        <legend>Your team and approach</legend>
+        <p class="form-hint">Optional for Essentials and Complete. For Bespoke, the more you tell us the more closely we can write the policies around how you work.</p>
+        <div class="pm-form-grid">
+          <div class="form-row">
+            <label for="po-ri">Responsible Individual's name</label>
+            <input type="text" id="po-ri" name="ri_name" maxlength="120">
+          </div>
+          <div class="form-row">
+            <label for="po-rm">Registered Manager's name</label>
+            <input type="text" id="po-rm" name="rm_name" maxlength="120">
+          </div>
+          <div class="form-row">
+            <label for="po-staffing">Staffing pattern</label>
+            <input type="text" id="po-staffing" name="staffing" maxlength="300" placeholder="e.g. 2 day staff, sleep-in, 1 waking night">
+          </div>
+          <div class="form-row">
+            <label for="po-model">Therapeutic model</label>
+            <input type="text" id="po-model" name="therapeutic_model" maxlength="190" placeholder="e.g. PACE, trauma-informed, clinical psychologist">
+          </div>
+          <div class="form-row">
+            <label for="po-pi">Physical intervention training</label>
+            <input type="text" id="po-pi" name="pi_model" maxlength="120" placeholder="e.g. Team-Teach, PRICE">
+          </div>
+          <div class="form-row">
+            <label for="po-system">Electronic recording system</label>
+            <input type="text" id="po-system" name="recording_system" maxlength="120" placeholder="e.g. Clearcare, Charms, Access">
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="form-row">
+        <label for="po-message">Anything else we should know? (optional)</label>
+        <textarea id="po-message" name="message" maxlength="4000" rows="5"></textarea>
+        <p class="form-hint">For example, documents you'd like us to start with, or a date you need the pack by.</p>
+      </div>
+      <button type="submit" class="btn btn-primary">Send my details</button>
+      <p class="form-hint">We use these details only to prepare your pack. See our <a href="/privacy/">privacy notice</a> and the <a href="/premium/terms/">terms of sale</a>.</p>
+    </form>
+    </div>
+  </div>
+</div>
+<script is:inline src="/assets/js/form-status.js" defer slot="end"></script>
+<script is:inline src="/assets/js/premium.js" defer slot="end"></script>
+</Base>

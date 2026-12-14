@@ -4,6 +4,7 @@ import { templateAudience } from '../../lib/audience';
 import path from 'node:path';
 import Base from '../../layouts/Base.astro';
 import SaveButton from '../../components/SaveButton.astro';
+import PremiumPromo from '../../components/PremiumPromo.astro';
 import { templates } from '../../lib/content';
 import { SITE, formatDate, isoDate, regulatorLabel, seededShuffle, metaDescription } from '../../lib/util';
 
@@ -47,6 +48,7 @@ const pageTitle = [`${t.title} — free template`, `${t.title} template`].find(f
   breadcrumbs={[['Home', '/'], ['Templates', '/templates/'], [t.title, null]]}
   schema={schema}
 >
+{t.regulator !== 'cqc' && <link slot="head" rel="stylesheet" href="/assets/css/premium.css">}
 <div class="section">
   <div class="container">
     <div class="grid" style="grid-template-columns:1fr;max-width:760px">
@@ -69,6 +71,8 @@ const pageTitle = [`${t.title} — free template`, `${t.title} template`].find(f
         <p class="form-hint">Free for use within your organisation — no resale or republication. <a href="/terms/">Template licence</a>. Review against your own policies before use; <a href="/report-error/?tool=template">report a problem</a> with this template.</p>
       </div>
     </div>
+
+    {t.regulator !== 'cqc' && <div style="max-width:760px;margin-top:1.5rem"><PremiumPromo heading="Want every document for your children's home?" compact /></div>}
 
     {related.length > 0 && (
     <aside class="related-block" aria-label="Related templates">
