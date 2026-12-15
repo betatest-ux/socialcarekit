@@ -58,7 +58,7 @@ const offlineCss = `
 // Tools that keep a personal record are left out: this screen has its own storage, separate from
 // the site's, so a record typed here would not appear in the app once it is back online. In the app
 // they work offline anyway, through the site's service worker, once the app has been opened online.
-const RECORD_TOOLS = ['/tools/my-training-record/', '/tools/cpd-log/', '/tools/training-matrix/'];
+const RECORD_TOOLS = ['/tools/my-training-record/', '/tools/cpd-log/', '/tools/training-matrix/', '/tools/shift-rota/'];
 
 // CSS and scripts shared by every tool are stored once and put back when a tool opens (<!--S0--> etc.).
 const shared = [];

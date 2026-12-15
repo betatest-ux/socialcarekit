@@ -335,6 +335,27 @@
     ]
   },
   {
+    "tool": "shift-rota",
+    "questions": [
+      {
+        "question": "How do automatic monthly shifts work?",
+        "answer": "Save your shift pattern, such as 4 on 4 off or Monday to Friday earlies, and choose it under Automatic monthly shifts. This month and next month are filled straight away, and each new month is added as it comes round. Shifts you remove or change for swaps or holidays stay as you left them."
+      },
+      {
+        "question": "Can I get a reminder before each shift?",
+        "answer": "Yes, three ways. In the SocialCareKit app, turn on shift reminders and your phone notifies you before each shift, even when the app is closed. In a browser, turn on notifications and you get one while SocialCareKit is open in a tab. Or add your shifts to your phone's calendar with an alarm before each one."
+      },
+      {
+        "question": "Where is my rota saved?",
+        "answer": "Only on the device and browser you use. There's no account and nothing is sent to our servers. Download a backup now and then, or use My Kit's backup, to move your rota to a new phone."
+      },
+      {
+        "question": "Why does it warn me about short rest?",
+        "answer": "Under the Working Time Regulations most adult workers are entitled to 11 hours' rest between working days. The rota flags gaps shorter than that, and weeks over 48 hours, so you can check them with your manager."
+      }
+    ]
+  },
+  {
     "tool": "cpd-log",
     "questions": [
       {

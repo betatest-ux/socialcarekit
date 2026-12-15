@@ -100,6 +100,11 @@ export const tools: Record<string, Tool> = {
     blurb: 'Your own record of the training you have done, with due dates, out-of-date warnings and calendar reminders. Saved on your device only.',
     icon: 'cap',
   },
+  'shift-rota': {
+    title: 'Shift Rota & Reminders',
+    blurb: 'Set up your shift pattern and your rota fills itself in every month, with your hours, rest-break checks and reminders before each shift.',
+    icon: 'calendar',
+  },
   'cpd-log': {
     title: 'CPD Log',
     blurb: 'Record your learning and reflections, total your CPD hours, track NMC revalidation and print a portfolio for supervision or appraisal.',

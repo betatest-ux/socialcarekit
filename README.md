@@ -53,6 +53,12 @@ site/           The static Astro + Cloudflare version of the site (see site/SETU
   them all to `public/assets/js/tools/picture-cards-data.js`. The library is
   deliberately not called "PECS", which is a trademark of Pyramid Educational
   Consultants.
+- **Shift Rota** (`/tools/shift-rota/`): a saved shift pattern fills the rota
+  automatically each month (this month and next; a removed shift stays
+  removed). The rules live in `site/public/assets/js/rota-core.js`, loaded on
+  every page so browser reminders fire while any page is open. The app uses
+  phone notifications instead (`app-bridge.js`), and shifts export to a
+  calendar file with alarms. Static site only: not in the PHP app.
 - **Saved items stay on the device.** Bookmarks are kept in the browser's
   localStorage (`saved.js`); there are no accounts and nothing is sent.
 - **Guide quizzes** are plain text in the article's Quiz field (`Q:`, `-`,

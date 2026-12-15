@@ -7,6 +7,8 @@
 //   - window.print() (body map) uses the native print dialog
 //   - training reminders: phone notifications before courses in My training
 //     record run out (off until the person turns them on)
+//   - shift reminders: a notification before each shift on the Shift Rota
+//     (off until the person turns them on, on /tools/shift-rota/)
 // Nothing a person types into a tool is sent anywhere: files are written to
 // the app's private cache only so the share sheet can hand them over.
 (function () {
@@ -93,10 +95,11 @@
     };
   }
 
-  // ---- Training reminders ---------------------------------------------------
-  // Local notifications scheduled on the phone from My training record. Nothing
-  // leaves the device. Off until the person turns them on. Every time the record
-  // changes (or any page loads) the reminders are worked out again and replaced.
+  // ---- Training and shift reminders ------------------------------------------
+  // Local notifications scheduled on the phone from My training record and the
+  // Shift Rota (rota-core.js). Nothing leaves the device. Each is off until the
+  // person turns it on. Every time a record changes (or any page loads) all the
+  // reminders are worked out again and replaced, as one list.
   var LN = P.LocalNotifications;
   var RKEY = 'sck_reminders_v1';
   var TKEY = 'sck_my_training_v1';
@@ -116,7 +119,7 @@
   function ukDate(iso) { var p = iso.split('-'); return +p[2] + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+p[1] - 1] + ' ' + p[0]; }
   function nid(s) { var h = 0; for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) | 0; } return (h & 0x7fffffff) || 1; }
 
-  /** The reminders the record calls for now: one some days before each due date, one on the day. */
+  /** The reminders the training record calls for now: one some days before each due date, one on the day. */
   function plan(days) {
     var now = Date.now();
     var items = rload(TKEY, []);
@@ -142,23 +145,36 @@
     });
   }
 
+  /** Shift reminders, when the person has turned them on (Shift Rota). */
+  function rotaOn() { var K = window.SCKRota; return !!(K && K.load().rem.app); }
+  function planRota() {
+    var K = window.SCKRota;
+    if (!K) return [];
+    var d = K.load();
+    if (!d.rem.app) return [];
+    if (K.autoFill(d)) K.save(d); // automatic monthly shifts, even if the rota page isn't opened
+    return K.plan(d, MAX).map(function (n) { return { id: nid(n.key), title: n.title, body: n.body, at: n.at, url: n.url }; });
+  }
+
   var syncing = Promise.resolve();
   /** Replaces the scheduled reminders to match the record. Safe to call often. */
   function sync(force) {
     if (!LN) return Promise.resolve(0);
     syncing = syncing.then(function () {
       var s = settings();
-      if (!s.on) {
+      var rota = rotaOn();
+      if (!s.on && !rota) {
         if (!s.sig) return 0;
         return cancelAll().then(function () { var v = rload(RKEY, {}); v.sig = ''; rsave(RKEY, v); return 0; });
       }
-      var list = plan(s.days);
-      var sig = s.days + ':' + list.map(function (n) { return n.id + '@' + n.at; }).join(',');
+      // Soonest first: iOS keeps only the first 64, and every app start tops the list up again.
+      var list = (s.on ? plan(s.days) : []).concat(planRota()).sort(function (a, b) { return a.at - b.at; }).slice(0, MAX);
+      var sig = s.days + ':' + list.map(function (n) { return n.id + '@' + n.at + '#' + n.body.length; }).join(',');
       if (!force && sig === s.sig) return list.length;
       return cancelAll().then(function () {
         if (!list.length) return;
         return LN.schedule({ notifications: list.map(function (n) {
-          return { id: n.id, title: n.title, body: n.body, schedule: { at: new Date(n.at), allowWhileIdle: true }, extra: { url: RECORD_URL } };
+          return { id: n.id, title: n.title, body: n.body, schedule: { at: new Date(n.at), allowWhileIdle: true }, extra: { url: n.url || RECORD_URL } };
         }) });
       }).then(function () { var v = rload(RKEY, {}); v.sig = sig; rsave(RKEY, v); return list.length; });
     }).catch(function () { return 0; });
@@ -195,7 +211,7 @@
   }
 
   if (LN) {
-    window.SCKReminders = { sync: function () { return sync().then(renderControls); }, plan: function () { return plan(settings().days); } };
+    window.SCKReminders = { sync: function () { return sync().then(renderControls); }, plan: function () { return plan(settings().days); }, permission: permission };
     document.addEventListener('click', function (ev) {
       var on = ev.target.closest && ev.target.closest('[data-rem-on]');
       var off = ev.target.closest && ev.target.closest('[data-rem-off]');
