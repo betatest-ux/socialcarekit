@@ -7,7 +7,7 @@ const s = p.seller;
 const sellerName = s.legal_name?.trim() ? `${s.legal_name.trim()}${s.trading_name?.trim() ? `, trading as ${s.trading_name.trim()}` : ''}` : (s.trading_name || 'SocialCareKit');
 const bespoke = tiers.find((t) => t.id === 'bespoke');
 ---
-<Base title="Terms of sale: document pack" description={`Terms of sale for the ${p.product_name}: what you buy, delivery, refunds and the licence.`} breadcrumbs={[['Home', '/'], ['Premium document pack', '/premium/'], ['Terms of sale', null]]}>
+<Base title="Terms of sale: document pack" description={`Terms of sale for the ${p.product_name}: what you buy, how it is delivered, when you can get a refund, and the licence to use it in your homes.`} breadcrumbs={[['Home', '/'], ['Premium document pack', '/premium/'], ['Terms of sale', null]]}>
 <link slot="head" rel="stylesheet" href="/assets/css/premium.css">
 <div class="section">
   <div class="container pm-narrow pm-terms">
