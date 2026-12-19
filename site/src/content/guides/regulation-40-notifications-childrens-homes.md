@@ -10,7 +10,7 @@ key_legislation:
   - Children's Homes (England) Regulations 2015
   - Tell Ofsted about a serious incident in a children's home
   - Safeguarding Vulnerable Groups Act 2006
-draft: true
+draft: false
 published: 2026-12-19T09:00:00+00:00
 updated: 2026-12-19T09:00:00+00:00
 review_due: 2027-06-19

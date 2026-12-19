@@ -23,9 +23,9 @@ prioritise topics where a tool or template already exists.
 
 | Tool | Guide | Status | Search evidence (autocomplete) | Needs |
 |---|---|---|---|---|
-| Holiday accrual calculator | Holiday entitlement and holiday pay | **Draft written** (`/rights/holiday-entitlement-and-holiday-pay/`) | "holiday pay irregular hours", "holiday entitlement care worker", "12.07 holiday" | Owner approval |
-| Notice & redundancy calculator | Notice periods and redundancy pay | **Draft written** (`/rights/notice-periods-and-redundancy-pay/`) | "statutory notice period uk", "redundancy pay calculator" | Owner approval |
-| Notification decision tool | Regulation 40 notifications | **Draft written** (`/guides/regulation-40-notifications-childrens-homes/`) | "regulation 40 notification", "reg 40 notification timeframe", "reg 40 notification ofsted" | Owner approval; ideally a children's home registered manager to read it |
+| Holiday accrual calculator | Holiday entitlement and holiday pay | **Published** (`/rights/holiday-entitlement-and-holiday-pay/`) | "holiday pay irregular hours", "holiday entitlement care worker", "12.07 holiday" | Owner approval |
+| Notice & redundancy calculator | Notice periods and redundancy pay | **Published** (`/rights/notice-periods-and-redundancy-pay/`) | "statutory notice period uk", "redundancy pay calculator" | Owner approval |
+| Notification decision tool | Regulation 40 notifications | **Published** (`/guides/regulation-40-notifications-childrens-homes/`) | "regulation 40 notification", "reg 40 notification timeframe", "reg 40 notification ofsted" | Owner approval; ideally a children's home registered manager to read it |
 | Incident assessor | CQC statutory notifications (adult services) | Not started | "cqc notifications", "cqc statutory notifications" | Check against the CQC Regulations 2009 regs 16 to 18 and CQC guidance |
 | Working time checker | 48-hour week, opting out, rest breaks | Partly covered by `/rights/rest-breaks-and-long-shifts/` and `/rights/secondary-employment-48-hour-week/` | "48 hour week opt out" | Add a worked example only |
 | Training matrix | Mandatory training for care workers | Not started | "mandatory training for care workers uk" | Check against Skills for Care's core and mandatory training guide |
@@ -38,7 +38,7 @@ prioritise topics where a tool or template already exists.
 
 ## Priority 2: the April page (every year)
 
-- **Draft written**: `/what-changed-in-april/`, at the same address every year (`src/drafts/what-changed-in-april.astro`).
+- **Published**: `/what-changed-in-april/`, at the same address every year (`src/pages/what-changed-in-april.astro`).
 - It takes its figures from `rates.json` and `pay-rules.json`, the same data the tools use, so it can't disagree
   with them. Anything not yet entered (2027 SSP, 2027-28 tax, the 2027 redundancy cap) shows "To be confirmed".
 - Evidence: "minimum wage april 2027" and its variants; "statutory sick pay 2026" and its variants.
@@ -98,11 +98,11 @@ and the rates in `rates.json`. "Usually" items are patterns from past years, not
 | 31 January 2027 | Non-disclosure agreements | Legal update |
 | March 2027 | Fire and rehire | Legal update; check the disciplinary and grievance pages |
 | 11 March 2027 | Three visa pages due for review | Review against the Immigration Rules |
-| 1 April 2027 | New minimum wage rates (already in the tools) | Publish the April page if approved; check the sleep-in and home care pay pages |
+| 1 April 2027 | New minimum wage rates (already in the tools) | Check the April page; check the sleep-in and home care pay pages |
 | 6 April 2027 | New tax year, SSP and redundancy cap | Enter the confirmed figures in the CMS; the April page fills in by itself |
 | April 2027 | Bereavement leave including pregnancy loss; collective redundancy threshold; blacklisting; gender and menopause action plans | Write rights pages when the regulations are published |
 | 30 April 2027 | Mileage page due for review | Review |
-| 19 June 2027 | The three new drafts are due for their first review (if published) | Review |
+| 19 June 2027 | The three new guides are due for their first review | Review |
 | Every 6 months (next 19 June 2027) | Pay, legal and clinical tools are due for review | The monthly CI run fails if any is overdue |
 | October 2027 | Flexible working; pregnancy and new mother dismissal protections | Update `/rights/flexible-working-requests/` |
 | Usually autumn | Budget and Low Pay Commission recommendation for the next April | Add next year's rates to the CMS with their start date once confirmed |

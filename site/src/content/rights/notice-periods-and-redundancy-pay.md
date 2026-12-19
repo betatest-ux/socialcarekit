@@ -10,7 +10,7 @@ key_legislation:
   - Employment Rights Act 1996, section 86 (minimum notice periods)
   - Employment Rights Act 1996, sections 155 and 162 (redundancy pay)
   - GOV.UK guide to redundancy rights
-draft: true
+draft: false
 published: 2026-12-19T09:00:00+00:00
 updated: 2026-12-19T09:00:00+00:00
 review_due: 2027-06-19

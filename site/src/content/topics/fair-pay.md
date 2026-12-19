@@ -4,7 +4,7 @@ meta_description: 'Check your care worker pay and see what''s coming: payslips, 
 summary: Tools and guides to check you're paid correctly today, from payslips and sleep-ins to travel time and sick pay, plus what the Fair Pay Agreement will mean for care workers in England.
 order: 40
 draft: false
-updated: 2026-12-11T09:00:00+00:00
+updated: 2026-12-19T09:00:00+00:00
 rights:
   - fair-pay-agreement-adult-social-care
   - payslips-what-to-check
@@ -14,6 +14,8 @@ rights:
   - statutory-sick-pay-care-workers
   - emergency-tax-codes
   - zero-hours-contracts-care-workers
+  - holiday-entitlement-and-holiday-pay
+  - notice-periods-and-redundancy-pay
 tools:
   - payslip-checker
   - sleep-in-pay-checker
@@ -37,7 +39,7 @@ help:
     url: https://www.thecareworkerscharity.org.uk/
 ---
 
-Low pay is one of the biggest problems in care, and mistakes on payslips are common. Use these tools to check what you're owed now, and find out how pay is set to change.
+Low pay is one of the biggest problems in care, and mistakes on payslips are common. Use these tools to check what you're owed now, and find out how pay is set to change. Pay rates, sick pay and tax change every April: see [what changes in April](/what-changed-in-april/).
 
 ## Key facts
 

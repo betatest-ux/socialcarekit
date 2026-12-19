@@ -252,5 +252,21 @@
   {
     "path": "/tools/acronym-decoder/",
     "title": "Social Care Acronyms: Plain-English Decoder"
+  },
+  {
+    "path": "/guides/regulation-40-notifications-childrens-homes/",
+    "title": "Regulation 40 Notifications to Ofsted"
+  },
+  {
+    "path": "/rights/holiday-entitlement-and-holiday-pay/",
+    "title": "Holiday Entitlement and Pay for Care Workers"
+  },
+  {
+    "path": "/rights/notice-periods-and-redundancy-pay/",
+    "title": "Notice and Redundancy Pay for Care Workers"
+  },
+  {
+    "path": "/what-changed-in-april/",
+    "title": "What Changes in April: Pay, Sick Pay and Tax"
   }
 ]

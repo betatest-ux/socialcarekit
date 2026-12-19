@@ -3,7 +3,7 @@
 Date: 19 December 2026. Branch: `claude/hopeful-meitner-37i934`. Each change is listed in `CHANGELOG.md`; the backlog,
 evidence and calendar are in `CONTENT-PLAN.md`.
 
-**Status: the first batch is done, and it is not published.** Phase 3 is a rolling programme, not a single
+**Status: the first batch is done. Update, same day: you approved the four drafts, and they are published and linked (see `CHANGELOG.md`).** Phase 3 is a rolling programme, not a single
 release. This batch covers:
 - the content-operations machinery;
 - three legal corrections to live pages;

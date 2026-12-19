@@ -4,6 +4,22 @@ Changes to the live site (`site/`). Newest first. Each entry says what was wrong
 Legal, pay and clinical items list the primary source and the date it was checked. The full list of sources for each tool is in
 `src/data/tool-reviews.json`, which is shown at the foot of each tool page.
 
+## 19 December 2026: Phase 3 first batch published
+
+The owner approved all four drafts, and they're now published:
+- `/rights/holiday-entitlement-and-holiday-pay/`
+- `/rights/notice-periods-and-redundancy-pay/`
+- `/guides/regulation-40-notifications-childrens-homes/`
+- `/what-changed-in-april/` (moved from `src/drafts/` to `src/pages/`)
+
+How they're linked:
+- Each is linked from its tool's "Free tools for this" list (`related.json`). The Regulation 40 guide is linked from both
+  the notification decision tool and the incident assessor.
+- The holiday and notice pages are in the Pay topic hub.
+- The April page is linked from the Pay hub and `/updates/`.
+
+Each has a shorter search title in `seo.json`; the page headings are unchanged. All checks pass on 160 pages.
+
 ## 19 December 2026: Phase 3 content (first batch, unpublished)
 
 Full report: `PHASE-3-REPORT.md`. Backlog and calendar: `CONTENT-PLAN.md`.

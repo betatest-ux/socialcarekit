@@ -2,9 +2,6 @@
 // "What changes in April": one page at the same URL every year. The figures come from the data the
 // tools use (rates.json, pay-rules.json), so the page updates itself when the April rates are entered.
 // Anything not yet in that data is shown as "to be confirmed" rather than guessed.
-//
-// DRAFT: this file lives outside src/pages and is only built when PREVIEW_DRAFTS=1 (see draftPages()
-// in astro.config.mjs). To publish it, after owner approval, move it to src/pages/what-changed-in-april.astro.
 import Base from '../layouts/Base.astro';
 import rates from '../data/rates.json';
 import pay from '../data/pay-rules.json';
@@ -57,10 +54,9 @@ const dateSchema = {
   url: `${SITE}/what-changed-in-april/`, dateModified: today,
 };
 ---
-<Base title={title} description={description} robots="noindex, nofollow" breadcrumbs={[['Home', '/'], ['Your rights', '/rights/'], ['What changes in April', null]]} schema={[dateSchema]}>
+<Base title={title} description={description} breadcrumbs={[['Home', '/'], ['Your rights', '/rights/'], ['What changes in April', null]]} schema={[dateSchema]}>
 <div class="section">
   <div class="container article-body">
-    <div class="notice notice-warn draft-banner" role="note"><p><strong>Draft: not published.</strong> This page is only in draft previews. It needs the owner's approval, and every figure checked against its source, before it goes live.</p></div>
     <h1>What changes in April {cycleYear}</h1>
     <p class="lead">Pay rates, sick pay, tax and some employment rights change every April. This page lists the {isFuture ? 'changes coming' : 'changes made'} in April {cycleYear} that matter to care workers. Where an official figure hasn't been published yet, we say so.</p>
     <p class="meta-line">This page is at the same address every year. Last checked {formatDate(new Date(today))}. All changes, newest first: <a href="/updates/">legal and rate updates</a>.</p>

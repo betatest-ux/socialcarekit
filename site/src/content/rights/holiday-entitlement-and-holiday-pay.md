@@ -11,7 +11,7 @@ key_legislation:
   - Working Time Regulations 1998, regulations 15B and 15F (irregular hours and part-year workers)
   - Working Time Regulations 1998, regulations 16 and 16A (holiday pay and rolled-up holiday pay)
   - GOV.UK guide to holiday entitlement
-draft: true
+draft: false
 published: 2026-12-19T09:00:00+00:00
 updated: 2026-12-19T09:00:00+00:00
 review_due: 2027-06-19
