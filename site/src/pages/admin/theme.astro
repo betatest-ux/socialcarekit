@@ -174,7 +174,7 @@ const previewPages = [
     const t = read();
     const root = doc.documentElement;
     // If the live site is on the Classic design, show the Modern stylesheet in the preview.
-    const classic = doc.querySelector<HTMLLinkElement>('link[href="/assets/css/site-classic.css"]');
+    const classic = doc.querySelector<HTMLLinkElement>('link[href^="/assets/css/site-classic.css"]');
     if (classic) classic.href = '/assets/css/site.css';
     root.classList.add('design-modern');
     let style = doc.getElementById('sck-theme');

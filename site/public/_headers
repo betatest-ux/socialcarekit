@@ -21,8 +21,14 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Pages link scripts and stylesheets with ?v=<fingerprint> (astro.config.mjs, assetVersions),
+# so a changed file always has a new address. Anything loaded without one is re-checked after 10 minutes.
 /assets/*
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=600
+
+/assets/fonts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000
 
 /files/*
   X-Robots-Tag: noindex
