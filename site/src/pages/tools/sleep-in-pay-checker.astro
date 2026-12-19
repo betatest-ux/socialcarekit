@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ToolPrivacy from '../../components/ToolPrivacy.astro';
 import ToolFooter from '../../components/ToolFooter.astro';
+import ToolScope from '../../components/ToolScope.astro';
 import { toolMeta } from '../../lib/tools';
 import { toolSchema } from '../../lib/faqs';
 import data from '../../data/rates.json';
@@ -24,6 +25,7 @@ const current = bandOrder
 <div class="section">
   <div class="container">
     <h1>Sleep-in Pay &amp; National Minimum Wage Checker</h1>
+    <ToolScope slug="sleep-in-pay-checker" />
     <ToolPrivacy />
 
     <div class="tool-panel">
@@ -91,7 +93,7 @@ const current = bandOrder
       <p><strong>Underpaid?</strong> Read <a href="/rights/sleep-in-pay-explained/">sleep-in pay explained</a> and <a href="/rights/">your rights section</a>: start with ACAS (0300&nbsp;123&nbsp;1100) and you can complain to HMRC, which enforces the NMW, at gov.uk.</p>
     </section>
 
-    <ToolFooter {...{"toolSlug":"sleep-in-pay-checker","lastReviewed":"2026-07-01","related":[{"title":"Sleep-in pay explained","url":"/rights/sleep-in-pay-explained/","kind":"Your rights"},{"title":"Payslips: what to check","url":"/rights/payslips-what-to-check/","kind":"Your rights"},{"title":"Working Time Regulations Checker","url":"/tools/working-time-checker/","kind":"Tool"}]}} />
+    <ToolFooter {...{"toolSlug":"sleep-in-pay-checker","related":[{"title":"Sleep-in pay explained","url":"/rights/sleep-in-pay-explained/","kind":"Your rights"},{"title":"Payslips: what to check","url":"/rights/payslips-what-to-check/","kind":"Your rights"},{"title":"Working Time Regulations Checker","url":"/tools/working-time-checker/","kind":"Tool"}]}} />
   </div>
 </div>
 <script is:inline define:vars={{ rates }}>window.SCK_NMW_RATES = rates;</script>

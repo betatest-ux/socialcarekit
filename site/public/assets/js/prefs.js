@@ -211,6 +211,9 @@
         var list = box.querySelector('[data-for-you-list]');
         var sub = box.querySelector('[data-for-you-sub]');
         if (!picks.length || !list) { box.hidden = true; return; }
+        // The heading is only written once there is something under it (it is empty in the page's HTML).
+        var title = box.querySelector('[data-for-you-title]');
+        if (title) title.textContent = 'Picked for you';
         list.innerHTML = picks.slice(0, max).map(function (x) {
           return '<a class="card-wrap" href="' + esc(x.it.u) + '"><div class="card"><span class="tag">' + esc(x.it.k) + '</span>' +
             '<h3 style="font-size:1.05rem">' + esc(x.it.t) + '</h3><p style="font-size:.93rem">' + esc(x.it.s) + '</p></div></a>';

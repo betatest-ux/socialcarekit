@@ -157,6 +157,22 @@
     r.readAsText(f);
   });
 
+  // ---- Delete everything kept on this device ---------------------------------
+  // Removes every SocialCareKit key (sck_… and sck-…) from this browser's storage. Nothing is
+  // held anywhere else, so this is all of it.
+  $('kit-delete-all').addEventListener('click', function () {
+    if (!window.confirm('Delete everything SocialCareKit keeps on this device? This removes your training record, shift rota, CPD log, training matrix, certificates, course progress, saved items and settings. It cannot be undone, so download a backup first if you want to keep anything.')) return;
+    var gone = [];
+    for (var i = localStorage.length - 1; i >= 0; i--) { var k = localStorage.key(i); if (/^sck[_-]/.test(k)) gone.push(k); }
+    gone.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+    try { for (var j = sessionStorage.length - 1; j >= 0; j--) { var s = sessionStorage.key(j); if (/^sck[_-]/.test(s)) sessionStorage.removeItem(s); } } catch (e) {}
+    if (window.SCKReminders) { try { window.SCKReminders.sync(); } catch (e) {} }
+    // Don't show the first-visit card again straight away.
+    try { localStorage.setItem('sck_prefs_seen_v1', '1'); } catch (e) {}
+    $('kit-delete-note').textContent = 'Done: everything SocialCareKit kept on this device has been deleted.';
+    renderAll();
+  });
+
   // ---- Install and offline status ------------------------------------------
   var inApp = document.documentElement.classList.contains('in-app');
   var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;

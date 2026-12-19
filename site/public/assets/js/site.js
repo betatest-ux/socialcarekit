@@ -207,6 +207,11 @@
       if (!parent || (parent.classList && parent.classList.contains('table-scroll'))) continue;
       var box = document.createElement('div');
       box.className = 'table-scroll';
+      // A scrollable box must be reachable by keyboard (WCAG 2.1.1): focusable, with a name.
+      box.setAttribute('tabindex', '0');
+      box.setAttribute('role', 'region');
+      var cap = t.querySelector('caption');
+      box.setAttribute('aria-label', cap ? cap.textContent.trim() : 'Table (scrolls sideways)');
       parent.insertBefore(box, t);
       box.appendChild(t);
     }

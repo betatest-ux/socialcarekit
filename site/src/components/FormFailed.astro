@@ -1,0 +1,12 @@
+---
+/**
+ * Shown when the Worker could not email a form to us (?failed=1), so nobody is told
+ * "thank you" for a message that never arrived. The form stays on the page to try again.
+ */
+import premium from '../data/premium.json';
+const email = (premium.seller?.email || '').trim();
+---
+<div class="notice notice-danger" data-show-if="failed" hidden>
+  <p><strong>Sorry, that didn't send.</strong> Something went wrong on our side and your message has not reached us.
+  Please try again in a few minutes{email ? <>, or email us at <a href={`mailto:${email}`}>{email}</a></> : null}.</p>
+</div>

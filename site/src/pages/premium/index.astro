@@ -38,6 +38,7 @@ const schema = [
   },
 ];
 const highlightIcons = ['list', 'book', 'notebook', 'pound'];
+import FormFailed from '../../components/FormFailed.astro';
 ---
 <Base
   title="Children's home policies and documents pack"
@@ -75,7 +76,7 @@ const highlightIcons = ['list', 'book', 'notebook', 'pound'];
 <section class="section">
   <div class="container">
     <h2 class="home-section-h" style="margin-top:0">A complete, joined-up set, not a folder of odds and ends</h2>
-    <p class="pm-intro">Written while setting up a real children's home, every document uses the same house style and reference numbers, and points to the policies and forms it relies on. So your procedures match your forms, your forms match your Statement of Purpose, and inspectors see one consistent system.</p>
+    <p class="pm-intro">Written while setting up a real children's home, every document uses the same house style and reference numbers, and points to the policies and forms it relies on. So your procedures match your forms, your forms match your Statement of Purpose, and the whole set reads as one consistent system.</p>
     <div class="grid grid-2 pm-highlights">
       {p.highlights.map((h, i) => (
         <div class="card pm-highlight"><div class="card-icon"><Icon name={highlightIcons[i % highlightIcons.length]} /></div><p>{h}</p></div>
@@ -205,6 +206,7 @@ const highlightIcons = ['list', 'book', 'notebook', 'pound'];
 <section class="section section-soft" id="enquire" aria-labelledby="enquire-h">
   <div class="container pm-narrow">
     <h2 id="enquire-h" class="home-section-h" style="margin-top:0">Ask us about the pack</h2>
+    <FormFailed />
     <div class="notice notice-success" data-show-if="sent" hidden><p><strong>Thank you, we've got your enquiry.</strong> We'll reply by email within one working day.</p></div>
     <div data-hide-if="sent">
     <p>Have a question, want a sample, need an invoice, or ready to order without paying online? Send us a few details and we'll reply within one working day.</p>

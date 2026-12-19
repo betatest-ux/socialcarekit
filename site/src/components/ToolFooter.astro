@@ -3,13 +3,16 @@ import SaveButton from './SaveButton.astro';
 import { tools } from '../lib/tools';
 import { formatDate } from '../lib/util';
 import { toolFaqList } from '../lib/faqs';
+import { toolReview } from '../lib/reviews';
 
 interface Props {
   toolSlug: string;
-  lastReviewed?: string;
   related?: { title: string; url: string; kind: string }[];
 }
-const { toolSlug, lastReviewed = '2026-07-01', related = [] } = Astro.props;
+const { toolSlug, related = [] } = Astro.props;
+// Review date, scope and sources come from one register (src/data/tool-reviews.json).
+const review = toolReview(toolSlug);
+if (!review) throw new Error(`[tool-reviews] no entry for ${toolSlug} in src/data/tool-reviews.json`);
 const tool = tools[toolSlug];
 const faqs = toolFaqList(toolSlug);
 ---
@@ -28,8 +31,14 @@ const faqs = toolFaqList(toolSlug);
   <p><strong>Guidance, not advice.</strong> This tool gives general guidance based on the law and statutory guidance in force at the last review date. It is not legal advice and does not replace your organisation's policies or professional advice on your specific circumstances.</p>
 </div>
 {tool && <p class="no-print"><SaveButton type="tool" id={toolSlug} title={tool.title} url={`/tools/${toolSlug}/`} /></p>}
+{review.sources.length > 0 && (
+<div class="tool-sources">
+  <h2>Sources</h2>
+  <ul>{review.sources.map((src) => <li><a href={src.url} rel="noopener">{src.title}</a>{src.checked && <> (checked {formatDate(src.checked)})</>}</li>)}</ul>
+</div>
+)}
 <p class="last-reviewed">
-  Last reviewed: {formatDate(lastReviewed)} ·
+  Last reviewed: <time datetime={review.reviewed}>{formatDate(review.reviewed)}</time> ·
   <a href={`/report-error/?tool=${toolSlug}`}>Report an error in this tool</a>
 </p>
 {related.length > 0 && (

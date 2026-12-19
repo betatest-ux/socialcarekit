@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ToolPrivacy from '../../components/ToolPrivacy.astro';
 import ToolFooter from '../../components/ToolFooter.astro';
+import ToolScope from '../../components/ToolScope.astro';
 import { toolMeta } from '../../lib/tools';
 import { toolSchema } from '../../lib/faqs';
 const slug = 'training-matrix';
@@ -11,8 +12,10 @@ const meta = toolMeta(slug);
 <div class="section">
   <div class="container">
     <h1>Training Matrix Tracker</h1>
+    <ToolScope slug="training-matrix" />
     <ToolPrivacy />    <div class="notice">
       <p><strong>Where your data lives:</strong> this matrix is saved in your browser's local storage on <em>this device only</em> — nothing touches our servers. Clearing your browser data will delete it, so use <strong>Export CSV</strong> regularly to keep a copy in your organisation's systems, and to move the matrix between devices.</p>
+      <p><strong>On a shared or work computer:</strong> the matrix holds staff names and training dates, so anyone using this browser can see it. Export it, then delete it from <a href="/my-kit/">My Kit</a> when you finish.</p>
     </div>
 
     <div class="tool-panel">
@@ -40,7 +43,7 @@ const meta = toolMeta(slug);
       </ul>
     </section>
 
-    <ToolFooter {...{"toolSlug":"training-matrix","lastReviewed":"2026-07-01","related":[{"title":"Induction Checklist (Care Certificate)","url":"/templates/induction-checklist-care-certificate/","kind":"Template"},{"title":"Supervision Record","url":"/templates/supervision-record-staff/","kind":"Template"},{"title":"Audit Schedule","url":"/templates/audit-schedule-annual/","kind":"Template"}]}} />
+    <ToolFooter {...{"toolSlug":"training-matrix","related":[{"title":"Induction Checklist (Care Certificate)","url":"/templates/induction-checklist-care-certificate/","kind":"Template"},{"title":"Supervision Record","url":"/templates/supervision-record-staff/","kind":"Template"},{"title":"Audit Schedule","url":"/templates/audit-schedule-annual/","kind":"Template"}]}} />
   </div>
 </div>
 <script is:inline src="/assets/js/tools/training-matrix.js" defer></script>

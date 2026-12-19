@@ -47,6 +47,30 @@ for (const f of contentDir('src/content/templates').filter((f) => f.endsWith('.j
   if (t?.last_reviewed && !Number.isNaN(Date.parse(t.last_reviewed))) lastmod.set(`/templates/${f.slice(0, -5)}/`, new Date(t.last_reviewed).toISOString());
 }
 
+// Tool pages: the date in the review register (src/data/tool-reviews.json).
+for (const r of readJson('src/data/tool-reviews.json')?.tools || []) {
+  if (r?.slug && r.reviewed && !Number.isNaN(Date.parse(r.reviewed))) lastmod.set(`/tools/${r.slug}/`, new Date(r.reviewed).toISOString());
+}
+
+/**
+ * The sitemap integration writes sitemap-index.xml. Many tools and people look for /sitemap.xml,
+ * so the same index is also published there (robots.txt lists both).
+ */
+function sitemapAlias() {
+  return {
+    name: 'sitemap-alias',
+    hooks: {
+      'astro:build:done': ({ dir }) => {
+        const out = fileURLToPath(dir);
+        const index = path.join(out, 'sitemap-index.xml');
+        if (!fs.existsSync(index)) throw new Error('[sitemap-alias] sitemap-index.xml was not built');
+        fs.copyFileSync(index, path.join(out, 'sitemap.xml'));
+        console.log('[sitemap-alias] sitemap.xml written');
+      },
+    },
+  };
+}
+
 // Sections of the old PHP admin panel (app/Controllers/Admin), all replaced by /admin/.
 const OLD_ADMIN = ['2fa', 'acronyms', 'articles', 'audit', 'backup', 'documents', 'forgot', 'inbox', 'logout', 'logs',
   'newsletter', 'rates', 'redirects', 'reset', 'review-queue', 'robots', 'searches', 'seo-check', 'seo', 'site',
@@ -191,6 +215,7 @@ export default defineConfig({
         return d ? { ...item, lastmod: d } : item;
       },
     }),
+    sitemapAlias(),
     templateDownloads(),
     assetVersions(),
     serviceWorker(),

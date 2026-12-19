@@ -80,7 +80,7 @@ const toolNames = Object.fromEntries(Object.entries(tools).map(([slug, t]) => [s
       <p id="kit-pref-summary">Tell us where you work, and guides, templates and tools for your setting come first.</p>
       <p class="kit-actions"><a class="btn btn-outline btn-sm" href="/my-settings/" id="kit-pref-link">Choose my setting</a></p>
       <div data-for-you="4" hidden>
-        <h3 style="font-size:1.05rem">Picked for you</h3>
+        <h3 style="font-size:1.05rem" data-for-you-title></h3>
         <p class="form-hint" data-for-you-sub></p>
         <div class="grid grid-2" data-for-you-list></div>
       </div>
@@ -112,6 +112,13 @@ const toolNames = Object.fromEntries(Object.entries(tools).map(([slug, t]) => [s
       <p class="kit-actions"><button type="button" class="btn btn-primary btn-sm" id="kit-backup">Download my backup</button>
         <label class="btn btn-outline btn-sm kit-file">Restore from a backup<input type="file" id="kit-restore" accept="application/json,.json"></label></p>
       <p class="form-hint" id="kit-backup-note">Keep the file somewhere private: it holds your own training and CPD notes.</p>
+    </section>
+
+    <section class="kit-panel" aria-labelledby="kit-delete-h">
+      <h2 id="kit-delete-h">Shared or work device?</h2>
+      <p>Everything here is stored in this browser, so anyone who uses this device and browser can see it. On a shared or work computer, download a backup and then delete your data when you finish. Clearing your browser's data (history, cookies and site data) also deletes it, so keep a backup.</p>
+      <p class="kit-actions"><button type="button" class="btn btn-outline btn-sm" id="kit-delete-all">Delete everything on this device</button></p>
+      <p class="form-hint" id="kit-delete-note" role="status"></p>
     </section>
   </div>
 </div>

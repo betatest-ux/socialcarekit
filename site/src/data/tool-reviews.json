@@ -1,0 +1,329 @@
+{
+  "tools": [
+    {
+      "slug": "sleep-in-pay-checker",
+      "reviewed": "2026-12-19",
+      "review_every_months": 6,
+      "scope": "All of the UK: the National Minimum Wage is UK-wide.",
+      "sources": [
+        {
+          "title": "National Minimum Wage and National Living Wage rates",
+          "url": "https://www.gov.uk/national-minimum-wage-rates",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "Calculating the minimum wage: sleep-in shifts",
+          "url": "https://www.gov.uk/government/publications/calculating-the-minimum-wage",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "Minimum wage rates for 2027",
+          "url": "https://www.gov.uk/government/publications/minimum-wage-rates-for-2027",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "slug": "holiday-accrual-calculator",
+      "reviewed": "2026-12-19",
+      "review_every_months": 6,
+      "scope": "England, Scotland and Wales. Northern Ireland has its own, similar rules: check nidirect.gov.uk.",
+      "sources": [
+        {
+          "title": "Holiday entitlement",
+          "url": "https://www.gov.uk/holiday-entitlement-rights",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "Working Time Regulations 1998, regulations 13, 13A, 14 and 15B (irregular-hours and part-year workers)",
+          "url": "https://www.legislation.gov.uk/uksi/1998/1833/regulation/15B",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "slug": "working-time-checker",
+      "reviewed": "2026-12-19",
+      "review_every_months": 6,
+      "scope": "England, Scotland and Wales, for workers aged 18 or over. Workers under 18 have stricter limits: 8 hours a day and 40 a week, 12 hours' rest between working days, 48 hours' weekly rest and a 30-minute break after 4½ hours. Northern Ireland has its own, similar rules: check nidirect.gov.uk.",
+      "sources": [
+        {
+          "title": "Working Time Regulations 1998",
+          "url": "https://www.legislation.gov.uk/uksi/1998/1833/contents",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "Maximum weekly working hours",
+          "url": "https://www.gov.uk/maximum-weekly-working-hours",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "Rest breaks at work",
+          "url": "https://www.gov.uk/rest-breaks-work",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "slug": "notification-decision-tool",
+      "reviewed": "2026-12-19",
+      "review_every_months": 6,
+      "scope": "England only: Ofsted-registered children's homes and CQC-registered adult services. Wales, Scotland and Northern Ireland have different regulators and rules.",
+      "sources": [
+        {
+          "title": "Children's Homes (England) Regulations 2015, regulation 40",
+          "url": "https://www.legislation.gov.uk/uksi/2015/541/regulation/40",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "Care Quality Commission (Registration) Regulations 2009, regulations 16 to 18",
+          "url": "https://www.legislation.gov.uk/uksi/2009/3112/contents",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "CQC: notifications",
+          "url": "https://www.cqc.org.uk/guidance-providers/notifications",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "slug": "acronym-decoder",
+      "reviewed": "2026-07-01",
+      "review_every_months": 12,
+      "scope": "All of the UK. Some terms are used only in one country.",
+      "sources": []
+    },
+    {
+      "slug": "body-map",
+      "reviewed": "2026-07-01",
+      "review_every_months": 12,
+      "scope": "Anywhere: a recording aid. Follow your own safeguarding policy.",
+      "sources": []
+    },
+    {
+      "slug": "visual-timer",
+      "reviewed": "2026-12-13",
+      "review_every_months": 12,
+      "scope": "Anywhere.",
+      "sources": []
+    },
+    {
+      "slug": "training-matrix",
+      "reviewed": "2026-07-01",
+      "review_every_months": 12,
+      "scope": "Anywhere. Check which training your regulator and employer require.",
+      "sources": []
+    },
+    {
+      "slug": "picture-cards",
+      "reviewed": "2026-12-10",
+      "review_every_months": 12,
+      "scope": "Anywhere.",
+      "sources": []
+    },
+    {
+      "slug": "home-care-pay-checker",
+      "reviewed": "2026-12-19",
+      "review_every_months": 6,
+      "scope": "All of the UK: the National Minimum Wage is UK-wide.",
+      "sources": [
+        {
+          "title": "National Minimum Wage and National Living Wage rates",
+          "url": "https://www.gov.uk/national-minimum-wage-rates",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "Calculating the minimum wage: travel time",
+          "url": "https://www.gov.uk/government/publications/calculating-the-minimum-wage",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "Minimum wage rates for 2027",
+          "url": "https://www.gov.uk/government/publications/minimum-wage-rates-for-2027",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "slug": "payslip-checker",
+      "reviewed": "2026-12-19",
+      "review_every_months": 6,
+      "scope": "All of the UK, including Scottish income tax (S tax codes). Welsh rates (C codes) are the same as England's for 2026 to 2027.",
+      "sources": [
+        {
+          "title": "Income tax rates and allowances",
+          "url": "https://www.gov.uk/income-tax-rates",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "Scottish income tax",
+          "url": "https://www.gov.uk/scottish-income-tax",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "National Insurance rates and thresholds",
+          "url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "Workplace pensions: what you and your employer pay",
+          "url": "https://www.gov.uk/workplace-pensions/what-you-your-employer-and-the-government-pay",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "slug": "sick-pay-calculator",
+      "reviewed": "2026-12-19",
+      "review_every_months": 6,
+      "scope": "England, Scotland and Wales. Northern Ireland has its own Statutory Sick Pay rules: check nidirect.gov.uk.",
+      "sources": [
+        {
+          "title": "Statutory Sick Pay",
+          "url": "https://www.gov.uk/statutory-sick-pay",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "Statutory Sick Pay: what you'll get",
+          "url": "https://www.gov.uk/statutory-sick-pay/what-youll-get",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "Employment Rights Act 2025",
+          "url": "https://www.legislation.gov.uk/ukpga/2025/36/contents",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "Rates and thresholds for employers 2026 to 2027",
+          "url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "slug": "notice-and-redundancy-calculator",
+      "reviewed": "2026-12-19",
+      "review_every_months": 6,
+      "scope": "All of the UK: choose Northern Ireland for its own redundancy pay cap.",
+      "sources": [
+        {
+          "title": "Statutory redundancy pay",
+          "url": "https://www.gov.uk/redundant-your-rights/redundancy-pay",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "Notice periods",
+          "url": "https://www.gov.uk/handing-in-your-notice",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "Employment Rights Act 1996, sections 86 and 162",
+          "url": "https://www.legislation.gov.uk/ukpga/1996/18/contents",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "Employment Rights (Increase of Limits) Order 2026 (the £751 cap)",
+          "url": "https://www.legislation.gov.uk/uksi/2026/310/made",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "slug": "fluid-balance-chart",
+      "reviewed": "2026-12-11",
+      "review_every_months": 12,
+      "scope": "All of the UK. A recording aid: follow the care plan and your service's policy.",
+      "sources": []
+    },
+    {
+      "slug": "repositioning-chart",
+      "reviewed": "2026-12-11",
+      "review_every_months": 12,
+      "scope": "All of the UK. A recording aid: follow the care plan and your service's policy.",
+      "sources": [
+        {
+          "title": "NICE CG179: Pressure ulcers: prevention and management",
+          "url": "https://www.nice.org.uk/guidance/cg179",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "slug": "bowel-chart",
+      "reviewed": "2026-12-11",
+      "review_every_months": 12,
+      "scope": "All of the UK. A recording aid: follow the care plan and your service's policy.",
+      "sources": []
+    },
+    {
+      "slug": "news2-calculator",
+      "reviewed": "2026-12-19",
+      "review_every_months": 6,
+      "scope": "All of the UK. It supports, and does not replace, clinical judgement and your local escalation policy.",
+      "sources": [
+        {
+          "title": "Royal College of Physicians: National Early Warning Score (NEWS) 2",
+          "url": "https://www.rcp.ac.uk/improving-care/resources/national-early-warning-score-news-2/",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "slug": "my-training-record",
+      "reviewed": "2026-12-11",
+      "review_every_months": 12,
+      "scope": "Anywhere.",
+      "sources": []
+    },
+    {
+      "slug": "shift-rota",
+      "reviewed": "2026-12-14",
+      "review_every_months": 12,
+      "scope": "Anywhere. Rest-break checks use the Working Time Regulations for England, Scotland and Wales.",
+      "sources": [
+        {
+          "title": "Working Time Regulations 1998",
+          "url": "https://www.legislation.gov.uk/uksi/1998/1833/contents",
+          "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "slug": "cpd-log",
+      "reviewed": "2026-12-11",
+      "review_every_months": 12,
+      "scope": "Anywhere. NMC revalidation applies to registered nurses across the UK.",
+      "sources": [
+        {
+          "title": "NMC revalidation",
+          "url": "https://www.nmc.org.uk/revalidation/",
+          "checked": ""
+        }
+      ]
+    },
+    {
+      "slug": "incident-assessor",
+      "reviewed": "2026-12-19",
+      "review_every_months": 6,
+      "scope": "England. Wales, Scotland and Northern Ireland have different regulators and notification rules.",
+      "sources": [
+        {
+          "title": "Children's Homes (England) Regulations 2015, regulation 40",
+          "url": "https://www.legislation.gov.uk/uksi/2015/541/regulation/40",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "Care Quality Commission (Registration) Regulations 2009",
+          "url": "https://www.legislation.gov.uk/uksi/2009/3112/contents",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "Working Together to Safeguard Children",
+          "url": "https://www.gov.uk/government/publications/working-together-to-safeguard-children--2",
+          "checked": "2026-12-19"
+        }
+      ]
+    }
+  ]
+}

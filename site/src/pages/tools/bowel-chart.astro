@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ChartNotice from '../../components/ChartNotice.astro';
 import ToolFooter from '../../components/ToolFooter.astro';
+import ToolScope from '../../components/ToolScope.astro';
 import { toolMeta } from '../../lib/tools';
 import { toolSchema } from '../../lib/faqs';
 const slug = 'bowel-chart';
@@ -20,6 +21,7 @@ const types = [
 <div class="section">
   <div class="container">
     <h1>Bowel Chart with the Bristol Stool Scale</h1>
+    <ToolScope slug="bowel-chart" />
     <p class="lead" style="max-width:760px">Record bowel movements using the Bristol Stool Scale, spot signs of constipation or diarrhoea early, and print a completed or blank chart.</p>
     <ChartNotice />
 
@@ -63,6 +65,8 @@ const types = [
       </div>
     </div>
 
+    <p class="form-hint">The Bristol Stool Form Scale was developed by Dr K W Heaton and S J Lewis at the University of Bristol (Lewis SJ, Heaton KW. Stool form scale as a useful guide to intestinal transit time. <cite>Scandinavian Journal of Gastroenterology</cite> 1997;32:920–4). The descriptions above are adapted from the published scale.</p>
+
     <section class="how-it-works">
       <h2>When to tell someone</h2>
       <ul>
@@ -73,7 +77,7 @@ const types = [
       </ul>
     </section>
 
-    <ToolFooter toolSlug={slug} lastReviewed="2026-12-11" related={[
+    <ToolFooter toolSlug={slug} related={[
       { title: 'Fluid Balance Chart', url: '/tools/fluid-balance-chart/', kind: 'Tool' },
       { title: 'Infection prevention and control basics', url: '/guides/infection-prevention-and-control-basics/', kind: 'Guide' },
       { title: 'NEWS2 Calculator', url: '/tools/news2-calculator/', kind: 'Tool' },

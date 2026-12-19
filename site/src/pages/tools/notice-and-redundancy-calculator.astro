@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ToolPrivacy from '../../components/ToolPrivacy.astro';
 import ToolFooter from '../../components/ToolFooter.astro';
+import ToolScope from '../../components/ToolScope.astro';
 import { toolMeta } from '../../lib/tools';
 import { toolSchema } from '../../lib/faqs';
 import rules from '../../data/pay-rules.json';
@@ -14,6 +15,7 @@ const today = new Date().toISOString().slice(0, 10);
 <div class="section">
   <div class="container">
     <h1>Notice &amp; Redundancy Pay Calculator</h1>
+    <ToolScope slug="notice-and-redundancy-calculator" />
     <p class="lead" style="max-width:760px">Find out the minimum notice you must give or get, and the statutory redundancy pay you're owed if your job goes.</p>
     <ToolPrivacy />
 
@@ -80,7 +82,7 @@ const today = new Date().toISOString().slice(0, 10);
       <p>Not sure if it's a genuine redundancy or a fair process? Read <a href="/rights/resignation-constructive-dismissal-basics/">resignation and constructive dismissal</a> and <a href="/rights/acas-early-conciliation-tribunal-deadlines/">tribunal deadlines</a>, and call Acas on 0300&nbsp;123&nbsp;1100. Don't forget holiday pay you've built up: use the <a href="/tools/holiday-accrual-calculator/">Holiday Accrual Calculator</a>.</p>
     </section>
 
-    <ToolFooter toolSlug={slug} lastReviewed="2026-12-11" related={[
+    <ToolFooter toolSlug={slug} related={[
       { title: 'Acas early conciliation and tribunal deadlines', url: '/rights/acas-early-conciliation-tribunal-deadlines/', kind: 'Your rights' },
       { title: 'Holiday Accrual Calculator', url: '/tools/holiday-accrual-calculator/', kind: 'Tool' },
       { title: 'References: what employers can say', url: '/rights/references-what-employers-can-say/', kind: 'Your rights' },

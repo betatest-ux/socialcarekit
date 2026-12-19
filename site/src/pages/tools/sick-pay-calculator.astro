@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ToolPrivacy from '../../components/ToolPrivacy.astro';
 import ToolFooter from '../../components/ToolFooter.astro';
+import ToolScope from '../../components/ToolScope.astro';
 import { toolMeta } from '../../lib/tools';
 import { toolSchema } from '../../lib/faqs';
 import rules from '../../data/pay-rules.json';
@@ -14,6 +15,7 @@ const latest = [...ssp].sort((a, b) => b.starts.localeCompare(a.starts))[0];
 <div class="section">
   <div class="container">
     <h1>Statutory Sick Pay Calculator</h1>
+    <ToolScope slug="sick-pay-calculator" />
     <p class="lead" style="max-width:760px">From 6 April 2026, Statutory Sick Pay (SSP) is paid from your <strong>first day off sick</strong>, whatever you earn. You get £{latest.weekly_rate.toFixed(2)} a week or {latest.earnings_percent}% of your normal weekly earnings, whichever is lower.</p>
     <ToolPrivacy />
 
@@ -76,7 +78,7 @@ const latest = [...ssp].sort((a, b) => b.starts.localeCompare(a.starts))[0];
       <p>Your contract may give you more (company or "occupational" sick pay); check your contract or handbook. If your sickness started before 6 April 2026, older rules may apply to that absence. Read <a href="/rights/statutory-sick-pay-care-workers/">Statutory Sick Pay for care workers</a>, and if your employer refuses to pay, ask them for form SSP1 and call Acas on 0300&nbsp;123&nbsp;1100 or the HMRC statutory payment disputes team.</p>
     </section>
 
-    <ToolFooter toolSlug={slug} lastReviewed="2026-12-11" related={[
+    <ToolFooter toolSlug={slug} related={[
       { title: 'Statutory Sick Pay for care workers', url: '/rights/statutory-sick-pay-care-workers/', kind: 'Your rights' },
       { title: 'Payslip Checker', url: '/tools/payslip-checker/', kind: 'Tool' },
       { title: 'Payslips: what to check', url: '/rights/payslips-what-to-check/', kind: 'Your rights' },

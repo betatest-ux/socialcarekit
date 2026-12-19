@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ToolFooter from '../../components/ToolFooter.astro';
+import ToolScope from '../../components/ToolScope.astro';
 import { toolMeta } from '../../lib/tools';
 import { toolSchema } from '../../lib/faqs';
 const slug = 'my-training-record';
@@ -20,6 +21,7 @@ const courses: [string, number][] = [
 <div class="section">
   <div class="container">
     <h1>My Training Record</h1>
+    <ToolScope slug="my-training-record" />
     <p class="lead" style="max-width:760px">Keep your own record of the training you've done, see what's due or out of date at a glance, and add reminders to your phone's calendar. Handy for supervision, a new job, or an inspector's question.</p>
     <p class="privacy-note">
       <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex:none;margin-top:.15rem"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -61,7 +63,7 @@ const courses: [string, number][] = [
       </ul>
     </section>
 
-    <ToolFooter toolSlug={slug} lastReviewed="2026-12-11" related={[
+    <ToolFooter toolSlug={slug} related={[
       { title: 'CPD Log', url: '/tools/cpd-log/', kind: 'Tool' },
       { title: 'Training Matrix Tracker (for managers)', url: '/tools/training-matrix/', kind: 'Tool' },
       { title: 'Supervision entitlements', url: '/rights/supervision-entitlements/', kind: 'Your rights' },

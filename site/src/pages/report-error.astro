@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import SpamFields from '../components/SpamFields.astro';
 import { tools } from '../lib/tools';
+import FormFailed from '../components/FormFailed.astro';
 ---
 <Base
   title="Report an error in a tool"
@@ -11,6 +12,7 @@ import { tools } from '../lib/tools';
 <div class="section">
   <div class="container" style="max-width:720px">
     <h1>Report an error in a tool</h1>
+    <FormFailed />
     <div class="notice notice-success" data-show-if="sent" hidden><p><strong>Thank you.</strong> Accuracy reports go to the top of our queue — we'll review this against the legislation and correct anything that's wrong, and the page's "last reviewed" date will show when.</p></div>
     <div data-hide-if="sent">
     <p>People rely on these tools, so accuracy matters more than pride. If a calculation looks wrong, a regulation is out of date, or a definition is off — tell us, including the numbers or wording if you can.</p>

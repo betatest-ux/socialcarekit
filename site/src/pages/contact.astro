@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import SpamFields from '../components/SpamFields.astro';
+import FormFailed from '../components/FormFailed.astro';
+import SignupRequested from '../components/SignupRequested.astro';
 ---
 <Base
   title="Contact & feedback"
@@ -10,6 +12,7 @@ import SpamFields from '../components/SpamFields.astro';
 <div class="section">
   <div class="container" style="max-width:720px">
     <h1>Contact &amp; feedback</h1>
+    <FormFailed />
     <div class="notice notice-success" data-show-if="sent" hidden><p><strong>Thank you — your message has been received.</strong> If you left an email address and your message needs a reply, we'll be in touch.</p></div>
     <div data-hide-if="sent">
     <p>Questions, feedback, a template you wish existed, an acronym we're missing — we read everything. To report a mistake in a tool, use the dedicated <a href="/report-error/">report an error</a> form.</p>
@@ -34,8 +37,9 @@ import SpamFields from '../components/SpamFields.astro';
       <button type="submit" class="btn btn-primary">Send message</button>
     </form>
     <h2>Newsletter</h2>
+    <SignupRequested />
     <div class="notice notice-success" data-show-if="subscribed" hidden><p><strong>Nearly there:</strong> we've emailed you a confirmation link — click it to finish subscribing.</p></div>
-    <p>Occasional email when we add tools, templates or important legal updates (like new NMW rates). Double opt-in, unsubscribe any time, no tracking.</p>
+    <p>Occasional email when we add tools, templates or important legal updates (like new NMW rates). We confirm by email before adding you, you can unsubscribe at any time, and there is no tracking. See our <a href="/privacy/">privacy notice</a>.</p>
     <form method="post" action="/api/newsletter">
       <SpamFields />
       <input type="hidden" name="list" value="general">

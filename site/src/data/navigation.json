@@ -91,6 +91,10 @@
       "url": "/report-error/"
     },
     {
+      "label": "Accessibility",
+      "url": "/accessibility/"
+    },
+    {
       "label": "Privacy",
       "url": "/privacy/"
     },

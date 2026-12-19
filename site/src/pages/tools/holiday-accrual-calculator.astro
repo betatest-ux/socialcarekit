@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ToolPrivacy from '../../components/ToolPrivacy.astro';
 import ToolFooter from '../../components/ToolFooter.astro';
+import ToolScope from '../../components/ToolScope.astro';
 import { toolMeta } from '../../lib/tools';
 import { toolSchema } from '../../lib/faqs';
 const slug = 'holiday-accrual-calculator';
@@ -11,6 +12,7 @@ const meta = toolMeta(slug);
 <div class="section">
   <div class="container">
     <h1>Holiday Accrual Calculator</h1>
+    <ToolScope slug="holiday-accrual-calculator" />
     <ToolPrivacy />
     <div class="tool-panel">
       <form id="hol-form" novalidate>
@@ -100,7 +102,7 @@ const meta = toolMeta(slug);
       <p>When you leave part-way through a leave year you are entitled to payment in lieu of accrued-but-untaken statutory holiday (WTR reg 14): entitlement × fraction of the leave year worked, minus days taken.</p>
     </section>
 
-    <ToolFooter {...{"toolSlug":"holiday-accrual-calculator","lastReviewed":"2026-07-01","related":[{"title":"Payslips: what to check","url":"/rights/payslips-what-to-check/","kind":"Your rights"},{"title":"Sleep-in Pay Checker","url":"/tools/sleep-in-pay-checker/","kind":"Tool"},{"title":"Working Time Regulations Checker","url":"/tools/working-time-checker/","kind":"Tool"}]}} />
+    <ToolFooter {...{"toolSlug":"holiday-accrual-calculator","related":[{"title":"Payslips: what to check","url":"/rights/payslips-what-to-check/","kind":"Your rights"},{"title":"Sleep-in Pay Checker","url":"/tools/sleep-in-pay-checker/","kind":"Tool"},{"title":"Working Time Regulations Checker","url":"/tools/working-time-checker/","kind":"Tool"}]}} />
   </div>
 </div>
 <script is:inline src="/assets/js/tools/holiday.js" defer></script>

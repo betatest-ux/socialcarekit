@@ -255,7 +255,7 @@ async function contact(form, env, url) {
   const name = field(form, 'name', 120);
   const email = validEmail(field(form, 'email', 190));
   const subject = field(form, 'subject', 255);
-  await notify(env, {
+  const sent = await notify(env, {
     subject: `Contact form: ${subject || '(no subject)'}`,
     replyTo: email,
     lines: [
@@ -266,7 +266,7 @@ async function contact(form, env, url) {
     ],
     message,
   });
-  return back(url, '/contact/?sent=1');
+  return back(url, sent ? '/contact/?sent=1' : '/contact/?failed=1');
 }
 
 async function reportError(form, env, url) {
@@ -275,7 +275,7 @@ async function reportError(form, env, url) {
   if (!message) return back(url, '/report-error/');
   const email = validEmail(field(form, 'email', 190));
   const tool = field(form, 'tool', 255);
-  await notify(env, {
+  const sent = await notify(env, {
     subject: `Error report: ${tool || 'not specified'}`,
     replyTo: email,
     lines: [
@@ -285,7 +285,7 @@ async function reportError(form, env, url) {
     ],
     message,
   });
-  return back(url, '/report-error/?sent=1');
+  return back(url, sent ? '/report-error/?sent=1' : '/report-error/?failed=1');
 }
 
 async function newsletter(form, env, url) {
@@ -309,11 +309,11 @@ async function newsletter(form, env, url) {
       }),
     });
     if (res.ok) return back(url, ret + '?subscribed=1');
-    console.error('Brevo sign-up failed', res.status, await res.text().catch(() => ''));
+    console.error('Brevo sign-up failed', res.status); // not the response body: it can echo the email address
     // Fall through: let the owner know so the sign-up isn't lost.
   }
 
-  await notify(env, {
+  const sent = await notify(env, {
     subject: `Newsletter sign-up (${list})`,
     replyTo: email,
     lines: [
@@ -323,7 +323,9 @@ async function newsletter(form, env, url) {
     ],
     message: '',
   });
-  return back(url, ret + '?subscribed=1');
+  // No confirmation email has gone out in this case, so the page must not say one has:
+  // ?requested=1 says the owner will confirm by email before adding them.
+  return back(url, ret + (sent ? '?requested=1' : '?failed=1'));
 }
 
 // ---- Premium document pack (/premium/) ----
@@ -343,7 +345,7 @@ async function premiumEnquiry(form, env, url) {
   if (!email || !name) return back(url, '/premium/#enquire');
   const wants = [form.get('sample') === 'yes' && 'a sample document', form.get('invoice') === 'yes' && 'to pay by invoice'].filter(Boolean);
   const tier = tierLabel(field(form, 'tier', 20));
-  await notify(env, {
+  const sent = await notify(env, {
     subject: `Document pack enquiry: ${tier}${wants.length ? ` (wants ${wants.join(' and ')})` : ''}`,
     replyTo: email,
     lines: [
@@ -359,7 +361,7 @@ async function premiumEnquiry(form, env, url) {
     ],
     message: field(form, 'message', 4000),
   });
-  return back(url, done);
+  return back(url, sent ? done : '/premium/?failed=1#enquire');
 }
 
 const ORDER_FIELDS = [
@@ -390,13 +392,17 @@ async function premiumOrder(form, env, url) {
     }
   }
   lines.push(['', ''], ['Timing check', timingNote(form)]);
-  await notify(env, {
+  const sent = await notify(env, {
     subject: `Document pack order: ${tierLabel(tierId)} for ${company}`,
     replyTo: email,
     lines,
     message: field(form, 'message', 4000),
   });
-  return back(url, done);
+  // Keep the pack and checkout reference so the buyer can send the form again.
+  const again = new URLSearchParams({ failed: '1', tier: tierId });
+  const sid = field(form, 'session_id', 260);
+  if (sid) again.set('session_id', sid);
+  return back(url, sent ? done : `/premium/thank-you/?${again}`);
 }
 
 // ---- Helpers ----------------------------------------------------------------
@@ -409,7 +415,8 @@ function newsletterMode(env) {
 async function notify(env, { subject, replyTo, lines, message }) {
   const body = lines.map(([k, v]) => (k ? (v ? `${k}: ${v}` : k) : '')).join('\n') + (message ? `\n\n${message}\n` : '\n');
   if (!env.EMAIL || !env.FORM_TO) {
-    console.error('Form email not sent: EMAIL binding or FORM_TO is missing.', subject);
+    // Log the kind of form only: the subject can hold a name or company (Workers logs are kept by Cloudflare).
+    console.error('Form email not sent: EMAIL binding or FORM_TO is missing.', subject.split(':')[0]);
     return false;
   }
   try {

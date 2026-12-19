@@ -39,7 +39,9 @@ const schema = [{
 }];
 // Search titles stay within 60 characters including " — SocialCareKit".
 const fits = (s: string) => s.length + ' — SocialCareKit'.length <= 60;
-const pageTitle = [`${t.title} — free template`, `${t.title} template`].find(fits) ?? t.title;
+// Title pattern for templates (src/lib/titles.md): "<Name>: Free Template", shortened if too long.
+const named = /\btemplate\b/i.test(t.title) ? t.title : `${t.title} Template`;
+const pageTitle = [`${t.title}: Free Template`, `Free ${named}`, named].find(fits) ?? t.title;
 ---
 <Base
   aud={templateAudience(t)}

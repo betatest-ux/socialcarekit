@@ -33,7 +33,7 @@ const schema = [{
       <ul>{d.outcomes.map((o) => <li>{o}</li>)}</ul>
     </>)}
     {d.audience && <p><strong>Who it's for:</strong> {d.audience}</p>}
-    {d.standards.length > 0 && <p><strong>Supports:</strong> {d.standards.join('; ')}</p>}
+    {d.standards.length > 0 && <p><strong>Covers some of the topics in:</strong> {d.standards.join('; ')}. This is an awareness-level course: it does not on its own complete a Care Certificate standard or your employer's mandatory training.</p>}
     <h2>Modules</h2>
     <ol class="course-modules">
       {d.modules.map((m, i) => (

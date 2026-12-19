@@ -8,9 +8,11 @@ const schema = [faqSchema([
   { q: 'Is this Social Stories™?', a: 'No. The product is not affiliated with or endorsed by Carol Gray or Social Stories™. We use the general term “visual stories” throughout.' },
   { q: 'How much will it cost?', a: 'Pricing has not been announced yet. Join the launch list and we will email you when it opens.' },
 ])];
+import FormFailed from '../components/FormFailed.astro';
+import SignupRequested from '../components/SignupRequested.astro';
 ---
 <Base
-  title="Visual Story Builder — coming soon from SocialCareKit"
+  title="Visual Story Builder (Coming Soon)"
   description="A visual story builder for care teams: a template library, variable substitution and print-ready pages. Join the launch list."
   breadcrumbs={[['Home', '/'], ['Story Builder', null]]}
   schema={schema}
@@ -54,9 +56,11 @@ const schema = [faqSchema([
     <section id="signup" class="section" style="padding-bottom:0">
       <div style="max-width:560px">
         <h2>Be first to know</h2>
+        <FormFailed />
+        <SignupRequested />
         <div class="notice notice-success" data-show-if="subscribed" hidden><p><strong>One more step:</strong> we've sent you a confirmation email — click the link inside to join the list (that's the double opt-in that keeps the list spam-free).</p></div>
-        <div data-hide-if="subscribed">
-        <p>Launch news only — no filler emails. Double opt-in, one-click unsubscribe.</p>
+        <div data-hide-if="subscribed requested">
+        <p>Launch news only — no filler emails. We only use your email to tell you about the Story Builder, and you can unsubscribe at any time. See our <a href="/privacy/">privacy notice</a>.</p>
         <form method="post" action="/api/newsletter">
           <SpamFields />
           <input type="hidden" name="list" value="storybuilder">

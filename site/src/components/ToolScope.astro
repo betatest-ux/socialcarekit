@@ -1,0 +1,7 @@
+---
+/** "Where this applies" line under a tool's heading, from the review register. */
+import { toolReview } from '../lib/reviews';
+interface Props { slug: string }
+const r = toolReview(Astro.props.slug);
+---
+{r?.scope && <p class="tool-scope"><strong>Where this applies:</strong> {r.scope}</p>}

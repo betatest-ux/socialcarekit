@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ToolPrivacy from '../../components/ToolPrivacy.astro';
 import ToolFooter from '../../components/ToolFooter.astro';
+import ToolScope from '../../components/ToolScope.astro';
 import { toolMeta } from '../../lib/tools';
 import { toolSchema } from '../../lib/faqs';
 const slug = 'notification-decision-tool';
@@ -11,6 +12,7 @@ const meta = toolMeta(slug);
 <div class="section">
   <div class="container">
     <h1>Notification Decision Tool</h1>
+    <ToolScope slug="notification-decision-tool" />
     <ToolPrivacy />
     <div class="tool-panel">
       <div id="ndt-app">
@@ -37,7 +39,7 @@ const meta = toolMeta(slug);
       <p><strong>This tool cannot cover every circumstance.</strong> If in doubt, notify — regulators consistently say they prefer over-notification to silence — and consult your registered manager or responsible individual.</p>
     </section>
 
-    <ToolFooter {...{"toolSlug":"notification-decision-tool","lastReviewed":"2026-07-01","related":[{"title":"Understanding the Children's Homes Quality Standards","url":"/guides/childrens-homes-quality-standards/","kind":"Guide"},{"title":"What CQC inspectors look for","url":"/guides/cqc-single-assessment-framework/","kind":"Guide"},{"title":"Incident/Accident Form","url":"/templates/incident-accident-form/","kind":"Template"}]}} />
+    <ToolFooter {...{"toolSlug":"notification-decision-tool","related":[{"title":"Understanding the Children's Homes Quality Standards","url":"/guides/childrens-homes-quality-standards/","kind":"Guide"},{"title":"What CQC inspectors look for","url":"/guides/cqc-single-assessment-framework/","kind":"Guide"},{"title":"Incident/Accident Form","url":"/templates/incident-accident-form/","kind":"Template"}]}} />
   </div>
 </div>
 <script is:inline src="/assets/js/tools/notification.js" defer></script>

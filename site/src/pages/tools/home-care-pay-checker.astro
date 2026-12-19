@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ToolPrivacy from '../../components/ToolPrivacy.astro';
 import ToolFooter from '../../components/ToolFooter.astro';
+import ToolScope from '../../components/ToolScope.astro';
 import { toolMeta } from '../../lib/tools';
 import { toolSchema } from '../../lib/faqs';
 import data from '../../data/rates.json';
@@ -19,6 +20,7 @@ const current = bandOrder.map((band) => rates.find((r) => r.band === band && r.e
 <div class="section">
   <div class="container">
     <h1>Home Care Pay Checker: minimum wage with travel time</h1>
+    <ToolScope slug="home-care-pay-checker" />
     <p class="lead" style="max-width:760px">Home care workers are often paid only for time with clients. But travel between visits is working time, so your pay across the whole pay period must still reach the minimum wage. Check yours in two minutes.</p>
     <ToolPrivacy />
 
@@ -112,7 +114,7 @@ const current = bandOrder.map((band) => rates.find((r) => r.band === band && r.e
       <p><strong>Underpaid?</strong> Your employer must pay arrears at today's rate. Read <a href="/rights/home-care-travel-time-and-minimum-wage/">home care travel time and the minimum wage</a>, raise it in writing with your employer, call Acas on 0300&nbsp;123&nbsp;1100, or complain to HMRC, which enforces the minimum wage and can look back up to six years.</p>
     </section>
 
-    <ToolFooter toolSlug={slug} lastReviewed="2026-12-11" related={[
+    <ToolFooter toolSlug={slug} related={[
       { title: 'Home care travel time and the minimum wage', url: '/rights/home-care-travel-time-and-minimum-wage/', kind: 'Your rights' },
       { title: 'Payslip Checker', url: '/tools/payslip-checker/', kind: 'Tool' },
       { title: 'Payslips: what to check', url: '/rights/payslips-what-to-check/', kind: 'Your rights' },

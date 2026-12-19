@@ -145,6 +145,9 @@ def finish(doc, slug):
         p_bdr, "w:shd", "w:tabs", "w:spacing", "w:ind", "w:jc", "w:rPr",
         "w:sectPr")
     path = os.path.join(OUT_DIR, slug + ".docx")
+    # Clean metadata: the files carry our name, not the generator library's.
+    doc.core_properties.author = "SocialCareKit"
+    doc.core_properties.last_modified_by = "SocialCareKit"
     doc.save(path)
     return path
 
@@ -2223,6 +2226,8 @@ def build_dols_tracker(path):
     r += 1
     key.cell(row=r, column=1, value=FOOTER).font = Font(italic=True, size=9,
                                                         color="595959")
+    wb.properties.creator = "SocialCareKit"
+    wb.properties.lastModifiedBy = "SocialCareKit"
     wb.save(path)
 
 

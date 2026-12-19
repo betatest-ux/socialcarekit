@@ -297,8 +297,9 @@ const ok = (cond, label) => {
   await page.fill('#sb-email', 'someone@example.org');
   await page.waitForTimeout(3100);
   await page.click('form[action="/api/newsletter"] button[type="submit"]');
-  await page.waitForURL(/\/story-builder\/\?subscribed=1/);
-  ok(await page.isVisible('[data-show-if="subscribed"]'), 'newsletter sign-up shows the confirmation message');
+  await page.waitForURL(/\/story-builder\/\?requested=1/);
+  // Without Brevo no confirmation email is sent, so the page must not claim one was (?requested=1).
+  ok(await page.isVisible('[data-show-if="requested"]') && !(await page.isVisible('[data-show-if="subscribed"]')), 'newsletter sign-up without Brevo says we will confirm by email, not that an email was sent');
 
   // 12b. Premium document pack: counts match the contents list, search and filter, enquiry and order forms.
   const premium = require('../src/data/premium.json');
