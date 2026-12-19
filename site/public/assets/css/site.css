@@ -726,6 +726,9 @@ legend { font-weight: 700; padding: 0 .4rem; }
 .table-scroll { position: relative; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .article-body p a, .article-body li a { overflow-wrap: anywhere; }
 @media print { .table-scroll { overflow: visible; } }
+.nations-block { max-width: 860px; }
+.nations-table th[scope="row"] { font-weight: 600; }
+.nations-table .nation-no, .nations-table .nation-own-rules { color: var(--c-ink-soft); }
 /* Courses */
 .course-meta { color: var(--c-ink-soft); font-size: .95rem; margin-bottom: .5rem; }
 .course-progress { font-weight: 600; color: var(--c-primary); }

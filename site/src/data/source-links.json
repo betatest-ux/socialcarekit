@@ -369,6 +369,21 @@
       "name": "Employment Rights Act 1996 (Itemised Pay Statement) (Amendment) Order 2018",
       "url": "https://www.legislation.gov.uk/uksi/2018/147/contents",
       "checked": "2026-12-19"
+    },
+    {
+      "name": "GOV.UK guide to holiday entitlement",
+      "url": "https://www.gov.uk/holiday-entitlement-rights",
+      "checked": "2026-12-19"
+    },
+    {
+      "name": "GOV.UK guide to redundancy rights",
+      "url": "https://www.gov.uk/redundancy-your-rights",
+      "checked": "2026-12-19"
+    },
+    {
+      "name": "Tell Ofsted about a serious incident in a children's home",
+      "url": "https://www.gov.uk/guidance/tell-ofsted-about-a-serious-incident-in-a-childrens-home-or-secure-childrens-home",
+      "checked": "2026-12-19"
     }
   ]
 }

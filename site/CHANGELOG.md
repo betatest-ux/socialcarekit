@@ -4,6 +4,58 @@ Changes to the live site (`site/`). Newest first. Each entry says what was wrong
 Legal, pay and clinical items list the primary source and the date it was checked. The full list of sources for each tool is in
 `src/data/tool-reviews.json`, which is shown at the foot of each tool page.
 
+## 19 December 2026: Phase 3 content (first batch, unpublished)
+
+Full report: `PHASE-3-REPORT.md`. Backlog and calendar: `CONTENT-PLAN.md`.
+
+### Legal corrections to live pages (checked 19 December 2026)
+- **Resignation and constructive dismissal.** The unfair dismissal qualifying period is now given correctly: six months if
+  your employment ends on or after 1 January 2027, two years before then.
+  - Sources: Employment Rights Act 2025 s25 (legislation.gov.uk/ukpga/2025/36/section/25); SI 2026/559 regs 3 and 4; the GOV.UK
+    timeline update of 18 December 2026.
+- **Zero-hours contracts.** The page no longer gives a start date for guaranteed hours and shift cancellation pay. GOV.UK
+  says timing will be set after consultation.
+- **Flexible working.** The changes are now expected from October 2027, per the GOV.UK timeline.
+- Both are listed on `/updates/` (`legal-updates.json`), with sources.
+
+### Every page: review date and "report an error"
+- Guides, rights pages and templates show "Next review due" and a "Report an error on this page" link. Courses
+  show the link. The link opens the form with the page address filled in. The Worker accepts only our own guide,
+  rights, template, course or topic addresses and adds the address to the email. The smoke test checks this, including
+  that an outside address is ignored.
+- The review date is the page's `review_due`, or 12 months after it was last reviewed or updated (`src/lib/review-dates.ts`).
+- `npm run test:content` now fails if any guide, rights page, course or template is overdue for review. It warns one
+  month ahead and counts pages with no named reviewer. It runs on every change and on the 1st of each month.
+  To see what will fall due, run `TODAY=2027-04-01 npm run test:content`.
+
+### Drafts
+- Drafts (`draft: true`, or pages in `src/drafts/`) are left out of the live build. `npm run preview:drafts`
+  builds everything into `dist-drafts/`, with a "Draft: not published" banner and noindex on each draft.
+- New check (`test:seo`): no page with the draft banner, and no page from `src/drafts/`, is in the live build.
+- `tests/a11y.cjs` can now check a preview build: `A11Y_DIST=dist-drafts A11Y_PAGES=/a/,/b/`.
+- Four drafts, unpublished until approved:
+  - `/rights/holiday-entitlement-and-holiday-pay/`. Checked against the Working Time Regulations 1998 regs 13, 13A,
+    15B, 15F, 16 and 16A on legislation.gov.uk, and GOV.UK holiday entitlement.
+  - `/rights/notice-periods-and-redundancy-pay/`. Checked against ERA 1996 ss86, 155 and 162 on legislation.gov.uk,
+    the GOV.UK redundancy guide (notice, pay, the £751 and £783 caps, consultation, the trial period, time off), and `pay-rules.json`.
+  - `/guides/regulation-40-notifications-childrens-homes/`. Checked against the Children's Homes (England)
+    Regulations 2015, regs 2, 35 and 40, on legislation.gov.uk, and Ofsted's "Tell Ofsted about a serious incident"
+    guidance (timescales, form contents, the phone line).
+  - `/what-changed-in-april/`. It sits at the same address every year, and its figures come from `rates.json` and
+    `pay-rules.json`. 2027 SSP, 2027-28 tax and the 2027 redundancy cap show "To be confirmed" until entered. The
+    Employment Rights Act items match the GOV.UK timeline update of 18 December 2026.
+- Two new verified source links (GOV.UK redundancy guide; Ofsted serious incident guidance). 102 sources now open.
+
+### UK nations
+- The tool register (`tool-reviews.json`) now records, for each tool, whether it works in England, Wales, Scotland and
+  Northern Ireland ("Yes", "Own rules" or "No"). The value is editable in the CMS.
+- The Wales, Scotland and Northern Ireland topic page shows this as a table of every tool. A content check makes sure every
+  tool has all four values and appears in the table.
+
+### Research and planning
+- `research/autocomplete-2026-12-19.json`: Google autocomplete (UK) results for 23 topic groups.
+- `CONTENT-PLAN.md`: prioritised backlog, tool-gap analysis, approvals needed, and a content calendar of checked dates.
+
 ## 19 December 2026: Phase 2 SEO foundations
 
 Full report: `PHASE-2-REPORT.md`. New build check: `npm run test:seo` (31 checks, run in CI).

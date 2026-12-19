@@ -293,6 +293,18 @@ const ok = (cond, label) => {
   await page.waitForURL(/\/report-error\/\?sent=1/);
   ok(await page.isVisible('[data-show-if="sent"]'), 'report-error shows the thank-you message');
 
+  await page.goto(`${BASE}/report-error/?page=/rights/payslips-what-to-check/`);
+  ok((await page.$eval('#re-page', (i) => i.value)) === '/rights/payslips-what-to-check/' && await page.isVisible('#re-page-note'),
+    'report-error from a guide carries the page address (?page=)');
+  await page.goto(`${BASE}/report-error/?page=https://evil.example/`);
+  ok((await page.$eval('#re-page', (i) => i.value)) === '', 'report-error ignores a ?page= that is not one of our pages');
+  await page.goto(`${BASE}/report-error/?page=/rights/payslips-what-to-check/`);
+  await page.fill('#re-message', 'Smoke test report from a page');
+  await page.waitForTimeout(3100);
+  await page.click('form[action="/api/report-error"] button[type="submit"]');
+  await page.waitForURL(/\/report-error\/\?sent=1/);
+  ok(await page.isVisible('[data-show-if="sent"]'), 'report-error from a page sends');
+
   await page.goto(`${BASE}/story-builder/`);
   await page.fill('#sb-email', 'someone@example.org');
   await page.waitForTimeout(3100);

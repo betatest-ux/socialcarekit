@@ -13,7 +13,8 @@ const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 
-const DIST = path.resolve(__dirname, '..', 'dist');
+// A11Y_DIST=dist-drafts A11Y_PAGES=/a/,/b/ checks draft pages from a preview build.
+const DIST = path.resolve(__dirname, '..', process.env.A11Y_DIST || 'dist');
 const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
 
@@ -37,7 +38,7 @@ const KEY_PAGES = ['/', '/tools/', '/tools/sleep-in-pay-checker/', '/tools/body-
 (async () => {
   const server = await serve();
   const BASE = `http://127.0.0.1:${server.address().port}`;
-  let pages = KEY_PAGES;
+  let pages = process.env.A11Y_PAGES ? process.env.A11Y_PAGES.split(',') : KEY_PAGES;
   if (process.env.A11Y_ALL) {
     const sm = fs.readFileSync(path.join(DIST, 'sitemap-0.xml'), 'utf8');
     pages = [...sm.matchAll(/<loc>https:\/\/socialcarekit\.com([^<]*)<\/loc>/g)].map((m) => m[1]);

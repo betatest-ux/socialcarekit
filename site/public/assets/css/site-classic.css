@@ -535,6 +535,9 @@ legend { font-weight: 700; padding: 0 .4rem; }
 .article-body .save-btn + .lead { margin-top: 1rem; }
 /* Tables are wrapped in .table-scroll by site.js so a wide one scrolls inside its box, not the page. */
 .table-scroll { position: relative; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.nations-block { max-width: 860px; }
+.nations-table th[scope="row"] { font-weight: 600; }
+.nations-table .nation-no, .nations-table .nation-own-rules { color: var(--c-ink-soft); }
 .article-body p a, .article-body li a { overflow-wrap: anywhere; }
 @media print { .table-scroll { overflow: visible; } }
 /* Courses */

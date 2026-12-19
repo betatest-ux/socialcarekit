@@ -237,5 +237,15 @@ ok(pages.every((p) => !/noindex/.test(p.robots)), 'no page in the sitemap is mar
   ok(footer.includes('href="/editorial-policy/"') && footer.includes('href="/updates/"'), 'the footer links to the editorial policy and legal updates');
 }
 
+// ---- 9. Drafts stay out of the live build ------------------------------------------------
+{
+  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
+  const leaked = walk(DIST).filter((f) => f.endsWith('.html') && fs.readFileSync(f, 'utf8').includes('draft-banner')).map((f) => '/' + path.relative(DIST, f));
+  ok(leaked.length === 0, 'no draft page is in the live build', leaked);
+  const draftRoutes = fs.existsSync(path.join(ROOT, 'src/drafts')) ? fs.readdirSync(path.join(ROOT, 'src/drafts')).filter((f) => f.endsWith('.astro')).map((f) => `/${f.slice(0, -6)}/`) : [];
+  const built = draftRoutes.filter((u) => fs.existsSync(fileFor(u)));
+  ok(built.length === 0, 'pages in src/drafts are not built without PREVIEW_DRAFTS', built);
+}
+
 console.log(`\n${passes} passed, ${failures} failed${warnings ? `, ${warnings} warnings` : ''}`);
 process.exit(failures ? 1 : 0);

@@ -4,11 +4,12 @@ meta_description: Thinking of resigning over how you have been treated at work? 
 summary: Constructive dismissal is when you resign in response to a fundamental breach of contract by your employer, such as not paying you or destroying trust and confidence. These claims are hard to win and resigning is a serious step, so this article covers the basics and signposts you strongly to advice before you act.
 key_legislation:
   - Employment Rights Act 1996, sections 95(1)(c) and 108 (constructive dismissal and qualifying service)
+  - Employment Rights Act 2025, section 25 (qualifying period reduced to six months from 1 January 2027)
   - Western Excavating (ECC) Ltd v Sharp [1978] ICR 221
   - Employment Rights Act 1996, section 86 (minimum notice periods)
 draft: false
 published: 2026-08-16T09:58:59+02:00
-updated: 2026-12-11T09:00:00+00:00
+updated: 2026-12-19T09:00:00+00:00
 ---
 
 **Important:** this article is general information, not legal advice. Resigning is one of the most serious steps you can take at work and can rarely be undone. **Speak to Acas, your union or a solicitor before you resign**, however bad things feel today.
@@ -45,7 +46,7 @@ Middle paths exist. You can raise a [grievance](/rights/raising-a-grievance/) wh
 
 ## Qualifying service and time limits
 
--   Constructive unfair dismissal claims normally require **two years' continuous service** with the employer, under section 108 of the Employment Rights Act 1996. Important exceptions need no qualifying service, including dismissals connected with whistleblowing, health and safety concerns, discrimination and asserting statutory rights. The rules on qualifying service are subject to change, so check the current position with Acas before relying on it.
+-   Constructive unfair dismissal claims need a period of continuous service with the employer, under section 108 of the Employment Rights Act 1996. **If your employment ends on or after 1 January 2027, you need six months.** If it ended before then, you needed two years. The change was made by section 25 of the Employment Rights Act 2025 and applies by reference to the date your employment ends. Important exceptions need no qualifying service, including dismissals connected with whistleblowing, health and safety concerns, discrimination and asserting statutory rights.
 -   The tribunal deadline is **six months less one day** from the date your employment ends (three months less one day if it ended before 1 October 2026), and you must go through [Acas early conciliation](https://www.acas.org.uk/early-conciliation) first.
 -   Separate contract claims, for example for notice pay (wrongful dismissal), can sometimes run alongside.
 

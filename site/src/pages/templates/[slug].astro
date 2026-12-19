@@ -1,5 +1,6 @@
 ---
 import RelatedTools from '../../components/RelatedTools.astro';
+import { reviewDueDate } from '../../lib/review-dates';
 import fs from 'node:fs';
 import { templateAudience } from '../../lib/audience';
 import path from 'node:path';
@@ -59,7 +60,7 @@ const pageTitle = [`${t.title}: Free Template`, `Free ${named}`, named].find(fit
         <span class={`tag tag-${t.regulator}`}>{regulatorLabel(t.regulator)}</span>
         <span class="tag">{t.format.toUpperCase()}</span>
         <h1>{t.title}</h1>
-        {t.last_reviewed && <p class="meta-line">Last reviewed: {formatDate(t.last_reviewed)}</p>}
+        {t.last_reviewed && <p class="meta-line">Last reviewed: {formatDate(t.last_reviewed)}{reviewDueDate(t) && <> · Next review due: {formatDate(reviewDueDate(t)!)}</>} · <a href={`/report-error/?page=/templates/${entry.id}/`}>Report an error</a></p>}
         <p set:html={t.description.split(/\r?\n/).map((l) => l.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')).join('<br>\n')} />
         {t.supports && (
         <div class="summary-box">

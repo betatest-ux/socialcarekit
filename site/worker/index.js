@@ -275,11 +275,14 @@ async function reportError(form, env, url) {
   if (!message) return back(url, '/report-error/');
   const email = validEmail(field(form, 'email', 190));
   const tool = field(form, 'tool', 255);
+  const pageRaw = field(form, 'page', 200);
+  const page = /^\/(guides|rights|templates|courses|topics)\/[a-z0-9-]+\/$/.test(pageRaw) ? pageRaw : '';
   const sent = await notify(env, {
     subject: `Error report: ${tool || 'not specified'}`,
     replyTo: email,
     lines: [
       ['Tool or page', tool || '(not chosen)'],
+      ...(page ? [['Page', page]] : []),
       ['Email', email || '(not given)'],
       ['Timing check', timingNote(form)],
     ],

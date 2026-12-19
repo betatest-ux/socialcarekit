@@ -39,6 +39,12 @@ if (!fs.existsSync(path.join(DIST, 'index.html'))) { console.error('Build the si
   ok(overdue.length === 0, `no tool is overdue for review (as at ${today})`, overdue);
   const noScope = toolSlugs.filter((s) => !reviews[s]?.scope?.trim());
   ok(noScope.length === 0, 'every tool states where it applies', noScope);
+  const NATION_KEYS = ['england', 'wales', 'scotland', 'northern_ireland'];
+  const badNations = toolSlugs.filter((s) => !NATION_KEYS.every((k) => ['yes', 'own-rules', 'no'].includes(reviews[s]?.nations?.[k])));
+  ok(badNations.length === 0, 'every tool says whether it works in England, Wales, Scotland and Northern Ireland', badNations);
+  const table = fs.readFileSync(path.join(DIST, 'topics', 'uk-nations', 'index.html'), 'utf8');
+  const notInTable = toolSlugs.filter((s) => !table.includes(`<a href="/tools/${s}/">`));
+  ok(notInTable.length === 0, 'the UK nations topic page lists every tool by nation', notInTable);
   const badSrc = Object.entries(reviews).filter(([k]) => !k.startsWith('_'))
     .flatMap(([k, r]) => r.sources.filter((x) => !/^https:\/\//.test(x.url) || !x.title).map((x) => `${k}: ${x.url}`));
   ok(badSrc.length === 0, 'every source has a title and an https address', badSrc);
@@ -163,6 +169,35 @@ if (!fs.existsSync(path.join(DIST, 'index.html'))) { console.error('Build the si
   const seller = p.seller || {};
   const missing = ['legal_name', 'address', 'email'].filter((k) => !String(seller[k] || '').trim());
   if (missing.length) console.log(`warn  premium seller details are empty: ${missing.join(', ')} (owner must fill in before selling: SETUP-CLOUDFLARE.md 5c)`);
+}
+
+// ---- 8. Every guide, rights page, template and course has a review date that hasn't passed --------
+// Same rule as src/lib/review-dates.ts: "Review due" if set, else 12 months after the last review
+// or update. The monthly CI run makes this the automated overdue flag.
+{
+  const { parse } = await import('yaml');
+  const dateStr = (v) => (v instanceof Date ? v.toISOString().slice(0, 10) : v ? String(v).slice(0, 10) : '');
+  const items = [];
+  for (const dir of ['guides', 'rights', 'courses']) {
+    for (const f of fs.readdirSync(path.join(ROOT, 'src/content', dir)).filter((f) => f.endsWith('.md'))) {
+      const fm = parse(read(`src/content/${dir}/${f}`).split(/^---$/m)[1] || '') || {};
+      if (fm.draft) continue;
+      items.push({ id: `/${dir}/${f.replace(/\.md$/, '')}/`, d: fm });
+    }
+  }
+  for (const f of fs.readdirSync(path.join(ROOT, 'src/content/templates')).filter((f) => f.endsWith('.json'))) {
+    const d = json(`src/content/templates/${f}`);
+    if (!d.draft) items.push({ id: `/templates/${f.replace(/\.json$/, '')}/`, d });
+  }
+  const dueOf = (d) => dateStr(d.review_due) || ((b) => (b ? addMonths(b, 12) : ''))(dateStr(d.last_reviewed) || dateStr(d.updated) || dateStr(d.published));
+  const none = items.filter((i) => !dueOf(i.d)).map((i) => i.id);
+  ok(none.length === 0, `every guide, rights page, course and template (${items.length}) has a review date`, none);
+  const overdue = items.filter((i) => dueOf(i.d) && dueOf(i.d) < today).map((i) => `${i.id}: due ${dueOf(i.d)}`);
+  ok(overdue.length === 0, `no guide, rights page, course or template is overdue for review (as at ${today})`, overdue);
+  const soon = items.filter((i) => dueOf(i.d) >= today && dueOf(i.d) <= addMonths(today, 1)).map((i) => `${i.id}: due ${dueOf(i.d)}`);
+  if (soon.length) console.log(`warn  ${soon.length} due for review within a month:\n  ${soon.join('\n  ')}`);
+  const unreviewed = items.filter((i) => i.id.match(/^\/(guides|rights)\//) && !i.d.reviewer).length;
+  if (unreviewed) console.log(`warn  ${unreviewed} guides and rights pages have no named reviewer (CMS → People, then "Reviewed by")`);
 }
 
 console.log(`${passes} passed, ${failures} failed`);

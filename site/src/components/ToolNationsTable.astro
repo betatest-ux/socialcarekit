@@ -1,0 +1,28 @@
+---
+/** Which tools work in each UK nation, from the tool register (src/data/tool-reviews.json). */
+import reviews from '../data/tool-reviews.json';
+import { tools } from '../lib/tools';
+
+type V = 'yes' | 'own-rules' | 'no';
+const NATIONS = [['england', 'England'], ['wales', 'Wales'], ['scotland', 'Scotland'], ['northern_ireland', 'Northern Ireland']] as const;
+const LABEL: Record<V, string> = { yes: 'Yes', 'own-rules': 'Own rules', no: 'No' };
+const rows = (reviews as { tools: { slug: string; scope?: string; nations?: Record<string, V> }[] }).tools
+  .filter((r) => r.nations && tools[r.slug])
+  .map((r) => ({ slug: r.slug, title: tools[r.slug].title, nations: r.nations!, scope: r.scope ?? '' }))
+  .sort((a, b) => a.title.localeCompare(b.title));
+---
+<section class="topic-block nations-block" aria-labelledby="t-nations">
+  <h2 id="t-nations">Which tools work where you are</h2>
+  <p>Every tool says where it applies at the top of the page. "Own rules" means that nation has its own, similar law: the tool is a guide only, so check the official source there.</p>
+    <table class="nations-table">
+      <thead><tr><th scope="col">Tool</th>{NATIONS.map(([, n]) => <th scope="col">{n}</th>)}</tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <th scope="row"><a href={`/tools/${r.slug}/`}>{r.title}</a></th>
+            {NATIONS.map(([k]) => <td class={`nation-${r.nations[k]}`}>{LABEL[r.nations[k]]}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+</section>

@@ -28,6 +28,17 @@
   if (tool && select) {
     Array.prototype.forEach.call(select.options, function (o) { if (o.value === tool) o.selected = true; });
   }
+  // From a guide, rights page, template or course (?page=/guides/x/): say which page, and fill the
+  // hidden field so the report names it. Only this site's own paths are accepted.
+  var page = params.get('page');
+  var pageField = document.getElementById('re-page');
+  if (page && pageField && /^\/(guides|rights|templates|courses|topics)\/[a-z0-9-]+\/$/.test(page)) {
+    pageField.value = page;
+    var kind = /^\/templates\//.test(page) ? 'template' : 'guide';
+    if (select) Array.prototype.forEach.call(select.options, function (o) { if (o.value === kind) o.selected = true; });
+    var note = document.getElementById('re-page-note');
+    if (note) { note.textContent = 'About: ' + page; note.hidden = false; }
+  }
   var loaded = Date.now();
   document.querySelectorAll('form').forEach(function (form) {
     form.addEventListener('submit', function () {

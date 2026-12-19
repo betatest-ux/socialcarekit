@@ -21,7 +21,13 @@
           "url": "https://www.gov.uk/government/publications/minimum-wage-rates-for-2027",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "nations": {
+        "england": "yes",
+        "wales": "yes",
+        "scotland": "yes",
+        "northern_ireland": "yes"
+      }
     },
     {
       "slug": "holiday-accrual-calculator",
@@ -39,7 +45,13 @@
           "url": "https://www.legislation.gov.uk/uksi/1998/1833/regulation/15B",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "nations": {
+        "england": "yes",
+        "wales": "yes",
+        "scotland": "yes",
+        "northern_ireland": "own-rules"
+      }
     },
     {
       "slug": "working-time-checker",
@@ -62,7 +74,13 @@
           "url": "https://www.gov.uk/rest-breaks-work",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "nations": {
+        "england": "yes",
+        "wales": "yes",
+        "scotland": "yes",
+        "northern_ireland": "own-rules"
+      }
     },
     {
       "slug": "notification-decision-tool",
@@ -85,42 +103,78 @@
           "url": "https://www.cqc.org.uk/guidance-providers/notifications",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "nations": {
+        "england": "yes",
+        "wales": "no",
+        "scotland": "no",
+        "northern_ireland": "no"
+      }
     },
     {
       "slug": "acronym-decoder",
       "reviewed": "2026-07-01",
       "review_every_months": 12,
       "scope": "All of the UK. Some terms are used only in one country.",
-      "sources": []
+      "sources": [],
+      "nations": {
+        "england": "yes",
+        "wales": "yes",
+        "scotland": "yes",
+        "northern_ireland": "yes"
+      }
     },
     {
       "slug": "body-map",
       "reviewed": "2026-07-01",
       "review_every_months": 12,
       "scope": "Anywhere: a recording aid. Follow your own safeguarding policy.",
-      "sources": []
+      "sources": [],
+      "nations": {
+        "england": "yes",
+        "wales": "yes",
+        "scotland": "yes",
+        "northern_ireland": "yes"
+      }
     },
     {
       "slug": "visual-timer",
       "reviewed": "2026-12-13",
       "review_every_months": 12,
       "scope": "Anywhere.",
-      "sources": []
+      "sources": [],
+      "nations": {
+        "england": "yes",
+        "wales": "yes",
+        "scotland": "yes",
+        "northern_ireland": "yes"
+      }
     },
     {
       "slug": "training-matrix",
       "reviewed": "2026-07-01",
       "review_every_months": 12,
       "scope": "Anywhere. Check which training your regulator and employer require.",
-      "sources": []
+      "sources": [],
+      "nations": {
+        "england": "yes",
+        "wales": "yes",
+        "scotland": "yes",
+        "northern_ireland": "yes"
+      }
     },
     {
       "slug": "picture-cards",
       "reviewed": "2026-12-10",
       "review_every_months": 12,
       "scope": "Anywhere.",
-      "sources": []
+      "sources": [],
+      "nations": {
+        "england": "yes",
+        "wales": "yes",
+        "scotland": "yes",
+        "northern_ireland": "yes"
+      }
     },
     {
       "slug": "home-care-pay-checker",
@@ -143,7 +197,13 @@
           "url": "https://www.gov.uk/government/publications/minimum-wage-rates-for-2027",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "nations": {
+        "england": "yes",
+        "wales": "yes",
+        "scotland": "yes",
+        "northern_ireland": "yes"
+      }
     },
     {
       "slug": "payslip-checker",
@@ -171,7 +231,13 @@
           "url": "https://www.gov.uk/workplace-pensions/what-you-your-employer-and-the-government-pay",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "nations": {
+        "england": "yes",
+        "wales": "yes",
+        "scotland": "yes",
+        "northern_ireland": "yes"
+      }
     },
     {
       "slug": "sick-pay-calculator",
@@ -199,7 +265,13 @@
           "url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "nations": {
+        "england": "yes",
+        "wales": "yes",
+        "scotland": "yes",
+        "northern_ireland": "own-rules"
+      }
     },
     {
       "slug": "notice-and-redundancy-calculator",
@@ -227,14 +299,26 @@
           "url": "https://www.legislation.gov.uk/uksi/2026/310/made",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "nations": {
+        "england": "yes",
+        "wales": "yes",
+        "scotland": "yes",
+        "northern_ireland": "yes"
+      }
     },
     {
       "slug": "fluid-balance-chart",
       "reviewed": "2026-12-11",
       "review_every_months": 12,
       "scope": "All of the UK. A recording aid: follow the care plan and your service's policy.",
-      "sources": []
+      "sources": [],
+      "nations": {
+        "england": "yes",
+        "wales": "yes",
+        "scotland": "yes",
+        "northern_ireland": "yes"
+      }
     },
     {
       "slug": "repositioning-chart",
@@ -247,14 +331,26 @@
           "url": "https://www.nice.org.uk/guidance/cg179",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "nations": {
+        "england": "yes",
+        "wales": "yes",
+        "scotland": "yes",
+        "northern_ireland": "yes"
+      }
     },
     {
       "slug": "bowel-chart",
       "reviewed": "2026-12-11",
       "review_every_months": 12,
       "scope": "All of the UK. A recording aid: follow the care plan and your service's policy.",
-      "sources": []
+      "sources": [],
+      "nations": {
+        "england": "yes",
+        "wales": "yes",
+        "scotland": "yes",
+        "northern_ireland": "yes"
+      }
     },
     {
       "slug": "news2-calculator",
@@ -267,14 +363,26 @@
           "url": "https://www.rcp.ac.uk/improving-care/resources/national-early-warning-score-news-2/",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "nations": {
+        "england": "yes",
+        "wales": "yes",
+        "scotland": "yes",
+        "northern_ireland": "yes"
+      }
     },
     {
       "slug": "my-training-record",
       "reviewed": "2026-12-11",
       "review_every_months": 12,
       "scope": "Anywhere.",
-      "sources": []
+      "sources": [],
+      "nations": {
+        "england": "yes",
+        "wales": "yes",
+        "scotland": "yes",
+        "northern_ireland": "yes"
+      }
     },
     {
       "slug": "shift-rota",
@@ -287,7 +395,13 @@
           "url": "https://www.legislation.gov.uk/uksi/1998/1833/contents",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "nations": {
+        "england": "yes",
+        "wales": "yes",
+        "scotland": "yes",
+        "northern_ireland": "yes"
+      }
     },
     {
       "slug": "cpd-log",
@@ -300,7 +414,13 @@
           "url": "https://www.nmc.org.uk/revalidation/",
           "checked": ""
         }
-      ]
+      ],
+      "nations": {
+        "england": "yes",
+        "wales": "yes",
+        "scotland": "yes",
+        "northern_ireland": "yes"
+      }
     },
     {
       "slug": "incident-assessor",
@@ -323,7 +443,13 @@
           "url": "https://www.gov.uk/government/publications/working-together-to-safeguard-children--2",
           "checked": "2026-12-19"
         }
-      ]
+      ],
+      "nations": {
+        "england": "yes",
+        "wales": "no",
+        "scotland": "no",
+        "northern_ireland": "no"
+      }
     }
   ]
 }

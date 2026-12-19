@@ -1015,6 +1015,15 @@ collections:
               - { name: reviewed, label: Reviewed, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD }
               - { name: review_every_months, label: Review every (months), widget: number, value_type: int, min: 1, max: 24, default: 12, hint: '6 for pay, legal and clinical tools; 12 for the rest.' }
               - { name: scope, label: Where this applies, widget: text, hint: 'Shown at the top of the tool, e.g. "England, Scotland and Wales."' }
+              - name: nations
+                label: Works for each nation
+                widget: object
+                hint: 'Shown in the table on the Wales, Scotland and Northern Ireland topic page. Keep it in step with "Where this applies".'
+                fields:
+                  - { name: england, label: England, widget: select, options: [{ label: 'Yes', value: 'yes' }, { label: 'Own rules there', value: 'own-rules' }, { label: 'No', value: 'no' }] }
+                  - { name: wales, label: Wales, widget: select, options: [{ label: 'Yes', value: 'yes' }, { label: 'Own rules there', value: 'own-rules' }, { label: 'No', value: 'no' }] }
+                  - { name: scotland, label: Scotland, widget: select, options: [{ label: 'Yes', value: 'yes' }, { label: 'Own rules there', value: 'own-rules' }, { label: 'No', value: 'no' }] }
+                  - { name: northern_ireland, label: Northern Ireland, widget: select, options: [{ label: 'Yes', value: 'yes' }, { label: 'Own rules there', value: 'own-rules' }, { label: 'No', value: 'no' }] }
               - name: sources
                 label: Sources
                 widget: list

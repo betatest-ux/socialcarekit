@@ -1,6 +1,6 @@
 ---
 title: Zero-Hours Contracts in Care
-meta_description: Your rights on a zero-hours contract in social care, including pay, holiday, sick pay and exclusivity bans, plus the guaranteed hours rights expected from 2027.
+meta_description: Your rights on a zero-hours contract in social care, including pay, holiday, sick pay and exclusivity bans, plus the guaranteed hours rights still to come.
 summary: Zero-hours contracts are common in home care and bank work. This article explains the rights you already have, from minimum wage and holiday to sick pay and second jobs, and what the Employment Rights Act 2025 will change when guaranteed hours and shift notice rules start.
 key_legislation:
   - Employment Rights Act 1996
@@ -10,7 +10,7 @@ key_legislation:
   - Exclusivity Terms for Zero Hours Workers (Unenforceability and Redress) Regulations 2022
 draft: false
 published: 2026-12-11T09:00:00+00:00
-updated: 2026-12-11T09:00:00+00:00
+updated: 2026-12-19T09:00:00+00:00
 review_due: 2027-06-11
 faqs:
   - question: Do zero-hours care workers get holiday pay?
@@ -38,7 +38,7 @@ Being on a zero-hours contract doesn't mean you have no rights. You are at least
 
 ## What the Employment Rights Act 2025 changes
 
-The [Employment Rights Act 2025](https://www.legislation.gov.uk/ukpga/2025/36/contents) will add new rights for zero-hours and low-hours workers. The government's roadmap expects these in **2027**. The detail will be set out in regulations, so check before relying on it:
+The [Employment Rights Act 2025](https://www.legislation.gov.uk/ukpga/2025/36/contents) will add new rights for zero-hours and low-hours workers. **There is no start date yet.** The government's timeline update of 18 December 2026 says the timing of these rights will be set after its consultation. The detail will be in regulations, so check GOV.UK before relying on it:
 
 - **Guaranteed hours offers.** After a set reference period, employers must offer you a contract reflecting the hours you regularly work. You can accept, or stay on your current contract.
 - **Reasonable notice of shifts.** You must be given reasonable notice of when you are needed.

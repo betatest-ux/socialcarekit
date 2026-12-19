@@ -231,6 +231,24 @@ function serviceWorker() {
   };
 }
 
+/**
+ * Draft pages that aren't articles (src/drafts/*.astro) are only built for draft previews
+ * (PREVIEW_DRAFTS=1). To publish one, after owner approval, move it into src/pages.
+ */
+function draftPages() {
+  return {
+    name: 'draft-pages',
+    hooks: {
+      'astro:config:setup': ({ injectRoute }) => {
+        if (process.env.PREVIEW_DRAFTS !== '1') return;
+        for (const f of contentDir('src/drafts').filter((f) => f.endsWith('.astro'))) {
+          injectRoute({ pattern: `/${f.slice(0, -6)}`, entrypoint: `./src/drafts/${f}` });
+        }
+      },
+    },
+  };
+}
+
 export default defineConfig({
   site: 'https://socialcarekit.com',
   trailingSlash: 'always',
@@ -249,6 +267,7 @@ export default defineConfig({
         return d ? { ...item, lastmod: d } : item;
       },
     }),
+    draftPages(),
     sitemapAlias(),
     shareImages(),
     templateDownloads(),

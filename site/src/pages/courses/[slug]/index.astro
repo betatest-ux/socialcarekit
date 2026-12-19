@@ -48,7 +48,7 @@ const schema = [{
       <p><strong>Your progress is saved on this device only.</strong> There's no account and nothing about you is stored on our servers. The only thing we ask for is the name to print on your certificate.</p>
       <p>This is an awareness-level course. It doesn't assess practical skills and doesn't replace the training your employer requires.</p>
     </div>
-    <p class="course-reviewed">Course version {d.version}{d.last_reviewed && <> · last reviewed {formatDate(d.last_reviewed)}</>}{d.reviewed_by && <> by {d.reviewed_by}{d.reviewer_role && `, ${d.reviewer_role}`}</>}</p>
+    <p class="course-reviewed">Course version {d.version}{d.last_reviewed && <> · last reviewed {formatDate(d.last_reviewed)}</>}{d.reviewed_by && <> by {d.reviewed_by}{d.reviewer_role && `, ${d.reviewer_role}`}</>} · <a href={`/report-error/?page=${url}`}>Report an error</a></p>
     <RelatedTools kind="courses" slug={course.id} />
   </div>
 </div>
