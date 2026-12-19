@@ -13,7 +13,7 @@ const next = last ? `${url}assessment/` : `${url}${moduleSlug(i + 1)}/`;
 const questions = m.check.map(shuffle);
 const total = d.modules.length;
 ---
-<Base title={fitTitle(`${m.title} | ${d.title}`, `${m.title} | Free course`, m.title)} description={excerpt(m.body, `Module ${i + 1} of ${total} of the free ${d.title} course for care workers: ${m.title}. Free, with a certificate of completion.`)}
+<Base title={fitTitle(`${m.title}: ${d.title}`, `${m.title}: Free Course`, m.title)} description={excerpt(m.body, `Module ${i + 1} of ${total} of the free ${d.title} course for care workers: ${m.title}. Free, with a certificate of completion.`)}
   breadcrumbs={[['Home', '/'], ['Courses', '/courses/'], [d.title, url], [`Module ${i + 1}`, null]]}>
 <div class="section">
   <div class="container article-body course" data-course={course.id} data-module={moduleSlug(i)} data-modules={total}>

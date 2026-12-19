@@ -14,13 +14,15 @@
     "test:sources": "node tests/check-sources.mjs",
     "test:privacy": "node tests/privacy-audit.cjs",
     "test:a11y": "node tests/a11y.cjs",
-    "test:perf": "node tests/perf.cjs"
+    "test:perf": "node tests/perf.cjs",
+    "test:seo": "node tests/seo-checks.mjs"
   },
   "engines": {
     "node": ">=22.23.4"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
+    "@resvg/resvg-js": "^2.6.2",
     "astro": "^7.4.14",
     "marked": "^16.4.2",
     "qrcode-generator": "^2.0.4"

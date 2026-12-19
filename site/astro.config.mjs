@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { checkRedirects, redirectLines } from './src/lib/redirects.mjs';
+import { ogPng, kickerFor, footerFor } from './src/og/render.mjs';
 
 // Pages that should not be in the sitemap (they are noindex too).
 const NOINDEX = ['/premium/thank-you/', '/saved/', '/my-kit/', '/offline/', '/search/', '/admin/', '/404/', '/newsletter/', '/certificate/', '/verify/', '/course-answer-key', '/my-settings/'];
@@ -56,6 +57,39 @@ for (const r of readJson('src/data/tool-reviews.json')?.tools || []) {
  * The sitemap integration writes sitemap-index.xml. Many tools and people look for /sitemap.xml,
  * so the same index is also published there (robots.txt lists both).
  */
+/**
+ * Share images: every page whose og:image points at /og/… (Base.astro sets that for indexable
+ * pages) gets a 1200×630 PNG drawn from its title (src/og/render.mjs).
+ */
+function shareImages() {
+  return {
+    name: 'share-images',
+    hooks: {
+      'astro:build:done': ({ dir }) => {
+        const out = fileURLToPath(dir);
+        const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
+        const decode = (s) => s.replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCharCode(parseInt(n, 16)))
+          .replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+        let n = 0;
+        const t0 = Date.now();
+        for (const f of walk(out).filter((f) => f.endsWith('.html'))) {
+          const html = fs.readFileSync(f, 'utf8');
+          const img = html.match(/<meta property="og:image" content="https:\/\/socialcarekit\.com(\/og\/[^"]+\.png)"/);
+          if (!img) continue;
+          const title = decode((html.match(/<meta property="og:title" content="([^"]*)"/) || [])[1] || '');
+          const rel = path.relative(out, path.dirname(f)).split(path.sep).join('/');
+          const page = rel ? `/${rel}/` : '/';
+          const target = path.join(out, img[1]);
+          fs.mkdirSync(path.dirname(target), { recursive: true });
+          fs.writeFileSync(target, ogPng({ kicker: kickerFor(page), title: title.replace(/^SocialCareKit\s*[—|-]\s*/, ''), footer: footerFor(page) }));
+          n++;
+        }
+        console.log(`[share-images] ${n} images in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
+      },
+    },
+  };
+}
+
 function sitemapAlias() {
   return {
     name: 'sitemap-alias',
@@ -216,6 +250,7 @@ export default defineConfig({
       },
     }),
     sitemapAlias(),
+    shareImages(),
     templateDownloads(),
     assetVersions(),
     serviceWorker(),

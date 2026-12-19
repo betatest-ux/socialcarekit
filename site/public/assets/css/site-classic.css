@@ -751,3 +751,12 @@ legend { font-weight: 700; padding: 0 .4rem; }
 .tool-sources h2 { font-size: 1.05rem; margin: 0 0 .4rem; }
 .tool-sources ul { margin: 0; padding-left: 1.2rem; }
 @media print { .tool-scope { border-left-width: 2px; background: none; } }
+
+/* Trust signals: bylines, source note, legal updates (Phase 2) */
+.byline { font-size: .95rem; color: var(--c-ink-soft); margin: -.25rem 0 1rem; }
+.legislation-note { font-size: .9rem; margin: .6rem 0 0 -1.15rem; }
+.updates-list { list-style: none; padding: 0; margin: 1.5rem 0; }
+.update-item { border-top: 1px solid var(--c-line); padding: 1rem 0; }
+.update-item h2 { font-size: 1.2rem; margin: .2rem 0 .4rem; }
+.update-item .meta-line { margin: 0; }
+.update-pages, .update-sources { font-size: .95rem; margin: .3rem 0 0; }

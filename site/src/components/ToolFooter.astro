@@ -4,12 +4,18 @@ import { tools } from '../lib/tools';
 import { formatDate } from '../lib/util';
 import { toolFaqList } from '../lib/faqs';
 import { toolReview } from '../lib/reviews';
+import { relatedForTool } from '../lib/related';
 
 interface Props {
   toolSlug: string;
   related?: { title: string; url: string; kind: string }[];
 }
-const { toolSlug, related = [] } = Astro.props;
+const { toolSlug, related: own = [] } = Astro.props;
+// The page's own picks (often other tools) plus its guides, rights pages, templates and courses
+// from src/data/related.json; each of those links back to the tool (RelatedTools.astro).
+const fromData = await relatedForTool(toolSlug);
+const related = [...fromData.filter((r) => r.kind !== 'free course'), ...own, ...fromData.filter((r) => r.kind === 'free course')]
+  .filter((r, i, a) => a.findIndex((x) => x.url === r.url) === i);
 // Review date, scope and sources come from one register (src/data/tool-reviews.json).
 const review = toolReview(toolSlug);
 if (!review) throw new Error(`[tool-reviews] no entry for ${toolSlug} in src/data/tool-reviews.json`);

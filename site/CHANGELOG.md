@@ -4,6 +4,52 @@ Changes to the live site (`site/`). Newest first. Each entry says what was wrong
 Legal, pay and clinical items list the primary source and the date it was checked. The full list of sources for each tool is in
 `src/data/tool-reviews.json`, which is shown at the foot of each tool page.
 
+## 19 December 2026: Phase 2 SEO foundations
+
+Full report: `PHASE-2-REPORT.md`. New build check: `npm run test:seo` (31 checks, run in CI).
+
+### Indexing, titles and descriptions
+- Checked all 156 indexable pages:
+  - none is marked noindex
+  - every utility page (My Kit, Saved, My settings, search, certificates) is noindex and left out of the sitemap
+  - all titles and descriptions are unique
+- Nine tool titles now lead with the words people search for. For example, "Sleep-in Pay Calculator & NMW Checker" (was "Sleep-in Pay & Minimum Wage Checker"), "Statutory Sick Pay (SSP) Calculator" (no longer carries a year that goes out of date), and "Ofsted Reg 40 & CQC Notification Checker". The page headings are unchanged.
+- Course module titles now use the same pattern as the rest of the site (`TITLES.md`).
+
+### Structured data
+- Breadcrumbs: the current page no longer has `"item": null`, which validators flag.
+- Articles:
+  - The image is now the page's own share image.
+  - The author is a named person when one is set (Data → People); otherwise it is the organisation.
+  - A named reviewer is given as `reviewedBy` with `lastReviewed`.
+- Product (document pack): adds an image, a category and a seller. Availability follows whether sales are switched on.
+- Course: the provider now references the Organization.
+- The Story Builder FAQ markup didn't match the answers on the page. Both now come from one list.
+- The build now checks every page's structured data, including that each FAQ question and answer is visible on the page.
+
+### Share images
+- Every indexable page has its own 1200×630 image, drawn at build time from its title, with a section label (`src/og/`). There are 156 images. Hidden pages keep the site-wide image.
+- New build-only dependency: `@resvg/resvg-js`. Nothing new is loaded by visitors' browsers.
+
+### Internal linking
+- `src/data/related.json` (CMS: Related links) links each tool to its guides, rights pages, templates and courses. Each of those pages now shows "Free tools for this", linking back. The build fails if a link is missing in either direction.
+- Checked:
+  - topic hubs each link to 6 or more pages
+  - there are no orphan pages
+  - listings use plain links
+  - no links point to filtered URLs, and every page is its own canonical
+  - every tool page's explanation and FAQs are in the served HTML (250+ words)
+
+### Trust signals
+- 173 of the 186 legislation and guidance citations on guides and rights pages now link to the official text (`src/data/source-links.json`, 74 sources, each opened and its title matched on 19 Dec 2026). Every guide and rights page now links to at least one official source.
+- New pages:
+  - `/editorial-policy/`: sources, review cycles, corrections, independence.
+  - `/updates/`: legal and rate updates, built from the same rate data the tools use, plus logged corrections.
+  - Both are linked from the footer and the About page.
+- The About page now covers how content is checked, how the site is paid for, and privacy. Named authors and reviewers appear there once added.
+- Articles show "Written by" and "Reviewed by" with qualifications when the owner adds real people. None have been added.
+- `tests/check-sources.mjs` now also checks the source links and the update sources (97 in total), with retries for slow servers.
+
 ## 19 December 2026: Phase 1 go-live work
 
 ### Tool accuracy (brief 1.1)

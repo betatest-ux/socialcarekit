@@ -1,4 +1,5 @@
 ---
+import RelatedTools from '../../components/RelatedTools.astro';
 import fs from 'node:fs';
 import { templateAudience } from '../../lib/audience';
 import path from 'node:path';
@@ -75,6 +76,8 @@ const pageTitle = [`${t.title}: Free Template`, `Free ${named}`, named].find(fit
     </div>
 
     {t.regulator !== 'cqc' && <div style="max-width:760px;margin-top:1.5rem"><PremiumPromo heading="Want every document for your children's home?" compact /></div>}
+
+    <RelatedTools kind="templates" slug={entry.id} />
 
     {related.length > 0 && (
     <aside class="related-block" aria-label="Related templates">

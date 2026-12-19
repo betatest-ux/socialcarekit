@@ -7,6 +7,7 @@ import { seoFor, absoluteUrl } from '../lib/seo';
 import type { Crumb } from '../lib/tools';
 import { customPages } from '../lib/content';
 import { siteCounts, fillCounts } from '../lib/counts';
+import { ogPathFor } from '../og/paths.mjs';
 
 interface Props {
   title: string;
@@ -47,7 +48,9 @@ const footerPages = (await customPages())
   .sort((a, b) => a.data.title.localeCompare(b.data.title))
   .map((p) => ({ title: p.data.footer_label || p.data.title, url: `/${p.id}/` }));
 const ogImageRaw = pick(seo.og_image, Astro.props.ogImage);
-const ogImage = absoluteUrl(ogImageRaw || siteSeo.default_share_image || '/assets/img/share.png');
+// Indexable pages get their own share image, drawn from the title at build time (src/og/render.mjs);
+// hidden pages use the site-wide one.
+const ogImage = absoluteUrl(ogImageRaw || (robots && /noindex/.test(robots) ? (siteSeo.default_share_image || '/assets/img/share.png') : ogPathFor(path)));
 const canonicalRaw = pick(seo.canonical, Astro.props.canonical);
 const canonical = canonicalRaw ? absoluteUrl(canonicalRaw) : SITE + path;
 const ogTitle = pick(seo.og_title, seo.title?.trim() ? title : Astro.props.ogTitle) ?? title;
@@ -65,7 +68,8 @@ if (breadcrumbs.length) {
       '@type': 'ListItem',
       position: i + 1,
       name,
-      item: url ? SITE + url : null,
+      // The current page (last crumb) has no link; Google takes the page URL for it.
+      ...(url ? { item: SITE + url } : {}),
     })),
   });
 }
@@ -111,6 +115,7 @@ const palette = modern ? buildPalette(theme) : null;
 <meta property="og:url" content={canonical}>
 <meta property="og:image" content={ogImage}>
 <meta property="og:image:alt" content={ogTitle}>
+{ogImage.includes('/og/') && <><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"></>}
 <meta name="twitter:card" content="summary_large_image">
 {Astro.props.articlePublished && <meta property="article:published_time" content={Astro.props.articlePublished}>}
 {Astro.props.articleModified && <meta property="article:modified_time" content={Astro.props.articleModified}>}

@@ -1,4 +1,5 @@
 ---
+import RelatedTools from '../../../components/RelatedTools.astro';
 import Base from '../../../layouts/Base.astro';
 import { courses, courseUrl, duration, fitTitle, isoDuration, md, moduleSlug, type Course } from '../../../lib/courses';
 import { render } from 'astro:content';
@@ -15,7 +16,7 @@ const schema = [{
   description: d.meta_description || d.summary, url: SITE_URL + url, inLanguage: 'en-GB',
   isAccessibleForFree: true, educationalLevel: d.level, timeRequired: isoDuration(d.hours),
   teaches: d.outcomes.length ? d.outcomes : undefined,
-  provider: { '@type': 'Organization', name: 'SocialCareKit', sameAs: SITE_URL },
+  provider: { '@type': 'Organization', '@id': SITE_URL + '/#organization', name: 'SocialCareKit', url: SITE_URL + '/' },
   offers: [{ '@type': 'Offer', category: 'Free', price: 0, priceCurrency: 'GBP' }],
   hasCourseInstance: [{ '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: isoDuration(d.hours) }],
 }];
@@ -48,6 +49,7 @@ const schema = [{
       <p>This is an awareness-level course. It doesn't assess practical skills and doesn't replace the training your employer requires.</p>
     </div>
     <p class="course-reviewed">Course version {d.version}{d.last_reviewed && <> · last reviewed {formatDate(d.last_reviewed)}</>}{d.reviewed_by && <> by {d.reviewed_by}{d.reviewer_role && `, ${d.reviewer_role}`}</>}</p>
+    <RelatedTools kind="courses" slug={course.id} />
   </div>
 </div>
 <script is:inline src="/assets/js/course.js" defer></script>

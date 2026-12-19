@@ -1,0 +1,33 @@
+{
+  "updates": [
+    {
+      "date": "2026-12-19",
+      "title": "Notification Decision Tool and Incident Assessor checked against the regulations",
+      "summary": "We re-checked every outcome against the Children's Homes (England) Regulations 2015 and the CQC (Registration) Regulations 2009. We corrected the regulation numbers on several outcomes, the list of people to tell after a child's death (regulation 40(1)), the DoLS notification timing (regulation 18(4A) and (4B)) and the restraint follow-up times (regulation 35(3)). Every outcome now says: if in doubt, notify.",
+      "pages": ["/tools/notification-decision-tool/", "/tools/incident-assessor/"],
+      "sources": [
+        { "title": "Children's Homes (England) Regulations 2015, regulation 40", "url": "https://www.legislation.gov.uk/uksi/2015/541/regulation/40" },
+        { "title": "Care Quality Commission (Registration) Regulations 2009, regulation 18", "url": "https://www.legislation.gov.uk/uksi/2009/3112/regulation/18" }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "title": "Working Time Checker: night work average and rest breaks corrected",
+      "summary": "The night-work average now uses the reference period in regulation 6(5) of the Working Time Regulations 1998, the 20-minute break check uses hours worked rather than the length of the shift, and the 48-hour opt-out wording now matches regulation 5.",
+      "pages": ["/tools/working-time-checker/"],
+      "sources": [
+        { "title": "Working Time Regulations 1998, regulation 6", "url": "https://www.legislation.gov.uk/uksi/1998/1833/regulation/6" },
+        { "title": "Working Time Regulations 1998, regulation 12", "url": "https://www.legislation.gov.uk/uksi/1998/1833/regulation/12" }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "title": "Holiday Accrual Calculator: rounding rule explained",
+      "summary": "For irregular-hours and part-year workers, the calculator now explains how accrued hours are rounded under regulation 15B(5) of the Working Time Regulations 1998.",
+      "pages": ["/tools/holiday-accrual-calculator/"],
+      "sources": [
+        { "title": "Working Time Regulations 1998, regulation 15B", "url": "https://www.legislation.gov.uk/uksi/1998/1833/regulation/15B" }
+      ]
+    }
+  ]
+}

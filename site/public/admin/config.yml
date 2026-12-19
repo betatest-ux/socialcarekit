@@ -91,6 +91,9 @@ collections:
       - { name: published, label: Published, widget: datetime, required: false }
       - { name: updated, label: Last updated, widget: datetime, required: false, hint: Change this when you revise the guide. }
       - { name: review_due, label: Review due, widget: datetime, type: date, required: false }
+      - { name: author, label: Written by, widget: relation, collection: settings, file: people, search_fields: ['people.*.name'], value_field: 'people.*.id', display_fields: ['people.*.name'], required: false, hint: 'A person from Data → People. Leave blank if no named author.' }
+      - { name: reviewer, label: Reviewed by, widget: relation, collection: settings, file: people, search_fields: ['people.*.name'], value_field: 'people.*.id', display_fields: ['people.*.name'], required: false, hint: 'The qualified person who checked this page. Leave blank if none.' }
+      - { name: last_reviewed, label: Reviewed on, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD, required: false }
       - name: quiz
         label: Quiz (check your understanding)
         label_singular: Question
@@ -183,6 +186,9 @@ collections:
       - { name: published, label: Published, widget: datetime, required: false }
       - { name: updated, label: Last updated, widget: datetime, required: false, hint: Change this when you revise the guide. }
       - { name: review_due, label: Review due, widget: datetime, type: date, required: false }
+      - { name: author, label: Written by, widget: relation, collection: settings, file: people, search_fields: ['people.*.name'], value_field: 'people.*.id', display_fields: ['people.*.name'], required: false, hint: 'A person from Data → People. Leave blank if no named author.' }
+      - { name: reviewer, label: Reviewed by, widget: relation, collection: settings, file: people, search_fields: ['people.*.name'], value_field: 'people.*.id', display_fields: ['people.*.name'], required: false, hint: 'The qualified person who checked this page. Leave blank if none.' }
+      - { name: last_reviewed, label: Reviewed on, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD, required: false }
       - name: quiz
         label: Quiz (check your understanding)
         label_singular: Question
@@ -1018,6 +1024,76 @@ collections:
                   - { name: title, label: Title, widget: string }
                   - { name: url, label: Address, widget: string, hint: 'gov.uk, legislation.gov.uk or another official source.' }
                   - { name: checked, label: Checked on, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD, required: false }
+
+      - name: people
+        label: People (authors and reviewers)
+        file: /site/src/data/people.json
+        fields:
+          - name: people
+            label: People
+            widget: list
+            required: false
+            summary: '{{name}}'
+            hint: Real people only, with their real qualifications. Guides and rights pages can then name them under "Written by" and "Reviewed by", and they are listed on the About page.
+            fields:
+              - { name: id, label: Short id, widget: string, hint: 'Lower case, no spaces, e.g. jane-smith. Do not change once used.' }
+              - { name: name, label: Name, widget: string }
+              - { name: credentials, label: Qualifications, widget: string, required: false, hint: 'e.g. RN (Adult), NMC registered; Social Work England registered' }
+              - { name: role, label: Role, widget: string, required: false, hint: "e.g. Registered manager, children's homes" }
+              - { name: bio, label: Short biography, widget: text, required: false }
+              - { name: url, label: Profile link, widget: string, required: false, hint: 'Optional: a professional profile, e.g. LinkedIn.' }
+
+      - name: source_links
+        label: Source links (legislation and guidance)
+        file: /site/src/data/source-links.json
+        fields:
+          - name: links
+            label: Links
+            widget: list
+            summary: '{{name}}'
+            hint: When a guide's "Key legislation & guidance" line starts with one of these names, it links to the official text. Use legislation.gov.uk, GOV.UK or the regulator's own site.
+            fields:
+              - { name: name, label: Name as cited, widget: string, hint: 'e.g. Care Act 2014' }
+              - { name: url, label: Address, widget: string }
+              - { name: checked, label: Checked on, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD, required: false }
+
+      - name: legal_updates
+        label: Legal updates and corrections
+        file: /site/src/data/legal-updates.json
+        fields:
+          - name: updates
+            label: Updates
+            widget: list
+            summary: '{{date}}: {{title}}'
+            hint: Shown on /updates/ with rate changes, which are added automatically. Add an entry when the law changes or when you correct a tool or guide in a way that could change someone's answer.
+            fields:
+              - { name: date, label: Date, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD }
+              - { name: title, label: Title, widget: string }
+              - { name: summary, label: What changed, widget: text }
+              - { name: pages, label: Pages affected, widget: list, required: false, hint: 'Addresses, e.g. /tools/working-time-checker/' }
+              - name: sources
+                label: Sources
+                widget: list
+                required: false
+                fields:
+                  - { name: title, label: Title, widget: string }
+                  - { name: url, label: Address, widget: string }
+
+      - name: related_links
+        label: Related links (tools ↔ guides, templates, courses)
+        file: /site/src/data/related.json
+        fields:
+          - name: tools
+            label: Tools
+            widget: list
+            summary: '{{tool}}'
+            hint: For each tool, the guides, rights pages, templates and courses it links to. Each of those pages links back to the tool automatically. Use the part of the address after /guides/, /rights/, /templates/ or /courses/.
+            fields:
+              - { name: tool, label: Tool address, widget: string, hint: 'The part after /tools/, e.g. sleep-in-pay-checker.' }
+              - { name: guides, label: Guides, widget: list, required: false }
+              - { name: rights, label: Rights pages, widget: list, required: false }
+              - { name: templates, label: Templates, widget: list, required: false }
+              - { name: courses, label: Courses, widget: list, required: false }
 
       - name: rates
         label: Minimum wage & working time
