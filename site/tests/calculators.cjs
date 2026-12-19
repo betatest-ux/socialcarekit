@@ -323,6 +323,132 @@ const ok = (cond, label) => {
     ok(/within 5 days/i.test(src) && /Regulation 35\(3\)/.test(src), 'incident assessor: restraint follow-up matches reg 35(3) (48 hours, 5 days)');
   }
 
+  // ---- 12. Overtime and enhanced pay: premiums don't count for the minimum wage (NMW Regs 2015 reg 10) ----
+  {
+    const p = await open('/tools/overtime-and-enhanced-pay-calculator/', '2026-12-19');
+    let t = await submit(p, '#ot-form', '#ot-result', { '#ot-band': 'nlw_21_over', '#ot-rate': 12.71, '#ot-hours': 100, '#ot-over-h': 10, '#ot-over-r': 19.07, '#ot-unpaid': 5 });
+    // Gross 100 × 12.71 + 10 × 19.07 = £1,461.70. Counted 110 × 12.71 = £1,398.10 over 115 hours; short 115 × 12.71 − 1,398.10 = £63.55.
+    ok(t.includes('£1,461.70') && /BELOW THE MINIMUM WAGE/.test(t) && t.includes('£63.55'), 'overtime: overtime premium does not cover 5 unpaid hours (£63.55 short)');
+    t = await submit(p, '#ot-form', '#ot-result', { '#ot-unpaid': 0 });
+    ok(/PASS/.test(t) && t.includes('£12.71'), 'overtime: with no unpaid hours, £12.71 basic passes');
+    await p.context().close();
+  }
+
+  // ---- 13. Maternity and paternity pay (rates from 5 April 2026: £194.32, LEL £129) --------------------
+  {
+    const p = await open('/tools/maternity-and-paternity-pay-calculator/', '2026-12-19');
+    let t = await submit(p, '#mp-form', '#mp-result', { '#mp-who': 'smp', '#mp-due': '2027-06-15', '#mp-start': '2026-01-05', '#mp-how': 'month', '#mp-earned': 4000 });
+    // Due week starts Sun 13 June 2027; qualifying week from 28 Feb 2027; AWE 4000 × 6 ÷ 52 = £461.54; 6 × £415.38 + 33 × £194.32 = £8,904.87.
+    ok(t.includes('13 June 2027') && t.includes('28 February 2027') && t.includes('28 March 2027'), 'maternity: key dates from a due date of 15 June 2027');
+    ok(t.includes('£461.54') && t.includes('£415.38') && t.includes('£194.32') && t.includes('£8,904.87'), 'maternity: SMP is 6 weeks at 90% then 33 weeks at £194.32 (£8,904.87)');
+    t = await submit(p, '#mp-form', '#mp-result', { '#mp-earned': 900 });
+    ok(/don.t look eligible/.test(t) && t.includes('£129.00'), 'maternity: average earnings of £103.85 are below the £129 lower earnings limit');
+    t = await submit(p, '#mp-form', '#mp-result', { '#mp-earned': 4000, '#mp-start': '2026-10-01' });
+    ok(/don.t look eligible/.test(t) && /26 weeks/.test(t), 'maternity: starting 1 Oct 2026 misses 26 weeks\u2019 service');
+    t = await submit(p, '#mp-form', '#mp-result', { '#mp-who': 'spp', '#mp-start': '2026-01-05' });
+    ok(t.includes('£194.32 a week') && t.includes('£388.64'), 'paternity: SPP is the lower of £194.32 and 90% for 2 weeks');
+    await p.context().close();
+  }
+
+  // ---- 14. Pension auto-enrolment (2026-27: £6,240 / £10,000 / £50,270; 3% employer, 8% total) ----------
+  {
+    const p = await open('/tools/pension-auto-enrolment-checker/', '2026-12-19');
+    let t = await submit(p, '#pe-form', '#pe-result', { '#pe-age': '22-spa', '#pe-how': 'month', '#pe-pay': 2000 });
+    // Qualifying earnings 2000 − 520 = 1,480; employer 3% £44.40; total 8% £118.40.
+    ok(/must enrol you/.test(t) && t.includes('£118.40') && t.includes('£44.40') && t.includes('£74.00'), 'pension: £2,000 a month aged 22+ is enrolled; £44.40 employer, £118.40 total');
+    t = await submit(p, '#pe-form', '#pe-result', { '#pe-age': '16-21' });
+    ok(/choose to join, and your employer must pay in/.test(t), 'pension: aged 16 to 21 over the trigger can opt in with employer contributions');
+    t = await submit(p, '#pe-form', '#pe-result', { '#pe-age': '22-spa', '#pe-pay': 700 });
+    ok(/choose to join, and your employer must pay in/.test(t), 'pension: £700 a month (over £520, under £833) can opt in with employer contributions');
+    t = await submit(p, '#pe-form', '#pe-result', { '#pe-pay': 520 });
+    ok(/You can choose to join ?You can ask/.test(t) && !/must pay in/.test(t), 'pension: £520 a month (not over the lower limit) can join; employer need not pay');
+    t = await submit(p, '#pe-form', '#pe-result', { '#pe-age': '75plus', '#pe-pay': 3000 });
+    ok(/doesn.t apply/.test(t), 'pension: automatic enrolment does not apply at 75 or over');
+    await p.context().close();
+  }
+
+  // ---- 15. Mileage (2026-27 approved rates: 55p first 10,000, then 25p) ------------------------------
+  {
+    const p = await open('/tools/mileage-and-travel-calculator/', '2026-12-19');
+    let t = await submit(p, '#mi-form', '#mi-result', { '#mi-vehicle': 'car', '#mi-miles': 12000, '#mi-paid': 30, '#mi-tax': 20 });
+    // 10,000 × 55p + 2,000 × 25p = £6,000; paid £3,600; shortfall £2,400; relief at 20% = £480.
+    ok(t.includes('£6,000.00') && t.includes('£3,600.00') && t.includes('£480.00'), 'mileage: 12,000 car miles at 30p gives £480 relief at 20%');
+    t = await submit(p, '#mi-form', '#mi-result', { '#mi-miles': 5000, '#mi-paid': 60 });
+    ok(/taxable/.test(t) && t.includes('£250.00'), 'mileage: 60p a mile over 5,000 miles is £250 above the approved amount');
+    t = await submit(p, '#mi-form', '#mi-result', { '#mi-year': '2025-04-06', '#mi-miles': 6000, '#mi-paid': 20 });
+    ok(t.includes('£2,700.00') && t.includes('£300.00'), 'mileage: 2025-26 uses 45p (6,000 miles: £2,700 approved, £300 relief)');
+    t = await submit(p, '#mi-form', '#mi-result', { '#mi-year': '2026-04-06', '#mi-vehicle': 'bicycle', '#mi-miles': 1000, '#mi-paid': 0 });
+    ok(t.includes('£200.00') && t.includes('£40.00'), 'mileage: bicycles are 20p a mile');
+    await p.context().close();
+  }
+
+  // ---- 16. Children's home start-up costs (premium; Ofsted fees from 1 April 2026) --------------------
+  {
+    const p = await open('/tools/childrens-home-start-up-costs/', '2026-12-19');
+    const src = await p.getAttribute('script[data-premium-src*="start-up-costs"]', 'data-premium-src');
+    ok(!!src && src.startsWith('/p/js/'), 'start-up costs: calculator script is held back until unlocked');
+    await p.addScriptTag({ url: src });
+    const f = await p.evaluate(() => {
+      const S = window.SCK_StartUp;
+      return { r3: S.registration('home', 3), r4: S.registration('home', 4), rm: S.registration('multi_building', 5),
+        a3: S.annual('home', 3), a5: S.annual('home', 5), a8: S.annual('home', 8), a9: S.annual('home', 9),
+        m3: S.annual('multi_building', 3), m6: S.annual('multi_building', 6), m7: S.annual('multi_building', 7) };
+    });
+    ok(f.r3.provider === 2006 && !f.r3.manager && f.r4.provider === 3284 && f.r4.manager === 910 && f.rm.provider === 4780 && f.rm.manager === 910, 'start-up costs: Ofsted registration fees (£2,006; £3,284 + £910; £4,780 + £910)');
+    ok(f.a3 === 5390 && f.a5 === 6462 && f.a8 === 8070 && f.a9 === 8267, 'start-up costs: Ofsted annual fees for homes (£5,390 + £536 a place over 3; £8,267 for 9+)');
+    ok(f.m3 === 8085 && f.m6 === 9693 && f.m7 === null, 'start-up costs: multi-building annual fees, none published over 6 places');
+    await p.context().close();
+  }
+
+  // ---- 17. Manager trackers (on-device; due dates from the rules each page cites) -----------------------
+  {
+    async function add(p, fields) {
+      for (const [id, v] of Object.entries(fields)) {
+        const sel = `#tr-${id}`;
+        const tag = await p.$eval(sel, (e) => e.tagName);
+        if (tag === 'SELECT') await p.selectOption(sel, v); else await p.fill(sel, v);
+      }
+      await p.click('#tr-submit');
+      return (await p.textContent('#tr-table')).replace(/\s+/g, ' ');
+    }
+    let p = await open('/tools/supervision-and-appraisal-tracker/', '2026-12-19');
+    let t = await add(p, { name: 'A Worker', last_sup: '2026-11-01', freq: '1', last_app: '2026-01-10' });
+    ok(/Overdue Supervision: 1 Dec 2026/.test(t) && /In date Appraisal: 10 Jan 2027/.test(t), 'supervision: monthly supervision overdue, appraisal due 12 months after the last');
+    const month = await p.evaluate(() => window.SCK_Tracker.addMonths('2026-08-31', 6));
+    ok(month === '2027-02-28', 'trackers: adding months at the end of a month lands on the last day (31 Aug + 6 months = 28 Feb)');
+    t = await p.evaluate(() => localStorage.getItem('sck_supervision_v1'));
+    ok(/A Worker/.test(t), 'supervision: records are kept on the device');
+    await p.context().close();
+
+    p = await open('/tools/reg-44-and-45-action-tracker/', '2026-12-19');
+    await add(p, { title: 'Visit November', kind: 'visit', date: '2026-11-10' });
+    t = await add(p, { title: 'Visit December', kind: 'visit', date: '2026-12-12' });
+    ok(/Next Reg 44 visit \(monthly\): 12 Jan 2027/.test(t) && /see the later entry/.test(t) && !/Overdue/.test(t), 'reg 44: only the latest visit sets the next monthly visit');
+    t = await add(p, { title: 'Review', kind: 'review', date: '2026-12-01' });
+    ok(/Send Reg 45 report to Ofsted: 29 Dec 2026/.test(t) && /Next Reg 45 review: 1 Jun 2027/.test(t), 'reg 45: report to Ofsted within 28 days; next review within 6 months');
+    t = await add(p, { title: 'Fix the fire door', kind: 'action', source: 'reg44', owner: 'Manager', due: '2026-12-01', status: 'done' });
+    ok(/Done Action: 1 Dec 2026/.test(t), 'reg 44/45: a done action is not shown as overdue');
+    await p.context().close();
+
+    p = await open('/tools/dbs-and-right-to-work-tracker/', '2026-12-19');
+    t = await add(p, { name: 'B Worker', dbs_issued: '2024-01-15', dbs_update: 'no', dbs_recheck: '36', rtw_type: 'limited', rtw_checked: '2025-02-01', rtw_expiry: '2027-01-31' });
+    ok(/Due soon DBS recheck \(your policy\): 15 Jan 2027/.test(t), 'DBS: recheck under a 3-year policy is due soon');
+    ok(/Due soon Right to work follow-up check: 31 Jan 2027/.test(t), 'right to work: follow-up check due when time-limited permission ends');
+    await p.context().close();
+  }
+
+  // ---- 18. Staffing and rota cost planner (2026-27: employer NI 15% over £5,000; pension 3% over £6,240) -----
+  {
+    const p = await open('/tools/staffing-and-rota-cost-planner/', '2026-12-19');
+    let t = await submit(p, '#sp-form', '#sp-result', { '#sp-people': 6, '#sp-days': 7, '#sp-s1-rate': 12.71, '#sp-s2-rate': 12.71, '#sp-s3-rate': 13, '#sp-fte': 37.5, '#sp-pension': 3, '#sp-holiday': 'yes' });
+    // Hours 2×7.5×7 + 2×7.5×7 + 10×7 = 280; pay £3,579.10; with 5.6/46.4 holiday cover £4,011.06; NI £480.97; pension £90.21; total £4,582.24.
+    ok(t.includes('1 to 3') && t.includes('1 to 6') && t.includes('£4,582 a week') && t.includes('£238,276 a year'), 'staffing: ratios and weekly cost with NI, pension and holiday cover (£4,582 a week)');
+    ok(t.includes('£763.71') && t.includes('313.8') && t.includes('8.4'), 'staffing: cost per person, hours with cover and FTE posts');
+    t = await submit(p, '#sp-form', '#sp-result', { '#sp-s1-rate': 12 });
+    ok(/below the National Living Wage of £12.71/.test(t), 'staffing: warns when a rate is below the National Living Wage');
+    await p.context().close();
+  }
+
   ok(errors.length === 0, 'no script errors' + (errors.length ? '\n  ' + errors.join('\n  ') : ''));
   await browser.close();
   server.close();

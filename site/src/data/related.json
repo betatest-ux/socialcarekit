@@ -20,6 +20,16 @@
     { "tool": "my-training-record", "guides": [], "rights": ["supervision-entitlements"], "templates": ["induction-checklist-care-certificate"], "courses": ["safeguarding-adults-awareness", "medication-awareness", "infection-prevention-and-control-awareness"] },
     { "tool": "shift-rota", "guides": ["night-shifts-looking-after-yourself"], "rights": ["rest-breaks-and-long-shifts", "zero-hours-contracts-care-workers"], "templates": [], "courses": [] },
     { "tool": "cpd-log", "guides": ["burnout-and-compassion-fatigue"], "rights": ["supervision-entitlements"], "templates": ["reflective-practice-log", "supervision-record-staff"], "courses": ["record-keeping-and-confidentiality"] },
-    { "tool": "incident-assessor", "guides": ["regulation-40-notifications-childrens-homes", "after-a-difficult-incident", "de-escalation-low-arousal", "writing-daily-logs-that-stand-up-to-scrutiny"], "rights": [], "templates": ["incident-accident-form", "physical-intervention-record"], "courses": ["safeguarding-adults-awareness"] }
+    { "tool": "incident-assessor", "guides": ["regulation-40-notifications-childrens-homes", "after-a-difficult-incident", "de-escalation-low-arousal", "writing-daily-logs-that-stand-up-to-scrutiny"], "rights": [], "templates": ["incident-accident-form", "physical-intervention-record"], "courses": ["safeguarding-adults-awareness"] },
+    { "tool": "childrens-home-start-up-costs", "guides": ["childrens-homes-quality-standards", "regulation-40-notifications-childrens-homes"], "rights": [], "templates": [], "courses": [] },
+    { "tool": "overtime-and-enhanced-pay-calculator", "guides": [], "rights": ["payslips-what-to-check", "holiday-entitlement-and-holiday-pay", "home-care-travel-time-and-minimum-wage"], "templates": [], "courses": [] },
+    { "tool": "maternity-and-paternity-pay-calculator", "guides": [], "rights": ["flexible-working-requests", "payslips-what-to-check"], "templates": [], "courses": [] },
+    { "tool": "pension-auto-enrolment-checker", "guides": [], "rights": ["payslips-what-to-check"], "templates": [], "courses": [] },
+    { "tool": "mileage-and-travel-calculator", "guides": [], "rights": ["mileage-and-car-costs-home-care", "home-care-travel-time-and-minimum-wage"], "templates": [], "courses": [] },
+    { "tool": "supervision-and-appraisal-tracker", "guides": [], "rights": [], "templates": ["supervision-record-staff", "supervision-record-manager"], "courses": [] },
+    { "tool": "dbs-and-right-to-work-tracker", "guides": [], "rights": [], "templates": ["safer-recruitment-checklist"], "courses": [] },
+    { "tool": "reg-44-and-45-action-tracker", "guides": ["regulation-40-notifications-childrens-homes", "childrens-homes-quality-standards"], "rights": [], "templates": [], "courses": [] },
+    { "tool": "cqc-evidence-tracker", "guides": ["cqc-single-assessment-framework"], "rights": [], "templates": ["audit-schedule-annual"], "courses": [] },
+    { "tool": "staffing-and-rota-cost-planner", "guides": [], "rights": ["sleep-in-pay-explained"], "templates": [], "courses": [] }
   ]
 }

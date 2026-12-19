@@ -5,7 +5,7 @@ import Icon from '../components/Icon.astro';
 import PremiumPromo from '../components/PremiumPromo.astro';
 import settings from '../data/settings.json';
 import siteSeo from '../data/site-seo.json';
-import { tools } from '../lib/tools';
+import { tools, freeToolCount, isPremiumTool } from '../lib/tools';
 import { articles, templates } from '../lib/content';
 import { SITE, numberWord, trimWidth } from '../lib/util';
 
@@ -14,7 +14,7 @@ const guides = (await articles('guides'))
   .sort((a, b) => (b.data.published?.getTime() ?? 0) - (a.data.published?.getTime() ?? 0) || a.data.title.localeCompare(b.data.title))
   .slice(0, 3);
 const templateCount = (await templates()).length;
-const toolCount = Object.keys(tools).length;
+const toolCount = freeToolCount();
 const guideCount = (await articles('guides')).length;
 import themeSettings from '../data/theme.json';
 const modern = (themeSettings as { design?: string }).design !== 'classic';

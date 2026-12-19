@@ -177,6 +177,21 @@ the "no VAT" wording in **Questions**, and the terms (`src/pages/premium/terms.a
 **To stop selling** for a while, untick **On sale**: the promo boxes disappear, search
 engines are told not to list the page, and it says the pack isn't on sale.
 
+## 5d. Premium tools and templates (access codes)
+
+Some tools and templates can be locked so only buyers can use them. Today that's the children's home start-up cost calculator
+and the Young Person's Guide skeleton template. Change the list in the editor: **Settings → Premium access**.
+
+1. Make a long random secret (at least 16 characters) and add it in Cloudflare: **Workers & Pages → socialcarekit → Settings →
+   Variables and Secrets → Add → Secret**, name `PREMIUM_SECRET`. Don't change it later: that signs everyone out.
+2. Make access codes on your computer with `npm run premium:code 5` (five codes). Add a secret named `PREMIUM_CODES` with the codes
+   separated by commas. To add or withdraw a code, edit that list.
+3. Send a buyer their code. They type it once on any locked page, or at `/premium/unlock/`, and the browser remembers it for a year.
+4. Check `https://socialcarekit.com/api/health` shows `"premium":true`.
+
+Until both secrets are set, locked pages show the code box but no code works. The locked files are never public: the site only
+serves them with a valid unlock key.
+
 ## 6. The editor at /admin/
 
 Open `https://socialcarekit.com/admin/`. You can edit guides, rights articles,

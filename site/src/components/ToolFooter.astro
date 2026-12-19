@@ -1,7 +1,7 @@
 ---
 import SaveButton from './SaveButton.astro';
 import { tools } from '../lib/tools';
-import { formatDate } from '../lib/util';
+import { formatDate, SITE } from '../lib/util';
 import { toolFaqList } from '../lib/faqs';
 import { toolReview } from '../lib/reviews';
 import { relatedForTool } from '../lib/related';
@@ -36,7 +36,31 @@ const faqs = toolFaqList(toolSlug);
 <div class="notice-warn notice">
   <p><strong>Guidance, not advice.</strong> This tool gives general guidance based on the law and statutory guidance in force at the last review date. It is not legal advice and does not replace your organisation's policies or professional advice on your specific circumstances.</p>
 </div>
-{tool && <p class="no-print"><SaveButton type="tool" id={toolSlug} title={tool.title} url={`/tools/${toolSlug}/`} /></p>}
+{tool && (
+<div class="tool-extras no-print">
+  <p><SaveButton type="tool" id={toolSlug} title={tool.title} url={`/tools/${toolSlug}/`} /></p>
+  <div class="tool-share" data-share data-share-title={tool.title} data-share-url={`${SITE}/tools/${toolSlug}/`}>
+    <h2 class="tool-extras-h">Share this tool</h2>
+    <p>Employers, unions and trainers are welcome to link to it. Sharing sends the link only, never what you've typed.</p>
+    <p class="tool-share-actions">
+      <button type="button" class="btn btn-outline btn-sm" data-share-native hidden>Share…</button>
+      <button type="button" class="btn btn-outline btn-sm" data-share-copy>Copy link</button>
+      <span class="form-hint" data-share-status role="status" aria-live="polite"></span>
+    </p>
+    <p class="form-hint">Link: <code>{`${SITE}/tools/${toolSlug}/`}</code></p>
+  </div>
+  <div class="tool-feedback" data-feedback>
+    <h2 class="tool-extras-h">Was this right for you?</h2>
+    <p class="tool-share-actions">
+      <button type="button" class="btn btn-outline btn-sm" data-feedback-yes>Yes</button>
+      <a class="btn btn-outline btn-sm" href={`/report-error/?tool=${toolSlug}`} data-feedback-no>No, something's wrong</a>
+      <span class="form-hint" data-feedback-status role="status" aria-live="polite"></span>
+    </p>
+    <p class="form-hint">Nothing is sent when you press Yes. "No" opens our short error form, which you choose whether to send.</p>
+  </div>
+</div>
+)}
+<script is:inline src="/assets/js/tool-extras.js" defer></script>
 {review.sources.length > 0 && (
 <div class="tool-sources">
   <h2>Sources</h2>

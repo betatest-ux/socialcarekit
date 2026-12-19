@@ -1,0 +1,8 @@
+---
+/** The locked box for a premium item (see src/lib/premium-access.mjs). */
+import { gateHtml } from '../lib/premium-access.mjs';
+interface Props { heading?: string; text?: string; id?: string; standalone?: boolean }
+const html = gateHtml(Astro.props);
+---
+<Fragment set:html={html} />
+<script is:inline src="/assets/js/premium-gate.js" defer></script>

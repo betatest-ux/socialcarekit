@@ -24,6 +24,11 @@ const meta = toolMeta(slug);
           <select id="cp-period"><option value="12">Last 12 months</option><option value="36">Last 3 years</option><option value="all">Everything</option></select></div>
         <div class="form-row"><label class="check-row" style="margin-top:1.9rem"><input type="checkbox" id="cp-nmc"> I'm revalidating with the NMC</label></div>
       </div>
+      <div class="form-row" id="cp-reval-row" hidden>
+        <label for="cp-reval">My NMC revalidation date</label>
+        <p class="form-hint">On your NMC Online account. Add a reminder to your calendar 60 days before.</p>
+        <div class="tool-share-actions"><input type="date" id="cp-reval"><button type="button" class="btn btn-outline btn-sm" id="cp-reval-ics">Add a reminder to my calendar</button></div>
+      </div>
       <div id="cp-summary" aria-live="polite"></div>
 
       <details id="cp-add" open>

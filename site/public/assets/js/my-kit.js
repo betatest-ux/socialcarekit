@@ -10,7 +10,9 @@
   var KIT = 'sck_kit_v1';
   // Everything My Kit backs up. Only these keys are ever restored.
   var BACKUP_KEYS = ['sck_scheme_v1', 'sck_my_training_v1', 'sck_rota_v1', 'sck_cpd_v1', 'sck_cpd_prefs_v1', 'sck_certs_v1', 'sck_cert_name', 'sck_courses_v1',
-    'sck_saved_v1', 'sck_kit_v1', 'sck-training-matrix-v1', 'sck_pc_board_v1', 'sck_prefs_v1'];
+    'sck_saved_v1', 'sck_kit_v1', 'sck-training-matrix-v1', 'sck_pc_board_v1', 'sck_prefs_v1', 'sck_reminders_v1', 'sck_vt_recent_v1',
+    'sck_premium_v1', 'sck_startup_v1', 'sck_supervision_v1', 'sck_dbs_rtw_v1', 'sck_reg4445_v1', 'sck_cqc_evidence_v1', 'sck_staffing_v1'];
+  // tests/content-checks.mjs fails if a tool saves under a key that isn't listed here (or in its "not backed up" list).
 
   function load(key, fallback) { try { var v = JSON.parse(localStorage.getItem(key)); return v == null ? fallback : v; } catch (e) { return fallback; } }
   function arr(v) { return Array.isArray(v) ? v : []; }

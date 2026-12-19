@@ -115,9 +115,66 @@ export const tools: Record<string, Tool> = {
     blurb: 'Answer a few questions about an incident and get a severity rating, immediate actions, who to tell and what to record.',
     icon: 'alert',
   },
+  'childrens-home-start-up-costs': {
+    title: "Children's Home Start-up Cost and Fee Calculator",
+    blurb: "Plan the cost of opening a children's home in England and the weekly fee you need to break even, with Ofsted's registration and annual fees built in.",
+    icon: 'pound',
+    settings: ['childrens-homes'],
+    nations: ['england'],
+  },
+  'overtime-and-enhanced-pay-calculator': {
+    title: "Overtime and Enhanced Pay Calculator",
+    blurb: "Add up overtime, nights, weekends and bank holiday pay, and check you're paid at least the minimum wage once unpaid time is counted.",
+    icon: 'pound',
+  },
+  'maternity-and-paternity-pay-calculator': {
+    title: "Maternity and Paternity Pay Calculator",
+    blurb: "Check if you qualify for Statutory Maternity Pay or Paternity Pay, your qualifying week and key dates, and how much you'll get each week.",
+    icon: 'heart',
+  },
+  'pension-auto-enrolment-checker': {
+    title: "Pension Auto-enrolment Checker",
+    blurb: "Check whether your employer must put you in a workplace pension, and roughly how much you and your employer pay in.",
+    icon: 'pound',
+  },
+  'mileage-and-travel-calculator': {
+    title: "Mileage and Travel Calculator",
+    blurb: "Compare your mileage payments with HMRC's approved rates and see how much tax relief you could claim on the difference.",
+    icon: 'car',
+  },
+  'supervision-and-appraisal-tracker': {
+    title: "Supervision and Appraisal Tracker",
+    blurb: "See when each person in your team is due supervision and appraisal, who's overdue, and add the dates to your calendar.",
+    icon: 'person',
+  },
+  'dbs-and-right-to-work-tracker': {
+    title: "DBS and Right to Work Tracker",
+    blurb: "Track DBS rechecks under your policy and right to work follow-up checks before anyone's permission to work runs out.",
+    icon: 'list',
+  },
+  'reg-44-and-45-action-tracker': {
+    title: "Reg 44 and Reg 45 Action Tracker",
+    blurb: "For children's homes: track monthly Reg 44 visits, six-monthly Reg 45 reviews, the 28-day deadline to send the report to Ofsted, and every action.",
+    icon: 'notebook',
+  },
+  'cqc-evidence-tracker': {
+    title: "CQC Evidence Tracker",
+    blurb: "List your evidence against CQC's five key questions, with owners, where it's kept and review dates, ready for an assessment.",
+    icon: 'star',
+  },
+  'staffing-and-rota-cost-planner': {
+    title: "Staffing Ratio and Rota Cost Planner",
+    blurb: "Plan staff on each shift, see your staffing ratio, and estimate the weekly and yearly cost of your rota with National Insurance, pension and holiday cover.",
+    icon: 'grid',
+  },
 };
 
 export type Crumb = [string, string | null];
+
+/** Tools that are free to use (everything not set as premium under Data → Premium access). */
+import { premiumAccess } from './premium-access.mjs';
+export const isPremiumTool = (slug: string) => premiumAccess().tools.includes(slug);
+export const freeToolCount = () => Object.keys(tools).filter((s) => !isPremiumTool(s)).length;
 
 /** Title, description and breadcrumbs for a tool page (ToolsController::toolMeta). */
 export function toolMeta(slug: string) {

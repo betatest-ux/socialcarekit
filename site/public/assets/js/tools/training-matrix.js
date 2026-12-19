@@ -169,6 +169,23 @@
     save(); render();
   });
 
+  // ---- Calendar: one event on each renewal date, with a reminder 60 days before ------
+  document.getElementById('tm-ics').addEventListener('click', function () {
+    var events = [];
+    data.staff.forEach(function (name, si) {
+      data.courses.forEach(function (c, ci) {
+        var done = data.records[si + '|' + ci];
+        if (!done || !/^\d{4}-\d{2}-\d{2}$/.test(done)) return;
+        var p = done.split('-'), renew = new Date(Date.UTC(+p[0] + (c.years || 1), +p[1] - 1, +p[2]));
+        if (renew.getUTCDate() !== +p[2]) renew.setUTCDate(0);
+        events.push({ title: c.name + ' renewal: ' + name, date: renew.toISOString().slice(0, 10), remindDays: 60,
+          description: name + "'s " + c.name + ' training (last done ' + done + ') is due for renewal. From the SocialCareKit training matrix.' });
+      });
+    });
+    if (!events.length) { window.alert('Add training dates to the matrix first.'); return; }
+    window.SCK_ICS.download('training-renewals-' + new Date().toISOString().slice(0, 10) + '.ics', window.SCK_ICS.calendar('Training renewals', events));
+  });
+
   // ---- CSV export / import -------------------------------------------------
   document.getElementById('tm-export').addEventListener('click', function () {
     var rows = [['Staff'].concat(data.courses.map(function (c) { return c.name + ' (' + c.years + 'yr)'; }))];

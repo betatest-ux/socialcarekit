@@ -1,0 +1,79 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolPrivacy from '../../components/ToolPrivacy.astro';
+import ToolFooter from '../../components/ToolFooter.astro';
+import ToolScope from '../../components/ToolScope.astro';
+import { toolMeta } from '../../lib/tools';
+import { toolSchema } from '../../lib/faqs';
+import rules from '../../data/pay-rules.json';
+const slug = 'mileage-and-travel-calculator';
+const meta = toolMeta(slug);
+const today = new Date().toISOString().slice(0, 10);
+const years = [...rules.mileage].filter((m) => m.starts <= today).sort((a, b) => b.starts.localeCompare(a.starts));
+const label = (s: string) => { const y = Number(s.slice(0, 4)); return `${y} to ${y + 1}`; };
+const p = (n: number) => `${Math.round(n * 100)}p`;
+const now = years[0];
+---
+<Base {...meta} schema={toolSchema(slug)}>
+<div class="section">
+  <div class="container">
+    <h1>Mileage and Travel Calculator</h1>
+    <ToolScope slug={slug} />
+    <p class="lead" style="max-width:760px">If you use your own car, motorbike or bicycle to travel between visits, work out what HMRC allows for your business miles, compare it with what your employer pays, and see how much tax relief you could claim on the difference.</p>
+    <ToolPrivacy />
+
+    <div class="tool-panel">
+      <form id="mi-form" novalidate>
+        <div class="grid grid-2">
+          <div class="form-row">
+            <label for="mi-year">Tax year</label>
+            <select id="mi-year">{years.map((y) => <option value={y.starts}>{label(y.starts)}</option>)}</select>
+          </div>
+          <div class="form-row">
+            <label for="mi-vehicle">Vehicle</label>
+            <select id="mi-vehicle"><option value="car">Car or van</option><option value="motorcycle">Motorcycle</option><option value="bicycle">Bicycle</option></select>
+          </div>
+          <div class="form-row">
+            <label for="mi-miles">Business miles in the tax year</label>
+            <p class="form-hint">Miles between visits or to a temporary workplace. Not your commute to your usual workplace.</p>
+            <input type="number" id="mi-miles" min="0" step="1" inputmode="numeric">
+          </div>
+          <div class="form-row">
+            <label for="mi-paid">What your employer pays you per mile (pence)</label>
+            <p class="form-hint">Enter 0 if they pay nothing.</p>
+            <input type="number" id="mi-paid" min="0" step="0.1" inputmode="decimal">
+          </div>
+          <div class="form-row">
+            <label for="mi-tax">Your Income Tax rate (%)</label>
+            <p class="form-hint">20% for most basic-rate taxpayers in England, Wales and Northern Ireland. Scottish rates differ: <a href="https://www.gov.uk/scottish-income-tax">check your Scottish rate</a>.</p>
+            <input type="number" id="mi-tax" min="0" max="60" step="1" value="20" inputmode="numeric">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Work it out</button>
+      </form>
+      <div id="mi-result" class="tool-result" hidden aria-live="polite" tabindex="-1"></div>
+      <div class="tool-actions" id="mi-actions" hidden>
+        <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">Print / save as PDF</button>
+      </div>
+    </div>
+
+    <section class="how-it-works">
+      <h2>How this works</h2>
+      <ul>
+        <li><strong>Approved mileage rates.</strong> For {label(now.starts)}, HMRC's approved rate for cars and vans is {p(now.car_first_10000)} a mile for the first 10,000 business miles and {p(now.car_after_10000)} after that. Motorcycles are {p(now.motorcycle)} and bicycles {p(now.bicycle)}. The rate covers all running costs, so you can't claim fuel, insurance or repairs separately.</li>
+        <li><strong>If your employer pays less,</strong> you can claim Mileage Allowance Relief on the difference. You don't get the difference back in cash: you get tax relief at your rate, so a basic-rate taxpayer gets back 20% of it.</li>
+        <li><strong>If your employer pays more,</strong> the extra above the approved amount is taxable and should go through payroll.</li>
+        <li><strong>How to claim.</strong> You can claim for the current tax year and the 4 years before. HMRC asks for your mileage log, with the reason for each journey and the start and end postcodes. If you fill in a Self Assessment tax return, claim through it instead. See <a href="https://www.gov.uk/tax-relief-for-employees/vehicles-you-use-for-work">tax relief for vehicles you use for work</a>.</li>
+      </ul>
+      <p>Mileage payments are expenses, so they don't count towards the minimum wage. If you travel between visits without pay for the travel time, check whether your pay still covers all your hours with our <a href="/tools/home-care-pay-checker/">home care pay checker</a>. Read more in <a href="/rights/mileage-and-car-costs-home-care/">mileage and car costs in home care</a>.</p>
+    </section>
+
+    <ToolFooter toolSlug={slug} related={[
+      { title: 'Home Care Pay Checker', url: '/tools/home-care-pay-checker/', kind: 'Tool' },
+      { title: 'Payslip Checker', url: '/tools/payslip-checker/', kind: 'Tool' },
+    ]} />
+  </div>
+</div>
+<script is:inline define:vars={{ years }}>window.SCK_MILEAGE = years;</script>
+<script is:inline src="/assets/js/tools/mileage.js" defer></script>
+</Base>

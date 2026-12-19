@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolPrivacy from '../../components/ToolPrivacy.astro';
+import ToolFooter from '../../components/ToolFooter.astro';
+import ToolScope from '../../components/ToolScope.astro';
+import { toolMeta } from '../../lib/tools';
+import { toolSchema } from '../../lib/faqs';
+import rules from '../../data/pay-rules.json';
+const slug = 'maternity-and-paternity-pay-calculator';
+const meta = toolMeta(slug);
+const parental = rules.statutory_parental;
+const latest = [...parental].sort((a, b) => b.starts.localeCompare(a.starts))[0];
+---
+<Base {...meta} schema={toolSchema(slug)}>
+<div class="section">
+  <div class="container">
+    <h1>Maternity and Paternity Pay Calculator</h1>
+    <ToolScope slug={slug} />
+    <p class="lead" style="max-width:760px">Check whether you qualify for Statutory Maternity Pay (SMP) or Statutory Paternity Pay (SPP), the key dates, and how much you'll get each week. The statutory rate is £{latest.weekly_rate.toFixed(2)} a week, or 90% of your average weekly earnings if that is lower.</p>
+    <ToolPrivacy />
+
+    <div class="tool-panel">
+      <form id="mp-form" novalidate>
+        <div class="grid grid-2">
+          <div class="form-row">
+            <label for="mp-who">I am</label>
+            <select id="mp-who"><option value="smp">Having the baby (maternity pay)</option><option value="spp">The father or partner (paternity pay)</option></select>
+          </div>
+          <div class="form-row">
+            <label for="mp-due">Baby's due date</label>
+            <input type="date" id="mp-due">
+          </div>
+          <div class="form-row">
+            <label for="mp-start">The date you started working for this employer</label>
+            <input type="date" id="mp-start">
+          </div>
+          <div class="form-row">
+            <label for="mp-how">I'm paid</label>
+            <select id="mp-how"><option value="week">Weekly</option><option value="2weeks">Every 2 weeks</option><option value="4weeks">Every 4 weeks</option><option value="month" selected>Monthly</option></select>
+          </div>
+          <div class="form-row">
+            <label for="mp-earned">Total gross pay in the 8 weeks up to the qualifying week (£)</label>
+            <p class="form-hint" id="mp-earned-hint">Monthly paid: add up your last 2 monthly payslips on or before the end of the qualifying week, before tax. The tool shows the qualifying week once you enter the due date.</p>
+            <input type="number" id="mp-earned" min="0" step="0.01" inputmode="decimal">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Check my pay</button>
+      </form>
+      <div id="mp-result" class="tool-result" hidden aria-live="polite" tabindex="-1"></div>
+      <div class="tool-actions" id="mp-actions" hidden>
+        <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">Print / save as PDF</button>
+      </div>
+    </div>
+
+    <section class="how-it-works">
+      <h2>How this works</h2>
+      <ul>
+        <li><strong>The qualifying week</strong> is the 15th week before the week your baby is due. Weeks run Sunday to Saturday. To get SMP or SPP you must have worked for your employer for at least 26 weeks continuing into the qualifying week.</li>
+        <li><strong>Average weekly earnings</strong> are worked out from the pay you received in the 8 weeks (or 2 monthly paydays) up to the end of the qualifying week. They must be at least £{latest.lower_earnings_limit} a week, the lower earnings limit.</li>
+        <li><strong>Maternity pay</strong> lasts up to 39 weeks: 90% of your average weekly earnings for the first 6 weeks, then £{latest.weekly_rate.toFixed(2)} or 90% of your earnings, whichever is lower, for 33 weeks.</li>
+        <li><strong>Paternity pay</strong> is for up to 2 weeks, at £{latest.weekly_rate.toFixed(2)} or 90% of your earnings, whichever is lower. You can take paternity leave from your first day, but you need the 26 weeks' service to get paternity pay.</li>
+      </ul>
+      <p>The weekly rate usually rises each April, so weeks paid after then may be paid at a new rate. Tax and National Insurance come off as normal. Your employer may pay more under a company scheme. If you don't qualify for SMP, your employer must give you form SMP1 and you may be able to get <a href="https://www.gov.uk/maternity-allowance">Maternity Allowance</a> instead. For an exact answer, also try <a href="https://www.gov.uk/maternity-paternity-calculator">GOV.UK's maternity and paternity calculator</a>.</p>
+    </section>
+
+    <ToolFooter toolSlug={slug} related={[
+      { title: 'Holiday Accrual Calculator', url: '/tools/holiday-accrual-calculator/', kind: 'Tool' },
+      { title: 'Payslip Checker', url: '/tools/payslip-checker/', kind: 'Tool' },
+    ]} />
+  </div>
+</div>
+<script is:inline define:vars={{ parental }}>window.SCK_PARENTAL = parental;</script>
+<script is:inline src="/assets/js/tools/parental-pay.js" defer></script>
+</Base>

@@ -3,11 +3,13 @@
 //
 // SEO settings in the editor (src/data/seo.json) can use these placeholders in a
 // title or description, and they are filled in when the site is built:
-//   {tools} {templates} {guides} {rights} {courses} {acronyms} {premium_docs}
+//   {tools} {templates} {guides} {rights} {courses} {acronyms} {premium_docs} {premium_tools}
+// {tools} and {templates} count only the free ones (not those set as premium under Data → Premium access).
 // Add "_word" for words up to twenty, e.g. {tools_word} → "twenty-one" is "21", {courses_word} → "five".
 // Add "_Word" for a capital first letter, e.g. {tools_Word}.
 import acronyms from '../data/acronyms.json';
-import { tools } from './tools';
+import { tools, freeToolCount, isPremiumTool } from './tools';
+import { premiumAccess } from './premium-access.mjs';
 import { articles, templates } from './content';
 import { courses } from './courses';
 import { totalCount } from './premium';
@@ -15,8 +17,9 @@ import { numberWord, ucfirst } from './util';
 
 export async function siteCounts(): Promise<Record<string, number>> {
   return {
-    tools: Object.keys(tools).length,
-    templates: (await templates()).length,
+    tools: freeToolCount(),
+    templates: (await templates()).filter((t) => !premiumAccess().templates.includes(t.id)).length,
+    premium_tools: Object.keys(tools).filter(isPremiumTool).length,
     guides: (await articles('guides')).length,
     rights: (await articles('rights')).length,
     courses: (await courses()).length,

@@ -450,6 +450,276 @@
         "scotland": "no",
         "northern_ireland": "no"
       }
+    },
+    {
+      "slug": "childrens-home-start-up-costs",
+      "reviewed": "2026-12-19",
+      "review_every_months": 6,
+      "scope": "England only: Ofsted-registered children's homes. Wales, Scotland and Northern Ireland have different regulators and fees.",
+      "sources": [
+        {
+          "title": "Registration fees for children's social care services (Ofsted)",
+          "url": "https://www.gov.uk/government/publications/become-a-childrens-social-care-provider-registration-fee/registration-fees-for-childrens-social-care-services",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "Annual fees for children's social care services (Ofsted)",
+          "url": "https://www.gov.uk/government/publications/childrens-social-care-annual-fees-for-providers/annual-fees-for-childrens-social-care-services",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "National Minimum Wage and National Living Wage rates",
+          "url": "https://www.gov.uk/national-minimum-wage-rates",
+          "checked": "2026-12-19"
+        }
+      ],
+      "nations": {
+        "england": "yes",
+        "wales": "no",
+        "scotland": "no",
+        "northern_ireland": "no"
+      }
+    },
+    {
+      "slug": "overtime-and-enhanced-pay-calculator",
+      "reviewed": "2026-12-19",
+      "review_every_months": 6,
+      "scope": "All of the UK: the National Minimum Wage is UK-wide.",
+      "sources": [
+        {
+          "title": "National Minimum Wage Regulations 2015, regulation 10",
+          "url": "https://www.legislation.gov.uk/uksi/2015/621/regulation/10",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "National Minimum Wage and National Living Wage rates",
+          "url": "https://www.gov.uk/national-minimum-wage-rates",
+          "checked": "2026-12-19"
+        }
+      ],
+      "nations": {
+        "england": "yes",
+        "wales": "yes",
+        "scotland": "yes",
+        "northern_ireland": "yes"
+      }
+    },
+    {
+      "slug": "maternity-and-paternity-pay-calculator",
+      "reviewed": "2026-12-19",
+      "review_every_months": 6,
+      "scope": "England, Scotland and Wales. Northern Ireland has its own, similar rules: check nidirect.gov.uk.",
+      "sources": [
+        {
+          "title": "Maternity pay and leave (GOV.UK)",
+          "url": "https://www.gov.uk/maternity-pay-leave",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "Paternity pay and leave (GOV.UK)",
+          "url": "https://www.gov.uk/paternity-pay-leave",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "Rates and thresholds for employers 2026 to 2027 (HMRC)",
+          "url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "Social Security Contributions and Benefits Act 1992, section 164",
+          "url": "https://www.legislation.gov.uk/ukpga/1992/4/section/164",
+          "checked": "2026-12-19"
+        }
+      ],
+      "nations": {
+        "england": "yes",
+        "wales": "yes",
+        "scotland": "yes",
+        "northern_ireland": "own-rules"
+      }
+    },
+    {
+      "slug": "pension-auto-enrolment-checker",
+      "reviewed": "2026-12-19",
+      "review_every_months": 12,
+      "scope": "England, Scotland and Wales. Northern Ireland has its own law with the same rules and thresholds.",
+      "sources": [
+        {
+          "title": "Workplace pensions",
+          "url": "https://www.gov.uk/workplace-pensions",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "Rates and thresholds for employers 2026 to 2027",
+          "url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
+          "checked": "2026-12-19"
+        }
+      ],
+      "nations": {
+        "england": "yes",
+        "wales": "yes",
+        "scotland": "yes",
+        "northern_ireland": "own-rules"
+      }
+    },
+    {
+      "slug": "mileage-and-travel-calculator",
+      "reviewed": "2026-12-19",
+      "review_every_months": 12,
+      "scope": "All of the UK: approved mileage rates and Mileage Allowance Relief are UK-wide. Scottish taxpayers should use their own tax rate.",
+      "sources": [
+        {
+          "title": "Tax relief for employees: vehicles you use for work",
+          "url": "https://www.gov.uk/tax-relief-for-employees/vehicles-you-use-for-work",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "Expenses and benefits: business travel mileage, rules for tax",
+          "url": "https://www.gov.uk/expenses-and-benefits-business-travel-mileage/rules-for-tax",
+          "checked": "2026-12-19"
+        }
+      ],
+      "nations": {
+        "england": "yes",
+        "wales": "yes",
+        "scotland": "yes",
+        "northern_ireland": "yes"
+      }
+    },
+    {
+      "slug": "supervision-and-appraisal-tracker",
+      "reviewed": "2026-12-19",
+      "review_every_months": 12,
+      "scope": "England: adult social care regulated by CQC and children's homes regulated by Ofsted. Wales, Scotland and Northern Ireland have their own regulations, but the tracker works the same way.",
+      "sources": [
+        {
+          "title": "Health and Social Care Act 2008 (Regulated Activities) Regulations 2014, regulation 18",
+          "url": "https://www.legislation.gov.uk/uksi/2014/2936/regulation/18",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "Children's Homes (England) Regulations 2015, regulation 33",
+          "url": "https://www.legislation.gov.uk/uksi/2015/541/regulation/33",
+          "checked": "2026-12-19"
+        }
+      ],
+      "nations": {
+        "england": "yes",
+        "wales": "own-rules",
+        "scotland": "own-rules",
+        "northern_ireland": "own-rules"
+      }
+    },
+    {
+      "slug": "dbs-and-right-to-work-tracker",
+      "reviewed": "2026-12-19",
+      "review_every_months": 6,
+      "scope": "England and Wales for DBS checks; right to work checks apply across the UK. Scotland uses Disclosure Scotland and Northern Ireland uses AccessNI.",
+      "sources": [
+        {
+          "title": "DBS checks guidance for employers, voluntary organisations and third parties",
+          "url": "https://www.gov.uk/guidance/dbs-check-requests-guidance-for-employers",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "DBS Update Service",
+          "url": "https://www.gov.uk/dbs-update-service",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "Right to work checks: an employer's guide",
+          "url": "https://www.gov.uk/government/publications/right-to-work-checks-employers-guide",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "Checking a job applicant's right to work",
+          "url": "https://www.gov.uk/check-job-applicant-right-to-work",
+          "checked": "2026-12-19"
+        }
+      ],
+      "nations": {
+        "england": "yes",
+        "wales": "yes",
+        "scotland": "own-rules",
+        "northern_ireland": "own-rules"
+      }
+    },
+    {
+      "slug": "reg-44-and-45-action-tracker",
+      "reviewed": "2026-12-19",
+      "review_every_months": 12,
+      "scope": "Children's homes in England, regulated by Ofsted.",
+      "sources": [
+        {
+          "title": "Children's Homes (England) Regulations 2015, regulation 44",
+          "url": "https://www.legislation.gov.uk/uksi/2015/541/regulation/44",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "Children's Homes (England) Regulations 2015, regulation 45",
+          "url": "https://www.legislation.gov.uk/uksi/2015/541/regulation/45",
+          "checked": "2026-12-19"
+        }
+      ],
+      "nations": {
+        "england": "yes",
+        "wales": "no",
+        "scotland": "no",
+        "northern_ireland": "no"
+      }
+    },
+    {
+      "slug": "cqc-evidence-tracker",
+      "reviewed": "2026-12-19",
+      "review_every_months": 3,
+      "scope": "Services in England registered with CQC. Wales, Scotland and Northern Ireland have their own regulators.",
+      "sources": [
+        {
+          "title": "CQC assessment framework",
+          "url": "https://www.cqc.org.uk/guidance-regulation/providers/assessment/assessment-framework",
+          "checked": "2026-12-19"
+        }
+      ],
+      "nations": {
+        "england": "yes",
+        "wales": "no",
+        "scotland": "no",
+        "northern_ireland": "no"
+      }
+    },
+    {
+      "slug": "staffing-and-rota-cost-planner",
+      "reviewed": "2026-12-19",
+      "review_every_months": 6,
+      "scope": "Staffing rules: England. Employer National Insurance and pension figures apply across the UK.",
+      "sources": [
+        {
+          "title": "Rates and thresholds for employers 2026 to 2027",
+          "url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "Health and Social Care Act 2008 (Regulated Activities) Regulations 2014, regulation 18",
+          "url": "https://www.legislation.gov.uk/uksi/2014/2936/regulation/18",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "Children's Homes (England) Regulations 2015, regulation 13",
+          "url": "https://www.legislation.gov.uk/uksi/2015/541/regulation/13",
+          "checked": "2026-12-19"
+        },
+        {
+          "title": "Workplace pensions: what you, your employer and the government pay",
+          "url": "https://www.gov.uk/workplace-pensions/what-you-your-employer-and-the-government-pay",
+          "checked": "2026-12-19"
+        }
+      ],
+      "nations": {
+        "england": "yes",
+        "wales": "own-rules",
+        "scotland": "own-rules",
+        "northern_ireland": "own-rules"
+      }
     }
   ]
 }

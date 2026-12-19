@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolPrivacy from '../../components/ToolPrivacy.astro';
+import ToolFooter from '../../components/ToolFooter.astro';
+import ToolScope from '../../components/ToolScope.astro';
+import Tracker from '../../components/Tracker.astro';
+import { toolMeta } from '../../lib/tools';
+import { toolSchema } from '../../lib/faqs';
+const slug = 'cqc-evidence-tracker';
+const meta = toolMeta(slug);
+const config = {
+  key: 'sck_cqc_evidence_v1', name: 'CQC evidence tracker', file: 'cqc-evidence', noun: ['piece of evidence', 'pieces of evidence'] as [string, string],
+  soonDays: 30, addLabel: 'Add evidence', empty: 'No evidence added yet. Add an audit, survey, meeting record or other evidence, and say when you\'ll review it.',
+  fields: [
+    { id: 'title', label: 'Evidence', type: 'text' as const, required: true, hint: 'For example "Medication audit, October" or "Relatives\' survey 2026".' },
+    { id: 'kq', label: 'Key question', type: 'select' as const,
+      options: [['safe', 'Safe'], ['effective', 'Effective'], ['caring', 'Caring'], ['responsive', 'Responsive'], ['well-led', 'Well-led']] as [string, string][] },
+    { id: 'statement', label: 'Quality statement or line of enquiry', type: 'text' as const, hint: 'Use the wording in CQC\'s current framework for your type of service.' },
+    { id: 'type', label: 'Type of evidence', type: 'select' as const,
+      options: [['experience', 'Feedback from people using the service or their families'], ['staff', 'Feedback from staff and leaders'], ['partners', 'Feedback from partners'], ['observation', 'Observation'], ['process', 'Audit, policy or record'], ['outcomes', 'Outcomes or data'], ['other', 'Other']] as [string, string][] },
+    { id: 'owner', label: 'Who keeps it up to date', type: 'text' as const },
+    { id: 'where', label: 'Where it is kept', type: 'text' as const, hint: 'A folder or system name, so you can find it on the day.' },
+    { id: 'date', label: 'Date of the evidence', type: 'date' as const },
+    { id: 'review', label: 'Review every', type: 'select' as const, default: '12',
+      options: [['1', 'Month'], ['3', '3 months'], ['6', '6 months'], ['12', 'Year']] as [string, string][] },
+  ],
+  columns: ['title', 'kq', 'type', 'owner'],
+  dues: [{ label: 'Review', from: 'date', months: 'review' }],
+};
+---
+<Base {...meta} schema={toolSchema(slug)}>
+<div class="section">
+  <div class="container">
+    <h1>CQC Evidence Tracker</h1>
+    <ToolScope slug={slug} />
+    <p class="lead" style="max-width:760px">Keep a list of the evidence that shows how your service meets each of CQC's five key questions, who owns it, where it's kept and when it needs refreshing, so you're ready for an assessment.</p>
+    <ToolPrivacy />
+    <Tracker config={config} holds="your evidence list" />
+
+    <section class="how-it-works">
+      <h2>How to use it</h2>
+      <ul>
+        <li><strong>The five key questions</strong> are whether your service is safe, effective, caring, responsive and well-led. CQC asks them of every service, so the tracker is organised by them.</li>
+        <li><strong>CQC is changing its assessment framework.</strong> Its current framework sets out quality statements under each key question. In 2026 CQC consulted on separate frameworks for each sector, including adult social care. Check <a href="https://www.cqc.org.uk/guidance-regulation/providers/assessment/assessment-framework">CQC's assessment framework page</a> for what applies to you now, and type the matching statement or line of enquiry against each piece of evidence.</li>
+        <li><strong>Review dates</strong> keep evidence fresh. Old audits and surveys carry less weight, so set a review period and add the dates to your calendar.</li>
+        <li><strong>Keep the evidence itself in your own systems.</strong> This tracker is a list, not a store: don't paste in people's names or care details.</li>
+      </ul>
+      <p>Track staff training and supervision with the <a href="/tools/training-matrix/">training matrix</a> and the <a href="/tools/supervision-and-appraisal-tracker/">supervision and appraisal tracker</a>, which are often asked for under the safe and well-led key questions.</p>
+    </section>
+
+    <ToolFooter toolSlug={slug} related={[
+      { title: 'Training Matrix Tracker', url: '/tools/training-matrix/', kind: 'Tool' },
+      { title: 'Supervision and Appraisal Tracker', url: '/tools/supervision-and-appraisal-tracker/', kind: 'Tool' },
+    ]} />
+  </div>
+</div>
+</Base>

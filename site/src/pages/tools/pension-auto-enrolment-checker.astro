@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolPrivacy from '../../components/ToolPrivacy.astro';
+import ToolFooter from '../../components/ToolFooter.astro';
+import ToolScope from '../../components/ToolScope.astro';
+import { toolMeta } from '../../lib/tools';
+import { toolSchema } from '../../lib/faqs';
+import rules from '../../data/pay-rules.json';
+const slug = 'pension-auto-enrolment-checker';
+const meta = toolMeta(slug);
+const years = rules.tax_years.map((t) => ({ year: t.year, starts: t.starts, lower: t.pension_lower, upper: t.pension_upper, trigger: t.pension_trigger }));
+const y = [...years].sort((a, b) => b.starts.localeCompare(a.starts))[0];
+const gbp = (n: number) => `£${n.toLocaleString('en-GB')}`;
+---
+<Base {...meta} schema={toolSchema(slug)}>
+<div class="section">
+  <div class="container">
+    <h1>Pension Auto-enrolment Checker</h1>
+    <ToolScope slug={slug} />
+    <p class="lead" style="max-width:760px">Find out whether your employer must put you in a workplace pension and pay into it, and roughly how much goes in each payday. In {y.year}, you must be enrolled if you're aged 22 to State Pension age and earn over {gbp(y.trigger)} a year.</p>
+    <ToolPrivacy />
+
+    <div class="tool-panel">
+      <form id="pe-form" novalidate>
+        <div class="grid grid-2">
+          <div class="form-row">
+            <label for="pe-age">Your age</label>
+            <select id="pe-age">
+              <option value="under16">Under 16</option>
+              <option value="16-21">16 to 21</option>
+              <option value="22-spa" selected>22 to State Pension age</option>
+              <option value="spa-74">State Pension age to 74</option>
+              <option value="75plus">75 or over</option>
+            </select>
+            <p class="form-hint"><a href="https://www.gov.uk/state-pension-age">Check your State Pension age</a>.</p>
+          </div>
+          <div class="form-row">
+            <label for="pe-how">I'm paid</label>
+            <select id="pe-how"><option value="week">Weekly</option><option value="4weeks">Every 4 weeks</option><option value="month" selected>Monthly</option></select>
+          </div>
+          <div class="form-row">
+            <label for="pe-pay">Gross pay for one pay period (£)</label>
+            <p class="form-hint">Before tax, including overtime, bonuses and statutory sick, maternity or paternity pay.</p>
+            <input type="number" id="pe-pay" min="0" step="0.01" inputmode="decimal">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Check my pension</button>
+      </form>
+      <div id="pe-result" class="tool-result" hidden aria-live="polite" tabindex="-1"></div>
+      <div class="tool-actions" id="pe-actions" hidden>
+        <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">Print / save as PDF</button>
+      </div>
+    </div>
+
+    <section class="how-it-works">
+      <h2>How this works</h2>
+      <ul>
+        <li><strong>Automatic enrolment:</strong> your employer must enrol you and pay in if you're a worker aged 22 to State Pension age, earn over {gbp(y.trigger)} a year, and usually work in the UK.</li>
+        <li><strong>Opting in:</strong> if you're 16 to 74 and don't meet those conditions, you can ask to join. Your employer must pay in too if you earn more than {gbp(y.lower)} a year ({gbp(Math.round(y.lower / 12))} a month, {gbp(Math.round(y.lower / 52))} a week or {gbp(Math.round(y.lower * 4 / 52))} over 4 weeks).</li>
+        <li><strong>How much:</strong> in most schemes, contributions are worked out on your earnings between {gbp(y.lower)} and {gbp(y.upper)} a year. The legal minimum is 8% of that band in total, with at least 3% from your employer. Your share usually includes tax relief.</li>
+        <li><strong>Your scheme's rules</strong> may use all your pay, or your employer may pay more. Check your enrolment letter.</li>
+      </ul>
+      <p>Your employer assesses you each pay period, so if your pay goes up and down you may be enrolled in a month with more hours. If you've been automatically enrolled, you can opt out within a month and get back what you've paid in. If you're worried about how your employer is handling automatic enrolment, contact The Pensions Regulator or MoneyHelper: see <a href="https://www.gov.uk/workplace-pensions/get-help">getting help with a workplace pension</a>.</p>
+    </section>
+
+    <ToolFooter toolSlug={slug} related={[
+      { title: 'Payslip Checker', url: '/tools/payslip-checker/', kind: 'Tool' },
+    ]} />
+  </div>
+</div>
+<script is:inline define:vars={{ years }}>window.SCK_PENSION_YEARS = years;</script>
+<script is:inline src="/assets/js/tools/pension.js" defer></script>
+</Base>

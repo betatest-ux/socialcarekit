@@ -375,5 +375,215 @@
         "answer": "Yes. It's saved only on your device, and nothing is sent to our servers. You choose what to print or share. Download a backup now and then so you don't lose it."
       }
     ]
+  },
+  {
+    "tool": "childrens-home-start-up-costs",
+    "questions": [
+      {
+        "question": "How much does Ofsted charge to register a children's home?",
+        "answer": "From 1 April 2026, the provider's registration fee is £2,006 for a home with 3 or fewer places, £3,284 for a home with 4 or more places and £4,780 for a multi-building home. Homes with 4 or more places, and multi-building homes, also pay £910 to register the manager."
+      },
+      {
+        "question": "What is Ofsted's annual fee for a children's home?",
+        "answer": "From 1 April 2026 it is £5,390 for a home with 3 or fewer places; £5,390 plus £536 for each place from the 4th to the 8th for a home with 4 to 8 places; and £8,267 for a home with 9 or more places."
+      },
+      {
+        "question": "Why doesn't the calculator suggest figures for rent or staffing?",
+        "answer": "They vary too much by area, property and model of care for a default figure to be right, and we only show figures we can source. Use real quotes and your own staffing model."
+      },
+      {
+        "question": "Is what I type sent anywhere?",
+        "answer": "No. Your figures are saved only on this device so you can come back to them. Use Clear to remove them."
+      }
+    ]
+  },
+  {
+    "tool": "overtime-and-enhanced-pay-calculator",
+    "questions": [
+      {
+        "question": "Do I have a right to extra pay for overtime or nights?",
+        "answer": "No. The law doesn't set a higher rate for overtime, nights, weekends or bank holidays. It depends on your contract. Your average pay must still be at least the minimum wage."
+      },
+      {
+        "question": "Does overtime pay count towards the minimum wage?",
+        "answer": "The hours count, but only at your basic rate. The extra you get above your basic rate for overtime or unsocial hours doesn't count towards the minimum wage, and nor do separate allowances or expenses."
+      },
+      {
+        "question": "What if I work hours I'm not paid for?",
+        "answer": "Unpaid working time, such as compulsory handovers or training, still counts as hours for the minimum wage. Add them to see whether your pay still covers every hour you worked."
+      },
+      {
+        "question": "Is my information sent anywhere?",
+        "answer": "No. The calculator runs on your device and nothing you type is sent to us."
+      }
+    ]
+  },
+  {
+    "tool": "maternity-and-paternity-pay-calculator",
+    "questions": [
+      {
+        "question": "How much is Statutory Maternity Pay?",
+        "answer": "90% of your average weekly earnings for the first 6 weeks, then £194.32 a week or 90% of your earnings, whichever is lower, for the next 33 weeks. That rate applies from 5 April 2026."
+      },
+      {
+        "question": "Who qualifies for Statutory Paternity Pay?",
+        "answer": "You must have worked for your employer for at least 26 weeks into the qualifying week (the 15th week before the baby is due), still be employed up to the birth, earn at least £129 a week on average, and give the correct notice."
+      },
+      {
+        "question": "What if I don't qualify for maternity pay?",
+        "answer": "Your employer must give you form SMP1 explaining why. You may be able to get Maternity Allowance from the government instead, and you still have the right to maternity leave."
+      },
+      {
+        "question": "Is my information sent anywhere?",
+        "answer": "No. The calculator runs on your device and nothing you type is sent to us."
+      }
+    ]
+  },
+  {
+    "tool": "pension-auto-enrolment-checker",
+    "questions": [
+      {
+        "question": "Who must be automatically enrolled in a workplace pension?",
+        "answer": "Your employer must enrol you if you're aged 22 or over, under State Pension age, earn more than £10,000 a year and usually work in the UK."
+      },
+      {
+        "question": "How much must my employer pay in?",
+        "answer": "At least 3% of your qualifying earnings, with a total of at least 8% including your contribution and tax relief. Qualifying earnings are the part of your pay between the lower and upper thresholds."
+      },
+      {
+        "question": "Can I join if I earn less?",
+        "answer": "Yes. If you earn over the lower threshold you can ask to join and your employer must pay in. If you earn less than that you can still ask to join, but your employer doesn't have to contribute."
+      },
+      {
+        "question": "Can I opt out?",
+        "answer": "Yes. If you opt out within a month of being enrolled you get back what you've paid in. Your employer must not pressure you to opt out."
+      },
+      {
+        "question": "Is my information sent anywhere?",
+        "answer": "No. The checker runs on your device and nothing you type is sent to us."
+      }
+    ]
+  },
+  {
+    "tool": "mileage-and-travel-calculator",
+    "questions": [
+      {
+        "question": "What is the approved mileage rate for 2026 to 2027?",
+        "answer": "For cars and vans, 55p a mile for the first 10,000 business miles in the tax year and 25p a mile after that. Motorcycles are 24p and bicycles 20p. Before 6 April 2026 the car rate for the first 10,000 miles was 45p."
+      },
+      {
+        "question": "Can I claim if my employer pays less than the approved rate?",
+        "answer": "Yes. You can claim Mileage Allowance Relief on the difference. You get tax relief at your rate of Income Tax, not the full difference."
+      },
+      {
+        "question": "Does my commute count?",
+        "answer": "No. Travel between home and your usual workplace doesn't count. Travel between clients' homes, or to a temporary workplace, does."
+      },
+      {
+        "question": "How far back can I claim?",
+        "answer": "For the current tax year and the 4 tax years before it. HMRC asks for your mileage log."
+      },
+      {
+        "question": "Is my information sent anywhere?",
+        "answer": "No. The calculator runs on your device and nothing you type is sent to us."
+      }
+    ]
+  },
+  {
+    "tool": "supervision-and-appraisal-tracker",
+    "questions": [
+      {
+        "question": "How often should care staff have supervision?",
+        "answer": "The law doesn't set a frequency. CQC's regulation 18 requires appropriate supervision and appraisal, and children's homes regulations require practice-related supervision. Your supervision policy sets how often, and inspectors check you follow it."
+      },
+      {
+        "question": "How often must children's home staff be appraised?",
+        "answer": "At least once every year, under regulation 33(4)(c) of the Children's Homes (England) Regulations 2015."
+      },
+      {
+        "question": "Where is the data stored?",
+        "answer": "Only in this browser on this device. Nothing is sent to us. Export a CSV to keep a copy in your own systems."
+      }
+    ]
+  },
+  {
+    "tool": "dbs-and-right-to-work-tracker",
+    "questions": [
+      {
+        "question": "Does a DBS certificate expire?",
+        "answer": "No. A DBS certificate has no official expiry date. It's accurate on the date it was issued, and your safer recruitment policy decides when to ask for a new check."
+      },
+      {
+        "question": "When do I need a follow-up right to work check?",
+        "answer": "If someone's permission to work in the UK is time-limited, you must check again before it runs out. People with no time limit, such as British or Irish citizens, only need the check before they start."
+      },
+      {
+        "question": "What is the DBS Update Service?",
+        "answer": "A subscription that keeps a standard or enhanced certificate up to date. With the person's consent, you can check online whether anything has changed since it was issued."
+      },
+      {
+        "question": "Where is the data stored?",
+        "answer": "Only in this browser on this device. Nothing is sent to us. Record dates and check levels only, not what a certificate says."
+      }
+    ]
+  },
+  {
+    "tool": "reg-44-and-45-action-tracker",
+    "questions": [
+      {
+        "question": "How often must the Reg 44 independent person visit?",
+        "answer": "At least once each month. The visit may be unannounced, and the independent person must write a report."
+      },
+      {
+        "question": "How often is a Reg 45 quality of care review?",
+        "answer": "At least once every 6 months. You must send the report to Ofsted within 28 days of completing the review."
+      },
+      {
+        "question": "Do I have to act on every Reg 44 recommendation?",
+        "answer": "You must consider each recommendation within the timescale the report sets. You can decide not to take one forward, but record your reasons."
+      },
+      {
+        "question": "Where is the data stored?",
+        "answer": "Only in this browser on this device. Nothing is sent to us. Don't add children's names or identifying details."
+      }
+    ]
+  },
+  {
+    "tool": "cqc-evidence-tracker",
+    "questions": [
+      {
+        "question": "What are CQC's five key questions?",
+        "answer": "Whether a service is safe, effective, caring, responsive to people's needs, and well-led."
+      },
+      {
+        "question": "Why doesn't the tracker list every quality statement?",
+        "answer": "CQC is changing its framework and consulted in 2026 on separate frameworks for each sector. So that the tracker doesn't go out of date, you type in the statement or line of enquiry from the framework that applies to you."
+      },
+      {
+        "question": "Where is the data stored?",
+        "answer": "Only in this browser on this device. Nothing is sent to us. Export a CSV to keep a copy."
+      }
+    ]
+  },
+  {
+    "tool": "staffing-and-rota-cost-planner",
+    "questions": [
+      {
+        "question": "Is there a legal staff ratio for care homes or children's homes?",
+        "answer": "Not in England. The regulations require sufficient, suitably skilled staff to meet people's needs. Base your staffing on a needs or dependency assessment and any conditions of your registration or contracts."
+      },
+      {
+        "question": "Why add 12.07% for holidays?",
+        "answer": "Workers get 5.6 weeks' paid holiday, so their shifts must be covered for 5.6 out of every 46.4 working weeks. That's about 12.07% more hours."
+      },
+      {
+        "question": "How is employer National Insurance worked out?",
+        "answer": "In 2026 to 2027 it's 15% of each person's pay above £5,000 a year. The planner assumes full-time posts, so it's an estimate."
+      },
+      {
+        "question": "Is my information sent anywhere?",
+        "answer": "No. Your figures are saved on this device only and nothing is sent to us."
+      }
+    ]
   }
 ]

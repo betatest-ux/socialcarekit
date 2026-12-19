@@ -6,9 +6,10 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { checkRedirects, redirectLines } from './src/lib/redirects.mjs';
 import { ogPng, kickerFor, footerFor } from './src/og/render.mjs';
+import { premiumAccess, gateHtml } from './src/lib/premium-access.mjs';
 
 // Pages that should not be in the sitemap (they are noindex too).
-const NOINDEX = ['/premium/thank-you/', '/saved/', '/my-kit/', '/offline/', '/search/', '/admin/', '/404/', '/newsletter/', '/certificate/', '/verify/', '/course-answer-key', '/my-settings/'];
+const NOINDEX = ['/premium/thank-you/', '/premium/unlock/', '/saved/', '/my-kit/', '/offline/', '/search/', '/admin/', '/404/', '/newsletter/', '/certificate/', '/verify/', '/course-answer-key', '/my-settings/'];
 
 const readJson = (f) => { try { return JSON.parse(fs.readFileSync(path.resolve(f), 'utf8')); } catch { return null; } };
 const frontmatter = (file) => {
@@ -130,6 +131,8 @@ function templateDownloads() {
           const t = JSON.parse(fs.readFileSync(path.join(src, name), 'utf8'));
           if (t.draft) continue;
           const slug = name.replace(/\.json$/, '');
+          // Premium templates: the old download address goes to the template page, which has the unlock box.
+          if (premiumAccess().templates.includes(slug)) { lines.push(`/download/${slug}/ /templates/${slug}/ 302`, `/download/${slug} /templates/${slug}/ 302`); continue; }
           const file = encodeURI(decodeURI(t.file));
           lines.push(`/download/${slug}/ ${file} 302`, `/download/${slug} ${file} 302`);
         }
@@ -232,6 +235,68 @@ function serviceWorker() {
 }
 
 /**
+ * Premium tools and templates (src/data/premium-access.json, Data → Premium access in the editor).
+ * After the build:
+ *  - each premium template's file moves from /files/templates/ to /p/files/;
+ *  - each premium tool page gets the unlock box, its tool panel is hidden until unlocked, and scripts that
+ *    only premium pages use move from /assets/js/tools/ to /p/js/ and load once the page is unlocked.
+ * Only the Worker serves /p/, and only with a valid unlock token (worker/index.js), so nothing premium
+ * can be downloaded from the public files.
+ */
+function premiumFiles() {
+  return {
+    name: 'premium-files',
+    hooks: {
+      'astro:build:done': ({ dir }) => {
+        const out = fileURLToPath(dir);
+        const access = premiumAccess();
+        const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
+        const pDir = path.join(out, 'p');
+        // Templates.
+        for (const slug of access.templates) {
+          const src = path.resolve('src/content/templates', `${slug}.json`);
+          if (!fs.existsSync(src)) throw new Error(`[premium-files] premium template "${slug}" does not exist`);
+          const file = decodeURI(JSON.parse(fs.readFileSync(src, 'utf8')).file);
+          const from = path.join(out, file);
+          if (!fs.existsSync(from)) throw new Error(`[premium-files] ${file} not found for premium template "${slug}"`);
+          fs.mkdirSync(path.join(pDir, 'files'), { recursive: true });
+          fs.renameSync(from, path.join(pDir, 'files', path.basename(file)));
+        }
+        // Tools.
+        const html = walk(out).filter((f) => f.endsWith('.html'));
+        const premiumPages = new Set(access.tools.map((slug) => {
+          const f = path.join(out, 'tools', slug, 'index.html');
+          if (!fs.existsSync(f)) throw new Error(`[premium-files] premium tool "${slug}" has no page`);
+          return f;
+        }));
+        const toolScript = /<script\b[^>]*\bsrc="(\/assets\/js\/tools\/[a-z0-9-]+\.js)(?:\?v=[0-9a-f]+)?"[^>]*><\/script>/g;
+        const usedElsewhere = new Set(html.filter((f) => !premiumPages.has(f)).flatMap((f) => [...fs.readFileSync(f, 'utf8').matchAll(toolScript)].map((m) => m[1])));
+        const moved = new Set();
+        const gateJs = '/assets/js/premium-gate.js';
+        const gateV = crypto.createHash('sha256').update(fs.readFileSync(path.join(out, gateJs))).digest('hex').slice(0, 10);
+        for (const f of premiumPages) {
+          let page = fs.readFileSync(f, 'utf8');
+          page = page.replace(toolScript, (tag, src) => {
+            if (usedElsewhere.has(src)) return tag;
+            moved.add(src);
+            return `<script type="text/plain" data-premium-src="/p/js/${path.basename(src)}"></script>`;
+          });
+          if (!page.includes('class="tool-panel"')) throw new Error(`[premium-files] ${path.relative(out, f)} has no tool panel to lock`);
+          page = page.replace('<div class="tool-panel"', `${gateHtml()}<div class="tool-panel" data-premium-content hidden`);
+          page = page.replace('</body>', `<script src="${gateJs}?v=${gateV}" defer></script></body>`);
+          fs.writeFileSync(f, page);
+        }
+        for (const src of moved) {
+          fs.mkdirSync(path.join(pDir, 'js'), { recursive: true });
+          fs.renameSync(path.join(out, src), path.join(pDir, 'js', path.basename(src)));
+        }
+        console.log(`[premium-files] ${access.tools.length} premium tool(s), ${moved.size} script(s) and ${access.templates.length} template file(s) moved under /p/`);
+      },
+    },
+  };
+}
+
+/**
  * Draft pages that aren't articles (src/drafts/*.astro) are only built for draft previews
  * (PREVIEW_DRAFTS=1). To publish one, after owner approval, move it into src/pages.
  */
@@ -272,6 +337,7 @@ export default defineConfig({
     shareImages(),
     templateDownloads(),
     assetVersions(),
+    premiumFiles(),
     serviceWorker(),
   ],
 });

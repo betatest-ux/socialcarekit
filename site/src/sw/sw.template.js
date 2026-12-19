@@ -23,7 +23,7 @@ var CORE = __CORE__;          // must all be cached for the install to succeed
 var EXTRA = __EXTRA__;        // cached if possible
 var NETWORK_TIMEOUT = 6000;
 
-var SKIP = /^\/(api|admin|download|files|course-answer-key)(\/|\.|$)|^\/sw\.js$|^\/tools\/visual-timer\/sw\.js$/;
+var SKIP = /^\/(api|admin|download|files|p|course-answer-key)(\/|\.|$)|^\/sw\.js$|^\/tools\/visual-timer\/sw\.js$/;
 
 function put(cacheName, req, res) {
   if (!res || !res.ok || res.type !== 'basic' || res.redirected) return Promise.resolve();

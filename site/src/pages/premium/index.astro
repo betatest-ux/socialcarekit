@@ -5,7 +5,7 @@ import Icon from '../../components/Icon.astro';
 import { SITE } from '../../lib/util';
 import {
   PREMIUM, sections, tiers, totalCount, sectionCount, groupCount, policyCount, docCount,
-  formatLabel, price, buyLink, tierName, inTier,
+  formatLabel, price, buyLink, tierName, inTier, kindOf, pricePer, deliveryLine, bundles, testimonials,
 } from '../../lib/premium';
 
 const p = PREMIUM;
@@ -92,7 +92,9 @@ import FormFailed from '../../components/FormFailed.astro';
 <section class="section section-soft" id="pricing" aria-labelledby="pricing-h">
   <div class="container">
     <h2 id="pricing-h" class="home-section-h" style="margin-top:0">Choose your pack</h2>
-    <p class="pm-intro">One-off prices per organisation. No subscription, and no VAT to add. Every pack is tailored to your company before we send it.</p>
+    <p class="pm-intro">{[...tiers, ...bundles].every((t) => kindOf(t) === 'tailored')
+      ? 'One-off prices per organisation. No subscription, and no VAT to add. Every pack is tailored to your company before we send it.'
+      : 'Prices per organisation, with no VAT to add. Check each pack for how it is delivered.'}</p>
     <div class="pm-tiers">
       {tiers.map((t) => {
         const link = buyLink(t);
@@ -101,12 +103,12 @@ import FormFailed from '../../components/FormFailed.astro';
           {t.featured && <p class="pm-ribbon">Most popular</p>}
           <h3 id={`tier-${t.id}-h`}>{t.name}</h3>
           <p class="pm-tagline">{t.tagline}</p>
-          <p class="pm-price"><span class="pm-amount">{price(t.price)}</span> <span class="pm-per">one-off</span></p>
+          <p class="pm-price"><span class="pm-amount">{price(t.price)}</span> <span class="pm-per">{pricePer(t)}</span></p>
           <p class="pm-count"><strong>{tierDocs(t.id)} documents</strong>{t.id === 'bespoke' ? ' plus tailoring services' : ''}</p>
           <ul class="pm-includes">
             {t.includes.map((line) => <li>{line}</li>)}
           </ul>
-          <p class="pm-delivery"><Icon name="clock" /> Ready within {t.delivery_days} working days of your details</p>
+          <p class="pm-delivery"><Icon name="clock" /> {deliveryLine(t)}</p>
           <div class="pm-actions">
             {link
               ? <a class={`btn ${t.featured ? 'btn-accent' : 'btn-primary'}`} href={link} rel="noopener" data-buy={t.id}>Buy {t.name} · {price(t.price)}</a>
@@ -117,9 +119,49 @@ import FormFailed from '../../components/FormFailed.astro';
         );
       })}
     </div>
+    {bundles.length > 0 && (
+      <div class="pm-bundles" aria-labelledby="bundles-h">
+        <h3 id="bundles-h">Smaller packs</h3>
+        <div class="pm-tiers">
+          {bundles.map((b) => {
+            const link = buyLink(b);
+            return (
+            <article class="pm-tier" id={`bundle-${b.id}`} aria-labelledby={`bundle-${b.id}-h`}>
+              <h4 id={`bundle-${b.id}-h`}>{b.name}</h4>
+              {b.tagline && <p class="pm-tagline">{b.tagline}</p>}
+              <p class="pm-price"><span class="pm-amount">{price(b.price)}</span> <span class="pm-per">{pricePer(b)}</span></p>
+              {b.includes && b.includes.length > 0 && <ul class="pm-includes">{b.includes.map((line) => <li>{line}</li>)}</ul>}
+              <p class="pm-delivery"><Icon name="clock" /> {deliveryLine(b)}</p>
+              <div class="pm-actions">
+                {link
+                  ? <a class="btn btn-primary" href={link} rel="noopener" data-buy={`bundle-${b.id}`}>Buy {b.name} · {price(b.price)}</a>
+                  : <a class="btn btn-primary" href={`/premium/?tier=bundle-${b.id}#enquire`} data-enquire={`bundle-${b.id}`}>Order {b.name}</a>}
+              </div>
+            </article>
+            );
+          })}
+        </div>
+      </div>
+    )}
     <p class="form-hint pm-pay-note">{tiers.some((t) => buyLink(t)) ? 'Secure card payment by Stripe (Visa, Mastercard, Amex, Apple Pay and Google Pay). ' : ''}Prefer an invoice or bank transfer? <a href="/premium/?pay=invoice#enquire" data-enquire="invoice">Send an enquiry</a>. By buying you agree to the <a href="/premium/terms/">terms of sale</a>.</p>
   </div>
 </section>
+
+{testimonials.length > 0 && (
+<section class="section" aria-labelledby="said-h">
+  <div class="container">
+    <h2 id="said-h">What customers say</h2>
+    <div class="pm-testimonials">
+      {testimonials.map((q) => (
+        <figure class="pm-quote">
+          <blockquote><p>{q.quote}</p></blockquote>
+          <figcaption>{q.name}{q.role ? `, ${q.role}` : ''}{q.organisation ? `, ${q.organisation}` : ''}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+)}
 
 <section class="section" aria-labelledby="how-h">
   <div class="container">
@@ -237,6 +279,7 @@ import FormFailed from '../../components/FormFailed.astro';
           <select id="pe-tier" name="tier">
             <option value="">Not sure yet</option>
             {tiers.map((t) => <option value={t.id}>{t.name} ({price(t.price)})</option>)}
+            {bundles.map((b) => <option value={`bundle-${b.id}`}>{b.name} ({price(b.price)})</option>)}
           </select>
         </div>
         <div class="form-row">

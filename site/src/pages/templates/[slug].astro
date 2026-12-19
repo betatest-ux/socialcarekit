@@ -7,6 +7,8 @@ import path from 'node:path';
 import Base from '../../layouts/Base.astro';
 import SaveButton from '../../components/SaveButton.astro';
 import PremiumPromo from '../../components/PremiumPromo.astro';
+import PremiumGate from '../../components/PremiumGate.astro';
+import { isPremiumTemplate } from '../../lib/premium-access.mjs';
 import { templates } from '../../lib/content';
 import { SITE, formatDate, isoDate, regulatorLabel, seededShuffle, metaDescription } from '../../lib/util';
 
@@ -16,6 +18,9 @@ export async function getStaticPaths() {
 }
 const { entry, all } = Astro.props;
 const t = entry.data;
+// Premium templates (Data → Premium access): the file is moved under /p/ at build time and only opens with an access code.
+const premium = isPremiumTemplate(entry.id);
+const premiumFile = `/p/files/${path.basename(decodeURI(t.file))}`;
 // File size, read from the uploaded file at build time.
 const filePath = path.join(process.cwd(), 'public', decodeURI(t.file));
 const kb = fs.existsSync(filePath) ? Math.round(fs.statSync(filePath).size / 1024).toLocaleString('en-GB') : '';
@@ -34,7 +39,7 @@ const schema = [{
   description: t.description,
   url: `${SITE}/templates/${entry.id}/`,
   encodingFormat: MIME[t.format],
-  isAccessibleForFree: true,
+  isAccessibleForFree: !premium,
   inLanguage: 'en-GB',
   dateModified: t.last_reviewed ? isoDate(t.last_reviewed) : undefined,
   publisher: { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'SocialCareKit', url: `${SITE}/` },
@@ -43,7 +48,7 @@ const schema = [{
 const fits = (s: string) => s.length + ' — SocialCareKit'.length <= 60;
 // Title pattern for templates (src/lib/titles.md): "<Name>: Free Template", shortened if too long.
 const named = /\btemplate\b/i.test(t.title) ? t.title : `${t.title} Template`;
-const pageTitle = [`${t.title}: Free Template`, `Free ${named}`, named].find(fits) ?? t.title;
+const pageTitle = (premium ? [`${t.title}: Premium Template`, named] : [`${t.title}: Free Template`, `Free ${named}`, named]).find(fits) ?? t.title;
 ---
 <Base
   aud={templateAudience(t)}
@@ -68,11 +73,21 @@ const pageTitle = [`${t.title}: Free Template`, `Free ${named}`, named].find(fit
           <p>{t.supports}</p>
         </div>
         )}
+        {premium ? (
+          <>
+            <PremiumGate text="This template is part of the Children's Home Document Pack. Enter the access code we sent you when you bought the pack to download it." />
+            <p data-premium-unlocked hidden>
+              <a class="btn btn-primary" data-premium-href={premiumFile} hidden rel="nofollow" href="/premium/">Download {t.format.toUpperCase()}{kb && ` (${kb} KB)`}</a>
+            </p>
+            <p><SaveButton type="template" id={entry.id} title={t.title} url={`/templates/${entry.id}/`} /></p>
+          </>
+        ) : (
         <p>
           <a class="btn btn-primary" href={`/download/${entry.id}/`} rel="nofollow">Download {t.format.toUpperCase()}{kb && ` (${kb} KB)`}</a>
           <SaveButton type="template" id={entry.id} title={t.title} url={`/templates/${entry.id}/`} />
         </p>
-        <p class="form-hint">Free for use within your organisation — no resale or republication. <a href="/terms/">Template licence</a>. Review against your own policies before use; <a href="/report-error/?tool=template">report a problem</a> with this template.</p>
+        )}
+        <p class="form-hint">{premium ? 'For use within your organisation' : 'Free for use within your organisation'} — no resale or republication. <a href="/terms/">Template licence</a>. Review against your own policies before use; <a href="/report-error/?tool=template">report a problem</a> with this template.</p>
       </div>
     </div>
 

@@ -31,7 +31,27 @@ export const formatLabel = (f?: string) => (f === 'xlsx' ? 'Excel' : f === 'pdf'
 export const price = (n: number) => '£' + Number(n).toLocaleString('en-GB', { maximumFractionDigits: 0 });
 
 /** A Stripe Payment Link (or any https link) for the tier, or '' if none is set yet. */
-export function buyLink(t: Tier): string {
+export function buyLink(t: { stripe_link?: string }): string {
   const u = (t.stripe_link || '').trim();
   return /^https:\/\/[^\s"<>]+$/.test(u) ? u : '';
 }
+
+/** How a pack or bundle is sold: tailored and sent later (the default), an instant download, or a yearly subscription. */
+export type Kind = 'tailored' | 'instant' | 'subscription';
+export const kindOf = (t: { kind?: string }): Kind => (t.kind === 'instant' || t.kind === 'subscription' ? t.kind : 'tailored');
+export const pricePer = (t: { kind?: string }) => (kindOf(t) === 'subscription' ? 'a year' : 'one-off');
+export function deliveryLine(t: { kind?: string; delivery_days?: number }) {
+  const k = kindOf(t);
+  if (k === 'instant') return 'Download straight after payment, with an access code';
+  if (k === 'subscription') return 'Renews each year until you cancel';
+  return `Ready within ${t.delivery_days || 10} working days of your details`;
+}
+
+export type Bundle = { id: string; name: string; price: number; tagline?: string; includes?: string[]; kind?: string; delivery_days?: number; stripe_link?: string };
+/** Smaller bundles, shown only once they have a name, an ID and a price. */
+export const bundles = ((premium as { bundles?: Bundle[] }).bundles || []).filter((b) => b && b.id && b.name && b.price > 0);
+
+export type Testimonial = { quote: string; name: string; role?: string; organisation?: string; permission?: boolean; permission_date?: string };
+/** Testimonials from real customers, shown only when the quote, the name and written permission are all recorded. */
+export const testimonials = ((premium as { testimonials?: Testimonial[] }).testimonials || [])
+  .filter((t) => t && t.quote?.trim() && t.name?.trim() && t.permission === true && t.permission_date);

@@ -1,0 +1,47 @@
+---
+/** On-device record tracker. `config` is passed to /assets/js/tools/tracker.js as window.SCK_TRACKER. */
+interface Field { id: string; label: string; type: 'text' | 'date' | 'number' | 'select' | 'textarea'; options?: [string, string][]; required?: boolean; hint?: string; default?: string; showIf?: { field: string; in: string[] }; min?: number; max?: number; }
+interface Props { config: { key: string; name: string; file: string; noun: [string, string]; fields: Field[]; columns: string[]; dues: unknown[]; soonDays?: number; addLabel?: string; empty?: string }; holds: string; }
+const { config, holds } = Astro.props;
+---
+<div class="notice">
+  <p><strong>Where your data lives:</strong> this tracker is saved in this browser on <em>this device only</em>. Nothing is sent to us. Clearing your browser data deletes it, so use <strong>Export CSV</strong> to keep a copy in your organisation's systems, and to move it between devices. It's also included in the <a href="/my-kit/">My Kit</a> backup file.</p>
+  <p><strong>On a shared or work computer:</strong> the tracker holds {holds}, so anyone using this browser can see it. Export it, then delete it here or from <a href="/my-kit/">My Kit</a> when you finish.</p>
+</div>
+<div class="tool-panel" id="tr-app">
+  <form id="tr-form" novalidate>
+    <div class="grid grid-2">
+      {config.fields.map((f) => (
+        <div class="form-row" id={`tr-row-${f.id}`}>
+          <label for={`tr-${f.id}`}>{f.label}{!f.required && f.type !== 'select' && <span class="form-hint"> (optional)</span>}</label>
+          {f.hint && <p class="form-hint">{f.hint}</p>}
+          {f.type === 'select' ? (
+            <select id={`tr-${f.id}`}>{f.options!.map(([v, l]) => <option value={v}>{l}</option>)}</select>
+          ) : f.type === 'textarea' ? (
+            <textarea id={`tr-${f.id}`} rows="2"></textarea>
+          ) : (
+            <input type={f.type} id={`tr-${f.id}`} min={f.min} max={f.max} inputmode={f.type === 'number' ? 'numeric' : undefined} autocomplete="off" />
+          )}
+        </div>
+      ))}
+    </div>
+    <div class="tool-actions" style="margin-top:.5rem">
+      <button type="submit" class="btn btn-primary" id="tr-submit">{config.addLabel || 'Add'}</button>
+      <button type="button" class="btn btn-outline" id="tr-cancel" hidden>Cancel editing</button>
+    </div>
+    <p id="tr-form-status" class="form-hint" role="status"></p>
+  </form>
+  <div class="tool-actions" style="margin:1.5rem 0 1rem">
+    <button type="button" class="btn btn-outline btn-sm" id="tr-export">Export CSV</button>
+    <label class="btn btn-outline btn-sm" style="margin:0">Import CSV<input type="file" id="tr-import" accept=".csv" style="display:none"></label>
+    <button type="button" class="btn btn-outline btn-sm" id="tr-ics">Add due dates to my calendar</button>
+    <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">Print / PDF</button>
+    <button type="button" class="btn btn-danger btn-sm" id="tr-reset">Delete all</button>
+  </div>
+  <p class="form-hint">Status: <span class="rag rag-red">Overdue</span> <span class="rag rag-amber">Due soon</span> <span class="rag rag-green">In date</span> <span class="rag rag-grey">Done or not needed</span>. Soonest first.</p>
+  <div style="overflow-x:auto"><table id="tr-table" class="tr-table"></table></div>
+  <p id="tr-summary" class="form-hint" aria-live="polite"></p>
+</div>
+<script is:inline define:vars={{ config }}>window.SCK_TRACKER = config;</script>
+<script is:inline src="/assets/js/tools/ics.js" defer></script>
+<script is:inline src="/assets/js/tools/tracker.js" defer></script>

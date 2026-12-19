@@ -4,6 +4,78 @@ Changes to the live site (`site/`). Newest first. Each entry says what was wrong
 Legal, pay and clinical items list the primary source and the date it was checked. The full list of sources for each tool is in
 `src/data/tool-reviews.json`, which is shown at the foot of each tool page.
 
+## 19 December 2026: Phase 4 features
+
+Full report: `PHASE-4-REPORT.md`. Done at the owner's request: "Add all the features". Skipped on the owner's instruction: newsletter
+automation (Brevo isn't set up), letting others embed tools, and the Story Builder.
+
+### Correction to a live page: approved mileage rate (checked 19 December 2026)
+- **Was wrong:** the home care mileage page, the home care topic and the AMAP acronym entry gave 45p a mile for the first 10,000
+  business miles. From 6 April 2026 the rate is **55p**. It stays 25p after 10,000 miles, 24p for motorcycles and 20p for bicycles.
+- **Fixed:** the FAQ, table and worked example (6,000 miles at 25p: £1,800 short, £360 relief at 20%), plus a link to the new
+  mileage calculator. Listed on `/updates/`.
+- Sources: gov.uk/tax-relief-for-employees/vehicles-you-use-for-work; gov.uk/expenses-and-benefits-business-travel-mileage/rules-for-tax;
+  gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027.
+- **Now checked:** the rates are in `pay-rules.json → mileage`, editable in the CMS. The calculator tests cover both tax years.
+
+### Premium tools and templates, set in the editor
+- **What it does:** Settings → Premium access lists which tools and templates are locked. Locked pages stay public, so search
+  engines and visitors can still find them. The tool's script and the template file are moved under `/p/` at build time.
+- **Access:** the Worker serves `/p/` files only with a signed unlock key. Buyers type their access code once. The code is checked
+  by `POST /api/premium/unlock` against the `PREMIUM_CODES` secret, and the key is kept in the browser for a year.
+- **Locked now:** the new children's home start-up cost calculator and the Young Person's Guide skeleton. These are the
+  children's-home set-up items. The Statement of Purpose skeleton stays free: it's the CQC (adult services) version.
+- **Counts:** free counts no longer include premium items. Premium items show a "Premium" badge.
+- **Privacy:** the privacy notice says the access code is sent to be checked. Nothing typed into a tool is sent.
+- **How it's checked:**
+  - Content checks: every premium item exists, every tool can be chosen in the editor, and every premium page is locked in the build.
+  - Smoke test (§12c): locked until a code is entered, the script returns 403 without a key, a wrong code is refused, and
+    unlocking works and is remembered.
+  - Privacy audit: the unlock form is the only form that sends anything.
+
+### New free tools
+Each new tool lists its sources and review date (`tool-reviews.json`) and has FAQs, related links and nation coverage. Nothing typed
+leaves the device. Tests are in `tests/calculators.cjs` (94 checks in all).
+
+| Tool | Checked against (19 December 2026) |
+|---|---|
+| Overtime and enhanced pay calculator | NMW Regulations 2015 reg 10; NMW rates (GOV.UK) |
+| Maternity and paternity pay calculator | GOV.UK SMP/SPP: £194.32 a week, lower earnings limit £129 |
+| Pension auto-enrolment checker | GOV.UK workplace pensions: £10,000 trigger, £6,240 to £50,270 qualifying earnings, 3% employer and 8% total |
+| Mileage and travel calculator | GOV.UK approved mileage rates and Mileage Allowance Relief |
+| Supervision and appraisal tracker | HSCA 2008 (Regulated Activities) Regs 2014 reg 18; Children's Homes (England) Regs 2015 reg 33(4) (yearly appraisal) |
+| DBS and right to work tracker | DBS guidance for employers (no official expiry date); DBS Update Service; Home Office right to work guide (follow-up checks) |
+| Reg 44 and Reg 45 action tracker | Children's Homes (England) Regs 2015 regs 44 (monthly visits) and 45 (6-monthly review, report to Ofsted within 28 days) |
+| CQC evidence tracker | CQC assessment framework (five key questions); see the report about the framework changing |
+| Staffing ratio and rota cost planner | Employer NI 15% over £5,000 (GOV.UK 2026-27 rates); HSCA reg 18; Children's Homes Regs reg 13(2)(d) |
+
+The four trackers share one engine (`tracker.js`, `Tracker.astro`). It provides a CSV export and import, a calendar (.ics) export, a
+"Delete all" button, and soonest-first sorting. Each tracker's records are covered by the My Kit backup.
+
+### New premium tool
+- **Children's home start-up cost calculator.** The Ofsted registration and annual fees are from GOV.UK, effective 1 April 2026, in
+  `ofsted-fees.json`. Every other amount is entered by the user: the tool sets no default costs.
+
+### Quick wins
+- **Every tool page:** "Share this tool" (native share or copy link) and "Was this right for you?". The "No" answer opens the
+  report-an-error form for that tool. No tracking was added.
+- **Calendar files:** from the training matrix (renewal dates) and the CPD log (NMC revalidation date).
+- **My Kit backup:** now covers everything the tools keep on the device. A content check enforces this.
+
+### Premium pack options in the editor (no prices or wording added)
+- **How it's sold:** each pack can be marked tailored, instant download or yearly subscription. The price label and delivery line
+  follow the setting.
+- **Smaller packs (bundles):** shown only once a bundle has an ID, a name and a price. Bundles can be chosen on the order form,
+  and the Worker accepts `bundle-…` values.
+- **Testimonials:** shown only when the quote, the name, the permission box and the permission date are all filled in. A content
+  check fails if a testimonial without permission appears on the page. None have been added.
+
+### New data, editable in the CMS
+- `pay-rules.json`:
+  - `statutory_parental`;
+  - `mileage`;
+  - employer NI rate, secondary threshold (£5,000) and Employment Allowance (£10,500) for 2026-27.
+
 ## 19 December 2026: Phase 3 first batch published
 
 The owner approved all four drafts, and they're now published:

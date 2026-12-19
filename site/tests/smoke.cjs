@@ -1,7 +1,8 @@
 /**
  * Browser smoke test for the built site, run against `wrangler dev`.
  *
- *   npm run build && npx wrangler dev --port 8787 --var FORM_TO:you@example.com
+ *   npm run build && npx wrangler dev --port 8787 --var FORM_TO:you@example.com \
+ *     --var PREMIUM_SECRET:test-secret --var PREMIUM_CODES:SCK-TEST-CODE-0001
  *   node tests/smoke.cjs [http://127.0.0.1:8787]
  *
  * Loads every page in the sitemap and checks for script errors and blocked
@@ -362,6 +363,45 @@ const ok = (cond, label) => {
   ok(await page.isVisible('[data-show-if="sent"]'), 'tailoring details form shows the thank-you message');
   await page.goto(`${BASE}/premium/terms/`);
   ok(/Cancellations and refunds/.test(await page.textContent('main, body')), 'terms of sale page loads');
+
+  // 12c. Premium tools and templates: locked until a valid access code is entered (needs the PREMIUM_* vars above).
+  {
+    const health = await (await page.request.get(`${BASE}/api/health`)).json();
+    if (!health.premium) {
+      console.log('skip  premium unlock (start wrangler with PREMIUM_SECRET and PREMIUM_CODES:SCK-TEST-CODE-0001)');
+    } else {
+      const pctx = await browser.newContext();
+      const pp = await pctx.newPage();
+      const perrs = [];
+      pp.on('pageerror', (e) => perrs.push(e.message));
+      await pp.goto(`${BASE}/tools/childrens-home-start-up-costs/`);
+      ok(await pp.isVisible('[data-premium-gate]') && !(await pp.isVisible('#su-form')), 'premium tool is locked at first');
+      const direct = await pp.request.get(`${BASE}/p/js/start-up-costs.js`);
+      ok(direct.status() === 403, 'premium script cannot be fetched without a token');
+      await pp.fill('[data-premium-gate] input[name="code"]', 'wrong-code-123');
+      await pp.click('[data-premium-gate] button[type="submit"]');
+      await pp.waitForFunction(() => /didn.t work/.test(document.querySelector('[data-premium-status]').textContent));
+      ok(true, 'a wrong access code is refused');
+      await pp.fill('[data-premium-gate] input[name="code"]', 'sck-test-code-0001');
+      await pp.click('[data-premium-gate] button[type="submit"]');
+      await pp.waitForSelector('#su-form', { state: 'visible' });
+      await pp.waitForFunction(() => window.SCK_StartUp);
+      await pp.fill('#su-places', '4');
+      await pp.fill('#su-property', '10000');
+      await pp.fill('#mo-rent', '2000');
+      await pp.click('#su-form button[type="submit"]');
+      const res = await pp.textContent('#su-result');
+      ok(/£3,284/.test(res) && /£910/.test(res) && /£5,926 a year/.test(res), 'start-up calculator shows Ofsted fees for 4 places (£3,284 + £910; annual £5,926)');
+      await pp.goto(`${BASE}/tools/childrens-home-start-up-costs/`);
+      await pp.waitForSelector('#su-result', { state: 'visible' });
+      ok(true, 'unlock and figures are remembered on this device');
+      await pp.goto(`${BASE}/templates/young-persons-guide-skeleton/`);
+      const href = await pp.getAttribute('[data-premium-href]', 'href');
+      ok(/^\/p\/files\/.+\?t=/.test(href || '') && (await pp.request.get(BASE + href)).status() === 200, 'premium template downloads once unlocked');
+      ok(perrs.length === 0, 'no script errors on premium pages', perrs);
+      await pctx.close();
+    }
+  }
 
   // 13. Visual timer manifest and service worker.
   const man = await fetch(`${BASE}/tools/visual-timer/manifest.json`);

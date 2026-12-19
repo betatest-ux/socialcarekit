@@ -74,12 +74,13 @@ const ok = (cond, label, detail = []) => {
         else await f.fill(MARK);
       } catch (e) { /* field not editable: fine */ }
     }
-    // Press every button that stays on the page (forms posting to /api/ are the site's own forms, not tools).
+    // Press every button that stays on the page (forms posting to /api/ are the site's own forms, not tools;
+    // the premium unlock form sends only the access code to be checked, which the privacy notice says).
     const buttons = await page.$$('main button, main input[type=submit]');
     for (const b of buttons) {
       try {
         if (!(await b.isVisible())) continue;
-        const inApiForm = await b.evaluate((e) => !!e.closest('form[action^="/api/"]'));
+        const inApiForm = await b.evaluate((e) => !!e.closest('form[action^="/api/"], form[data-premium-form]'));
         if (inApiForm) continue;
         await b.click({ timeout: 800, noWaitAfter: true });
         await page.waitForTimeout(60);

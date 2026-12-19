@@ -1,0 +1,157 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolPrivacy from '../../components/ToolPrivacy.astro';
+import ToolFooter from '../../components/ToolFooter.astro';
+import ToolScope from '../../components/ToolScope.astro';
+import { toolMeta } from '../../lib/tools';
+import { toolSchema } from '../../lib/faqs';
+import fees from '../../data/ofsted-fees.json';
+import rates from '../../data/rates.json';
+import { formatDate } from '../../lib/util';
+const slug = 'childrens-home-start-up-costs';
+const meta = toolMeta(slug);
+const today = new Date().toISOString().slice(0, 10);
+const nlw = rates.nmw.filter((r) => r.band === 'nlw_21_over').sort((a, b) => a.effective_from.localeCompare(b.effective_from));
+const gbp = (n: number) => `£${n.toLocaleString('en-GB')}`;
+// One-off costs and monthly costs the person fills in. No default amounts: costs vary too much by area,
+// property and model of care for any figure to be right, and we only show figures we can source.
+const oneOff = [
+  ['su-property', 'Property: deposit, purchase costs or lease premium'],
+  ['su-works', 'Building works, fire safety and adaptations'],
+  ['su-furniture', 'Furniture, furnishings and equipment'],
+  ['su-vehicle', 'Vehicle'],
+  ['su-it', 'IT, phones and recording system set-up'],
+  ['su-recruit', 'Recruitment, DBS checks and pre-opening training'],
+  ['su-legal', 'Legal, accountancy and other professional fees'],
+  ['su-other', 'Anything else before opening'],
+];
+const monthly = [
+  ['mo-rent', 'Rent or mortgage'],
+  ['mo-utilities', 'Utilities, council tax and broadband'],
+  ['mo-insurance', 'Insurance'],
+  ['mo-maintenance', 'Repairs and maintenance'],
+  ['mo-training', 'Ongoing training'],
+  ['mo-reg44', 'Independent (Reg 44) visitor'],
+  ['mo-overheads', 'Management, admin and other overheads'],
+];
+---
+<Base {...meta} schema={toolSchema(slug)}>
+<div class="section">
+  <div class="container">
+    <h1>Children's Home Start-up Cost and Fee Calculator</h1>
+    <ToolScope slug={slug} />
+    <p class="lead" style="max-width:760px">Plan what it costs to open a children's home in England and what weekly fee you need to break even. Ofsted's fees are filled in for you; you add your own costs and staffing.</p>
+    <ToolPrivacy />
+
+    <div class="tool-panel">
+      <form id="su-form" novalidate>
+        <h2 class="form-section">The home</h2>
+        <div class="grid grid-2">
+          <div class="form-row">
+            <label for="su-places">Number of places (children)</label>
+            <input type="number" id="su-places" min="1" max="20" step="1" value="4" inputmode="numeric">
+          </div>
+          <div class="form-row">
+            <label for="su-type">Type of home</label>
+            <select id="su-type">
+              <option value="home" selected>Children's home (one building)</option>
+              <option value="multi_building">Multi-building children's home</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="su-months">Months from starting costs to first placement</label>
+            <p class="form-hint">Include the time Ofsted takes to register you. You pay rent and core staff during this time.</p>
+            <input type="number" id="su-months" min="0" max="36" step="1" value="6" inputmode="numeric">
+          </div>
+          <div class="form-row">
+            <label for="su-contingency">Contingency (% of one-off costs)</label>
+            <input type="number" id="su-contingency" min="0" max="100" step="1" value="10" inputmode="numeric">
+          </div>
+        </div>
+
+        <h2 class="form-section">One-off costs before opening (£)</h2>
+        <div class="grid grid-2">
+          {oneOff.map(([id, label]) => <div class="form-row"><label for={id}>{label}</label><input type="number" id={id} min="0" step="1" inputmode="decimal"></div>)}
+        </div>
+
+        <h2 class="form-section">Staffing</h2>
+        <p class="form-hint">Count every role on the rota, including waking nights and sleep-ins, and the registered manager and deputy.</p>
+        <div class="grid grid-2">
+          <div class="form-row">
+            <label for="st-fte">Care staff (full-time equivalent)</label>
+            <input type="number" id="st-fte" min="0" step="0.1" inputmode="decimal">
+          </div>
+          <div class="form-row">
+            <label for="st-rate">Average hourly pay for care staff (£)</label>
+            <p class="form-hint">Must be at least the National Living Wage: {nlw.map((r) => `${gbp(r.hourly_rate)} from ${formatDate(new Date(r.effective_from))}`).slice(-2).join('; ')}.</p>
+            <input type="number" id="st-rate" min="0" step="0.01" inputmode="decimal">
+          </div>
+          <div class="form-row">
+            <label for="st-hours">Contracted hours a week for one full-time post</label>
+            <input type="number" id="st-hours" min="1" max="60" step="0.5" value="40" inputmode="decimal">
+          </div>
+          <div class="form-row">
+            <label for="st-managers">Manager and deputy salaries, a year in total (£)</label>
+            <input type="number" id="st-managers" min="0" step="1" inputmode="decimal">
+          </div>
+          <div class="form-row">
+            <label for="st-oncost">Employer on-costs (% on top of pay)</label>
+            <p class="form-hint">Employer National Insurance, pension contributions and cover for holiday and sickness. Ask your accountant for your figure.</p>
+            <input type="number" id="st-oncost" min="0" max="100" step="0.5" inputmode="decimal">
+          </div>
+          <div class="form-row">
+            <label for="st-preopen">Staff costs you'll pay before opening (% of the full team)</label>
+            <p class="form-hint">For example, 100% if the whole team starts a month before the first child, spread over your months to opening.</p>
+            <input type="number" id="st-preopen" min="0" max="100" step="1" value="25" inputmode="numeric">
+          </div>
+        </div>
+
+        <h2 class="form-section">Monthly running costs (£ a month)</h2>
+        <div class="grid grid-2">
+          {monthly.map(([id, label]) => <div class="form-row"><label for={id}>{label}</label><input type="number" id={id} min="0" step="1" inputmode="decimal"></div>)}
+          <div class="form-row">
+            <label for="mo-child">Food, allowances and activities, per child per week (£)</label>
+            <input type="number" id="mo-child" min="0" step="1" inputmode="decimal">
+          </div>
+        </div>
+
+        <h2 class="form-section">Income</h2>
+        <div class="grid grid-2">
+          <div class="form-row">
+            <label for="in-occupancy">Expected occupancy (%)</label>
+            <input type="number" id="in-occupancy" min="1" max="100" step="1" value="85" inputmode="numeric">
+          </div>
+          <div class="form-row">
+            <label for="in-fee">Weekly fee per placement you expect to charge (£, optional)</label>
+            <input type="number" id="in-fee" min="0" step="1" inputmode="decimal">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Work out my costs</button>
+        <button type="button" class="btn btn-outline" id="su-clear">Clear</button>
+      </form>
+      <div id="su-result" class="tool-result" hidden aria-live="polite" tabindex="-1"></div>
+      <div class="tool-actions" id="su-actions" hidden>
+        <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">Print / save as PDF</button>
+      </div>
+    </div>
+
+    <section class="how-it-works">
+      <h2>How this works</h2>
+      <ul>
+        <li><strong>Ofsted fees are filled in for you.</strong> When you register a children's home in England you pay a registration fee for the provider and, for homes with four or more places, a separate fee for the registered manager. Every year after that you pay an annual fee to stay registered. The calculator uses the fees Ofsted publishes, in force from {formatDate(new Date(fees.effective_from))} and checked on {formatDate(new Date(fees.checked))}.</li>
+        <li><strong>You add everything else.</strong> Property, building work, furniture and staffing costs vary hugely by area and model of care, so we don't guess them. Use real quotes where you can.</li>
+        <li><strong>Start-up cost</strong> is your one-off costs plus contingency, Ofsted's registration fees, and rent, running costs and the staff you pay during the months before the first child moves in.</li>
+        <li><strong>Break-even fee</strong> is the weekly fee per child you need to cover your running costs, including the Ofsted annual fee, at the occupancy you expect. Most homes are not full all the time, so plan with a realistic occupancy.</li>
+      </ul>
+      <p>Your figures are saved on this device so you can come back and change them. They are never sent to us. Commissioners will ask how you set your fee, so keep notes of where each figure comes from. The Children's Home Document Pack includes a business plan, a start-up budget and a fee model you can use with these figures.</p>
+    </section>
+
+    <ToolFooter toolSlug={slug} related={[
+      { title: "Children's Home Document Pack", url: '/premium/', kind: 'Premium' },
+      { title: "Understanding the Children's Homes Quality Standards", url: '/guides/childrens-homes-quality-standards/', kind: 'Guide' },
+    ]} />
+  </div>
+</div>
+<script is:inline define:vars={{ fees, nlw }}>window.SCK_OFSTED_FEES = fees; window.SCK_NLW = nlw;</script>
+<script is:inline src="/assets/js/tools/start-up-costs.js" defer></script>
+</Base>

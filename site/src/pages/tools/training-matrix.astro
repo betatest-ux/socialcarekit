@@ -23,6 +23,7 @@ const meta = toolMeta(slug);
         <button type="button" class="btn btn-primary btn-sm" id="tm-add-staff">+ Add staff member</button>
         <button type="button" class="btn btn-primary btn-sm" id="tm-add-course">+ Add course</button>
         <button type="button" class="btn btn-outline btn-sm" id="tm-export">Export CSV</button>
+        <button type="button" class="btn btn-outline btn-sm" id="tm-ics">Add renewal dates to my calendar</button>
         <label class="btn btn-outline btn-sm" style="margin:0">Import CSV<input type="file" id="tm-import" accept=".csv" style="display:none"></label>
         <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">Print / PDF</button>
         <button type="button" class="btn btn-danger btn-sm" id="tm-reset">Reset matrix</button>
@@ -46,5 +47,6 @@ const meta = toolMeta(slug);
     <ToolFooter {...{"toolSlug":"training-matrix","related":[{"title":"Induction Checklist (Care Certificate)","url":"/templates/induction-checklist-care-certificate/","kind":"Template"},{"title":"Supervision Record","url":"/templates/supervision-record-staff/","kind":"Template"},{"title":"Audit Schedule","url":"/templates/audit-schedule-annual/","kind":"Template"}]}} />
   </div>
 </div>
+<script is:inline src="/assets/js/tools/ics.js" defer></script>
 <script is:inline src="/assets/js/tools/training-matrix.js" defer></script>
 </Base>

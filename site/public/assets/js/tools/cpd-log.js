@@ -12,6 +12,8 @@
   $('cp-date').value = R.today();
   $('cp-nmc').checked = !!prefs.nmc;
   $('cp-period').value = prefs.period || '12';
+  $('cp-reval').value = prefs.reval || '';
+  $('cp-reval-row').hidden = !prefs.nmc;
 
   function inPeriod(it) {
     var p = $('cp-period').value;
@@ -22,7 +24,8 @@
   function h(n) { return (Math.round(n * 100) / 100).toString(); }
   function persist() {
     if (!R.save(KEY, items)) window.alert("Your browser didn't let us save. Download a backup so you don't lose your log.");
-    R.save(PREFS, { nmc: $('cp-nmc').checked, period: $('cp-period').value });
+    R.save(PREFS, { nmc: $('cp-nmc').checked, period: $('cp-period').value, reval: $('cp-reval').value || '' });
+    $('cp-reval-row').hidden = !$('cp-nmc').checked;
     render();
   }
   function find(id) { for (var i = 0; i < items.length; i++) if (items[i].id === id) return i; return -1; }
@@ -78,6 +81,12 @@
   $('cp-cancel').addEventListener('click', reset);
   $('cp-period').addEventListener('change', persist);
   $('cp-nmc').addEventListener('change', persist);
+  $('cp-reval').addEventListener('change', persist);
+  $('cp-reval-ics').addEventListener('click', function () {
+    var d = $('cp-reval').value;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) { window.alert('Enter your revalidation date first.'); $('cp-reval').focus(); return; }
+    R.download('nmc-revalidation-' + d + '.ics', R.ics('NMC revalidation due', d, 60, 'Your NMC revalidation is due. Check your CPD hours, reflective accounts and confirmer. (From your SocialCareKit CPD log.)'), 'text/calendar');
+  });
   $('cp-list').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     var i;

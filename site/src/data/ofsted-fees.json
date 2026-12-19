@@ -1,0 +1,18 @@
+{
+  "_note": "Ofsted fees for children's homes in England. Check both GOV.UK pages each April. Used by the children's home start-up cost calculator.",
+  "effective_from": "2026-04-01",
+  "checked": "2026-12-19",
+  "sources": [
+    { "title": "Registration fees for children's social care services (Ofsted, GOV.UK)", "url": "https://www.gov.uk/government/publications/become-a-childrens-social-care-provider-registration-fee/registration-fees-for-childrens-social-care-services" },
+    { "title": "Annual fees for children's social care services (Ofsted, GOV.UK)", "url": "https://www.gov.uk/government/publications/childrens-social-care-annual-fees-for-providers/annual-fees-for-childrens-social-care-services" }
+  ],
+  "registration": {
+    "home_3_or_fewer": { "provider": 2006, "manager": 0 },
+    "home_4_or_more": { "provider": 3284, "manager": 910 },
+    "multi_building": { "provider": 4780, "manager": 910 }
+  },
+  "annual": {
+    "home": { "flat_3_or_fewer": 5390, "flat_4_to_8": 5390, "per_place_4_to_8": 536, "flat_9_or_more": 8267 },
+    "multi_building": { "flat_3_or_fewer": 8085, "flat_4_to_6": 8085, "per_place_4_to_6": 536, "max_places_listed": 6 }
+  }
+}

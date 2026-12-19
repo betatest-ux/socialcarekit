@@ -1,0 +1,104 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolPrivacy from '../../components/ToolPrivacy.astro';
+import ToolFooter from '../../components/ToolFooter.astro';
+import ToolScope from '../../components/ToolScope.astro';
+import { toolMeta } from '../../lib/tools';
+import { toolSchema } from '../../lib/faqs';
+import data from '../../data/rates.json';
+const slug = 'overtime-and-enhanced-pay-calculator';
+const meta = toolMeta(slug);
+const nmw = data.nmw.map((r) => ({ band: r.band, label: r.label, hourly_rate: r.hourly_rate, effective_from: r.effective_from }));
+const today = new Date().toISOString().slice(0, 10);
+const bands = ['nlw_21_over', 'age_18_20', 'age_16_17', 'apprentice']
+  .map((b) => nmw.filter((r) => r.band === b && r.effective_from <= today).sort((a, z) => z.effective_from.localeCompare(a.effective_from))[0])
+  .filter(Boolean);
+const rows = [
+  ['ot-over', 'Overtime'],
+  ['ot-night', 'Nights'],
+  ['ot-weekend', 'Weekends'],
+  ['ot-bank', 'Bank holidays'],
+  ['ot-other', 'Other enhanced hours'],
+];
+---
+<Base {...meta} schema={toolSchema(slug)}>
+<div class="section">
+  <div class="container">
+    <h1>Overtime and Enhanced Pay Calculator</h1>
+    <ToolScope slug={slug} />
+    <p class="lead" style="max-width:760px">Add up your basic pay, overtime, nights, weekends and bank holidays for a week or a month, and check your pay against the National Minimum Wage the way HMRC does.</p>
+    <ToolPrivacy />
+
+    <div class="tool-panel">
+      <form id="ot-form" novalidate>
+        <div class="grid grid-2">
+          <div class="form-row">
+            <label for="ot-band">Your age band (sets your minimum wage rate)</label>
+            <select id="ot-band">{bands.map((r) => <option value={r.band}>{r.label} — £{r.hourly_rate.toFixed(2)}/hour</option>)}</select>
+          </div>
+          <div class="form-row">
+            <label for="ot-period">Pay period</label>
+            <select id="ot-period"><option value="week">A week</option><option value="month" selected>A month</option></select>
+          </div>
+          <div class="form-row">
+            <label for="ot-rate">Basic hourly rate (£)</label>
+            <input type="number" id="ot-rate" min="0" step="0.01" inputmode="decimal">
+          </div>
+          <div class="form-row">
+            <label for="ot-hours">Hours paid at the basic rate</label>
+            <input type="number" id="ot-hours" min="0" step="0.25" inputmode="decimal">
+          </div>
+        </div>
+        <h2 class="form-section">Extra and enhanced hours in the same period</h2>
+        <p class="form-hint">Only hours not already counted above. Leave any row blank.</p>
+        <div class="ot-rows">
+          {rows.map(([id, label]) => (
+            <fieldset class="ot-row">
+              <legend>{label}</legend>
+              <div class="grid grid-2">
+                <div class="form-row"><label for={`${id}-h`}>Hours</label><input type="number" id={`${id}-h`} min="0" step="0.25" inputmode="decimal"></div>
+                <div class="form-row"><label for={`${id}-r`}>Rate paid (£ an hour)</label><input type="number" id={`${id}-r`} min="0" step="0.01" inputmode="decimal"></div>
+              </div>
+            </fieldset>
+          ))}
+        </div>
+        <div class="grid grid-2">
+          <div class="form-row">
+            <label for="ot-unpaid">Hours you worked but weren't paid for (optional)</label>
+            <p class="form-hint">For example handovers, compulsory training or travel between visits.</p>
+            <input type="number" id="ot-unpaid" min="0" step="0.25" inputmode="decimal">
+          </div>
+          <div class="form-row">
+            <label for="ot-allow">Allowances not part of your hourly rate (£, optional)</label>
+            <p class="form-hint">For example a sleep-in or on-call allowance, or a shift allowance shown separately.</p>
+            <input type="number" id="ot-allow" min="0" step="0.01" inputmode="decimal">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Work out my pay</button>
+      </form>
+      <div id="ot-result" class="tool-result" hidden aria-live="polite" tabindex="-1"></div>
+      <div class="tool-actions" id="ot-actions" hidden>
+        <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">Print / save as PDF</button>
+      </div>
+    </div>
+
+    <section class="how-it-works">
+      <h2>How this works</h2>
+      <ul>
+        <li><strong>Your gross pay</strong> is your basic hours at your basic rate, plus each extra row's hours at the rate you're paid for them, plus any allowances. Check it against your payslip.</li>
+        <li><strong>The minimum wage check is different.</strong> Under regulation 10 of the National Minimum Wage Regulations 2015, the extra you get for overtime, nights, weekends or bank holidays above your basic rate doesn't count towards the minimum wage. Allowances that aren't part of your standard pay, and expense payments such as mileage, don't count either. So the calculator counts every hour at your basic rate (or the lower rate, if an extra hour is paid less).</li>
+        <li><strong>Unpaid working time counts as hours.</strong> If you had to do handovers, training or travel between visits without pay, those hours are added, and your pay that counts is divided by all your hours.</li>
+        <li><strong>Overtime and holiday pay.</strong> Regular overtime and shift premiums count towards holiday pay for your 4 weeks of EU-derived leave. See <a href="/rights/holiday-entitlement-and-holiday-pay/">holiday entitlement and holiday pay</a>.</li>
+      </ul>
+      <p>There's no legal right to be paid more for overtime, nights or weekends: it depends on your contract. If your basic rate is at or close to the minimum wage, unpaid time can take you below it. If it does, raise it with your employer, then contact Acas or report it to the Fair Work Agency. You can also check sleep-ins with our <a href="/tools/sleep-in-pay-checker/">sleep-in pay checker</a> and travel time with our <a href="/tools/home-care-pay-checker/">home care pay checker</a>.</p>
+    </section>
+
+    <ToolFooter toolSlug={slug} related={[
+      { title: 'Payslip Checker', url: '/tools/payslip-checker/', kind: 'Tool' },
+      { title: 'Sleep-in Pay Checker', url: '/tools/sleep-in-pay-checker/', kind: 'Tool' },
+    ]} />
+  </div>
+</div>
+<script is:inline define:vars={{ nmw }}>window.SCK_NMW_RATES = nmw;</script>
+<script is:inline src="/assets/js/tools/overtime.js" defer></script>
+</Base>

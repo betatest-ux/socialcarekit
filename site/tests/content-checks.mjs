@@ -39,6 +39,25 @@ if (!fs.existsSync(path.join(DIST, 'index.html'))) { console.error('Build the si
   ok(overdue.length === 0, `no tool is overdue for review (as at ${today})`, overdue);
   const noScope = toolSlugs.filter((s) => !reviews[s]?.scope?.trim());
   ok(noScope.length === 0, 'every tool states where it applies', noScope);
+  // Premium access (Data → Premium access): only real tools and templates, and every tool can be picked in the editor.
+  const access = json('src/data/premium-access.json');
+  const badPremium = [...(access.tools || []).filter((s) => !toolSlugs.includes(s)).map((s) => `tool ${s}`),
+    ...(access.templates || []).filter((s) => !fs.existsSync(path.join(ROOT, 'src/content/templates', `${s}.json`))).map((s) => `template ${s}`)];
+  ok(badPremium.length === 0, 'every premium tool and template exists', badPremium);
+  const cms = read('public/admin/config.yml');
+  const cmsBlock = (cms.match(/- name: premium_access[\s\S]*?- name: templates/) || [''])[0];
+  const notInCms = toolSlugs.filter((s) => !cmsBlock.includes(`value: ${s} }`));
+  ok(notInCms.length === 0, 'every tool can be set as premium in the editor', notInCms);
+  const leaked = (access.tools || []).filter((s) => fs.existsSync(path.join(DIST, 'tools', s, 'index.html')) && !fs.readFileSync(path.join(DIST, 'tools', s, 'index.html'), 'utf8').includes('data-premium-gate'));
+  ok(leaked.length === 0, 'every premium tool page is locked in the build', leaked);
+  // My Kit backup covers everything the tools keep on the device. "Seen" flags only stop a welcome card coming back.
+  const NOT_BACKED_UP = ['sck_prefs_seen_v1', 'sck_rota_seen_v1'];
+  const jsFiles = (d) => fs.readdirSync(path.join(ROOT, d)).filter((f) => f.endsWith('.js')).map((f) => read(path.join(d, f)));
+  const toolPages = fs.readdirSync(path.join(ROOT, 'src/pages/tools')).filter((f) => f.endsWith('.astro')).map((f) => read(path.join('src/pages/tools', f)));
+  const stored = new Set([...jsFiles('public/assets/js'), ...jsFiles('public/assets/js/tools'), ...toolPages].flatMap((t) => [...t.matchAll(/['"](sck_[a-z0-9_]+|sck-training-matrix-v1)['"]/g)].map((m) => m[1])));
+  const backup = (read('public/assets/js/my-kit.js').match(/BACKUP_KEYS = \[([\s\S]*?)\];/) || ['', ''])[1];
+  const notBacked = [...stored].filter((k) => !NOT_BACKED_UP.includes(k) && !backup.includes(`'${k}'`));
+  ok(notBacked.length === 0, `My Kit backup covers everything saved on the device (${stored.size} keys)`, notBacked);
   const NATION_KEYS = ['england', 'wales', 'scotland', 'northern_ireland'];
   const badNations = toolSlugs.filter((s) => !NATION_KEYS.every((k) => ['yes', 'own-rules', 'no'].includes(reviews[s]?.nations?.[k])));
   ok(badNations.length === 0, 'every tool says whether it works in England, Wales, Scotland and Northern Ireland', badNations);
@@ -64,6 +83,8 @@ if (!fs.existsSync(path.join(DIST, 'index.html'))) { console.error('Build the si
   ok(latest(pay.tax_years, 'starts') >= limit, `tax year rules are current (latest starts ${latest(pay.tax_years, 'starts')})`);
   ok(latest(pay.ssp, 'starts') >= limit, `Statutory Sick Pay rate is current (latest starts ${latest(pay.ssp, 'starts')})`);
   ok(latest(pay.redundancy_cap, 'starts') >= limit, `redundancy pay cap is current (latest starts ${latest(pay.redundancy_cap, 'starts')})`);
+  ok(latest(pay.statutory_parental, 'starts') >= limit, `statutory maternity and paternity pay rate is current (latest starts ${latest(pay.statutory_parental, 'starts')})`);
+  ok(latest(pay.mileage, 'starts') >= limit, `HMRC mileage rates are current (latest starts ${latest(pay.mileage, 'starts')})`);
   const nlw = rates.nmw.filter((r) => r.band === 'nlw_21_over').sort((a, b) => a.effective_from.localeCompare(b.effective_from));
   ok(nlw.every((r, i) => i === 0 || r.hourly_rate > nlw[i - 1].hourly_rate), 'National Living Wage rises each year (no typo)');
   const dupes = rates.nmw.filter((r, i) => rates.nmw.findIndex((x) => x.band === r.band && x.effective_from === r.effective_from) !== i);
@@ -103,8 +124,9 @@ if (!fs.existsSync(path.join(DIST, 'index.html'))) { console.error('Build the si
   const home = html('/');
   ok(!/\d+\+ (templates|professionally)/.test(home), 'home page shows exact template counts, not "31+"');
   const desc = (h) => (h.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
-  const nTools = [...read('src/lib/tools.ts').matchAll(/^  '([a-z0-9-]+)': \{/gm)].length;
-  ok(desc(html('/tools/')).startsWith(String(nTools)), `/tools/ description starts with the real tool count (${nTools}): "${desc(html('/tools/'))}"`);
+  const premiumTools = json('src/data/premium-access.json').tools || [];
+  const nTools = [...read('src/lib/tools.ts').matchAll(/^  '([a-z0-9-]+)': \{/gm)].filter((m) => !premiumTools.includes(m[1])).length;
+  ok(desc(html('/tools/')).startsWith(String(nTools)), `/tools/ description starts with the real count of free tools (${nTools}): "${desc(html('/tools/'))}"`);
   ok(!/\{[a-z_]+\}/.test(desc(html('/tools/'))), 'no unfilled {placeholder} in descriptions');
 }
 
@@ -169,6 +191,13 @@ if (!fs.existsSync(path.join(DIST, 'index.html'))) { console.error('Build the si
   const seller = p.seller || {};
   const missing = ['legal_name', 'address', 'email'].filter((k) => !String(seller[k] || '').trim());
   if (missing.length) console.log(`warn  premium seller details are empty: ${missing.join(', ')} (owner must fill in before selling: SETUP-CLOUDFLARE.md 5c)`);
+  // Testimonials are only published with recorded written permission; anything else stays off the page.
+  const unpermitted = (p.testimonials || []).filter((t) => String(t.quote || '').trim() && !(t.permission === true && t.permission_date)).map((t) => t.name || '(no name)');
+  if (unpermitted.length) console.log(`warn  testimonials not shown until written permission and its date are recorded: ${unpermitted.join(', ')}`);
+  const hidden = (p.testimonials || []).filter((t) => !(t.permission === true && t.permission_date) && t.quote && html.includes(t.quote));
+  ok(hidden.length === 0, 'no testimonial without recorded permission appears on the premium page', hidden.map((t) => t.name));
+  const subs = [...(p.tiers || []), ...(p.bundles || [])].filter((t) => t.kind && t.kind !== 'tailored').map((t) => `${t.name} (${t.kind})`);
+  if (subs.length) console.log(`warn  instant or subscription packs need matching terms of sale: ${subs.join(', ')}`);
 }
 
 // ---- 8. Every guide, rights page, template and course has a review date that hasn't passed --------
