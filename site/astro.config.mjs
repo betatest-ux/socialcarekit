@@ -95,6 +95,41 @@ function templateDownloads() {
  * for offline use and a version that changes whenever any of them changes (so phones pick up the
  * new service worker straight away).
  */
+/**
+ * Adds ?v=<content hash> to every /assets/*.js and /assets/*.css link in the built pages.
+ * Phones, browsers and the app keep those files for a while (see public/_headers); the
+ * fingerprint changes whenever a file changes, so a new page always gets the matching new file.
+ */
+function assetVersions() {
+  return {
+    name: 'asset-versions',
+    hooks: {
+      'astro:build:done': ({ dir }) => {
+        const out = fileURLToPath(dir);
+        const hashes = new Map();
+        const versionOf = (u) => {
+          if (!hashes.has(u)) {
+            const f = path.join(out, u);
+            hashes.set(u, fs.existsSync(f) ? crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex').slice(0, 10) : null);
+          }
+          return hashes.get(u);
+        };
+        const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
+        let pages = 0;
+        for (const f of walk(out).filter((f) => f.endsWith('.html'))) {
+          const html = fs.readFileSync(f, 'utf8');
+          const next = html.replace(/((?:src|href)=")(\/assets\/[^"?#]+\.(?:js|css))"/g, (m, a, u) => {
+            const v = versionOf(u);
+            return v ? `${a}${u}?v=${v}"` : m;
+          });
+          if (next !== html) { fs.writeFileSync(f, next); pages++; }
+        }
+        console.log(`[asset-versions] ${hashes.size} files fingerprinted in ${pages} pages`);
+      },
+    },
+  };
+}
+
 const theme = readJson('src/data/theme.json');
 function serviceWorker() {
   return {
@@ -157,6 +192,7 @@ export default defineConfig({
       },
     }),
     templateDownloads(),
+    assetVersions(),
     serviceWorker(),
   ],
 });

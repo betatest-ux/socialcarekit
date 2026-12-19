@@ -20,7 +20,8 @@ const LIVE = 'https://socialcarekit.com';
 async function get(path) {
   const res = await fetch(source + path, { headers: { 'User-Agent': 'SocialCareKitApp-build/1.0' } });
   if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
-  return res.text();
+  // Pages link scripts and styles with ?v=<fingerprint>; the offline screen stores them inline, so drop it.
+  return (await res.text()).replace(/(\/assets\/[^"?#]+\.(?:js|css))\?v=[0-9a-f]+/g, '$1');
 }
 
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&#0?39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');

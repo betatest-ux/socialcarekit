@@ -1,5 +1,5 @@
 // Service worker for the Visual Timer — caches the page so it runs offline.
-var CACHE = 'sck-timer-v4';
+var CACHE = 'sck-timer-v5';
 var ASSETS = [
   '/tools/visual-timer/',
   '/assets/css/site.css',
@@ -23,14 +23,21 @@ self.addEventListener('activate', function (ev) {
   }).then(function () { return self.clients.claim(); }));
 });
 
+// Network first, so the page, its scripts and its stylesheet always match the live site;
+// the stored copies are only used with no signal.
 self.addEventListener('fetch', function (ev) {
+  if (ev.request.method !== 'GET') return;
   ev.respondWith(
-    caches.match(ev.request, { ignoreSearch: true }).then(function (hit) {
-      return hit || fetch(ev.request).then(function (resp) {
+    fetch(ev.request).then(function (resp) {
+      if (resp.ok && resp.type === 'basic') {
         var copy = resp.clone();
-        caches.open(CACHE).then(function (c) { c.put(ev.request, copy); });
-        return resp;
-      }).catch(function () { return caches.match('/tools/visual-timer/'); });
+        ev.waitUntil(caches.open(CACHE).then(function (c) { return c.put(ev.request, copy); }));
+      }
+      return resp;
+    }).catch(function () {
+      return caches.match(ev.request, { ignoreSearch: true }).then(function (hit) {
+        return hit || caches.match('/tools/visual-timer/');
+      });
     })
   );
 });
