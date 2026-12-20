@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { audAttrs } from '../../lib/audience';
+import { trimWidth } from '../../lib/util';
+import { offers, OFFER_CATEGORY_LABELS, OFFER_AUDIENCE_LABELS, OFFER_CATEGORY_ICONS, audienceText, dateAttrs } from '../../lib/offers';
+const list = await offers();
+const categories = Object.keys(OFFER_CATEGORY_LABELS).filter((c) => list.some((o) => o.data.category === c));
+const audiences = Object.keys(OFFER_AUDIENCE_LABELS).filter((a) => list.some((o) => o.data.audience.includes(a as never)));
+---
+<Base
+  title="Offers, discounts and support for care workers and carers"
+  description="Discount cards, days out, tax relief, benefits and support for care workers, unpaid carers and foster carers in the UK, each checked against the provider's own website."
+  breadcrumbs={[['Home', '/'], ['Offers', null]]}
+>
+<div class="section">
+  <div class="container">
+    <h1>Offers and support for carers</h1>
+    <p class="lead" style="max-width:720px">Discounts, free entry, tax relief and support for care workers, unpaid carers and foster carers. Each one is checked against the provider's own website, and offers come off this page on their closing date.</p>
+
+    <div class="filter-bar" data-filter-bar="[data-offer-card]" data-filter-live="offer-count">
+      <span class="field-label" style="margin:0">I am:</span>
+      <button type="button" class="chip" data-filter-group="who" data-filter-value="all" aria-pressed="true">Anyone</button>
+      {audiences.map((a) => (
+      <button type="button" class="chip" data-filter-group="who" data-filter-value={a} aria-pressed="false">{OFFER_AUDIENCE_LABELS[a].replace(/s$/, '')}</button>
+      ))}
+      <span class="filter-break" aria-hidden="true"></span>
+      <span class="field-label" style="margin:0">Type:</span>
+      <button type="button" class="chip" data-filter-group="cat" data-filter-value="all" aria-pressed="true">All</button>
+      {categories.map((c) => (
+      <button type="button" class="chip" data-filter-group="cat" data-filter-value={c} aria-pressed="false">{OFFER_CATEGORY_LABELS[c]}</button>
+      ))}
+    </div>
+    <p id="offer-count" aria-live="polite" class="form-hint"></p>
+
+    <div class="grid grid-3 offer-grid">
+      {list.map((o) => (
+      <a class="card-wrap" href={`/offers/${o.id}/`} data-offer-card data-filter-tags={[o.data.category, ...o.data.audience].join(' ')} {...audAttrs([], o.data.nations)} {...dateAttrs(o)}>
+        <div class="card offer-card">
+          {o.data.image
+            ? <img class="offer-img" src={o.data.image} alt={o.data.image_alt} loading="lazy" width="320" height="160">
+            : <div class="card-icon"><Icon name={OFFER_CATEGORY_ICONS[o.data.category]} /></div>}
+          <div class="offer-tags">
+            <span class="tag">{OFFER_CATEGORY_LABELS[o.data.category]}</span>
+            {o.data.featured && <span class="tag tag-featured">Featured</span>}
+          </div>
+          <h2 style="font-size:1.1rem">{o.data.title}</h2>
+          <p class="offer-headline">{trimWidth(o.data.headline, 150)}</p>
+          <p class="offer-meta"><strong>For:</strong> {audienceText(o.data.audience)}{o.data.cost && <><br><strong>Cost:</strong> {o.data.cost}</>}</p>
+          <span class="card-link">See the details →</span>
+        </div>
+      </a>
+      ))}
+    </div>
+    {list.length === 0 && <p>New offers are being checked. Come back soon.</p>}
+
+    <div class="notice" style="margin-top:2rem;max-width:760px">
+      <p><strong>Check before you sign up.</strong> Prices and conditions are set by each provider and can change. We check every offer on the provider's own website and show the date we last did. If something has changed, please <a href="/report-error/">tell us</a>.</p>
+    </div>
+  </div>
+</div>
+</Base>

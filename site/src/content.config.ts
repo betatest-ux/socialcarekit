@@ -133,4 +133,34 @@ const courses = defineCollection({
   }),
 });
 
-export const collections = { guides, rights, templates, pages, topics, courses };
+// Offers, discounts and support for care workers and carers at /offers/. An offer is left off the
+// site after its closing date (when the site is built, and in the browser: site.js), and before its start date.
+const OFFER_CATEGORIES = ['discount-card', 'days-out', 'travel', 'money', 'tax', 'work-rights', 'health', 'support'] as const;
+const OFFER_AUDIENCES = ['care-worker', 'unpaid-carer', 'foster-carer', 'social-worker'] as const;
+const offers = defineCollection({
+  loader: glob({ base: './src/content/offers', pattern: '*.md' }),
+  schema: z.object({
+    title: z.string(),
+    provider: optText,
+    headline: z.string(),
+    category: z.enum(OFFER_CATEGORIES),
+    audience: z.array(z.enum(OFFER_AUDIENCES)).nullish().transform((v) => v ?? []),
+    nations: audList,
+    cost: optText,
+    eligibility: optText,
+    url: z.string().url(),
+    url_label: optText,
+    image: optText,
+    image_alt: optText,
+    featured: z.boolean().default(false),
+    order: z.preprocess(blank, z.coerce.number().optional().default(50)),
+    starts: optDate,
+    expires: optDate,
+    verified_on: optDate,
+    review_due: optDate,
+    meta_description: z.preprocess(blank, z.string().max(320).optional().default('')),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { guides, rights, templates, pages, topics, courses, offers };

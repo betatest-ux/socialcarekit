@@ -25,6 +25,10 @@
       "url": "/topics/"
     },
     {
+      "label": "Offers",
+      "url": "/offers/"
+    },
+    {
       "label": "Story Builder",
       "url": "/story-builder/"
     },
@@ -67,6 +71,10 @@
     {
       "label": "Topics: home care, visas, UK nations",
       "url": "/topics/"
+    },
+    {
+      "label": "Offers and support for carers",
+      "url": "/offers/"
     },
     {
       "label": "Visual Story Builder",

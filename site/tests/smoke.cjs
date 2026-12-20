@@ -435,6 +435,32 @@ const ok = (cond, label) => {
   ok(!(await pp.$('.pref-note')) && !(await pp.$('#pref-card')), 'clearing settings restores the usual order without asking again');
   await pctx.close();
 
+  // 18. Offers: filters, and an offer leaves the list (and its page says it has ended) after its closing date.
+  await page.goto(`${BASE}/offers/`);
+  const nOffers = await page.$$eval('[data-offer-card]', (e) => e.length);
+  ok(nOffers > 0, `offers page lists ${nOffers} offers`);
+  await page.click('[data-filter-value="unpaid-carer"]');
+  const shownOffers = await page.$$eval('[data-offer-card]', (e) => e.filter((x) => !x.hidden).length);
+  ok(shownOffers > 0 && shownOffers < nOffers, `"unpaid carer" filter shows ${shownOffers} of ${nOffers}`);
+  const closing = await page.$('[data-offer-card][data-expires]');
+  if (closing) {
+    const href = await closing.getAttribute('href');
+    const until = await closing.getAttribute('data-expires');
+    const later = new Date(Date.parse(until) + 3 * 86400e3).getTime();
+    const octx = await browser.newContext();
+    await octx.addInitScript((t) => {
+      const D = Date;
+      globalThis.Date = class extends D { constructor(...a) { super(...(a.length ? a : [t])); } static now() { return t; } };
+      try { localStorage.setItem('sck_prefs_seen_v1', '1'); } catch (e) {}
+    }, later);
+    const op = await octx.newPage();
+    await op.goto(`${BASE}/offers/`);
+    ok(!(await op.$(`[data-offer-card][href="${href}"]`)), `${href} is off the list after ${until}`);
+    await op.goto(BASE + href);
+    ok(await op.isVisible('[data-offer-ended]') && !(await op.isVisible('[data-offer-cta]')), `${href} says it has ended after ${until}`);
+    await octx.close();
+  } else console.log('SKIP  offer closing-date checks: no offer has a closing date');
+
   ok(problems.length === 0, 'no script errors during the interactions' + (problems.length ? '\n  ' + [...new Set(problems)].slice(0, 10).join('\n  ') : ''));
   await browser.close();
   console.log(failures ? `${failures} check(s) failed` : 'all checks passed');
