@@ -50,7 +50,7 @@ Home care (also called domiciliary care) means supporting people in their own ho
 ## Key facts
 
 - **Travel time between visits is working time** for minimum wage purposes. If it isn't paid, your real hourly rate may fall below the legal minimum. Check a week with the [home care pay checker](/tools/home-care-pay-checker/).
-- **HMRC's approved mileage rate is 45p a mile** for the first 10,000 business miles. If your employer pays less, you can claim tax relief on the difference.
+- **HMRC's approved mileage rate is 55p a mile** for the first 10,000 business miles (from the 2026 to 2027 tax year; it was 45p before). If your employer pays less, you can claim tax relief on the difference.
 - **You need business-use car insurance** to drive between clients.
 - **Never leave a "no reply" visit without phoning the office.**
 - **Only give medicines as the care plan says**, and record on the MAR at the time.

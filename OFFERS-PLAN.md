@@ -68,9 +68,3 @@ These could not be checked on their own websites, so they are not on the site:
 - **Nimbus Access Card**, **National Trust Essential Companion**, **English
   Heritage companion entry**: pages moved or not found.
 - **Social Workers Benevolent Trust**: website could not be reached.
-
-## To fix elsewhere on the site
-
-`site/src/content/rights/mileage-and-car-costs-home-care.md` still says the
-approved mileage rate is 45p. GOV.UK says it is **55p** for the first 10,000
-miles from the 2026 to 2027 tax year (45p before 6 April 2026).
