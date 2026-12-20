@@ -1,0 +1,36 @@
+# Uptime check for the live site, every 3 hours. Off until you set a repository variable:
+#   GitHub → Settings → Secrets and variables → Actions → Variables → New: SITE_URL = https://socialcarekit.com
+# A failed run emails you (GitHub's notification settings). It runs from GitHub, so nothing is added to the site.
+name: Uptime
+
+on:
+  schedule:
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: vars.SITE_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Home page, a tool, the Worker and the forms are up
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          set -u
+          fail=0
+          check() {
+            code=$(curl -s -o /tmp/body -w '%{http_code}' --max-time 20 --retry 2 --retry-delay 10 "$SITE_URL$1")
+            if [ "$code" != "200" ]; then echo "::error::$1 returned $code"; fail=1; else echo "ok $1"; fi
+          }
+          check /
+          check /tools/sleep-in-pay-checker/
+          check /updates/rss.xml
+          check /api/health
+          if ! grep -q '"ok":true' /tmp/body; then echo "::error::/api/health is not ok: $(cat /tmp/body)"; fail=1; fi
+          if ! grep -q '"email":true' /tmp/body; then echo "::warning::form emails are not set up (/api/health email:false)"; fi
+          exit $fail

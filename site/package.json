@@ -17,7 +17,9 @@
     "test:perf": "node tests/perf.cjs",
     "test:seo": "node tests/seo-checks.mjs",
     "preview:drafts": "PREVIEW_DRAFTS=1 astro build --outDir dist-drafts && echo 'Drafts built in dist-drafts/: open with any static server, e.g. npx serve dist-drafts'",
-    "premium:code": "node scripts/premium-code.mjs"
+    "premium:code": "node scripts/premium-code.mjs",
+    "sources:register": "node scripts/source-register.mjs",
+    "governance": "node scripts/governance-report.mjs"
   },
   "engines": {
     "node": ">=22.23.4"

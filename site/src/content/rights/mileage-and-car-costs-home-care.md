@@ -53,7 +53,7 @@ You can claim online at [gov.uk/tax-relief-for-employees/vehicles-you-use-for-wo
 
 ## Which journeys count
 
-Travel between visits is business travel. Ordinary commuting to a permanent workplace isn't. Many home care workers have no permanent workplace and travel straight from home to their first visit. For workers whose visits are at different addresses each day, HMRC usually treats those journeys as travel to temporary workplaces, which can count as business travel. HMRC's guide [490: employee travel](https://www.gov.uk/government/publications/490-employee-travel-a-tax-and-nics-guide-for-employers) explains the rules in detail.
+Travel between visits is business travel. Ordinary commuting to a permanent workplace isn't. Many home care workers have no permanent workplace and travel straight from home to their first visit. For workers whose visits are at different addresses each day, HMRC usually treats those journeys as travel to temporary workplaces, which can count as business travel. HMRC's guide [490: employee travel](https://www.gov.uk/government/collections/tax-and-national-insurance-contributions-for-employee-travel-490) explains the rules in detail.
 
 ## Car insurance
 

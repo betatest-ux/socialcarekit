@@ -180,7 +180,7 @@ engines are told not to list the page, and it says the pack isn't on sale.
 ## 5d. Premium tools and templates (access codes)
 
 Some tools and templates can be locked so only buyers can use them. Today that's the children's home start-up cost calculator
-and the Young Person's Guide skeleton template. Change the list in the editor: **Settings → Premium access**.
+and the Young Person's Guide skeleton template. Change the list in the editor: **Site settings → Premium access**.
 
 1. Make a long random secret (at least 16 characters) and add it in Cloudflare: **Workers & Pages → socialcarekit → Settings →
    Variables and Secrets → Add → Secret**, name `PREMIUM_SECRET`. Don't change it later: that signs everyone out.

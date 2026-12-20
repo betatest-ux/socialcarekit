@@ -37,7 +37,7 @@ The details of each change, with sources, are in `CHANGELOG.md` under "Phase 4 f
 
 ## What was added
 
-1. **Premium, set from the editor** (Settings → Premium access):
+1. **Premium, set from the editor** (Site settings → Premium access):
    - choose any tool or template to lock;
    - access codes are checked by the Worker, and locked files are served only with a signed key;
    - locked now: the children's home start-up cost calculator and the Young Person's Guide skeleton.

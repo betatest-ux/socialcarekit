@@ -85,6 +85,11 @@ if (!fs.existsSync(path.join(DIST, 'index.html'))) { console.error('Build the si
   ok(latest(pay.redundancy_cap, 'starts') >= limit, `redundancy pay cap is current (latest starts ${latest(pay.redundancy_cap, 'starts')})`);
   ok(latest(pay.statutory_parental, 'starts') >= limit, `statutory maternity and paternity pay rate is current (latest starts ${latest(pay.statutory_parental, 'starts')})`);
   ok(latest(pay.mileage, 'starts') >= limit, `HMRC mileage rates are current (latest starts ${latest(pay.mileage, 'starts')})`);
+  // Each April: once a usual change date is more than a week past, the new year's figures must be in (GOVERNANCE.md).
+  const { rateReadiness } = await import('../scripts/governance-report.mjs');
+  const late = rateReadiness(today).filter((r) => !r.lastCovered && addMonths(r.lastDue, 0) < today && new Date(today) - new Date(r.lastDue) > 7 * 86400000)
+    .map((r) => `${r.file}: nothing starting around ${r.lastDue}`);
+  ok(late.length === 0, "this year's April rates are in (or confirmed unchanged with a new entry)", late);
   const nlw = rates.nmw.filter((r) => r.band === 'nlw_21_over').sort((a, b) => a.effective_from.localeCompare(b.effective_from));
   ok(nlw.every((r, i) => i === 0 || r.hourly_rate > nlw[i - 1].hourly_rate), 'National Living Wage rises each year (no typo)');
   const dupes = rates.nmw.filter((r, i) => rates.nmw.findIndex((x) => x.band === r.band && x.effective_from === r.effective_from) !== i);
@@ -227,6 +232,19 @@ if (!fs.existsSync(path.join(DIST, 'index.html'))) { console.error('Build the si
   if (soon.length) console.log(`warn  ${soon.length} due for review within a month:\n  ${soon.join('\n  ')}`);
   const unreviewed = items.filter((i) => i.id.match(/^\/(guides|rights)\//) && !i.d.reviewer).length;
   if (unreviewed) console.log(`warn  ${unreviewed} guides and rights pages have no named reviewer (CMS → People, then "Reviewed by")`);
+}
+
+// ---- 9. Source register is up to date (Phase 5 governance) ------------------------------------------
+// SOURCE-REGISTER.md lists every official source and what depends on it. Rebuild with: npm run sources:register
+{
+  const { buildRegister } = await import('../scripts/source-register.mjs');
+  const { markdown, rows } = buildRegister();
+  const file = fs.existsSync(path.join(ROOT, 'SOURCE-REGISTER.md')) ? read('SOURCE-REGISTER.md') : '';
+  ok(file === markdown, 'SOURCE-REGISTER.md is up to date (run npm run sources:register)');
+  const stale = rows.filter((r) => r.checked && r.checked < addMonths(today, -12)).map((r) => `${r.url}: checked ${r.checked}`);
+  ok(stale.length === 0, 'no recorded source check is more than 12 months old', stale);
+  const unchecked = rows.filter((r) => !r.checked).length;
+  if (unchecked) console.log(`warn  ${unchecked} sources linked from pages have no recorded check date (see SOURCE-REGISTER.md; they are still opened monthly)`);
 }
 
 console.log(`${passes} passed, ${failures} failed`);

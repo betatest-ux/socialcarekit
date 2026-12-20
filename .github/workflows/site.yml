@@ -1,5 +1,6 @@
 # Builds the site and runs its checks on every push and pull request that touches site/.
-# Monthly, it also checks that every official source the tools rely on still opens.
+# Monthly, it also checks that every official source the site relies on still opens, audits dependencies,
+# and writes the governance report (reviews due, April rates, sources) to the run summary. See site/GOVERNANCE.md.
 # Cloudflare still does the deploy (see site/SETUP-CLOUDFLARE.md); this only checks.
 name: Site checks
 
@@ -46,6 +47,11 @@ jobs:
         run: npm run test:a11y
         env:
           A11Y_ALL: '1'
+      - name: Governance report (reviews due, April rates, sources)
+        run: npm run governance
+      - name: Dependency security audit (monthly)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: npm audit --omit=dev --audit-level=high
       - name: Official sources still open (monthly)
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: npm run test:sources
