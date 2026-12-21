@@ -10,6 +10,23 @@
     if (banner.getAttribute('data-banner-until') < today) banner.hidden = true;
   }
 
+  // Offers with a start or closing date (/offers/): taken off the list on the day, and the
+  // offer's own page says it has ended, even on a page built or cached before that day.
+  var d2 = new Date();
+  var day = d2.getFullYear() + '-' + String(d2.getMonth() + 1).padStart(2, '0') + '-' + String(d2.getDate()).padStart(2, '0');
+  document.querySelectorAll('[data-expires],[data-starts]').forEach(function (el) {
+    var closed = (el.getAttribute('data-expires') || '9999') < day || (el.getAttribute('data-starts') || '') > day;
+    if (!closed) return;
+    if (el.hasAttribute('data-offer-page')) {
+      var ended = el.querySelector('[data-offer-ended]');
+      var cta = el.querySelector('[data-offer-cta]');
+      if (ended) ended.hidden = false;
+      if (cta) cta.hidden = true;
+    } else {
+      el.remove();
+    }
+  });
+
   var toggle = document.querySelector('[data-nav-toggle]');
   var nav = document.getElementById('site-nav');
   if (toggle && nav) {

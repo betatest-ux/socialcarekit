@@ -11,7 +11,7 @@ key_legislation:
   - HMRC rates and thresholds for employers 2026 to 2027
 draft: false
 published: 2026-12-11T09:00:00+00:00
-updated: 2026-12-19T09:00:00+00:00
+updated: 2026-12-20T09:00:00+00:00
 review_due: 2027-04-30
 faqs:
   - question: What is the HMRC mileage rate for care workers?
@@ -49,7 +49,7 @@ Example: in the 2026 to 2027 tax year you drive 6,000 business miles and your em
 
 Our [mileage and travel calculator](/tools/mileage-and-travel-calculator/) works this out for you.
 
-You can claim online at [gov.uk/tax-relief-for-employees/vehicles-you-use-for-work](https://www.gov.uk/tax-relief-for-employees/vehicles-you-use-for-work), and backdate claims for up to four previous tax years. Keep a mileage log: dates, start and end postcodes (or visit references) and miles. You don't need to put clients' names in it.
+You can claim online at [gov.uk/tax-relief-for-employees/vehicles-you-use-for-work](https://www.gov.uk/tax-relief-for-employees/vehicles-you-use-for-work), and backdate claims for up to four previous tax years. For years before 6 April 2026, work out the difference using the old 45p rate. Keep a mileage log: dates, start and end postcodes (or visit references) and miles. You don't need to put clients' names in it.
 
 ## Which journeys count
 

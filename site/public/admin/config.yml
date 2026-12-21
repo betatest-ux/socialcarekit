@@ -559,6 +559,75 @@ collections:
           - { name: url, label: Link, widget: string, required: false }
       - { name: body, label: Introduction, widget: markdown, hint: 'Key facts and words people will hear. The lists of guides, tools and help are added below it automatically.' }
 
+  # ---------------------------------------------------------------- Offers
+  - name: offers
+    label: Offers
+    label_singular: Offer
+    description: Discounts, days out, tax relief, benefits and support for carers, shown at /offers/. An offer leaves the site by itself after its closing date. Check each one on the provider's own website before publishing.
+    folder: /site/src/content/offers
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{slug}}'
+    identifier_field: title
+    preview_path: /offers/{{slug}}/
+    sortable_fields: [title, order, expires, verified_on]
+    view_filters:
+      - { label: Drafts, field: draft, pattern: true }
+      - { label: Featured, field: featured, pattern: true }
+      - { label: Has a closing date, field: expires, pattern: '\d' }
+    fields:
+      - { name: title, label: Title, widget: string, hint: 'Short, e.g. "Blue Light Card".' }
+      - { name: provider, label: Provider, widget: string, required: false, hint: 'Who runs it, e.g. "HMRC" or "Blue Light Card".' }
+      - { name: headline, label: One-line summary, widget: string, hint: What people get, in one sentence. Shown on the card. }
+      - name: category
+        label: Type
+        widget: select
+        options:
+          - { label: Discount cards, value: discount-card }
+          - { label: Days out, value: days-out }
+          - { label: Travel, value: travel }
+          - { label: Benefits and money, value: money }
+          - { label: Tax relief, value: tax }
+          - { label: Work rights, value: work-rights }
+          - { label: Health, value: health }
+          - { label: Support and grants, value: support }
+      - name: audience
+        label: Who can get it?
+        widget: select
+        multiple: true
+        options:
+          - { label: Care workers, value: care-worker }
+          - { label: Unpaid carers, value: unpaid-carer }
+          - { label: Foster carers, value: foster-carer }
+          - { label: Social workers, value: social-worker }
+      - name: nations
+        label: Which UK countries?
+        hint: Leave empty if it applies across the UK.
+        widget: select
+        multiple: true
+        required: false
+        options:
+          - { label: England, value: england }
+          - { label: Wales, value: wales }
+          - { label: Scotland, value: scotland }
+          - { label: Northern Ireland, value: ni }
+      - { name: cost, label: Cost, widget: string, required: false, hint: 'e.g. "Free" or "£4.99 for 2 years".' }
+      - { name: eligibility, label: Who is eligible (details), widget: text, required: false }
+      - { name: url, label: Link to the offer, widget: string, hint: 'The provider''s own page, starting https://' }
+      - { name: url_label, label: Button text, widget: string, required: false, hint: 'e.g. "Join Blue Light Card". Leave empty for "Go to <website>".' }
+      - { name: image, label: Picture, widget: image, required: false, hint: A logo or banner you have permission to use. Leave empty to show an icon. }
+      - { name: image_alt, label: Picture description, widget: string, required: false }
+      - { name: featured, label: Featured (shown first), widget: boolean, default: false, required: false }
+      - { name: order, label: Order, widget: number, value_type: int, default: 50, required: false, hint: Lower numbers come first. }
+      - { name: starts, label: Starts, widget: datetime, required: false, time_format: false, date_format: 'DD/MM/YYYY', format: 'YYYY-MM-DD', hint: Leave empty if it is open now. }
+      - { name: expires, label: Closing date, widget: datetime, required: false, time_format: false, date_format: 'DD/MM/YYYY', format: 'YYYY-MM-DD', hint: The last day of the offer. It leaves the site the day after. Leave empty if it has no end date. }
+      - { name: verified_on, label: Last checked, widget: datetime, required: false, time_format: false, date_format: 'DD/MM/YYYY', format: 'YYYY-MM-DD', hint: The date you last checked it on the provider's website. Shown on the page. }
+      - { name: review_due, label: Check again by, widget: datetime, required: false, time_format: false, date_format: 'DD/MM/YYYY', format: 'YYYY-MM-DD', hint: 'e.g. 6 April for amounts that change each tax year.' }
+      - { name: meta_description, label: Search engine description, widget: text, required: false }
+      - { name: draft, label: Draft (not on the live site), widget: boolean, default: true }
+      - { name: body, label: Details and how to claim, widget: markdown }
+
   # ---------------------------------------------------------------- Pages
   - name: pages
     label: Pages

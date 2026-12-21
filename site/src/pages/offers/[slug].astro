@@ -1,0 +1,62 @@
+---
+/** One offer: what you get, who can get it, how to claim, and a link to the provider. */
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE, formatDate, metaDescription } from '../../lib/util';
+import { OFFER_CATEGORY_LABELS, OFFER_CATEGORY_ICONS, audienceText, dateAttrs, isLive } from '../../lib/offers';
+
+export async function getStaticPaths() {
+  // Offers that have closed or not started yet get no page; the list skips them too.
+  const all = await getCollection('offers', (e) => !e.data.draft);
+  return all.filter((o) => isLive(o)).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const o = entry.data;
+const url = `/offers/${entry.id}/`;
+const { Content } = await render(entry);
+const description = o.meta_description || metaDescription(`${o.headline} ${o.eligibility}`);
+const nationNames: Record<string, string> = { england: 'England', wales: 'Wales', scotland: 'Scotland', ni: 'Northern Ireland' };
+const where = o.nations.length ? o.nations.map((n) => nationNames[n] ?? n).join(', ') : 'Whole UK';
+const host = new URL(o.url).hostname.replace(/^www\./, '');
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: o.title,
+  description,
+  url: SITE + url,
+  inLanguage: 'en-GB',
+}];
+---
+<Base title={`${o.title}: ${o.headline}`.slice(0, 90)} description={description} breadcrumbs={[['Home', '/'], ['Offers', '/offers/'], [o.title, null]]} schema={schema}>
+<div class="section">
+  <div class="container">
+    <div class="article-body" {...dateAttrs(entry)} data-offer-page>
+      {o.image
+        ? <img class="offer-img offer-img-lg" src={o.image} alt={o.image_alt} width="640" height="320">
+        : <div class="card-icon"><Icon name={OFFER_CATEGORY_ICONS[o.category]} /></div>}
+      <p class="meta-line"><a href="/offers/">Offers</a> · {OFFER_CATEGORY_LABELS[o.category]}{o.provider && <> · {o.provider}</>}</p>
+      <h1>{o.title}</h1>
+      <p class="lead">{o.headline}</p>
+
+      <div class="notice notice-warn" data-offer-ended hidden>
+        <p><strong>This offer has ended.</strong> <a href="/offers/">See the offers that are open now</a>.</p>
+      </div>
+
+      <dl class="offer-facts">
+        <dt>Who can get it</dt><dd>{audienceText(o.audience)}{o.eligibility && <>. {o.eligibility}</>}</dd>
+        {o.cost && <><dt>Cost</dt><dd>{o.cost}</dd></>}
+        <dt>Where</dt><dd>{where}</dd>
+        {o.expires && <><dt>Closes</dt><dd>{formatDate(o.expires)}</dd></>}
+      </dl>
+
+      <p data-offer-cta><a class="btn btn-primary" href={o.url} rel="noopener" target="_blank">{o.url_label || `Go to ${host}`} <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+
+      <Content />
+
+      {o.verified_on && <p class="meta-line">Checked on the provider's website on {formatDate(o.verified_on)}. Prices and rules can change, so check the details there before you apply.</p>}
+      <p class="meta-line"><a href="/report-error/">Something changed? Tell us</a></p>
+    </div>
+  </div>
+</div>
+</Base>
