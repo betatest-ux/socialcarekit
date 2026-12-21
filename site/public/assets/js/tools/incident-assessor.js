@@ -172,7 +172,7 @@
       notifiable = true;
       add(now, 'Call 999. Don\'t move anything unless you are giving first aid, and keep the room and the records as they are.');
       add(tell, 'Police (via 999). They will involve the coroner.', 'Straight away');
-      add(tell, a.kids ? 'Ofsted, the placing authority and the local authority where the home is' : 'CQC (death notification) and the person\'s GP', 'Without delay');
+      add(tell, a.kids ? 'Ofsted, the placing authority, the Secretary of State (if not the placing authority), the local authority where the home is, and the integrated care board (Regulation 40(1)); in a secure children\'s home, also the Prisons and Probation Ombudsman' : 'CQC (death notification) and the person\'s GP', 'Without delay');
       add(tell, a.kids ? 'Parents or those with parental responsibility, as agreed with the placing authority' : 'Next of kin, or the person named in their care plan, unless the police say otherwise', 'As soon as it is agreed who will tell them');
       add(after, 'Look after the other people who live there and the staff team. Offer a debrief and support, such as an employee assistance line.');
     }
@@ -257,7 +257,7 @@
       if (a.kids) add(tell, 'The child\'s social worker, as agreed in the placement plan', 'Within 24 hours');
       if (a.kids) {
         add(record, 'The restraint record, written within 24 hours (Regulation 35 of the Children\'s Homes Regulations 2015): what led up to it, the hold used and for how long, who was involved, and any injuries.');
-        add(after, 'Within 48 hours, the manager reviews and signs the record, and someone not involved offers the child the chance to talk about what happened.');
+        add(after, 'Within 48 hours, the registered manager (or someone they authorise) speaks to the staff member who used the hold and signs the record. Within 5 days, they speak to the child about it and add that to the record (Regulation 35(3)).');
       } else {
         add(record, 'Why the restriction was necessary and proportionate, and how it fits the person\'s support plan and best interests (Mental Capacity Act 2005).');
         add(after, 'If the restraint was not planned, review the person\'s positive behaviour support plan, and consider whether a safeguarding referral is needed.');
@@ -285,7 +285,8 @@
 
     if (has('police')) {
       raise(AMBER, a.policeType === 'arrest' ? 'The person we support was arrested, interviewed or charged.' : 'The police were involved.');
-      if (a.kids || a.policeType !== 'called') notifiable = true;
+      // Children's homes: Reg 40(4)(b). Adult services: any incident reported to or investigated by the police, Reg 18(2)(f).
+      notifiable = true;
       if (a.policeType === 'arrest') {
         add(now, a.kids ? 'Make sure the child has an appropriate adult and access to a solicitor.' : 'Check whether the person needs an appropriate adult because of their needs, and that they can get legal advice.');
         add(tell, a.kids ? 'The child\'s social worker (emergency duty team out of hours)' : 'Family or next of kin, if the person agrees', 'Without delay');

@@ -7,6 +7,7 @@ import Icon from '../../components/Icon.astro';
 import SaveButton from '../../components/SaveButton.astro';
 import { topics, templates as allTemplates } from '../../lib/content';
 import { tools } from '../../lib/tools';
+import ToolNationsTable from '../../components/ToolNationsTable.astro';
 import { SITE, formatDate, isoDate } from '../../lib/util';
 import { trimWidth } from '../../lib/util';
 
@@ -85,6 +86,8 @@ const schema = [{
       </div>
     </section>
     )}
+
+    {entry.id === 'uk-nations' && <ToolNationsTable />}
 
     {tpls.length > 0 && (
     <section class="topic-block" aria-labelledby="t-tpl">

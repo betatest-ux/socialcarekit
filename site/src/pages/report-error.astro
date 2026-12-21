@@ -2,15 +2,17 @@
 import Base from '../layouts/Base.astro';
 import SpamFields from '../components/SpamFields.astro';
 import { tools } from '../lib/tools';
+import FormFailed from '../components/FormFailed.astro';
 ---
 <Base
-  title="Report an error in a tool"
-  description="Spotted something wrong in one of our tools or templates? Tell us so we can fix it — accuracy matters in compliance tooling."
+  title="Report an error"
+  description="Spotted something wrong in one of our tools, guides or templates? Tell us so we can fix it — accuracy matters in compliance tooling."
   breadcrumbs={[['Home', '/'], ['Report an error', null]]}
 >
 <div class="section">
   <div class="container" style="max-width:720px">
-    <h1>Report an error in a tool</h1>
+    <h1>Report an error</h1>
+    <FormFailed />
     <div class="notice notice-success" data-show-if="sent" hidden><p><strong>Thank you.</strong> Accuracy reports go to the top of our queue — we'll review this against the legislation and correct anything that's wrong, and the page's "last reviewed" date will show when.</p></div>
     <div data-hide-if="sent">
     <p>People rely on these tools, so accuracy matters more than pride. If a calculation looks wrong, a regulation is out of date, or a definition is off — tell us, including the numbers or wording if you can.</p>
@@ -25,6 +27,8 @@ import { tools } from '../lib/tools';
           <option value="guide">A guide or article</option>
           <option value="other">Something else</option>
         </select>
+        <input type="hidden" id="re-page" name="page" value="">
+        <p class="form-hint" id="re-page-note" hidden></p>
       </div>
       <div class="form-row">
         <label for="re-message">What's wrong?</label>

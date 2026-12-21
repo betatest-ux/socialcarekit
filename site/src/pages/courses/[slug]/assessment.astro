@@ -10,7 +10,7 @@ const url = courseUrl(course);
 // The right answers are NOT in this page: the Worker marks the assessment (see /course-answer-key.json).
 const questions = d.assessment.map(shuffle).map(({ question, options }) => ({ question, options }));
 ---
-<Base title={`Final assessment | ${d.title}`} description={`The final assessment for the free ${d.title} course. Pass it to get your certificate of completion.`}
+<Base title={`Final Assessment: ${d.title}`} description={`The final assessment for the free ${d.title} course. Pass it to get your certificate of completion.`}
   robots="noindex" breadcrumbs={[['Home', '/'], ['Courses', '/courses/'], [d.title, url], ['Final assessment', null]]}>
 <div class="section">
   <div class="container article-body course" data-course={course.id} data-modules={d.modules.length}>

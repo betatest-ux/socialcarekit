@@ -29,8 +29,19 @@ export default {
     const path = url.pathname.replace(/\/+$/, '');
 
     if (path === '/api/health') {
-      return json({ ok: true, email: Boolean(env.EMAIL && env.FORM_TO), newsletter: newsletterMode(env), certificates: Boolean(env.CERT_SECRET) });
+      return json({ ok: true, email: Boolean(env.EMAIL && env.FORM_TO), newsletter: newsletterMode(env), certificates: Boolean(env.CERT_SECRET), premium: premiumReady(env) });
     }
+    if (path === '/api/premium/unlock') {
+      if (request.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: { Allow: 'POST' } });
+      if (!sameOrigin(request, url)) return new Response('Forbidden', { status: 403 });
+      return premiumUnlock(request, env);
+    }
+    if (path === '/api/premium/check') {
+      if (request.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: { Allow: 'POST' } });
+      if (!sameOrigin(request, url)) return new Response('Forbidden', { status: 403 });
+      return premiumCheck(request, env);
+    }
+    if (url.pathname.startsWith(PREMIUM_PREFIX)) return premiumFile(request, env, url);
     // The course answer key is only for this Worker (read through env.ASSETS below).
     if (path === ANSWER_KEY_PATH) return new Response('Not found', { status: 404 });
     if (path === '/api/certificate' || path === '/api/certificate/verify') {
@@ -149,6 +160,68 @@ function fromB64url(s) {
   return Uint8Array.from(bin, (c) => c.charCodeAt(0));
 }
 
+// ---- Premium tools and templates ----
+//
+// Which tools and templates are premium is set in the editor (Data → Premium access). The build moves
+// their files under /p/ (see premiumFiles() in astro.config.mjs), which only this Worker serves.
+// A buyer types the access code they were sent; the codes are the PREMIUM_CODES secret (one or more,
+// separated by commas or new lines), so a code can be added or withdrawn in the dashboard at any time.
+// A valid code gets a signed token, kept on the buyer's device, that opens /p/ files for a year.
+// The code and token are the only things sent; nothing typed into a tool is.
+
+const PREMIUM_PREFIX = '/p/';
+const PREMIUM_DAYS = 365;
+
+function premiumReady(env) {
+  return Boolean(env.PREMIUM_SECRET && premiumCodes(env).length);
+}
+function premiumCodes(env) {
+  return String(env.PREMIUM_CODES || '').split(/[\s,]+/).map((c) => c.trim().toUpperCase()).filter((c) => c.length >= 8);
+}
+async function codeId(code) {
+  const d = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code.trim().toUpperCase())));
+  return Array.from(d.slice(0, 8), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+async function premiumToken(env, id, exp) {
+  return `${id}.${exp}.${b64url(await hmac(env.PREMIUM_SECRET, `premium:${id}.${exp}`))}`;
+}
+/** True when the token was signed here, hasn't expired, and its code is still in PREMIUM_CODES. */
+async function validPremiumToken(env, token) {
+  const m = /^([0-9a-f]{16})\.(\d{10})\.([A-Za-z0-9_-]{43})$/.exec(String(token || ''));
+  if (!m || !premiumReady(env) || Number(m[2]) < Date.now() / 1000) return false;
+  if ((await premiumToken(env, m[1], m[2])) !== token) return false;
+  const ids = await Promise.all(premiumCodes(env).map(codeId));
+  return ids.includes(m[1]);
+}
+async function readJson(request) {
+  try { return await request.json(); } catch { return null; }
+}
+async function premiumUnlock(request, env) {
+  if (!premiumReady(env)) return json({ ok: false, error: 'not-set-up' }, 503);
+  const body = await readJson(request);
+  const code = String(body?.code || '').trim().toUpperCase().slice(0, 64);
+  if (!code || !premiumCodes(env).includes(code)) return json({ ok: false, error: 'wrong-code' }, 400);
+  const exp = String(Math.floor(Date.now() / 1000) + PREMIUM_DAYS * 86400);
+  return json({ ok: true, token: await premiumToken(env, await codeId(code), exp), expires: Number(exp) });
+}
+async function premiumCheck(request, env) {
+  const body = await readJson(request);
+  return json({ ok: await validPremiumToken(env, body?.token) });
+}
+async function premiumFile(request, env, url) {
+  if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Method not allowed', { status: 405, headers: { Allow: 'GET, HEAD' } });
+  if (!(await validPremiumToken(env, url.searchParams.get('t')))) {
+    return new Response('This is part of the premium pack. Unlock it with your access code at /premium/unlock/.', { status: 403, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } });
+  }
+  const res = await env.ASSETS.fetch(new Request(new URL(url.pathname, url.origin), { method: request.method }));
+  if (!res.ok) return new Response('Not found', { status: 404 });
+  const headers = new Headers(res.headers);
+  headers.set('Cache-Control', 'private, max-age=86400');
+  headers.set('X-Robots-Tag', 'noindex');
+  if (!/\.js$/.test(url.pathname)) headers.set('Content-Disposition', `attachment; filename="${url.pathname.split('/').pop()}"`);
+  return new Response(res.body, { status: 200, headers });
+}
+
 // ---- Editor sign-in with GitHub (the protocol Sveltia CMS and Decap CMS use) ----
 //
 // The editor opens /api/auth in a pop-up. We send the person to GitHub with a random
@@ -255,7 +328,7 @@ async function contact(form, env, url) {
   const name = field(form, 'name', 120);
   const email = validEmail(field(form, 'email', 190));
   const subject = field(form, 'subject', 255);
-  await notify(env, {
+  const sent = await notify(env, {
     subject: `Contact form: ${subject || '(no subject)'}`,
     replyTo: email,
     lines: [
@@ -266,7 +339,7 @@ async function contact(form, env, url) {
     ],
     message,
   });
-  return back(url, '/contact/?sent=1');
+  return back(url, sent ? '/contact/?sent=1' : '/contact/?failed=1');
 }
 
 async function reportError(form, env, url) {
@@ -275,17 +348,20 @@ async function reportError(form, env, url) {
   if (!message) return back(url, '/report-error/');
   const email = validEmail(field(form, 'email', 190));
   const tool = field(form, 'tool', 255);
-  await notify(env, {
+  const pageRaw = field(form, 'page', 200);
+  const page = /^\/(guides|rights|templates|courses|topics)\/[a-z0-9-]+\/$/.test(pageRaw) ? pageRaw : '';
+  const sent = await notify(env, {
     subject: `Error report: ${tool || 'not specified'}`,
     replyTo: email,
     lines: [
       ['Tool or page', tool || '(not chosen)'],
+      ...(page ? [['Page', page]] : []),
       ['Email', email || '(not given)'],
       ['Timing check', timingNote(form)],
     ],
     message,
   });
-  return back(url, '/report-error/?sent=1');
+  return back(url, sent ? '/report-error/?sent=1' : '/report-error/?failed=1');
 }
 
 async function newsletter(form, env, url) {
@@ -309,11 +385,11 @@ async function newsletter(form, env, url) {
       }),
     });
     if (res.ok) return back(url, ret + '?subscribed=1');
-    console.error('Brevo sign-up failed', res.status, await res.text().catch(() => ''));
+    console.error('Brevo sign-up failed', res.status); // not the response body: it can echo the email address
     // Fall through: let the owner know so the sign-up isn't lost.
   }
 
-  await notify(env, {
+  const sent = await notify(env, {
     subject: `Newsletter sign-up (${list})`,
     replyTo: email,
     lines: [
@@ -323,7 +399,9 @@ async function newsletter(form, env, url) {
     ],
     message: '',
   });
-  return back(url, ret + '?subscribed=1');
+  // No confirmation email has gone out in this case, so the page must not say one has:
+  // ?requested=1 says the owner will confirm by email before adding them.
+  return back(url, ret + (sent ? '?requested=1' : '?failed=1'));
 }
 
 // ---- Premium document pack (/premium/) ----
@@ -333,7 +411,8 @@ async function newsletter(form, env, url) {
 // buyer to /premium/thank-you/, whose form is premiumOrder below.
 
 const PREMIUM_TIERS = { essentials: 'Essentials', complete: 'Complete', bespoke: 'Bespoke' };
-const tierLabel = (v) => PREMIUM_TIERS[v] || '(not chosen)';
+// Smaller bundles from premium.json → bundles are sent as "bundle-<id>".
+const tierLabel = (v) => PREMIUM_TIERS[v] || (/^bundle-[a-z0-9-]{1,40}$/.test(v) ? `Bundle: ${v.slice(7)}` : '(not chosen)');
 
 async function premiumEnquiry(form, env, url) {
   const done = '/premium/?sent=1#enquire';
@@ -342,8 +421,8 @@ async function premiumEnquiry(form, env, url) {
   const name = field(form, 'name', 120);
   if (!email || !name) return back(url, '/premium/#enquire');
   const wants = [form.get('sample') === 'yes' && 'a sample document', form.get('invoice') === 'yes' && 'to pay by invoice'].filter(Boolean);
-  const tier = tierLabel(field(form, 'tier', 20));
-  await notify(env, {
+  const tier = tierLabel(field(form, 'tier', 50));
+  const sent = await notify(env, {
     subject: `Document pack enquiry: ${tier}${wants.length ? ` (wants ${wants.join(' and ')})` : ''}`,
     replyTo: email,
     lines: [
@@ -359,7 +438,7 @@ async function premiumEnquiry(form, env, url) {
     ],
     message: field(form, 'message', 4000),
   });
-  return back(url, done);
+  return back(url, sent ? done : '/premium/?failed=1#enquire');
 }
 
 const ORDER_FIELDS = [
@@ -379,8 +458,8 @@ async function premiumOrder(form, env, url) {
   const email = validEmail(field(form, 'email', 190));
   const name = field(form, 'name', 120);
   const company = field(form, 'company', 190);
-  const tierId = field(form, 'tier', 20);
-  if (!email || !name || !company || !PREMIUM_TIERS[tierId]) return back(url, '/premium/thank-you/');
+  const tierId = field(form, 'tier', 50);
+  if (!email || !name || !company || tierLabel(tierId) === '(not chosen)') return back(url, '/premium/thank-you/');
   const lines = [['Pack', tierLabel(tierId)]];
   for (const [heading, fields] of ORDER_FIELDS) {
     lines.push(['', ''], [`== ${heading}`, '']);
@@ -390,13 +469,17 @@ async function premiumOrder(form, env, url) {
     }
   }
   lines.push(['', ''], ['Timing check', timingNote(form)]);
-  await notify(env, {
+  const sent = await notify(env, {
     subject: `Document pack order: ${tierLabel(tierId)} for ${company}`,
     replyTo: email,
     lines,
     message: field(form, 'message', 4000),
   });
-  return back(url, done);
+  // Keep the pack and checkout reference so the buyer can send the form again.
+  const again = new URLSearchParams({ failed: '1', tier: tierId });
+  const sid = field(form, 'session_id', 260);
+  if (sid) again.set('session_id', sid);
+  return back(url, sent ? done : `/premium/thank-you/?${again}`);
 }
 
 // ---- Helpers ----------------------------------------------------------------
@@ -409,7 +492,8 @@ function newsletterMode(env) {
 async function notify(env, { subject, replyTo, lines, message }) {
   const body = lines.map(([k, v]) => (k ? (v ? `${k}: ${v}` : k) : '')).join('\n') + (message ? `\n\n${message}\n` : '\n');
   if (!env.EMAIL || !env.FORM_TO) {
-    console.error('Form email not sent: EMAIL binding or FORM_TO is missing.', subject);
+    // Log the kind of form only: the subject can hold a name or company (Workers logs are kept by Cloudflare).
+    console.error('Form email not sent: EMAIL binding or FORM_TO is missing.', subject.split(':')[0]);
     return false;
   }
   try {

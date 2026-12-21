@@ -3,4 +3,5 @@ Disallow: /admin/
 Disallow: /search/
 Disallow: /api/
 
+Sitemap: https://socialcarekit.com/sitemap.xml
 Sitemap: https://socialcarekit.com/sitemap-index.xml

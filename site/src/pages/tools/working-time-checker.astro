@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ToolPrivacy from '../../components/ToolPrivacy.astro';
 import ToolFooter from '../../components/ToolFooter.astro';
+import ToolScope from '../../components/ToolScope.astro';
 import { toolMeta } from '../../lib/tools';
 import { toolSchema } from '../../lib/faqs';
 import data from '../../data/rates.json';
@@ -14,6 +15,7 @@ const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'
 <div class="section">
   <div class="container">
     <h1>Working Time Regulations Checker</h1>
+    <ToolScope slug="working-time-checker" />
     <ToolPrivacy />
 
     <div class="tool-panel">
@@ -62,7 +64,7 @@ const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'
       </ul>
     </section>
 
-    <ToolFooter {...{"toolSlug":"working-time-checker","lastReviewed":"2026-07-01","related":[{"title":"Secondary employment and the 48-hour week","url":"/rights/secondary-employment-48-hour-week/","kind":"Your rights"},{"title":"Sleep-in Pay Checker","url":"/tools/sleep-in-pay-checker/","kind":"Tool"},{"title":"Holiday Accrual Calculator","url":"/tools/holiday-accrual-calculator/","kind":"Tool"}]}} />
+    <ToolFooter {...{"toolSlug":"working-time-checker","related":[{"title":"Secondary employment and the 48-hour week","url":"/rights/secondary-employment-48-hour-week/","kind":"Your rights"},{"title":"Sleep-in Pay Checker","url":"/tools/sleep-in-pay-checker/","kind":"Tool"},{"title":"Holiday Accrual Calculator","url":"/tools/holiday-accrual-calculator/","kind":"Tool"}]}} />
   </div>
 </div>
 <script is:inline define:vars={{ params }}>window.SCK_WTR = params;</script>

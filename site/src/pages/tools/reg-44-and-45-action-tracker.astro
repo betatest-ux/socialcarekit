@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolPrivacy from '../../components/ToolPrivacy.astro';
+import ToolFooter from '../../components/ToolFooter.astro';
+import ToolScope from '../../components/ToolScope.astro';
+import Tracker from '../../components/Tracker.astro';
+import { toolMeta } from '../../lib/tools';
+import { toolSchema } from '../../lib/faqs';
+const slug = 'reg-44-and-45-action-tracker';
+const meta = toolMeta(slug);
+const config = {
+  key: 'sck_reg4445_v1', name: 'Reg 44 and 45 action tracker', file: 'reg-44-45-actions', noun: ['entry', 'entries'] as [string, string],
+  soonDays: 7, addLabel: 'Add entry', empty: 'Nothing added yet. Add your last Reg 44 visit, your last Reg 45 review, and any actions from them.',
+  fields: [
+    { id: 'title', label: 'Title', type: 'text' as const, required: true, hint: 'For example "Reg 44 visit, March" or "Update missing-from-care protocol".' },
+    { id: 'kind', label: 'Type', type: 'select' as const,
+      options: [['action', 'Action or recommendation'], ['visit', 'Reg 44 independent person visit'], ['review', 'Reg 45 quality of care review']] as [string, string][] },
+    { id: 'source', label: 'Action came from', type: 'select' as const, showIf: { field: 'kind', in: ['action'] },
+      options: [['reg44', 'Reg 44 report'], ['reg45', 'Reg 45 review'], ['ofsted', 'Ofsted inspection'], ['other', 'Other']] as [string, string][] },
+    { id: 'date', label: 'Date of the visit or completed review', type: 'date' as const, showIf: { field: 'kind', in: ['visit', 'review'] } },
+    { id: 'sent', label: 'Report sent to Ofsted on', type: 'date' as const, showIf: { field: 'kind', in: ['review'] } },
+    { id: 'owner', label: 'Who is responsible', type: 'text' as const, showIf: { field: 'kind', in: ['action'] } },
+    { id: 'due', label: 'Due by', type: 'date' as const, showIf: { field: 'kind', in: ['action'] } },
+    { id: 'status', label: 'Status', type: 'select' as const, showIf: { field: 'kind', in: ['action'] },
+      options: [['open', 'Open'], ['progress', 'In progress'], ['done', 'Done'], ['declined', 'Considered, not taken forward']] as [string, string][] },
+    { id: 'notes', label: 'Notes', type: 'textarea' as const, hint: 'Don\'t include children\'s names or other identifying details.' },
+  ],
+  columns: ['title', 'kind', 'owner'],
+  dues: [
+    { label: 'Action', from: 'due', when: { field: 'kind', in: ['action'] }, doneIf: { field: 'status', in: ['done', 'declined'] } },
+    { label: 'Next Reg 44 visit (monthly)', from: 'date', months: 1, when: { field: 'kind', in: ['visit'] }, latestOnly: true },
+    { label: 'Send Reg 45 report to Ofsted', from: 'date', days: 28, when: { field: 'kind', in: ['review'] }, doneBy: 'sent' },
+    { label: 'Next Reg 45 review', from: 'date', months: 6, when: { field: 'kind', in: ['review'] }, latestOnly: true },
+  ],
+};
+---
+<Base {...meta} schema={toolSchema(slug)}>
+<div class="section">
+  <div class="container">
+    <h1>Reg 44 and Reg 45 Action Tracker</h1>
+    <ToolScope slug={slug} />
+    <p class="lead" style="max-width:760px">For children's home managers: keep track of independent person visits, quality of care reviews and the actions that come out of them, so nothing is missed before the next visit or inspection.</p>
+    <ToolPrivacy />
+    <Tracker config={config} holds="the actions and notes you add" />
+
+    <section class="how-it-works">
+      <h2>What the rules say</h2>
+      <ul>
+        <li><strong>Regulation 44</strong> of the Children's Homes (England) Regulations 2015: an independent person must visit the home <strong>at least once each month</strong> and write a report. The report may recommend actions, with timescales within which you must consider whether to take them. When you add a visit, the tracker shows the next one as due a month later. Only your latest visit sets the next due date, so you can keep earlier visits on the list.</li>
+        <li><strong>Regulation 45:</strong> the registered person must complete a quality of care review <strong>at least once every 6 months</strong>, write a report including the actions they intend to take, and send it to Ofsted <strong>within 28 days</strong> of completing the review. Add a review with the date you completed it, and the tracker shows both deadlines.</li>
+        <li><strong>Actions</strong> show as due on the date you set. Mark one "Considered, not taken forward" if you decided not to act on a recommendation: record why in your own records.</li>
+      </ul>
+      <p>Read our guide to <a href="/guides/regulation-40-notifications-childrens-homes/">Regulation 40 notifications</a> for the events you must report to Ofsted.</p>
+    </section>
+
+    <ToolFooter toolSlug={slug} related={[
+      { title: 'Notification Decision Tool', url: '/tools/notification-decision-tool/', kind: 'Tool' },
+      { title: 'Supervision and Appraisal Tracker', url: '/tools/supervision-and-appraisal-tracker/', kind: 'Tool' },
+    ]} />
+  </div>
+</div>
+</Base>

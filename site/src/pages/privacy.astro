@@ -2,12 +2,16 @@
 import Base from '../layouts/Base.astro';
 const title = "Privacy policy";
 const description = "How SocialCareKit handles data: our interactive tools run entirely in your browser and nothing you type is sent to or stored on our servers.";
+import premium from '../data/premium.json';
+// The legal name and address come from the seller details (Site settings → Premium document pack).
+const seller = (premium.seller || {}) as { trading_name?: string; legal_name?: string; address?: string; email?: string };
+const controller = seller.legal_name?.trim() ? `${seller.legal_name.trim()}, trading as SocialCareKit,` : 'SocialCareKit';
 ---
 <Base title={title} description={description} breadcrumbs={[['Home', '/'], ["Privacy", null]]}>
 <div class="section">
   <div class="container article-body">
     <h1>Privacy policy</h1>
-    <p class="meta-line">Last updated: 14 December 2026</p>
+    <p class="meta-line">Last updated: 19 December 2026</p>
 
     <div class="summary-box">
       <h2>In short</h2>
@@ -20,7 +24,7 @@ const description = "How SocialCareKit handles data: our interactive tools run e
       <li>Data you enter is processed by JavaScript on your own device and is never transmitted to us.</li>
       <li>The body map holds its record only in the page's memory — closing the page destroys it.</li>
       <li>The training matrix, your saved list and your picture-card boards are kept in your browser's local storage on your device only. You control them entirely; clearing browser data deletes them.</li>
-      <li>Site search also runs in your browser, so what you search for is not sent to us.</li>
+      <li>Site search runs in your browser, and we don't record what you search for. The words you search for do appear in the page address (for example <code>/search/?q=sleep-in</code>), so, like any page address, they pass through our hosting provider, Cloudflare, which may keep them briefly in its security logs. Don't type personal details into the search box.</li>
       <li>My Kit, My training record, the CPD log, course progress and your certificates are kept in your browser's (or the app's) local storage on your device only. A My Kit backup file is made on your device and goes wherever you choose to save it.</li>
       <li>If you tell us where you work and which part of the UK you are in (<a href="/my-settings/">My settings</a>), your answers are kept in your browser's (or the app's) local storage on your device only. They are used on your device to put content for your setting first. They are never sent to us, and we cannot see them.</li>
       <li>If you switch between light and dark mode, that choice is kept in your browser's (or the app's) local storage on your device only. The site's fonts are stored on our own site, so loading a page sends nothing to Google or any other font service.</li>
@@ -41,8 +45,16 @@ const description = "How SocialCareKit handles data: our interactive tools run e
       <li><strong>Aggregate page counts.</strong> We use Cloudflare Web Analytics to count how many times pages are viewed. It sets no cookies, does not fingerprint devices and gives us totals only, never individual-level data. That is why there is no cookie banner: there is nothing to consent to.</li>
       <li><strong>Contact and error-report messages.</strong> If you write to us, your message (and your name and email if you chose to give them) is emailed to us. It is not stored on the website. We keep it in our inbox for as long as needed to deal with it. Legal basis: legitimate interest in answering you.</li>
       <li><strong>Document pack enquiries and orders.</strong> If you ask about or buy the <a href="/premium/">document pack</a>, the details you give us (your name, contact details and your company's details for tailoring) are emailed to us. They are not stored on the website. Card payments are taken by Stripe on its own checkout page under <a href="https://stripe.com/gb/privacy">Stripe's privacy policy</a>; we never see your full card details. We keep order records for as long as the law requires for tax and accounting (normally six years). Legal basis: to perform our contract with you, or to answer your enquiry, and our legal obligations.</li>
+      <li><strong>Premium access codes.</strong> If you bought the document pack and unlock the premium tools or templates, the access code you type is sent to us to check it. We send back an unlock key that is kept on your device. We don't record who unlocked or when, and nothing you type into a premium tool is sent to us. Legal basis: to perform our contract with you.</li>
       <li><strong>Newsletter.</strong> If you sign up, your email address and your confirmation (double opt-in) are held by the email service we use to send the newsletter. Legal basis: consent, which you can withdraw with the one-click unsubscribe link in every email or by contacting us. We do not share lists with anyone else.</li>
       <li><strong>Hosting.</strong> The site is hosted on Cloudflare, which processes requests (including IP addresses) to deliver pages and keeps short-lived logs for security and fault-finding.</li>
+    </ul>
+
+    <h2>Companies that process data for us</h2>
+    <ul>
+      <li><strong>Cloudflare</strong>: hosts the site, sends form messages to our inbox, and runs the cookieless page counter.</li>
+      <li><strong>Stripe</strong>: takes card payments for the document pack.</li>
+      <li><strong>Brevo</strong>: holds the newsletter list and sends the newsletter, once it is set up. Until then, sign-ups are emailed to us and kept in our inbox.</li>
     </ul>
 
     <h2>What we never do</h2>
@@ -56,7 +68,7 @@ const description = "How SocialCareKit handles data: our interactive tools run e
     <p>Under UK GDPR you can ask us for a copy of the personal data we hold about you, ask us to correct or delete it, object to processing, or withdraw consent. Use the <a href="/contact/">contact form</a>. If you're unhappy with our answer you can complain to the Information Commissioner's Office (ico.org.uk).</p>
 
     <h2>Who we are</h2>
-    <p>SocialCareKit is the data controller for the small amount of personal data described above. Contact us via the <a href="/contact/">contact page</a>.</p>
+    <p>{controller} is the data controller for the small amount of personal data described above.{seller.address?.trim() && <> Our address is {seller.address.trim()}.</>} Contact us via the <a href="/contact/">contact page</a>{seller.email?.trim() && <> or at <a href={`mailto:${seller.email.trim()}`}>{seller.email.trim()}</a></>}.</p>
   </div>
 </div>
 </Base>

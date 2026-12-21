@@ -6,6 +6,7 @@ category: "support"
 audience: [unpaid-carer]
 cost: "Free"
 eligibility: "Unpaid carers"
+meta_description: "Join Carers UK for free: guides on money, work and wellbeing for unpaid carers, and a free helpline on 0808 808 7777."
 url: "https://www.carersuk.org/get-involved/join-us/become-a-free-member/"
 url_label: "Join Carers UK for free"
 order: 20

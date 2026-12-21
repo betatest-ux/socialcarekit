@@ -1,0 +1,37 @@
+---
+// Legal and rate updates: what changed in the law, the rates, and our tools, newest first.
+// Rate changes come from the same data the tools use (rates.json, pay-rules.json), so this page
+// can't fall behind them; other changes are entered under Data → Legal updates.
+import Base from '../layouts/Base.astro';
+import { updateItems, slug } from '../lib/updates';
+import { formatDate } from '../lib/util';
+
+const today = new Date().toISOString().slice(0, 10);
+const items = updateItems();
+const shown = items.slice(0, 60);
+
+const title = 'Legal and rate updates';
+const description = 'What has changed in the law, the rates and our free tools for UK care staff: minimum wage, sick pay, tax, redundancy pay and corrections, with sources.';
+---
+<Base title={title} description={description} breadcrumbs={[['Home', '/'], [title, null]]}>
+<link slot="head" rel="alternate" type="application/rss+xml" title="SocialCareKit legal and rate updates" href="/updates/rss.xml" />
+<div class="section">
+  <div class="container article-body">
+    <h1>{title}</h1>
+    <p class="lead">Changes to the law and rates that our tools use, and corrections we have made, newest first. Each entry links to the official source. For this year's April pay, sick pay and tax changes in one place, see <a href="/what-changed-in-april/">what changes in April</a>. How we check our content: <a href="/editorial-policy/">editorial and review policy</a>.</p>
+    <ol class="updates-list">
+      {shown.map((u) => (
+        <li class="update-item" id={`u-${u.date}-${slug(u.title)}`}>
+          <p class="meta-line"><time datetime={u.date}>{formatDate(new Date(u.date))}</time> · {u.kind}{u.date > today && ' · coming up'}</p>
+          <h2>{u.title}</h2>
+          <p>{u.summary}</p>
+          {u.pages && u.pages.length > 0 && <p class="update-pages">Affects: {u.pages.map((p, i) => <>{i > 0 && ', '}<a href={p}>{p.replace(/^\/tools\/|\/$/g, '').replace(/-/g, ' ')}</a></>)}</p>}
+          {u.sources && u.sources.length > 0 && <p class="update-sources">Source: {u.sources.map((s, i) => <>{i > 0 && '; '}<a href={s.url} rel="noopener">{s.title}</a></>)}</p>}
+        </li>
+      ))}
+    </ol>
+    <p>Spotted something out of date? <a href="/report-error/">Report an error</a>.</p>
+    <p>Follow these updates in a feed reader: <a href="/updates/rss.xml">legal and rate updates (RSS)</a>. Nothing to sign up for.</p>
+  </div>
+</div>
+</Base>

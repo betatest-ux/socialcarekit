@@ -1,6 +1,9 @@
 # Security headers for every page (Cloudflare reads this file at deploy time).
+# HSTS: browsers only use HTTPS for a year after their first visit. Add "; includeSubDomains"
+# only once every subdomain (e.g. mail or www) is served over HTTPS.
 # The Web Analytics beacon is allowed in script-src and connect-src.
 /*
+  Strict-Transport-Security: max-age=31536000
   X-Frame-Options: SAMEORIGIN
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

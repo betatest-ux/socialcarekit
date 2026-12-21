@@ -535,6 +535,9 @@ legend { font-weight: 700; padding: 0 .4rem; }
 .article-body .save-btn + .lead { margin-top: 1rem; }
 /* Tables are wrapped in .table-scroll by site.js so a wide one scrolls inside its box, not the page. */
 .table-scroll { position: relative; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.nations-block { max-width: 860px; }
+.nations-table th[scope="row"] { font-weight: 600; }
+.nations-table .nation-no, .nations-table .nation-own-rules { color: var(--c-ink-soft); }
 .article-body p a, .article-body li a { overflow-wrap: anywhere; }
 @media print { .table-scroll { overflow: visible; } }
 /* Courses */
@@ -717,7 +720,8 @@ legend { font-weight: 700; padding: 0 .4rem; }
 .rota-day:hover { background: var(--c-bg-soft); }
 .rota-day:focus-visible { outline: 3px solid var(--c-focus); outline-offset: -3px; }
 .rota-blank { background: var(--c-bg-soft); opacity: .5; cursor: default; }
-.rota-day.is-past { opacity: .6; }
+/* Past days are quieter, without fading the text below 4.5:1 contrast. */
+.rota-day.is-past { opacity: 1; } .rota-day.is-past .rota-n { color: var(--c-ink-soft); font-weight: 400; } .rota-day.is-past .rota-chip { background: transparent; }
 .rota-day.is-today .rota-n { background: var(--c-primary); color: #fff; border-radius: 999px; padding: 0 .45rem; }
 .rota-n { align-self: flex-start; font-size: .85rem; font-weight: 700; }
 .rota-chip { display: block; font-size: .75rem; line-height: 1.25; padding: .1rem .3rem; border-radius: 4px; border-left: 3px solid var(--rc); background: color-mix(in srgb, var(--rc) 16%, transparent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -743,3 +747,46 @@ legend { font-weight: 700; padding: 0 .4rem; }
   .rota-chip { text-align: center; padding: .1rem; }
 }
 @media print { .rota-cal, .rota-nav { display: none; } }
+
+/* Where a tool applies (ToolScope) and the sources it was checked against (ToolFooter). */
+.tool-scope { max-width: 860px; margin: .25rem 0 1rem; padding: .55rem .8rem; border-left: 4px solid currentColor; background: rgba(127,127,127,.08); border-radius: 4px; font-size: .95rem; }
+.tool-sources { margin: 1.5rem 0 .5rem; font-size: .93rem; }
+.tool-sources h2 { font-size: 1.05rem; margin: 0 0 .4rem; }
+.tool-sources ul { margin: 0; padding-left: 1.2rem; }
+@media print { .tool-scope { border-left-width: 2px; background: none; } }
+
+/* Trust signals: bylines, source note, legal updates (Phase 2) */
+.byline { font-size: .95rem; color: var(--c-ink-soft); margin: -.25rem 0 1rem; }
+.legislation-note { font-size: .9rem; margin: .6rem 0 0 -1.15rem; }
+.updates-list { list-style: none; padding: 0; margin: 1.5rem 0; }
+.update-item { border-top: 1px solid var(--c-line); padding: 1rem 0; }
+.update-item h2 { font-size: 1.2rem; margin: .2rem 0 .4rem; }
+.update-item .meta-line { margin: 0; }
+.update-pages, .update-sources { font-size: .95rem; margin: .3rem 0 0; }
+/* Premium tools and templates: the locked box (src/lib/premium.mjs) */
+.premium-gate { max-width: 760px; margin: 1.25rem 0; border-left: 4px solid var(--c-primary); }
+.premium-gate-title { margin-top: 0; font-size: 1.25rem; }
+.premium-unlock-row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: stretch; }
+.premium-unlock-row input { flex: 1 1 14rem; max-width: 22rem; text-transform: uppercase; letter-spacing: .05em; }
+.premium-badge { display: inline-block; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: .1rem .45rem; border-radius: 4px; background: var(--c-primary); color: #fff; vertical-align: middle; margin-left: .35rem; }
+/* Share and feedback at the foot of each tool */
+.tool-extras { margin: 1.5rem 0; max-width: 760px; }
+.tool-extras-h { font-size: 1.1rem; margin: 1.25rem 0 .35rem; }
+.tool-share-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.tool-share code { overflow-wrap: anywhere; }
+.ot-row { border: 1px solid var(--c-line); border-radius: 8px; padding: .5rem 1rem 0; margin: 0 0 .75rem; } .ot-row legend { font-weight: 700; padding: 0 .3rem; }
+
+/* Manager trackers */
+.rag-grey { background: #eef0f2; color: #3d4650; }
+.tr-due { margin: .15rem 0; white-space: nowrap; }
+.tr-row-actions { white-space: nowrap; }
+.tr-table td, .tr-table th { vertical-align: top; }
+@media (max-width: 640px) { .tr-due { white-space: normal; } }
+
+/* Premium: smaller packs and testimonials (only shown when filled in) */
+.pm-bundles { margin-top: 2.5rem; }
+.pm-bundles h4 { margin: 0 0 .25rem; font-size: 1.15rem; }
+.pm-testimonials { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.pm-quote { margin: 0; padding: 1.25rem; border-left: 4px solid currentColor; background: rgba(0,0,0,.03); border-radius: 6px; }
+.pm-quote blockquote { margin: 0 0 .5rem; font-size: 1.05rem; }
+.pm-quote figcaption { font-weight: 600; }

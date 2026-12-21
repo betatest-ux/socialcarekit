@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ToolPrivacy from '../../components/ToolPrivacy.astro';
 import ToolFooter from '../../components/ToolFooter.astro';
+import ToolScope from '../../components/ToolScope.astro';
 import { toolMeta } from '../../lib/tools';
 import { toolSchema } from '../../lib/faqs';
 const slug = 'body-map';
@@ -11,6 +12,7 @@ const meta = toolMeta(slug);
 <div class="section">
   <div class="container">
     <h1>Body Map Recorder</h1>
+    <ToolScope slug="body-map" />
     <ToolPrivacy />    <div class="notice notice-danger">
       <p><strong>Nothing is saved anywhere.</strong> This page keeps the record only in your browser's memory. If you close or refresh the page the record is gone. Complete it, <strong>print it or save it as a PDF</strong>, and file it in your organisation's own recording system. This is deliberate: safeguarding records belong in your organisation's systems, not on our servers.</p>
     </div>
@@ -84,7 +86,7 @@ const meta = toolMeta(slug);
       </ul>
     </section>
 
-    <ToolFooter {...{"toolSlug":"body-map","lastReviewed":"2026-07-01","related":[{"title":"Writing daily logs that stand up to scrutiny","url":"/guides/writing-daily-logs-that-stand-up-to-scrutiny/","kind":"Guide"},{"title":"Incident/Accident Form","url":"/templates/incident-accident-form/","kind":"Template"},{"title":"Notification Decision Tool","url":"/tools/notification-decision-tool/","kind":"Tool"}]}} />
+    <ToolFooter {...{"toolSlug":"body-map","related":[{"title":"Writing daily logs that stand up to scrutiny","url":"/guides/writing-daily-logs-that-stand-up-to-scrutiny/","kind":"Guide"},{"title":"Incident/Accident Form","url":"/templates/incident-accident-form/","kind":"Template"},{"title":"Notification Decision Tool","url":"/tools/notification-decision-tool/","kind":"Tool"}]}} />
   </div>
 </div>
 <script is:inline src="/assets/js/tools/body-map.js" defer></script>

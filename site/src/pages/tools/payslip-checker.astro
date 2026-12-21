@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ToolPrivacy from '../../components/ToolPrivacy.astro';
 import ToolFooter from '../../components/ToolFooter.astro';
+import ToolScope from '../../components/ToolScope.astro';
 import { toolMeta } from '../../lib/tools';
 import { toolSchema } from '../../lib/faqs';
 import rules from '../../data/pay-rules.json';
@@ -13,6 +14,7 @@ const years = rules.tax_years;
 <div class="section">
   <div class="container">
     <h1>Payslip Checker: tax, National Insurance and pension</h1>
+    <ToolScope slug="payslip-checker" />
     <p class="lead" style="max-width:760px">Enter the figures from your payslip to see what income tax, National Insurance and pension you'd expect to pay, and whether anything looks wrong.</p>
     <ToolPrivacy />
 
@@ -95,7 +97,7 @@ const years = rules.tax_years;
       <p><strong>Common causes of wrong tax:</strong> an emergency code such as 1257L M1 or 0T, a BR code on your main job, or a code still including a past employer's benefits. Check your code in the HMRC app or your personal tax account, and read <a href="/rights/emergency-tax-codes/">emergency tax codes</a> and <a href="/rights/payslips-what-to-check/">payslips: what to check</a>.</p>
     </section>
 
-    <ToolFooter toolSlug={slug} lastReviewed="2026-12-11" related={[
+    <ToolFooter toolSlug={slug} related={[
       { title: 'Payslips: what to check', url: '/rights/payslips-what-to-check/', kind: 'Your rights' },
       { title: 'Emergency tax codes', url: '/rights/emergency-tax-codes/', kind: 'Your rights' },
       { title: 'Home Care Pay Checker', url: '/tools/home-care-pay-checker/', kind: 'Tool' },

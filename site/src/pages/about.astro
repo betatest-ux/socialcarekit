@@ -1,9 +1,23 @@
 ---
 import Base from '../layouts/Base.astro';
+import { allPeople, nameWithCredentials, personSchema } from '../lib/people';
+import { siteCounts } from '../lib/counts';
+import premium from '../data/premium.json';
+import { SITE } from '../lib/util';
+const people = allPeople();
+const counts = await siteCounts();
+const seller = (premium as { seller?: { legal_name?: string; address?: string } }).seller ?? {};
+const runBy = (seller.legal_name || '').trim();
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'AboutPage', name: 'About SocialCareKit', url: `${SITE}/about/`,
+  about: { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'SocialCareKit', url: `${SITE}/`,
+    ...(runBy ? { legalName: runBy } : {}),
+    ...(people.length ? { member: people.map(personSchema) } : {}) },
+}];
 const title = "About SocialCareKit";
 const description = "Why SocialCareKit exists: free, practical, plain-English resources built for frontline social care staff and registered managers across the UK.";
 ---
-<Base title={title} description={description} breadcrumbs={[['Home', '/'], ["About", null]]}>
+<Base title={title} description={description} schema={schema} breadcrumbs={[['Home', '/'], ["About", null]]}>
 <div class="section">
   <div class="container article-body">
     <h1>About SocialCareKit</h1>
@@ -17,7 +31,25 @@ const description = "Why SocialCareKit exists: free, practical, plain-English re
       <li><strong>A staff rights section</strong>, because a workforce that knows its rights is a safer workforce for the people it supports.</li>
     </ul>
     <h2>Who is behind this?</h2>
-    <p>SocialCareKit is built and maintained by people with direct experience of the UK social care sector, with content reviewed on a rolling schedule — every tool and template shows its last-reviewed date, and you can <a href="/report-error/">report an error</a> on any page.</p>
+    <p>SocialCareKit is built and maintained by people with direct experience of the UK social care sector{runBy && <>, and run by {runBy}</>}. Every tool and template shows when it was last reviewed, and you can <a href="/report-error/">report an error</a> on any page.</p>
+    {people.length > 0 && (
+      <>
+      <h3>Authors and reviewers</h3>
+      <ul class="people-list">
+        {people.map((p) => <li id={p.id}><strong>{nameWithCredentials(p)}</strong>{p.role && <>, {p.role}</>}{p.bio && <>. {p.bio}</>}{p.url && <> (<a href={p.url} rel="noopener">profile</a>)</>}</li>)}
+      </ul>
+      </>
+    )}
+
+    <h2>How we check what we publish</h2>
+    <p>Figures and rules come from the law and official guidance (legislation.gov.uk, GOV.UK, the regulators, Acas, HMRC, NICE), never from memory. Each of our {counts.tools} tools lists its sources and when they were checked. Pay, legal and clinical tools are reviewed at least every six months. Read our <a href="/editorial-policy/">editorial and review policy</a>, and see what has changed on <a href="/updates/">legal and rate updates</a>.</p>
+
+    <h2>How it's paid for</h2>
+    <p>The tools, {counts.templates} templates, guides and courses are free, with no sign-up and no advertising. We fund the site by selling an optional, tailored <a href="/premium/">document pack for children's homes</a>.</p>
+
+    <h2>Your privacy</h2>
+    <p>Anything you type into a tool stays in your browser: it is not sent to us. There are no tracking cookies. The <a href="/privacy/">privacy notice</a> explains the few things that do reach us, such as messages you send through the contact form.</p>
+
     <h2>Independence</h2>
     <p>We are not affiliated with, or endorsed by, Ofsted, the Care Quality Commission, or any local authority. Everything here is guidance to support your professional judgement and your organisation's policies — not a replacement for either, and not legal advice.</p>
     <p><a href="/contact/">Get in touch</a> — suggestions for new tools and templates shape what we build next.</p>

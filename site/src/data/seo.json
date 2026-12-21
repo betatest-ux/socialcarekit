@@ -18,7 +18,7 @@
   },
   {
     "path": "/tools/",
-    "description": "Ten free browser-based tools for UK care staff: sleep-in pay checker, holiday calculator, working time checker, incident assessor, body maps and more."
+    "description": "{tools} free browser-based tools for UK care staff: sleep-in pay checker, holiday calculator, payslip checker, NEWS2, body maps and more. Nothing leaves your device."
   },
   {
     "path": "/templates/",
@@ -27,19 +27,23 @@
   },
   {
     "path": "/tools/body-map/",
-    "description": "Record marks, bruises and injuries on a printable front and back body map. Free, and it runs entirely in your browser, so nothing is saved to any server."
+    "description": "Record marks, bruises and injuries on a printable front and back body map. Free, and it runs entirely in your browser, so nothing is saved to any server.",
+    "title": "Body Map Template & Injury Recorder"
   },
   {
     "path": "/tools/holiday-accrual-calculator/",
-    "description": "Work out statutory holiday entitlement for full-year, irregular-hours and part-year care workers, including holiday pay owed when someone leaves."
+    "description": "Work out statutory holiday entitlement for full-year, irregular-hours and part-year care workers, including holiday pay owed when someone leaves.",
+    "title": "Holiday Entitlement & Accrual Calculator"
   },
   {
     "path": "/tools/incident-assessor/",
-    "description": "Answer a few questions about an incident in your care service and get a severity rating, immediate actions, who to tell and what to record."
+    "description": "Answer a few questions about an incident in your care service and get a severity rating, immediate actions, who to tell and what to record.",
+    "title": "Care Incident Assessor: Actions & Reporting"
   },
   {
     "path": "/tools/training-matrix/",
-    "description": "Track your team’s mandatory training with automatic red, amber and green expiry status. Free, stored only on your device, with CSV export."
+    "description": "Track your team’s mandatory training with automatic red, amber and green expiry status. Free, stored only on your device, with CSV export.",
+    "title": "Training Matrix Template for Care Teams"
   },
   {
     "path": "/tools/visual-timer/",
@@ -190,7 +194,7 @@
   },
   {
     "path": "/tools/sick-pay-calculator/",
-    "title": "Statutory Sick Pay calculator 2026",
+    "title": "Statutory Sick Pay (SSP) Calculator",
     "description": "Work out your Statutory Sick Pay under the April 2026 rules: paid from your first day off sick at £123.25 a week or 80% of your earnings, if that's lower."
   },
   {
@@ -232,5 +236,37 @@
     "path": "/tools/cpd-log/",
     "title": "CPD log for care workers and nurses",
     "description": "Free CPD log for care staff. Record learning and reflections, total your CPD hours, track NMC revalidation and print a portfolio for supervision or appraisal."
+  },
+  {
+    "path": "/tools/sleep-in-pay-checker/",
+    "title": "Sleep-in Pay Calculator & NMW Checker"
+  },
+  {
+    "path": "/tools/working-time-checker/",
+    "title": "Working Time & 48-Hour Week Checker"
+  },
+  {
+    "path": "/tools/notification-decision-tool/",
+    "title": "Ofsted Reg 40 & CQC Notification Checker"
+  },
+  {
+    "path": "/tools/acronym-decoder/",
+    "title": "Social Care Acronyms: Plain-English Decoder"
+  },
+  {
+    "path": "/guides/regulation-40-notifications-childrens-homes/",
+    "title": "Regulation 40 Notifications to Ofsted"
+  },
+  {
+    "path": "/rights/holiday-entitlement-and-holiday-pay/",
+    "title": "Holiday Entitlement and Pay for Care Workers"
+  },
+  {
+    "path": "/rights/notice-periods-and-redundancy-pay/",
+    "title": "Notice and Redundancy Pay for Care Workers"
+  },
+  {
+    "path": "/what-changed-in-april/",
+    "title": "What Changes in April: Pay, Sick Pay and Tax"
   }
 ]

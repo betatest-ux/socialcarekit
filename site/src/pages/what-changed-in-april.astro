@@ -1,0 +1,118 @@
+---
+// "What changes in April": one page at the same URL every year. The figures come from the data the
+// tools use (rates.json, pay-rules.json), so the page updates itself when the April rates are entered.
+// Anything not yet in that data is shown as "to be confirmed" rather than guessed.
+import Base from '../layouts/Base.astro';
+import rates from '../data/rates.json';
+import pay from '../data/pay-rules.json';
+import { formatDate, SITE } from '../lib/util';
+
+const today = new Date().toISOString().slice(0, 10);
+const gbp = (n: number) => `£${n.toFixed(2)}`;
+const gbp0 = (n: number) => `£${n.toLocaleString('en-GB')}`;
+
+// The April this page is about: the next minimum wage start date, or the latest one once it has passed.
+const nmwDates = [...new Set(rates.nmw.map((r) => r.effective_from))].sort();
+const upcoming = nmwDates.find((d) => d > today);
+const cycleDate = upcoming ?? nmwDates[nmwDates.length - 1];
+const cycleYear = Number(cycleDate.slice(0, 4));
+const prevDate = nmwDates[nmwDates.indexOf(cycleDate) - 1];
+const isFuture = cycleDate > today;
+const taxStart = `${cycleYear}-04-06`;
+const taxYearLabel = `${cycleYear}-${String((cycleYear + 1) % 100).padStart(2, '0')}`;
+
+const nmwRows = rates.nmw.filter((r) => r.effective_from === cycleDate).map((r) => {
+  const prev = rates.nmw.find((p) => p.band === r.band && p.effective_from === prevDate);
+  const rise = prev ? r.hourly_rate - prev.hourly_rate : null;
+  return { label: r.label, now: r.hourly_rate, prev: prev?.hourly_rate ?? null, rise, pct: prev ? (rise! / prev.hourly_rate) * 100 : null };
+});
+const nlw = nmwRows.find((r) => /21/.test(r.label));
+
+const ssp = pay.ssp.find((s) => s.starts === taxStart);
+const sspPrev = [...pay.ssp].filter((s) => s.starts < taxStart).sort((a, b) => b.starts.localeCompare(a.starts))[0];
+const tax = pay.tax_years.find((t) => t.starts === taxStart);
+const cap = pay.redundancy_cap.find((c) => c.starts === taxStart);
+const capPrev = [...pay.redundancy_cap].filter((c) => c.starts < taxStart).sort((a, b) => b.starts.localeCompare(a.starts))[0];
+
+// Employment Rights Act 2025 changes GOV.UK lists for this April. Checked against
+// https://www.gov.uk/government/publications/implementing-the-plan-to-make-work-pay-and-employment-rights-act/plan-to-make-work-pay-and-employment-rights-act-timeline-update (GOV.UK timeline update, 18 December 2026) on 2026-12-19.
+const lawChanges: Record<number, { title: string; text: string }[]> = {
+  2027: [
+    { title: 'Bereavement leave', text: 'A new right to bereavement leave, including after pregnancy loss.' },
+    { title: 'Collective redundancy', text: 'The threshold for collective redundancy consultation will be counted across the whole organisation.' },
+    { title: 'Blacklisting', text: 'Protection against blacklisting is extended, including blacklists drawn up using AI and blacklisting by third parties.' },
+    { title: 'Gender equality and menopause action plans', text: 'Private and voluntary sector employers covered by the new rules will need action plans on gender equality and supporting employees through the menopause, in line with the gender pay gap reporting cycle.' },
+  ],
+};
+const law = lawChanges[cycleYear] ?? [];
+
+const title = 'What changes in April: pay, sick pay, tax and holiday';
+const description = `The April ${cycleYear} changes for UK care workers: minimum wage, Statutory Sick Pay, tax, redundancy pay and new employment rights, with official sources.`;
+const tbc = 'To be confirmed';
+const dateSchema = {
+  '@context': 'https://schema.org', '@type': 'WebPage', name: title, description,
+  url: `${SITE}/what-changed-in-april/`, dateModified: today,
+};
+---
+<Base title={title} description={description} breadcrumbs={[['Home', '/'], ['Your rights', '/rights/'], ['What changes in April', null]]} schema={[dateSchema]}>
+<div class="section">
+  <div class="container article-body">
+    <h1>What changes in April {cycleYear}</h1>
+    <p class="lead">Pay rates, sick pay, tax and some employment rights change every April. This page lists the {isFuture ? 'changes coming' : 'changes made'} in April {cycleYear} that matter to care workers. Where an official figure hasn't been published yet, we say so.</p>
+    <p class="meta-line">This page is at the same address every year. Last checked {formatDate(new Date(today))}. All changes, newest first: <a href="/updates/">legal and rate updates</a>.</p>
+
+    <h2>Minimum wage from {formatDate(new Date(cycleDate))}</h2>
+    {nmwRows.length ? (
+      <table>
+        <thead><tr><th scope="col">Rate</th><th scope="col">From {formatDate(new Date(cycleDate))}</th>{prevDate && <th scope="col">Before</th>}<th scope="col">Rise</th></tr></thead>
+        <tbody>
+          {nmwRows.map((r) => (
+            <tr><td>{r.label}</td><td>{gbp(r.now)} an hour</td>{prevDate && <td>{r.prev != null ? gbp(r.prev) : '—'}</td>}<td>{r.rise != null ? `${gbp(r.rise)} (${r.pct!.toFixed(1)}%)` : '—'}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    ) : <p>{tbc}.</p>}
+    {nlw && <p>On a 37.5-hour week, the National Living Wage comes to {gbp(nlw.now * 37.5)} a week before tax. Check you're paid at least this for every hour you work, including travel time between visits and time on sleep-in shifts where you must be awake for work. Use our <a href="/tools/home-care-pay-checker/">home care pay checker</a> and <a href="/tools/sleep-in-pay-checker/">sleep-in pay checker</a>.</p>}
+    <p class="source-line">Source: <a href="https://www.gov.uk/national-minimum-wage-rates">National Minimum Wage and National Living Wage rates (GOV.UK)</a>.</p>
+
+    <h2>Statutory Sick Pay</h2>
+    {ssp ? (
+      <p>From {formatDate(new Date(ssp.starts))}, SSP is {gbp(ssp.weekly_rate)} a week{ssp.earnings_percent ? `, or ${ssp.earnings_percent}% of your average weekly earnings if that is lower` : ''}.{sspPrev && ` Before then it was ${gbp(sspPrev.weekly_rate)} a week.`}</p>
+    ) : (
+      <p><strong>{tbc}.</strong> The new weekly rate for April {cycleYear} has not been confirmed in law yet.{sspPrev && ` Until then, SSP is ${gbp(sspPrev.weekly_rate)} a week${sspPrev.earnings_percent ? `, or ${sspPrev.earnings_percent}% of your average weekly earnings if that is lower` : ''}.`} SSP is paid from your first day of sickness, and there is no lower earnings limit.</p>
+    )}
+    <p>Work out what you're owed with our <a href="/tools/sick-pay-calculator/">sick pay calculator</a>, or read <a href="/rights/statutory-sick-pay-care-workers/">Statutory Sick Pay for care workers</a>.</p>
+    <p class="source-line">Source: <a href="https://www.gov.uk/statutory-sick-pay">Statutory Sick Pay (GOV.UK)</a>.</p>
+
+    <h2>Income tax and National Insurance for {taxYearLabel}</h2>
+    {tax ? (
+      <p>The personal allowance is {gbp0(tax.personal_allowance)}. Our <a href="/tools/payslip-checker/">payslip checker</a> uses the {tax.year} bands for England, Wales, Northern Ireland and Scotland from {formatDate(new Date(tax.starts))}.</p>
+    ) : (
+      <p><strong>{tbc}.</strong> We haven't added the {taxYearLabel} tax and National Insurance figures yet. Until we do, the <a href="/tools/payslip-checker/">payslip checker</a> uses the current year's figures. If your tax code changes in April, check it with HMRC.</p>
+    )}
+    <p class="source-line">Source: <a href="https://www.gov.uk/income-tax-rates">Income Tax rates and Personal Allowances (GOV.UK)</a>.</p>
+
+    <h2>Redundancy pay limit</h2>
+    {cap ? (
+      <p>From {formatDate(new Date(cap.starts))}, statutory redundancy pay counts weekly pay up to {gbp0(cap.great_britain)} in Great Britain and {gbp0(cap.northern_ireland)} in Northern Ireland.</p>
+    ) : (
+      <p><strong>{tbc}.</strong> The limit usually rises in April.{capPrev && ` Until a new figure is set, it is ${gbp0(capPrev.great_britain)} a week in Great Britain and ${gbp0(capPrev.northern_ireland)} in Northern Ireland.`}</p>
+    )}
+    <p>See our <a href="/tools/notice-and-redundancy-calculator/">notice and redundancy pay calculator</a>.</p>
+    <p class="source-line">Source: <a href="https://www.gov.uk/redundancy-your-rights/redundancy-pay">Redundancy pay (GOV.UK)</a>.</p>
+
+    <h2>Holiday</h2>
+    <p>Holiday entitlement doesn't change in April: most workers get 5.6 weeks a year, capped at 28 days. If your hours are irregular, your holiday may be worked out as 12.07% of the hours you work. Because holiday pay is based on what you normally earn, it goes up when your pay rises. Check it with our <a href="/tools/holiday-accrual-calculator/">holiday calculator</a>.</p>
+    <p class="source-line">Source: <a href="https://www.gov.uk/holiday-entitlement-rights">Holiday entitlement (GOV.UK)</a>.</p>
+
+    <h2>New employment rights</h2>
+    {law.length ? (
+      <>
+        <p>The government's timeline for the Employment Rights Act 2025 lists these changes for April {cycleYear}. Detail depends on regulations that may not be made yet; we'll update our guides when they are.</p>
+        <ul>{law.map((l) => <li><strong>{l.title}:</strong> {l.text}</li>)}</ul>
+      </>
+    ) : <p>We haven't found any new employment rights starting in April {cycleYear}. We'll add them here if any are announced.</p>}
+    <p class="source-line">Source: <a href="https://www.gov.uk/government/publications/implementing-the-plan-to-make-work-pay-and-employment-rights-act/plan-to-make-work-pay-and-employment-rights-act-timeline-update">Employment Rights Act: implementation timeline (GOV.UK)</a>.</p>
+  </div>
+</div>
+</Base>

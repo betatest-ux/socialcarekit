@@ -91,6 +91,9 @@ collections:
       - { name: published, label: Published, widget: datetime, required: false }
       - { name: updated, label: Last updated, widget: datetime, required: false, hint: Change this when you revise the guide. }
       - { name: review_due, label: Review due, widget: datetime, type: date, required: false }
+      - { name: author, label: Written by, widget: relation, collection: settings, file: people, search_fields: ['people.*.name'], value_field: 'people.*.id', display_fields: ['people.*.name'], required: false, hint: 'A person from Data → People. Leave blank if no named author.' }
+      - { name: reviewer, label: Reviewed by, widget: relation, collection: settings, file: people, search_fields: ['people.*.name'], value_field: 'people.*.id', display_fields: ['people.*.name'], required: false, hint: 'The qualified person who checked this page. Leave blank if none.' }
+      - { name: last_reviewed, label: Reviewed on, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD, required: false }
       - name: quiz
         label: Quiz (check your understanding)
         label_singular: Question
@@ -183,6 +186,9 @@ collections:
       - { name: published, label: Published, widget: datetime, required: false }
       - { name: updated, label: Last updated, widget: datetime, required: false, hint: Change this when you revise the guide. }
       - { name: review_due, label: Review due, widget: datetime, type: date, required: false }
+      - { name: author, label: Written by, widget: relation, collection: settings, file: people, search_fields: ['people.*.name'], value_field: 'people.*.id', display_fields: ['people.*.name'], required: false, hint: 'A person from Data → People. Leave blank if no named author.' }
+      - { name: reviewer, label: Reviewed by, widget: relation, collection: settings, file: people, search_fields: ['people.*.name'], value_field: 'people.*.id', display_fields: ['people.*.name'], required: false, hint: 'The qualified person who checked this page. Leave blank if none.' }
+      - { name: last_reviewed, label: Reviewed on, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD, required: false }
       - name: quiz
         label: Quiz (check your understanding)
         label_singular: Question
@@ -719,7 +725,7 @@ collections:
     fields:
       - { name: path, label: Page address, widget: string, hint: 'The path only, for example /guides/supervision/ or / for the home page.' }
       - { name: title, label: Title, widget: string, required: false, hint: '" — SocialCareKit" is added unless you include it. Aim for 30–60 characters in total.' }
-      - { name: description, label: Description, widget: text, required: false, hint: Aim for 120–160 characters. }
+      - { name: description, label: Description, widget: text, required: false, hint: 'Aim for 120–160 characters. Never type a count: write {tools}, {templates}, {guides}, {courses} or {premium_docs} and the real number is filled in (or {tools_Word} for "Twenty"…).' }
       - { name: og_title, label: Title when shared, widget: string, required: false, hint: Defaults to the title. }
       - { name: og_description, label: Description when shared, widget: text, required: false, hint: Defaults to the description. }
       - name: og_image
@@ -889,11 +895,63 @@ collections:
                 widget: list
                 field: { name: item, label: Line, widget: string }
               - { name: delivery_days, label: Ready within (working days), widget: number, value_type: int, min: 1 }
+              - name: kind
+                label: How it's sold
+                widget: select
+                default: tailored
+                required: false
+                hint: 'Tailored: you prepare it and send it later. Instant: buyers get an access code straight away (needs the Premium access code setup). Subscription: priced per year. Changing this changes your terms of sale: update them first.'
+                options:
+                  - { label: 'Tailored, sent later (one-off price)', value: tailored }
+                  - { label: 'Instant download (one-off price)', value: instant }
+                  - { label: 'Yearly subscription', value: subscription }
               - name: stripe_link
                 label: Stripe Payment Link
                 widget: string
                 required: false
                 hint: 'Paste the https://buy.stripe.com/… link for this pack. Leave empty and the button becomes "Order", which opens the enquiry form instead.'
+          - name: bundles
+            label: Smaller packs (bundles)
+            label_singular: Bundle
+            widget: list
+            required: false
+            summary: '{{fields.name}}: £{{fields.price}}'
+            hint: 'Optional smaller packs, such as policies only or the registration documents only. Nothing shows on the page until a bundle has an ID, a name and a price.'
+            fields:
+              - { name: id, label: ID (lower case, dashes only), widget: string, pattern: ['^[a-z0-9-]{1,40}$', 'Lower-case letters, numbers and dashes only'] }
+              - { name: name, label: Name, widget: string }
+              - { name: price, label: Price (£), widget: number, value_type: int, min: 0 }
+              - { name: tagline, label: One-line summary, widget: string, required: false }
+              - name: includes
+                label: What's included
+                label_singular: Line
+                widget: list
+                required: false
+                field: { name: item, label: Line, widget: string }
+              - name: kind
+                label: How it's sold
+                widget: select
+                default: tailored
+                options:
+                  - { label: 'Tailored, sent later (one-off price)', value: tailored }
+                  - { label: 'Instant download (one-off price)', value: instant }
+                  - { label: 'Yearly subscription', value: subscription }
+              - { name: delivery_days, label: Ready within (working days), widget: number, value_type: int, min: 1, required: false }
+              - { name: stripe_link, label: Stripe Payment Link, widget: string, required: false }
+          - name: testimonials
+            label: Testimonials
+            label_singular: Testimonial
+            widget: list
+            required: false
+            summary: '{{fields.name}}'
+            hint: 'Only real customers who have agreed in writing. A testimonial shows on the page only when the quote, the name, the permission box and the permission date are all filled in.'
+            fields:
+              - { name: quote, label: Quote (their exact words), widget: text }
+              - { name: name, label: Name as they agreed it should appear, widget: string }
+              - { name: role, label: Role, widget: string, required: false }
+              - { name: organisation, label: Organisation, widget: string, required: false }
+              - { name: permission, label: I have their written permission to publish this, widget: boolean, default: false }
+              - { name: permission_date, label: Date permission was given, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, format: 'YYYY-MM-DD', required: false }
           - name: sections
             label: Contents list (folders)
             label_singular: Folder
@@ -1044,6 +1102,9 @@ collections:
               - { name: pension_lower, label: Pension qualifying earnings lower limit (£ a year), widget: number, value_type: int }
               - { name: pension_upper, label: Pension qualifying earnings upper limit (£ a year), widget: number, value_type: int }
               - { name: pension_trigger, label: Pension auto-enrolment trigger (£ a year), widget: number, value_type: int }
+              - { name: employer_ni_rate, label: Employer National Insurance rate (%), widget: number, value_type: float, required: false }
+              - { name: employer_ni_threshold_year, label: Employer NI secondary threshold (£ a year), widget: number, value_type: int, required: false }
+              - { name: employment_allowance, label: Employment Allowance (£ a year), widget: number, value_type: int, required: false }
           - name: ssp
             label: Statutory Sick Pay
             label_singular: SSP rate
@@ -1063,6 +1124,191 @@ collections:
               - { name: starts, label: Starts on, widget: datetime, type: date }
               - { name: great_britain, label: 'England, Scotland and Wales (£ a week)', widget: number, value_type: int }
               - { name: northern_ireland, label: Northern Ireland (£ a week), widget: number, value_type: int }
+          - name: statutory_parental
+            label: Statutory maternity, paternity and shared parental pay
+            label_singular: Rate
+            widget: list
+            hint: 'SMP changes on the first Sunday in April; check HMRC rates and thresholds for employers. Used by the maternity and paternity pay calculator.'
+            summary: '£{{fields.weekly_rate}} a week (earnings limit £{{fields.lower_earnings_limit}}) from {{fields.starts}}'
+            fields:
+              - { name: starts, label: Starts on, widget: datetime, type: date }
+              - { name: weekly_rate, label: Weekly rate (£), widget: number, value_type: float, step: 0.01 }
+              - { name: lower_earnings_limit, label: Lower earnings limit (£ a week), widget: number, value_type: float }
+              - { name: checked, label: Checked on, widget: datetime, type: date }
+              - { name: source, label: Source address, widget: string }
+          - name: mileage
+            label: HMRC approved mileage rates
+            label_singular: Rates
+            widget: list
+            hint: 'Pounds a mile, for example 0.55 for 55p. Used by the mileage and travel calculator.'
+            summary: 'Car {{fields.car_first_10000}} then {{fields.car_after_10000}} from {{fields.starts}}'
+            fields:
+              - { name: starts, label: Starts on, widget: datetime, type: date }
+              - { name: car_first_10000, label: 'Car or van, first 10,000 miles (£ a mile)', widget: number, value_type: float, step: 0.01 }
+              - { name: car_after_10000, label: 'Car or van, after 10,000 miles (£ a mile)', widget: number, value_type: float, step: 0.01 }
+              - { name: motorcycle, label: Motorcycle (£ a mile), widget: number, value_type: float, step: 0.01 }
+              - { name: bicycle, label: Bicycle (£ a mile), widget: number, value_type: float, step: 0.01 }
+              - { name: checked, label: Checked on, widget: datetime, type: date }
+              - { name: source, label: Source address, widget: string }
+
+      - name: tool_reviews
+        label: Tool reviews & sources
+        file: /site/src/data/tool-reviews.json
+        fields:
+          - name: tools
+            label: Tools
+            widget: list
+            summary: '{{slug}} (reviewed {{reviewed}})'
+            hint: Each tool shows its review date, where it applies and its sources. When you re-check a tool against its sources, change "Reviewed" to today and each source's "Checked" date. The site's checks fail when a review is overdue.
+            fields:
+              - { name: slug, label: Tool address, widget: string, hint: 'The part after /tools/, e.g. sleep-in-pay-checker. Do not change.' }
+              - { name: reviewed, label: Reviewed, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD }
+              - { name: review_every_months, label: Review every (months), widget: number, value_type: int, min: 1, max: 24, default: 12, hint: '6 for pay, legal and clinical tools; 12 for the rest.' }
+              - { name: scope, label: Where this applies, widget: text, hint: 'Shown at the top of the tool, e.g. "England, Scotland and Wales."' }
+              - name: nations
+                label: Works for each nation
+                widget: object
+                hint: 'Shown in the table on the Wales, Scotland and Northern Ireland topic page. Keep it in step with "Where this applies".'
+                fields:
+                  - { name: england, label: England, widget: select, options: [{ label: 'Yes', value: 'yes' }, { label: 'Own rules there', value: 'own-rules' }, { label: 'No', value: 'no' }] }
+                  - { name: wales, label: Wales, widget: select, options: [{ label: 'Yes', value: 'yes' }, { label: 'Own rules there', value: 'own-rules' }, { label: 'No', value: 'no' }] }
+                  - { name: scotland, label: Scotland, widget: select, options: [{ label: 'Yes', value: 'yes' }, { label: 'Own rules there', value: 'own-rules' }, { label: 'No', value: 'no' }] }
+                  - { name: northern_ireland, label: Northern Ireland, widget: select, options: [{ label: 'Yes', value: 'yes' }, { label: 'Own rules there', value: 'own-rules' }, { label: 'No', value: 'no' }] }
+              - name: sources
+                label: Sources
+                widget: list
+                required: false
+                summary: '{{title}}'
+                fields:
+                  - { name: title, label: Title, widget: string }
+                  - { name: url, label: Address, widget: string, hint: 'gov.uk, legislation.gov.uk or another official source.' }
+                  - { name: checked, label: Checked on, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD, required: false }
+
+      - name: people
+        label: People (authors and reviewers)
+        file: /site/src/data/people.json
+        fields:
+          - name: people
+            label: People
+            widget: list
+            required: false
+            summary: '{{name}}'
+            hint: Real people only, with their real qualifications. Guides and rights pages can then name them under "Written by" and "Reviewed by", and they are listed on the About page.
+            fields:
+              - { name: id, label: Short id, widget: string, hint: 'Lower case, no spaces, e.g. jane-smith. Do not change once used.' }
+              - { name: name, label: Name, widget: string }
+              - { name: credentials, label: Qualifications, widget: string, required: false, hint: 'e.g. RN (Adult), NMC registered; Social Work England registered' }
+              - { name: role, label: Role, widget: string, required: false, hint: "e.g. Registered manager, children's homes" }
+              - { name: bio, label: Short biography, widget: text, required: false }
+              - { name: url, label: Profile link, widget: string, required: false, hint: 'Optional: a professional profile, e.g. LinkedIn.' }
+
+      - name: source_links
+        label: Source links (legislation and guidance)
+        file: /site/src/data/source-links.json
+        fields:
+          - name: links
+            label: Links
+            widget: list
+            summary: '{{name}}'
+            hint: When a guide's "Key legislation & guidance" line starts with one of these names, it links to the official text. Use legislation.gov.uk, GOV.UK or the regulator's own site.
+            fields:
+              - { name: name, label: Name as cited, widget: string, hint: 'e.g. Care Act 2014' }
+              - { name: url, label: Address, widget: string }
+              - { name: checked, label: Checked on, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD, required: false }
+
+      - name: legal_updates
+        label: Legal updates and corrections
+        file: /site/src/data/legal-updates.json
+        fields:
+          - name: updates
+            label: Updates
+            widget: list
+            summary: '{{date}}: {{title}}'
+            hint: Shown on /updates/ with rate changes, which are added automatically. Add an entry when the law changes or when you correct a tool or guide in a way that could change someone's answer.
+            fields:
+              - { name: date, label: Date, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD }
+              - { name: title, label: Title, widget: string }
+              - { name: summary, label: What changed, widget: text }
+              - { name: pages, label: Pages affected, widget: list, required: false, hint: 'Addresses, e.g. /tools/working-time-checker/' }
+              - name: sources
+                label: Sources
+                widget: list
+                required: false
+                fields:
+                  - { name: title, label: Title, widget: string }
+                  - { name: url, label: Address, widget: string }
+
+
+
+      - name: premium_access
+        label: Premium access (which tools and templates need the document pack)
+        file: /site/src/data/premium-access.json
+        description: 'Premium tools and templates are locked until a buyer enters their access code (make codes with npm run premium:code and add them to PREMIUM_CODES in Cloudflare). Their pages stay public so people can find them; the tool itself and the template file are only served after unlocking.'
+        fields:
+          - name: tools
+            label: Premium tools
+            widget: select
+            multiple: true
+            required: false
+            options:
+                  - { label: "Sleep-in Pay & Minimum Wage Checker", value: sleep-in-pay-checker }
+                  - { label: "Holiday Accrual Calculator", value: holiday-accrual-calculator }
+                  - { label: "Working Time Regulations Checker", value: working-time-checker }
+                  - { label: "Notification Decision Tool", value: notification-decision-tool }
+                  - { label: "Acronym Decoder", value: acronym-decoder }
+                  - { label: "Body Map Recorder", value: body-map }
+                  - { label: "Visual Timer & Now/Next Board", value: visual-timer }
+                  - { label: "Training Matrix Tracker", value: training-matrix }
+                  - { label: "Picture Cards & Visual Supports", value: picture-cards }
+                  - { label: "Home Care Pay Checker", value: home-care-pay-checker }
+                  - { label: "Payslip Checker", value: payslip-checker }
+                  - { label: "Statutory Sick Pay Calculator", value: sick-pay-calculator }
+                  - { label: "Notice & Redundancy Pay Calculator", value: notice-and-redundancy-calculator }
+                  - { label: "Fluid Balance Chart", value: fluid-balance-chart }
+                  - { label: "Repositioning Chart", value: repositioning-chart }
+                  - { label: "Bowel Chart (Bristol Stool Scale)", value: bowel-chart }
+                  - { label: "NEWS2 Calculator", value: news2-calculator }
+                  - { label: "My Training Record", value: my-training-record }
+                  - { label: "Shift Rota & Reminders", value: shift-rota }
+                  - { label: "CPD Log", value: cpd-log }
+                  - { label: "Incident Assessor", value: incident-assessor }
+                  - { label: "Children's Home Start-up Cost and Fee Calculator", value: childrens-home-start-up-costs }
+                  - { label: "Overtime and Enhanced Pay Calculator", value: overtime-and-enhanced-pay-calculator }
+                  - { label: "Maternity and Paternity Pay Calculator", value: maternity-and-paternity-pay-calculator }
+                  - { label: "Pension Auto-enrolment Checker", value: pension-auto-enrolment-checker }
+                  - { label: "Mileage and Travel Calculator", value: mileage-and-travel-calculator }
+                  - { label: "Supervision and Appraisal Tracker", value: supervision-and-appraisal-tracker }
+                  - { label: "DBS and Right to Work Tracker", value: dbs-and-right-to-work-tracker }
+                  - { label: "Reg 44 and Reg 45 Action Tracker", value: reg-44-and-45-action-tracker }
+                  - { label: "CQC Evidence Tracker", value: cqc-evidence-tracker }
+                  - { label: "Staffing Ratio and Rota Cost Planner", value: staffing-and-rota-cost-planner }
+          - name: templates
+            label: Premium templates
+            widget: relation
+            collection: templates
+            value_field: '{{slug}}'
+            search_fields: [title]
+            display_fields: [title]
+            multiple: true
+            required: false
+          - { name: locked_heading, label: Heading on a locked tool, widget: string }
+          - { name: locked_text, label: Text on a locked tool, widget: text }
+
+      - name: related_links
+        label: Related links (tools ↔ guides, templates, courses)
+        file: /site/src/data/related.json
+        fields:
+          - name: tools
+            label: Tools
+            widget: list
+            summary: '{{tool}}'
+            hint: For each tool, the guides, rights pages, templates and courses it links to. Each of those pages links back to the tool automatically. Use the part of the address after /guides/, /rights/, /templates/ or /courses/.
+            fields:
+              - { name: tool, label: Tool address, widget: string, hint: 'The part after /tools/, e.g. sleep-in-pay-checker.' }
+              - { name: guides, label: Guides, widget: list, required: false }
+              - { name: rights, label: Rights pages, widget: list, required: false }
+              - { name: templates, label: Templates, widget: list, required: false }
+              - { name: courses, label: Courses, widget: list, required: false }
 
       - name: rates
         label: Minimum wage & working time

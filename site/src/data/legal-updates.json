@@ -1,0 +1,111 @@
+{
+  "updates": [
+    {
+      "date": "2026-12-19",
+      "title": "Mileage rate corrected: 55p a mile from 6 April 2026",
+      "summary": "HMRC's approved mileage rate for cars and vans rose from 45p to 55p a mile for the first 10,000 business miles from 6 April 2026. Our mileage guide, home care topic and glossary still said 45p; they now give the new rate, and the worked example is updated.",
+      "pages": [
+        "/rights/mileage-and-car-costs-home-care/",
+        "/topics/home-care/"
+      ],
+      "sources": [
+        {
+          "title": "Business travel and mileage: rules for tax (GOV.UK)",
+          "url": "https://www.gov.uk/expenses-and-benefits-business-travel-mileage/rules-for-tax"
+        },
+        {
+          "title": "Rates and thresholds for employers 2026 to 2027 (GOV.UK)",
+          "url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "title": "Unfair dismissal: qualifying period falls to six months from 1 January 2027",
+      "summary": "If your employment ends on or after 1 January 2027, you can claim ordinary unfair dismissal (including constructive dismissal) after six months' continuous service, instead of two years. The cap on the compensatory award is also removed. Our resignation and constructive dismissal page has been updated. Statutory redundancy pay still needs two years' service.",
+      "pages": [
+        "/rights/resignation-constructive-dismissal-basics/"
+      ],
+      "sources": [
+        {
+          "title": "Employment Rights Act 2025, section 25",
+          "url": "https://www.legislation.gov.uk/ukpga/2025/36/section/25"
+        },
+        {
+          "title": "Employment Rights Act 2025 (Commencement No. 4 and Transitional and Saving Provisions) Regulations 2026, regulations 3 and 4",
+          "url": "https://www.legislation.gov.uk/uksi/2026/559/made"
+        },
+        {
+          "title": "Plan to Make Work Pay and Employment Rights Act: timeline update (GOV.UK)",
+          "url": "https://www.gov.uk/government/publications/implementing-the-plan-to-make-work-pay-and-employment-rights-act/plan-to-make-work-pay-and-employment-rights-act-timeline-update"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "title": "Zero-hours and flexible working: start dates updated",
+      "summary": "The government's timeline update of 18 December 2026 says flexible working changes are expected in October 2027, and that the timing of guaranteed hours, notice of shifts and pay for short-notice cancellations will be set after consultation. Our zero-hours and flexible working pages now say so.",
+      "pages": [
+        "/rights/zero-hours-contracts-care-workers/",
+        "/rights/flexible-working-requests/"
+      ],
+      "sources": [
+        {
+          "title": "Plan to Make Work Pay and Employment Rights Act: timeline update (GOV.UK)",
+          "url": "https://www.gov.uk/government/publications/implementing-the-plan-to-make-work-pay-and-employment-rights-act/plan-to-make-work-pay-and-employment-rights-act-timeline-update"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "title": "Notification Decision Tool and Incident Assessor checked against the regulations",
+      "summary": "We re-checked every outcome against the Children's Homes (England) Regulations 2015 and the CQC (Registration) Regulations 2009. We corrected the regulation numbers on several outcomes, the list of people to tell after a child's death (regulation 40(1)), the DoLS notification timing (regulation 18(4A) and (4B)) and the restraint follow-up times (regulation 35(3)). Every outcome now says: if in doubt, notify.",
+      "pages": [
+        "/tools/notification-decision-tool/",
+        "/tools/incident-assessor/"
+      ],
+      "sources": [
+        {
+          "title": "Children's Homes (England) Regulations 2015, regulation 40",
+          "url": "https://www.legislation.gov.uk/uksi/2015/541/regulation/40"
+        },
+        {
+          "title": "Care Quality Commission (Registration) Regulations 2009, regulation 18",
+          "url": "https://www.legislation.gov.uk/uksi/2009/3112/regulation/18"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "title": "Working Time Checker: night work average and rest breaks corrected",
+      "summary": "The night-work average now uses the reference period in regulation 6(5) of the Working Time Regulations 1998, the 20-minute break check uses hours worked rather than the length of the shift, and the 48-hour opt-out wording now matches regulation 5.",
+      "pages": [
+        "/tools/working-time-checker/"
+      ],
+      "sources": [
+        {
+          "title": "Working Time Regulations 1998, regulation 6",
+          "url": "https://www.legislation.gov.uk/uksi/1998/1833/regulation/6"
+        },
+        {
+          "title": "Working Time Regulations 1998, regulation 12",
+          "url": "https://www.legislation.gov.uk/uksi/1998/1833/regulation/12"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "title": "Holiday Accrual Calculator: rounding rule explained",
+      "summary": "For irregular-hours and part-year workers, the calculator now explains how accrued hours are rounded under regulation 15B(5) of the Working Time Regulations 1998.",
+      "pages": [
+        "/tools/holiday-accrual-calculator/"
+      ],
+      "sources": [
+        {
+          "title": "Working Time Regulations 1998, regulation 15B",
+          "url": "https://www.legislation.gov.uk/uksi/1998/1833/regulation/15B"
+        }
+      ]
+    }
+  ]
+}

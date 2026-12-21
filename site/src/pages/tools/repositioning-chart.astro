@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ChartNotice from '../../components/ChartNotice.astro';
 import ToolFooter from '../../components/ToolFooter.astro';
+import ToolScope from '../../components/ToolScope.astro';
 import { toolMeta } from '../../lib/tools';
 import { toolSchema } from '../../lib/faqs';
 const slug = 'repositioning-chart';
@@ -11,6 +12,7 @@ const meta = toolMeta(slug);
 <div class="section">
   <div class="container">
     <h1>Repositioning Chart (Turning Chart)</h1>
+    <ToolScope slug="repositioning-chart" />
     <p class="lead" style="max-width:760px">Set the repositioning schedule from the care plan, record each turn and skin check, and see straight away when the next one is due or overdue.</p>
     <ChartNotice />
 
@@ -59,7 +61,7 @@ const meta = toolMeta(slug);
       </ul>
     </section>
 
-    <ToolFooter toolSlug={slug} lastReviewed="2026-12-11" related={[
+    <ToolFooter toolSlug={slug} related={[
       { title: 'Body Map Recorder', url: '/tools/body-map/', kind: 'Tool' },
       { title: 'Fluid Balance Chart', url: '/tools/fluid-balance-chart/', kind: 'Tool' },
       { title: 'Mental Capacity Act in everyday practice', url: '/guides/mental-capacity-act-everyday-practice/', kind: 'Guide' },

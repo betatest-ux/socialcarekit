@@ -12,6 +12,7 @@ import { getCollection } from 'astro:content';
 import { allArticles, templates, customPages, SECTION_TITLES, type Section } from '../../lib/content';
 import { reservedSlugs, validSlug } from '../../lib/reserved';
 import { tools } from '../../lib/tools';
+import { toolReview, reviewDue } from '../../lib/reviews';
 import nav from '../../data/navigation.json';
 import settings from '../../data/settings.json';
 import { isoDate, formatDate } from '../../lib/util';
@@ -57,6 +58,8 @@ const tpl = await templates();
 const reviews = [
   ...articles.map((a) => ({ kind: SECTION_TITLES[a.collection as Section], title: a.data.title, url: `/${a.collection}/${a.id}/`, due: a.data.review_due ? isoDate(a.data.review_due) : '' })),
   ...tpl.map((t) => ({ kind: 'Template', title: t.data.title, url: `/templates/${t.id}/`, due: t.data.review_due ? isoDate(t.data.review_due) : '' })),
+  // Tools: the review register (src/data/tool-reviews.json) sets how often each one is re-checked.
+  ...Object.entries(tools).map(([slug, t]) => { const r = toolReview(slug); return { kind: 'Tool', title: t.title, url: `/tools/${slug}/`, due: r ? reviewDue(r) + 'T00:00:00+00:00' : '' }; }),
 ].sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999') || a.title.localeCompare(b.title));
 const withDate = reviews.filter((r) => r.due);
 const noDate = reviews.filter((r) => !r.due);

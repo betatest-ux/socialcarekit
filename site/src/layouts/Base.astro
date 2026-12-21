@@ -6,6 +6,8 @@ import { SITE } from '../lib/util';
 import { seoFor, absoluteUrl } from '../lib/seo';
 import type { Crumb } from '../lib/tools';
 import { customPages } from '../lib/content';
+import { siteCounts, fillCounts } from '../lib/counts';
+import { ogPathFor } from '../og/paths.mjs';
 
 interface Props {
   title: string;
@@ -29,7 +31,11 @@ interface Props {
 
 const path = Astro.url.pathname;
 // SEO settings from the editor (src/data/seo.json) win over the page's own; blank fields are ignored.
-const seo = seoFor(path) ?? {};
+const rawSeo = seoFor(path) ?? {};
+// Editor text can say {tools}, {templates}, {tools_Word}… so counts never go out of date (src/lib/counts.ts).
+const counts = await siteCounts();
+const seo = { ...rawSeo, title: fillCounts(rawSeo.title, counts), description: fillCounts(rawSeo.description, counts),
+  og_title: fillCounts(rawSeo.og_title, counts), og_description: fillCounts(rawSeo.og_description, counts) };
 const pick = (o: string | undefined, d: string | undefined) => (o && o.trim() ? o.trim() : d);
 const title = pick(seo.title, Astro.props.title) as string;
 const description = pick(seo.description, Astro.props.description) ?? '';
@@ -42,12 +48,16 @@ const footerPages = (await customPages())
   .sort((a, b) => a.data.title.localeCompare(b.data.title))
   .map((p) => ({ title: p.data.footer_label || p.data.title, url: `/${p.id}/` }));
 const ogImageRaw = pick(seo.og_image, Astro.props.ogImage);
-const ogImage = absoluteUrl(ogImageRaw || siteSeo.default_share_image || '/assets/img/share.png');
+// Indexable pages get their own share image, drawn from the title at build time (src/og/render.mjs);
+// hidden pages use the site-wide one.
+const ogImage = absoluteUrl(ogImageRaw || (robots && /noindex/.test(robots) ? (siteSeo.default_share_image || '/assets/img/share.png') : ogPathFor(path)));
 const canonicalRaw = pick(seo.canonical, Astro.props.canonical);
 const canonical = canonicalRaw ? absoluteUrl(canonicalRaw) : SITE + path;
 const ogTitle = pick(seo.og_title, seo.title?.trim() ? title : Astro.props.ogTitle) ?? title;
 const ogDescription = pick(seo.og_description, seo.description?.trim() ? description : Astro.props.ogDescription) ?? description;
-const fullTitle = title.includes('SocialCareKit') ? title : `${title} — SocialCareKit`;
+// One title pattern everywhere: "<Page title> — SocialCareKit". Only a title that starts with
+// the brand (the home page) is left as it is. Patterns per content type: TITLES.md.
+const fullTitle = /^SocialCareKit\b/.test(title) ? title : `${title.replace(/\s+[—|-]\s+SocialCareKit$/, '')} — SocialCareKit`;
 
 const schemas = [...schema];
 if (breadcrumbs.length) {
@@ -58,7 +68,8 @@ if (breadcrumbs.length) {
       '@type': 'ListItem',
       position: i + 1,
       name,
-      item: url ? SITE + url : null,
+      // The current page (last crumb) has no link; Google takes the page URL for it.
+      ...(url ? { item: SITE + url } : {}),
     })),
   });
 }
@@ -104,6 +115,7 @@ const palette = modern ? buildPalette(theme) : null;
 <meta property="og:url" content={canonical}>
 <meta property="og:image" content={ogImage}>
 <meta property="og:image:alt" content={ogTitle}>
+{ogImage.includes('/og/') && <><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"></>}
 <meta name="twitter:card" content="summary_large_image">
 {Astro.props.articlePublished && <meta property="article:published_time" content={Astro.props.articlePublished}>}
 {Astro.props.articleModified && <meta property="article:modified_time" content={Astro.props.articleModified}>}

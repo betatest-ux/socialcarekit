@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ToolPrivacy from '../../components/ToolPrivacy.astro';
 import ToolFooter from '../../components/ToolFooter.astro';
+import ToolScope from '../../components/ToolScope.astro';
 import { toolMeta } from '../../lib/tools';
 import { toolSchema } from '../../lib/faqs';
 const slug = 'visual-timer';
@@ -12,6 +13,7 @@ const meta = toolMeta(slug);
 <div class="section">
   <div class="container">
     <h1>Visual Timer &amp; Now/Next Board</h1>
+    <ToolScope slug="visual-timer" />
     <ToolPrivacy />    <p style="max-width:680px">A calm, tablet-friendly now-and-next board with a visual countdown. Choose from over 600 pictures, set a time, and press <strong>Start in full screen</strong>. You can also print the pictures as cut-out cards. Once the page has loaded it works offline — add it to your tablet's home screen.</p>
 
     <div class="tool-panel" id="vt-setup">
@@ -149,7 +151,7 @@ const meta = toolMeta(slug);
       </ul>
     </section>
 
-    <ToolFooter {...{"toolSlug":"visual-timer","lastReviewed":"2026-12-13","related":[{"title":"De-escalation and low-arousal approaches","url":"/guides/de-escalation-low-arousal/","kind":"Guide"},{"title":"Visual Story Builder (coming soon)","url":"/story-builder/","kind":"App"}]}} />
+    <ToolFooter {...{"toolSlug":"visual-timer","related":[{"title":"De-escalation and low-arousal approaches","url":"/guides/de-escalation-low-arousal/","kind":"Guide"},{"title":"Visual Story Builder (coming soon)","url":"/story-builder/","kind":"App"}]}} />
   </div>
 </div>
 <style is:inline>

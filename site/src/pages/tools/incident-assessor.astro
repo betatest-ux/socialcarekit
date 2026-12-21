@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ToolPrivacy from '../../components/ToolPrivacy.astro';
 import ToolFooter from '../../components/ToolFooter.astro';
+import ToolScope from '../../components/ToolScope.astro';
 import { toolMeta } from '../../lib/tools';
 import { toolSchema } from '../../lib/faqs';
 const slug = 'incident-assessor';
@@ -11,6 +12,7 @@ const meta = toolMeta(slug);
 <div class="section">
   <div class="container">
     <h1>Incident Assessor</h1>
+    <ToolScope slug="incident-assessor" />
     <ToolPrivacy />    <p class="no-print" style="max-width:720px">Answer a few questions about something that has just happened. You'll get a <strong>severity rating</strong>, what to do now, <strong>who to tell</strong> and by when, and <strong>what to record</strong>. Don't type names or other details that could identify anyone: you don't need them.</p>
 
     <div class="notice notice-danger no-print" role="note">
@@ -63,7 +65,7 @@ const meta = toolMeta(slug);
       <p><strong>This tool is a prompt, not a decision-maker.</strong> It follows the general shape of the Children's Homes (England) Regulations 2015, Working Together to Safeguard Children, the Care Act 2014 and the CQC registration regulations, but your service's own safeguarding, missing-person and incident policies, and your local safeguarding partnership's procedures, come first. Always tell your manager or on-call.</p>
     </section>
 
-    <ToolFooter {...{"toolSlug":"incident-assessor","lastReviewed":"2026-12-10","related":[{"title":"Notification Decision Tool","url":"/tools/notification-decision-tool/","kind":"Tool"},{"title":"Body Map","url":"/tools/body-map/","kind":"Tool"},{"title":"Incident/Accident Form","url":"/templates/incident-accident-form/","kind":"Template"}]}} />
+    <ToolFooter {...{"toolSlug":"incident-assessor","related":[{"title":"Notification Decision Tool","url":"/tools/notification-decision-tool/","kind":"Tool"},{"title":"Body Map","url":"/tools/body-map/","kind":"Tool"},{"title":"Incident/Accident Form","url":"/templates/incident-accident-form/","kind":"Template"}]}} />
   </div>
 </div>
 <script is:inline src="/assets/js/tools/incident-assessor.js" defer></script>

@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ToolPrivacy from '../../components/ToolPrivacy.astro';
 import ToolFooter from '../../components/ToolFooter.astro';
+import ToolScope from '../../components/ToolScope.astro';
 import { toolMeta } from '../../lib/tools';
 import { toolSchema } from '../../lib/faqs';
 const slug = 'picture-cards';
@@ -11,6 +12,7 @@ const meta = { ...toolMeta(slug), title: 'Free picture cards & visual supports (
 <div class="section pc-page">
   <div class="container">
     <h1>Picture Cards &amp; Visual Supports</h1>
+    <ToolScope slug="picture-cards" />
     <ToolPrivacy />    <p style="max-width:720px">Search hundreds of free picture cards, add the ones you need to <strong>your board</strong>, then print them as cut-out cards, a visual timetable, a Now/Next board or a choice board. You can change the words under any picture, for example to a person's name or the name of a place.</p>
 
     <div class="pc-layout">
@@ -97,7 +99,7 @@ const meta = { ...toolMeta(slug), title: 'Free picture cards & visual supports (
       <p class="small">These symbols are original artwork made for SocialCareKit. You are free to print and use them in care, education and family settings. SocialCareKit is not affiliated with PECS (the Picture Exchange Communication System), which is a trademark of Pyramid Educational Consultants. This tool provides printable visual supports only; it does not teach the PECS protocol.</p>
     </div>
 
-    <ToolFooter {...{"toolSlug":"picture-cards","lastReviewed":"2026-12-10","related":[{"title":"Visual Timer & Now/Next Board","url":"/tools/visual-timer/","kind":"Tool"},{"title":"Body Map Recorder","url":"/tools/body-map/","kind":"Tool"}]}} />
+    <ToolFooter {...{"toolSlug":"picture-cards","related":[{"title":"Visual Timer & Now/Next Board","url":"/tools/visual-timer/","kind":"Tool"},{"title":"Body Map Recorder","url":"/tools/body-map/","kind":"Tool"}]}} />
   </div>
 </div>
 <script is:inline src="/assets/js/tools/picture-cards-data.js" defer></script>

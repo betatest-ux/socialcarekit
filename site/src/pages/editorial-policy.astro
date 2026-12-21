@@ -1,0 +1,63 @@
+---
+// How content is written, sourced, reviewed and corrected. Every statement here describes what
+// the site actually does (the review register, the build checks, the error-report form); keep it
+// that way when editing.
+import Base from '../layouts/Base.astro';
+import { toolReviews } from '../lib/reviews';
+import { allPeople, nameWithCredentials } from '../lib/people';
+import { formatDate } from '../lib/util';
+
+const title = 'Editorial and review policy';
+const description = 'How SocialCareKit writes, sources, reviews and corrects its free tools, guides and templates for UK care staff, and how often each is checked.';
+const reviewList = Object.values(toolReviews);
+const six = reviewList.filter((r) => (r.review_every_months ?? 12) <= 6).length;
+const people = allPeople();
+const latest = reviewList.map((r) => r.reviewed).sort().at(-1);
+---
+<Base title={title} description={description} breadcrumbs={[['Home', '/'], ['About', '/about/'], [title, null]]}>
+<div class="section">
+  <div class="container article-body">
+    <h1>{title}</h1>
+    <p class="lead">Our tools and guides cover pay, employment rights, regulation and care practice, where a mistake can cost someone money or put someone at risk. This page explains how we try to get them right, and what we do when we don't.</p>
+
+    <h2>Primary sources only</h2>
+    <p>Figures, deadlines and legal rules come from the primary source, not from memory or other websites:</p>
+    <ul>
+      <li>the law itself, on <a href="https://www.legislation.gov.uk/" rel="noopener">legislation.gov.uk</a></li>
+      <li>government guidance and rates on <a href="https://www.gov.uk/" rel="noopener">GOV.UK</a>, including HMRC</li>
+      <li>the regulators (Ofsted, CQC, Care Inspectorate, Care Inspectorate Wales, RQIA) and Acas</li>
+      <li>for clinical tools, the body that publishes the tool or guideline (for example NICE or the Royal College of Physicians)</li>
+    </ul>
+    <p>Every tool lists its sources at the foot of the page, with the date each one was last checked. Guides and rights pages list the legislation and guidance they rely on, with links to the official text.</p>
+
+    <h2>How often we review</h2>
+    <ul>
+      <li><strong>Pay, legal and clinical tools</strong> ({six} of {reviewList.length} tools) are reviewed at least every 6 months; the rest at least every 12 months. Each tool shows when it was last reviewed{latest && <> (the most recent review was on {formatDate(new Date(latest))})</>}.</li>
+      <li><strong>Rates</strong> (minimum wage, Statutory Sick Pay, tax and National Insurance, redundancy pay) are added as soon as the government confirms them, with the date they start. The tools switch to the new rates on that day by themselves.</li>
+      <li><strong>Automatic checks</strong> run on every change to the site and flag a tool past its review date, any rate more than 13 months old, or a broken link. Every source link is also checked each month.</li>
+      <li><strong>Guides</strong> show when they were published and last updated. When the law they describe changes, we update them and record it on <a href="/updates/">legal and rate updates</a>.</li>
+    </ul>
+
+    <h2>Who writes and reviews</h2>
+    {people.length > 0 ? (
+      <>
+      <p>Pages show who wrote them and who reviewed them, with their qualifications, where a named person has done so.</p>
+      <ul>
+        {people.map((p) => <li id={p.id}><strong>{nameWithCredentials(p)}</strong>{p.role && <>, {p.role}</>}{p.bio && <>. {p.bio}</>}</li>)}
+      </ul>
+      </>
+    ) : (
+      <p>Where a named, qualified person has written or reviewed a page, the page says so, with their qualifications.</p>
+    )}
+
+    <h2>What the tools are and aren't</h2>
+    <p>The tools work out what the rules say for the details you enter. They can't know everything about your contract or your situation, so every result is guidance to help you check, ask the right question, or get advice. It isn't legal, financial or clinical advice. Each tool says where it applies (for example England only, or England, Scotland and Wales).</p>
+
+    <h2>Corrections</h2>
+    <p>If you think something is wrong, please <a href="/report-error/">report an error</a>; every tool has a link to do this. We check each report against the source. When we correct a tool or a guide in a way that could change someone's answer, we record it on <a href="/updates/">legal and rate updates</a> with the date and the source.</p>
+
+    <h2>Independence</h2>
+    <p>SocialCareKit isn't affiliated with or endorsed by Ofsted, the CQC, any regulator, union or local authority. The tools, templates, guides and courses are free, with no advertising. We sell an optional document pack for children's homes, and that is kept separate from the free resources. See <a href="/about/">about us</a> and our <a href="/privacy/">privacy notice</a>.</p>
+  </div>
+</div>
+</Base>

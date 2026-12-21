@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ChartNotice from '../../components/ChartNotice.astro';
 import ToolFooter from '../../components/ToolFooter.astro';
+import ToolScope from '../../components/ToolScope.astro';
 import { toolMeta } from '../../lib/tools';
 import { toolSchema } from '../../lib/faqs';
 const slug = 'news2-calculator';
@@ -11,6 +12,7 @@ const meta = toolMeta(slug);
 <div class="section">
   <div class="container">
     <h1>NEWS2 Calculator for Care Homes</h1>
+    <ToolScope slug="news2-calculator" />
     <p class="lead" style="max-width:760px">Enter a set of observations to get the NEWS2 score, what it means and who to call. Also check for soft signs and sepsis red flags.</p>
     <div class="notice notice-danger" style="max-width:860px">
       <p><strong>If someone is seriously unwell, call 999 now. Don't wait to work out a score.</strong> Only take observations if you have been trained to, and always follow your service's escalation policy (for example RESTORE2) and the person's care plan, including any end-of-life or treatment escalation plan. NEWS2 isn't for children under 16 or during pregnancy.</p>
@@ -82,9 +84,10 @@ const meta = toolMeta(slug);
         </tbody>
       </table>
       <p><strong>What the total means:</strong> 0 is low risk. 1 to 4 is low. A score of 3 in any one measurement, or a total of 5 or 6, needs an urgent review by a clinician. 7 or more is an emergency. A low score never overrides your concern: if the person seems unwell or "not themselves", say so and escalate.</p>
+      <p class="form-hint">The scoring bands above are a summary in table form of the NEWS2 chart, not a copy of it. NEWS2 itself is reproduced from: Royal College of Physicians. <cite>National Early Warning Score (NEWS) 2: Standardising the assessment of acute-illness severity in the NHS. Updated report of a working party</cite>. London: RCP, 2017. See the <a href="https://www.rcp.ac.uk/improving-care/resources/national-early-warning-score-news-2/" rel="noopener">official NEWS2 charts</a> from the RCP. This tool supports, and does not replace, clinical judgement and your service's escalation policy.</p>
     </section>
 
-    <ToolFooter toolSlug={slug} lastReviewed="2026-12-11" related={[
+    <ToolFooter toolSlug={slug} related={[
       { title: 'Fluid Balance Chart', url: '/tools/fluid-balance-chart/', kind: 'Tool' },
       { title: 'Handovers that keep people safe', url: '/guides/handovers-that-keep-people-safe/', kind: 'Guide' },
       { title: 'Incident Assessor', url: '/tools/incident-assessor/', kind: 'Tool' },

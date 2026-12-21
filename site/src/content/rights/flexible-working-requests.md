@@ -10,7 +10,7 @@ key_legislation:
   - Equality Act 2010
 draft: false
 review_due: 2027-12-11
-updated: 2026-12-11T09:00:00+00:00
+updated: 2026-12-19T09:00:00+00:00
 published: 2026-12-11T09:00:00+00:00
 ---
 
@@ -44,7 +44,7 @@ Your request must be in writing (an email is fine). It must be dated, say that i
 -   Your employer must **consult you** before refusing a request. ACAS recommends a meeting to discuss it, and that you can bring a colleague or union rep.
 -   A request can only be refused for one or more of the reasons set out in law, such as extra costs, being unable to reorganise work among other staff, being unable to recruit extra staff, a detrimental effect on quality or performance, or not enough work during the hours requested.
 
-Employers can also agree a trial period, or offer a compromise, such as some set days but not all. Under the Employment Rights Act 2025, employers will also have to show that a refusal is reasonable. This is expected to start in 2027, so check the current position on GOV.UK.
+Employers can also agree a trial period, or offer a compromise, such as some set days but not all. Under the Employment Rights Act 2025, employers will also have to show that a refusal is reasonable. The government's timeline update of 18 December 2026 expects this from **October 2027**, subject to Parliament, so check the current position on GOV.UK.
 
 ## If your request is refused
 

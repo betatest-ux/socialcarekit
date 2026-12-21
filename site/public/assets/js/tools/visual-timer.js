@@ -47,10 +47,13 @@
 
   function renderSlots() {
     ['now', 'next'].forEach(function (slot) {
-      document.getElementById('vt-' + slot + '-preview').innerHTML = iconSvg(chosen[slot], true);
+      // The picture's name is hidden text inside the button, so the accessible name is the visible
+      // text plus the picture ("NOW Play Choosing"), rather than an aria-label that hides the visible words.
+      var name = byId[chosen[slot]] ? byId[chosen[slot]].label : 'no picture';
+      document.getElementById('vt-' + slot + '-preview').innerHTML = iconSvg(chosen[slot], true) + '<span class="visually-hidden"> ' + escapeHtml(name) + ' </span>';
       pickBtn[slot].setAttribute('aria-pressed', active === slot ? 'true' : 'false');
       pickBtn[slot].querySelector('.vt-slot-hint').textContent = active === slot ? 'Choosing' : 'Tap to choose';
-      pickBtn[slot].setAttribute('aria-label', slot.toUpperCase() + ': ' + (byId[chosen[slot]] ? byId[chosen[slot]].label : 'no picture') + (active === slot ? ' (choosing now)' : ''));
+      pickBtn[slot].removeAttribute('aria-label');
     });
   }
 

@@ -10,7 +10,9 @@
   var KIT = 'sck_kit_v1';
   // Everything My Kit backs up. Only these keys are ever restored.
   var BACKUP_KEYS = ['sck_scheme_v1', 'sck_my_training_v1', 'sck_rota_v1', 'sck_cpd_v1', 'sck_cpd_prefs_v1', 'sck_certs_v1', 'sck_cert_name', 'sck_courses_v1',
-    'sck_saved_v1', 'sck_kit_v1', 'sck-training-matrix-v1', 'sck_pc_board_v1', 'sck_prefs_v1'];
+    'sck_saved_v1', 'sck_kit_v1', 'sck-training-matrix-v1', 'sck_pc_board_v1', 'sck_prefs_v1', 'sck_reminders_v1', 'sck_vt_recent_v1',
+    'sck_premium_v1', 'sck_startup_v1', 'sck_supervision_v1', 'sck_dbs_rtw_v1', 'sck_reg4445_v1', 'sck_cqc_evidence_v1', 'sck_staffing_v1'];
+  // tests/content-checks.mjs fails if a tool saves under a key that isn't listed here (or in its "not backed up" list).
 
   function load(key, fallback) { try { var v = JSON.parse(localStorage.getItem(key)); return v == null ? fallback : v; } catch (e) { return fallback; } }
   function arr(v) { return Array.isArray(v) ? v : []; }
@@ -155,6 +157,22 @@
       if (window.SCKReminders) window.SCKReminders.sync();
     };
     r.readAsText(f);
+  });
+
+  // ---- Delete everything kept on this device ---------------------------------
+  // Removes every SocialCareKit key (sck_… and sck-…) from this browser's storage. Nothing is
+  // held anywhere else, so this is all of it.
+  $('kit-delete-all').addEventListener('click', function () {
+    if (!window.confirm('Delete everything SocialCareKit keeps on this device? This removes your training record, shift rota, CPD log, training matrix, certificates, course progress, saved items and settings. It cannot be undone, so download a backup first if you want to keep anything.')) return;
+    var gone = [];
+    for (var i = localStorage.length - 1; i >= 0; i--) { var k = localStorage.key(i); if (/^sck[_-]/.test(k)) gone.push(k); }
+    gone.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+    try { for (var j = sessionStorage.length - 1; j >= 0; j--) { var s = sessionStorage.key(j); if (/^sck[_-]/.test(s)) sessionStorage.removeItem(s); } } catch (e) {}
+    if (window.SCKReminders) { try { window.SCKReminders.sync(); } catch (e) {} }
+    // Don't show the first-visit card again straight away.
+    try { localStorage.setItem('sck_prefs_seen_v1', '1'); } catch (e) {}
+    $('kit-delete-note').textContent = 'Done: everything SocialCareKit kept on this device has been deleted.';
+    renderAll();
   });
 
   // ---- Install and offline status ------------------------------------------

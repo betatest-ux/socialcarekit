@@ -8,13 +8,14 @@ key_legislation:
   - Income Tax (Earnings and Pensions) Act 2003, sections 229 to 236
   - National Minimum Wage Regulations 2015
   - Road Traffic Act 1988 (insurance)
+  - HMRC rates and thresholds for employers 2026 to 2027
 draft: false
 published: 2026-12-11T09:00:00+00:00
 updated: 2026-12-20T09:00:00+00:00
 review_due: 2027-04-30
 faqs:
   - question: What is the HMRC mileage rate for care workers?
-    answer: HMRC's approved mileage allowance for cars and vans is 55p a mile for the first 10,000 business miles in the tax year and 25p a mile after that, from the 2026 to 2027 tax year (it was 45p before 6 April 2026). Employers can pay this much tax-free. If they pay less, you can claim tax relief on the difference.
+    answer: From 6 April 2026, HMRC's approved mileage allowance for cars and vans is 55p a mile for the first 10,000 business miles in the tax year and 25p a mile after that. Before 6 April 2026 it was 45p for the first 10,000 miles. Employers can pay this much tax-free. If they pay less, you can claim tax relief on the difference.
   - question: Do I need business insurance to drive between home care visits?
     answer: Usually yes. Standard social, domestic and commuting cover doesn't normally cover driving between clients. Check your policy and tell your insurer. Driving without the right cover can invalidate your insurance.
 ---
@@ -23,13 +24,15 @@ faqs:
 
 If you use your own car for work journeys, your employer may pay you a mileage allowance. HMRC sets **Approved Mileage Allowance Payments (AMAP)**, the most an employer can pay you tax-free:
 
+From 6 April 2026:
+
 | Vehicle | First 10,000 business miles in the tax year | Each mile after that |
 |---|---|---|
-| Car or van | 55p (45p before 6 April 2026) | 25p |
+| Car or van | 55p | 25p |
 | Motorcycle | 24p | 24p |
 | Bicycle | 20p | 20p |
 
-These are the rates from the 2026 to 2027 tax year. HMRC raised the car and van rate from 45p to 55p from 6 April 2026, the first rise since 2011.
+For journeys before 6 April 2026, the car and van rate was 45p for the first 10,000 miles.
 
 Your employer doesn't have to pay these rates. Many home care providers pay less, and some pay nothing for mileage. Check your contract and your employer's expenses policy.
 
@@ -37,18 +40,20 @@ Your employer doesn't have to pay these rates. Many home care providers pay less
 
 If your employer pays less than the approved rate, you can claim **Mileage Allowance Relief** from HMRC on the difference. You get relief at your tax rate, so a basic-rate taxpayer gets back 20% of the gap.
 
-Example: you drive 6,000 business miles in a year and your employer pays 25p a mile.
+Example: in the 2026 to 2027 tax year you drive 6,000 business miles and your employer pays 25p a mile.
 
 - Approved amount: 6,000 × 55p = £3,300
 - Paid by your employer: 6,000 × 25p = £1,500
 - Difference: £1,800
 - Tax relief at 20%: **£360**
 
+Our [mileage and travel calculator](/tools/mileage-and-travel-calculator/) works this out for you.
+
 You can claim online at [gov.uk/tax-relief-for-employees/vehicles-you-use-for-work](https://www.gov.uk/tax-relief-for-employees/vehicles-you-use-for-work), and backdate claims for up to four previous tax years. For years before 6 April 2026, work out the difference using the old 45p rate. Keep a mileage log: dates, start and end postcodes (or visit references) and miles. You don't need to put clients' names in it.
 
 ## Which journeys count
 
-Travel between visits is business travel. Ordinary commuting to a permanent workplace isn't. Many home care workers have no permanent workplace and travel straight from home to their first visit. For workers whose visits are at different addresses each day, HMRC usually treats those journeys as travel to temporary workplaces, which can count as business travel. HMRC's guide [490: employee travel](https://www.gov.uk/government/publications/490-employee-travel-a-tax-and-nics-guide-for-employers) explains the rules in detail.
+Travel between visits is business travel. Ordinary commuting to a permanent workplace isn't. Many home care workers have no permanent workplace and travel straight from home to their first visit. For workers whose visits are at different addresses each day, HMRC usually treats those journeys as travel to temporary workplaces, which can count as business travel. HMRC's guide [490: employee travel](https://www.gov.uk/government/collections/tax-and-national-insurance-contributions-for-employee-travel-490) explains the rules in detail.
 
 ## Car insurance
 

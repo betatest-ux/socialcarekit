@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ChartNotice from '../../components/ChartNotice.astro';
 import ToolFooter from '../../components/ToolFooter.astro';
+import ToolScope from '../../components/ToolScope.astro';
 import { toolMeta } from '../../lib/tools';
 import { toolSchema } from '../../lib/faqs';
 const slug = 'fluid-balance-chart';
@@ -11,6 +12,7 @@ const meta = toolMeta(slug);
 <div class="section">
   <div class="container">
     <h1>Fluid Balance Chart</h1>
+    <ToolScope slug="fluid-balance-chart" />
     <p class="lead" style="max-width:760px">Record drinks and output through the day, see running totals against the person's target, and print a completed or blank fluid chart.</p>
     <ChartNotice />
 
@@ -72,7 +74,7 @@ const meta = toolMeta(slug);
       <p>Dark or strong-smelling urine, passing little urine, new or worse confusion, dizziness or falls, dry mouth or lips, headache, constipation, or tiredness. Older people may not feel thirsty. Dehydration can lead to urine infections, falls and acute kidney injury, so tell the nurse or senior on shift and follow your escalation policy.</p>
     </section>
 
-    <ToolFooter toolSlug={slug} lastReviewed="2026-12-11" related={[
+    <ToolFooter toolSlug={slug} related={[
       { title: 'Repositioning Chart', url: '/tools/repositioning-chart/', kind: 'Tool' },
       { title: 'NEWS2 Calculator', url: '/tools/news2-calculator/', kind: 'Tool' },
       { title: 'Writing daily logs that stand up to scrutiny', url: '/guides/writing-daily-logs-that-stand-up-to-scrutiny/', kind: 'Guide' },

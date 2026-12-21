@@ -3,8 +3,13 @@ import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import SaveButton from './SaveButton.astro';
 import Quiz from './Quiz.astro';
+import RelatedTools from './RelatedTools.astro';
+import { person, personSchema, nameWithCredentials } from '../lib/people';
+import { sourceFor } from '../lib/sources';
+import { reviewDueDate } from '../lib/review-dates';
 import { allArticles, SECTION_TITLES, type Article, type Section } from '../lib/content';
 import { SITE, formatDate, isoDate, seededShuffle, faqSchema } from '../lib/util';
+import { ogPathFor } from '../og/paths.mjs';
 
 interface Props { entry: Article }
 const { entry } = Astro.props;
@@ -20,6 +25,9 @@ const others = (await allArticles()).filter((o) => !(o.id === entry.id && o.coll
 const shuffled = seededShuffle(others, entry.id);
 const related = [...shuffled.filter((o) => o.collection === section), ...shuffled.filter((o) => o.collection !== section)].slice(0, 4);
 const updated = a.updated ?? a.published;
+const author = person(a.author);
+const reviewer = person(a.reviewer);
+const due = reviewDueDate(a);
 
 const schema: object[] = [{
   '@context': 'https://schema.org',
@@ -28,24 +36,37 @@ const schema: object[] = [{
   description: a.meta_description,
   datePublished: isoDate(a.published),
   dateModified: isoDate(updated),
-  author: { '@type': 'Organization', name: 'SocialCareKit' },
+  author: author ? personSchema(author) : { '@type': 'Organization', '@id': SITE + '/#organization', name: 'SocialCareKit', url: SITE + '/' },
   publisher: { '@type': 'Organization', '@id': SITE + '/#organization', name: 'SocialCareKit', url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/assets/img/logo.png' } },
   mainEntityOfPage: SITE + url,
-  image: SITE + '/assets/img/share.png',
+  image: SITE + ogPathFor(url),
   inLanguage: 'en-GB',
 }];
+// A named reviewer goes on the page itself (schema.org puts reviewedBy on WebPage, not Article).
+if (reviewer) schema.push({
+  '@context': 'https://schema.org', '@type': 'WebPage', name: a.title, url: SITE + url,
+  reviewedBy: personSchema(reviewer), ...(a.last_reviewed ? { lastReviewed: isoDate(a.last_reviewed) } : {}),
+});
 if (a.faqs.length) schema.push(faqSchema(a.faqs.map((f) => ({ q: f.question, a: f.answer }))));
 ---
-<Base aud={a} title={a.title} description={a.meta_description} breadcrumbs={[['Home', '/'], [sectionTitle, `/${section}/`], [a.title, null]]} schema={schema} ogType="article" articlePublished={a.published ? a.published.toISOString() : null} articleModified={updated ? updated.toISOString() : null}>
+<Base robots={a.draft ? 'noindex, nofollow' : null} aud={a} title={a.title} description={a.meta_description} breadcrumbs={[['Home', '/'], [sectionTitle, `/${section}/`], [a.title, null]]} schema={schema} ogType="article" articlePublished={a.published ? a.published.toISOString() : null} articleModified={updated ? updated.toISOString() : null}>
 <div class="section">
   <div class="container">
     <article class="article-body">
+      {a.draft && <div class="notice notice-warn draft-banner" role="note"><p><strong>Draft: not published.</strong> This page is only in draft previews. It needs the owner's approval, and every figure checked against its source, before it goes live.</p></div>}
       <h1>{a.title}</h1>
       <p class="meta-line">
         {sectionTitle} ·
         {a.published && <>Published {formatDate(a.published)} · </>}
         {updated && <>Last updated {formatDate(updated)}</>}
       </p>
+      {(author || reviewer) && (
+      <p class="byline">
+        {author && <>Written by <a href={`/about/#${author.id}`}>{nameWithCredentials(author)}</a></>}
+        {author && reviewer && ' · '}
+        {reviewer && <>Reviewed by <a href={`/about/#${reviewer.id}`}>{nameWithCredentials(reviewer)}</a>{a.last_reviewed && <> on <time datetime={isoDate(a.last_reviewed)}>{formatDate(a.last_reviewed)}</time></>}</>}
+      </p>
+      )}
       <SaveButton type={section === 'guides' ? 'guide' : 'rights'} id={entry.id} title={a.title} url={url} />
 
       {a.summary && (
@@ -59,8 +80,9 @@ if (a.faqs.length) schema.push(faqSchema(a.faqs.map((f) => ({ q: f.question, a: 
       <div class="legislation-list">
         <strong>Key legislation &amp; guidance:</strong>
         <ul style="margin:.4rem 0 0">
-          {a.key_legislation.map((l) => <li>{l}</li>)}
+          {a.key_legislation.map((l) => { const src = sourceFor(l); return <li>{src ? <a href={src.url} rel="noopener">{l}</a> : l}</li>; })}
         </ul>
+        <p class="legislation-note">Links go to the official text (legislation.gov.uk, gov.uk and the regulators). <a href="/editorial-policy/">How we write and check our guides</a>.</p>
       </div>
       )}
 
@@ -74,10 +96,17 @@ if (a.faqs.length) schema.push(faqSchema(a.faqs.map((f) => ({ q: f.question, a: 
       )}
       <Quiz title={a.title} quiz={a.quiz} />
 
+      <p class="last-reviewed">
+        {due && <>Next review due: <time datetime={isoDate(due)}>{formatDate(due)}</time> · </>}
+        <a href={`/report-error/?page=${url}`}>Report an error on this page</a>
+      </p>
+
       <div class="notice-warn notice" style="margin-top:2rem">
         <p><strong>Guidance, not advice.</strong> This article is general information based on the position at the last update date. It is not legal advice — for your specific circumstances speak to ACAS, your union, your regulator or a solicitor as appropriate.</p>
       </div>
     </article>
+
+    <RelatedTools kind={section} slug={entry.id} />
 
     {related.length > 0 && (
     <aside class="related-block" aria-label="Related articles">

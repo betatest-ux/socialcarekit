@@ -91,12 +91,24 @@
       "url": "/about/"
     },
     {
+      "label": "Editorial policy",
+      "url": "/editorial-policy/"
+    },
+    {
+      "label": "Legal & rate updates",
+      "url": "/updates/"
+    },
+    {
       "label": "Contact & feedback",
       "url": "/contact/"
     },
     {
-      "label": "Report an error in a tool",
+      "label": "Report an error",
       "url": "/report-error/"
+    },
+    {
+      "label": "Accessibility",
+      "url": "/accessibility/"
     },
     {
       "label": "Privacy",

@@ -57,6 +57,8 @@
       var rate = num('hol-rate-i');
       var html = '<h2>Holiday accrued this pay period</h2>' +
         '<p class="result-figure">' + accrued.toFixed(2) + ' hours</p>' +
+        // Reg 15B(5): a part-hour under 30 minutes counts as nothing, 30 minutes or more as a whole hour.
+        '<p>The law rounds part-hours in the total you have built up: under 30 minutes counts as nothing, 30 minutes or more as a whole hour (WTR 1998 reg 15B(5)). On its own, this period rounds to <strong>' + Math.round(accrued) + ' hour' + (Math.round(accrued) === 1 ? '' : 's') + '</strong>.</p>' +
         '<p>' + worked.toFixed(2) + ' hours worked × 12.07% (Employment Rights (Amendment etc.) Regulations 2023 — leave years starting on/after 1 April 2024).</p>';
       if (rolled) {
         html += '<p><strong>Rolled-up holiday pay:</strong> your payslip should show a separately itemised uplift of ' +

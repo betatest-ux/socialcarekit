@@ -5,9 +5,11 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { checkRedirects, redirectLines } from './src/lib/redirects.mjs';
+import { ogPng, kickerFor, footerFor } from './src/og/render.mjs';
+import { premiumAccess, gateHtml } from './src/lib/premium-access.mjs';
 
 // Pages that should not be in the sitemap (they are noindex too).
-const NOINDEX = ['/premium/thank-you/', '/saved/', '/my-kit/', '/offline/', '/search/', '/admin/', '/404/', '/newsletter/', '/certificate/', '/verify/', '/course-answer-key', '/my-settings/'];
+const NOINDEX = ['/premium/thank-you/', '/premium/unlock/', '/saved/', '/my-kit/', '/offline/', '/search/', '/admin/', '/404/', '/newsletter/', '/certificate/', '/verify/', '/course-answer-key', '/my-settings/'];
 
 const readJson = (f) => { try { return JSON.parse(fs.readFileSync(path.resolve(f), 'utf8')); } catch { return null; } };
 const frontmatter = (file) => {
@@ -47,6 +49,63 @@ for (const f of contentDir('src/content/templates').filter((f) => f.endsWith('.j
   if (t?.last_reviewed && !Number.isNaN(Date.parse(t.last_reviewed))) lastmod.set(`/templates/${f.slice(0, -5)}/`, new Date(t.last_reviewed).toISOString());
 }
 
+// Tool pages: the date in the review register (src/data/tool-reviews.json).
+for (const r of readJson('src/data/tool-reviews.json')?.tools || []) {
+  if (r?.slug && r.reviewed && !Number.isNaN(Date.parse(r.reviewed))) lastmod.set(`/tools/${r.slug}/`, new Date(r.reviewed).toISOString());
+}
+
+/**
+ * The sitemap integration writes sitemap-index.xml. Many tools and people look for /sitemap.xml,
+ * so the same index is also published there (robots.txt lists both).
+ */
+/**
+ * Share images: every page whose og:image points at /og/… (Base.astro sets that for indexable
+ * pages) gets a 1200×630 PNG drawn from its title (src/og/render.mjs).
+ */
+function shareImages() {
+  return {
+    name: 'share-images',
+    hooks: {
+      'astro:build:done': ({ dir }) => {
+        const out = fileURLToPath(dir);
+        const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
+        const decode = (s) => s.replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCharCode(parseInt(n, 16)))
+          .replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+        let n = 0;
+        const t0 = Date.now();
+        for (const f of walk(out).filter((f) => f.endsWith('.html'))) {
+          const html = fs.readFileSync(f, 'utf8');
+          const img = html.match(/<meta property="og:image" content="https:\/\/socialcarekit\.com(\/og\/[^"]+\.png)"/);
+          if (!img) continue;
+          const title = decode((html.match(/<meta property="og:title" content="([^"]*)"/) || [])[1] || '');
+          const rel = path.relative(out, path.dirname(f)).split(path.sep).join('/');
+          const page = rel ? `/${rel}/` : '/';
+          const target = path.join(out, img[1]);
+          fs.mkdirSync(path.dirname(target), { recursive: true });
+          fs.writeFileSync(target, ogPng({ kicker: kickerFor(page), title: title.replace(/^SocialCareKit\s*[—|-]\s*/, ''), footer: footerFor(page) }));
+          n++;
+        }
+        console.log(`[share-images] ${n} images in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
+      },
+    },
+  };
+}
+
+function sitemapAlias() {
+  return {
+    name: 'sitemap-alias',
+    hooks: {
+      'astro:build:done': ({ dir }) => {
+        const out = fileURLToPath(dir);
+        const index = path.join(out, 'sitemap-index.xml');
+        if (!fs.existsSync(index)) throw new Error('[sitemap-alias] sitemap-index.xml was not built');
+        fs.copyFileSync(index, path.join(out, 'sitemap.xml'));
+        console.log('[sitemap-alias] sitemap.xml written');
+      },
+    },
+  };
+}
+
 // Sections of the old PHP admin panel (app/Controllers/Admin), all replaced by /admin/.
 const OLD_ADMIN = ['2fa', 'acronyms', 'articles', 'audit', 'backup', 'documents', 'forgot', 'inbox', 'logout', 'logs',
   'newsletter', 'rates', 'redirects', 'reset', 'review-queue', 'robots', 'searches', 'seo-check', 'seo', 'site',
@@ -72,6 +131,8 @@ function templateDownloads() {
           const t = JSON.parse(fs.readFileSync(path.join(src, name), 'utf8'));
           if (t.draft) continue;
           const slug = name.replace(/\.json$/, '');
+          // Premium templates: the old download address goes to the template page, which has the unlock box.
+          if (premiumAccess().templates.includes(slug)) { lines.push(`/download/${slug}/ /templates/${slug}/ 302`, `/download/${slug} /templates/${slug}/ 302`); continue; }
           const file = encodeURI(decodeURI(t.file));
           lines.push(`/download/${slug}/ ${file} 302`, `/download/${slug} ${file} 302`);
         }
@@ -173,6 +234,86 @@ function serviceWorker() {
   };
 }
 
+/**
+ * Premium tools and templates (src/data/premium-access.json, Data → Premium access in the editor).
+ * After the build:
+ *  - each premium template's file moves from /files/templates/ to /p/files/;
+ *  - each premium tool page gets the unlock box, its tool panel is hidden until unlocked, and scripts that
+ *    only premium pages use move from /assets/js/tools/ to /p/js/ and load once the page is unlocked.
+ * Only the Worker serves /p/, and only with a valid unlock token (worker/index.js), so nothing premium
+ * can be downloaded from the public files.
+ */
+function premiumFiles() {
+  return {
+    name: 'premium-files',
+    hooks: {
+      'astro:build:done': ({ dir }) => {
+        const out = fileURLToPath(dir);
+        const access = premiumAccess();
+        const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
+        const pDir = path.join(out, 'p');
+        // Templates.
+        for (const slug of access.templates) {
+          const src = path.resolve('src/content/templates', `${slug}.json`);
+          if (!fs.existsSync(src)) throw new Error(`[premium-files] premium template "${slug}" does not exist`);
+          const file = decodeURI(JSON.parse(fs.readFileSync(src, 'utf8')).file);
+          const from = path.join(out, file);
+          if (!fs.existsSync(from)) throw new Error(`[premium-files] ${file} not found for premium template "${slug}"`);
+          fs.mkdirSync(path.join(pDir, 'files'), { recursive: true });
+          fs.renameSync(from, path.join(pDir, 'files', path.basename(file)));
+        }
+        // Tools.
+        const html = walk(out).filter((f) => f.endsWith('.html'));
+        const premiumPages = new Set(access.tools.map((slug) => {
+          const f = path.join(out, 'tools', slug, 'index.html');
+          if (!fs.existsSync(f)) throw new Error(`[premium-files] premium tool "${slug}" has no page`);
+          return f;
+        }));
+        const toolScript = /<script\b[^>]*\bsrc="(\/assets\/js\/tools\/[a-z0-9-]+\.js)(?:\?v=[0-9a-f]+)?"[^>]*><\/script>/g;
+        const usedElsewhere = new Set(html.filter((f) => !premiumPages.has(f)).flatMap((f) => [...fs.readFileSync(f, 'utf8').matchAll(toolScript)].map((m) => m[1])));
+        const moved = new Set();
+        const gateJs = '/assets/js/premium-gate.js';
+        const gateV = crypto.createHash('sha256').update(fs.readFileSync(path.join(out, gateJs))).digest('hex').slice(0, 10);
+        for (const f of premiumPages) {
+          let page = fs.readFileSync(f, 'utf8');
+          page = page.replace(toolScript, (tag, src) => {
+            if (usedElsewhere.has(src)) return tag;
+            moved.add(src);
+            return `<script type="text/plain" data-premium-src="/p/js/${path.basename(src)}"></script>`;
+          });
+          if (!page.includes('class="tool-panel"')) throw new Error(`[premium-files] ${path.relative(out, f)} has no tool panel to lock`);
+          page = page.replace('<div class="tool-panel"', `${gateHtml()}<div class="tool-panel" data-premium-content hidden`);
+          page = page.replace('</body>', `<script src="${gateJs}?v=${gateV}" defer></script></body>`);
+          fs.writeFileSync(f, page);
+        }
+        for (const src of moved) {
+          fs.mkdirSync(path.join(pDir, 'js'), { recursive: true });
+          fs.renameSync(path.join(out, src), path.join(pDir, 'js', path.basename(src)));
+        }
+        console.log(`[premium-files] ${access.tools.length} premium tool(s), ${moved.size} script(s) and ${access.templates.length} template file(s) moved under /p/`);
+      },
+    },
+  };
+}
+
+/**
+ * Draft pages that aren't articles (src/drafts/*.astro) are only built for draft previews
+ * (PREVIEW_DRAFTS=1). To publish one, after owner approval, move it into src/pages.
+ */
+function draftPages() {
+  return {
+    name: 'draft-pages',
+    hooks: {
+      'astro:config:setup': ({ injectRoute }) => {
+        if (process.env.PREVIEW_DRAFTS !== '1') return;
+        for (const f of contentDir('src/drafts').filter((f) => f.endsWith('.astro'))) {
+          injectRoute({ pattern: `/${f.slice(0, -6)}`, entrypoint: `./src/drafts/${f}` });
+        }
+      },
+    },
+  };
+}
+
 export default defineConfig({
   site: 'https://socialcarekit.com',
   trailingSlash: 'always',
@@ -191,8 +332,12 @@ export default defineConfig({
         return d ? { ...item, lastmod: d } : item;
       },
     }),
+    draftPages(),
+    sitemapAlias(),
+    shareImages(),
     templateDownloads(),
     assetVersions(),
+    premiumFiles(),
     serviceWorker(),
   ],
 });

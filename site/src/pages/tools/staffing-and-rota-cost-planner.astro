@@ -1,0 +1,103 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolPrivacy from '../../components/ToolPrivacy.astro';
+import ToolFooter from '../../components/ToolFooter.astro';
+import ToolScope from '../../components/ToolScope.astro';
+import { toolMeta } from '../../lib/tools';
+import { toolSchema } from '../../lib/faqs';
+import rules from '../../data/pay-rules.json';
+import rates from '../../data/rates.json';
+const slug = 'staffing-and-rota-cost-planner';
+const meta = toolMeta(slug);
+const tax = [...rules.tax_years].filter((t: any) => t.employer_ni_rate != null).sort((a, b) => b.starts.localeCompare(a.starts))
+  .map((t: any) => ({ year: t.year, starts: t.starts, ni_rate: t.employer_ni_rate, ni_threshold: t.employer_ni_threshold_year, allowance: t.employment_allowance, pension_lower: t.pension_lower }));
+const nlw = rates.nmw.filter((r) => r.band === 'nlw_21_over').map((r) => ({ hourly_rate: r.hourly_rate, effective_from: r.effective_from }));
+const shifts = [['s1', 'Early', 7.5, 2], ['s2', 'Late', 7.5, 2], ['s3', 'Waking night', 10, 1], ['s4', 'Other shift', '', '']] as const;
+const t0 = tax[0];
+---
+<Base {...meta} schema={toolSchema(slug)}>
+<div class="section">
+  <div class="container">
+    <h1>Staffing Ratio and Rota Cost Planner</h1>
+    <ToolScope slug={slug} />
+    <p class="lead" style="max-width:760px">Plan the staff you need on each shift, see your staffing ratio, and estimate the weekly and yearly cost of the rota, including employer National Insurance, pension and cover for holidays.</p>
+    <ToolPrivacy />
+
+    <div class="tool-panel">
+      <form id="sp-form" novalidate>
+        <div class="grid grid-2">
+          <div class="form-row">
+            <label for="sp-people">People you support at once</label>
+            <input type="number" id="sp-people" min="1" step="1" inputmode="numeric">
+          </div>
+          <div class="form-row">
+            <label for="sp-days">Days a week the rota covers</label>
+            <input type="number" id="sp-days" min="1" max="7" step="1" value="7" inputmode="numeric">
+          </div>
+        </div>
+        <h2 class="form-section">Shifts each day</h2>
+        <p class="form-hint">Leave a row blank if you don't use it. The hourly rate is what you pay the staff on that shift, before on-costs.</p>
+        {shifts.map(([id, name, hours, staff]) => (
+          <fieldset class="ot-row">
+            <legend><input type="text" id={`sp-${id}-name`} value={name} class="sp-name" aria-label="Shift name"></legend>
+            <div class="grid grid-3">
+              <div class="form-row"><label for={`sp-${id}-hours`}>Hours per shift</label><input type="number" id={`sp-${id}-hours`} min="0" step="0.25" value={hours} inputmode="decimal"></div>
+              <div class="form-row"><label for={`sp-${id}-staff`}>Staff on shift</label><input type="number" id={`sp-${id}-staff`} min="0" step="1" value={staff} inputmode="numeric"></div>
+              <div class="form-row"><label for={`sp-${id}-rate`}>Hourly rate (£)</label><input type="number" id={`sp-${id}-rate`} min="0" step="0.01" inputmode="decimal"></div>
+            </div>
+          </fieldset>
+        ))}
+        <fieldset class="ot-row">
+          <legend>Sleep-ins</legend>
+          <div class="grid grid-2">
+            <div class="form-row"><label for="sp-sleep-staff">Staff sleeping in each night</label><input type="number" id="sp-sleep-staff" min="0" step="1" inputmode="numeric"></div>
+            <div class="form-row"><label for="sp-sleep-pay">Payment for each sleep-in (£)</label><input type="number" id="sp-sleep-pay" min="0" step="0.01" inputmode="decimal"></div>
+          </div>
+        </fieldset>
+        <h2 class="form-section">On-costs</h2>
+        <div class="grid grid-3">
+          <div class="form-row">
+            <label for="sp-fte">Full-time hours a week</label>
+            <input type="number" id="sp-fte" min="1" step="0.5" value="37.5" inputmode="decimal">
+          </div>
+          <div class="form-row">
+            <label for="sp-pension">Employer pension (%)</label>
+            <p class="form-hint">At least 3% of qualifying earnings.</p>
+            <input type="number" id="sp-pension" min="0" step="0.5" value="3" inputmode="decimal">
+          </div>
+          <div class="form-row">
+            <label for="sp-holiday">Cover for holidays</label>
+            <select id="sp-holiday"><option value="yes" selected>Include 5.6 weeks' cover</option><option value="no">Leave out</option></select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Work out the cost</button>
+      </form>
+      <div id="sp-result" class="tool-result" hidden aria-live="polite" tabindex="-1"></div>
+      <div class="tool-actions" id="sp-actions" hidden>
+        <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">Print / save as PDF</button>
+        <button type="button" class="btn btn-outline btn-sm" id="sp-clear">Clear my figures</button>
+      </div>
+    </div>
+
+    <section class="how-it-works">
+      <h2>How this works</h2>
+      <ul>
+        <li><strong>There's no fixed legal staffing ratio</strong> for care homes, home care or children's homes in England. CQC's regulation 18 requires "sufficient numbers of suitably qualified, competent, skilled and experienced persons", and the Children's Homes (England) Regulations 2015 require "sufficient staff to provide care for each child" (regulation 13(2)(d)). Base your numbers on a dependency or needs assessment, and on any conditions of registration or commissioning contracts.</li>
+        <li><strong>The ratio</strong> is the number of people you support for each member of staff on the shift.</li>
+        <li><strong>Holiday cover.</strong> Workers are entitled to 5.6 weeks' paid holiday a year. Someone has to cover those shifts, so the planner adds 5.6 ÷ 46.4 (about 12.07%) to the hours you need. Untick it if your rates already include it.</li>
+        <li><strong>Employer National Insurance</strong> in {t0.year} is {t0.ni_rate}% of each person's pay above {`£${t0.ni_threshold.toLocaleString('en-GB')}`} a year. The planner assumes everyone works full-time hours, so the real figure will be lower if you employ more part-time staff. Eligible employers can claim the Employment Allowance (up to {`£${t0.allowance.toLocaleString('en-GB')}`} a year), which isn't taken off here.</li>
+        <li><strong>Pension</strong> is worked out on pay above the qualifying earnings lower limit for each full-time post, which is how most auto-enrolment schemes work.</li>
+        <li><strong>Not included:</strong> management, training time, agency premiums, sickness cover, overtime, enhancements or the Apprenticeship Levy. Add a margin for these.</li>
+      </ul>
+      <p>Your figures are saved on this device so you can come back to them. Plan individual shifts with our <a href="/tools/shift-rota/">shift rota builder</a>, and check sleep-in pay with the <a href="/tools/sleep-in-pay-checker/">sleep-in pay checker</a>.</p>
+    </section>
+
+    <ToolFooter toolSlug={slug} related={[
+      { title: 'Shift Rota Builder', url: '/tools/shift-rota/', kind: 'Tool' },
+      { title: 'Sleep-in Pay Checker', url: '/tools/sleep-in-pay-checker/', kind: 'Tool' },
+    ]} />
+  </div>
+</div>
+<script is:inline define:vars={{ tax, nlw }}>window.SCK_STAFFING = { tax: tax, nlw: nlw };</script>
+<script is:inline src="/assets/js/tools/staffing.js" defer></script>
+</Base>

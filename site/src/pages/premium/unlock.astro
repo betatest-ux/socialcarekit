@@ -1,0 +1,31 @@
+---
+/** Unlock premium tools and templates on this device with the access code sent to buyers. */
+import Base from '../../layouts/Base.astro';
+import PremiumGate from '../../components/PremiumGate.astro';
+import { premiumAccess } from '../../lib/premium-access.mjs';
+import { tools } from '../../lib/tools';
+import { templates } from '../../lib/content';
+const access = premiumAccess();
+const tpl = (await templates()).filter((t) => access.templates.includes(t.id));
+const items = [
+  ...access.tools.filter((s) => tools[s]).map((s) => ({ title: tools[s].title, url: `/tools/${s}/`, kind: 'Tool' })),
+  ...tpl.map((t) => ({ title: t.data.title, url: `/templates/${t.id}/`, kind: 'Template' })),
+];
+---
+<Base title="Unlock premium tools and templates" description="Enter the access code from your Children's Home Document Pack order to unlock the premium tools and templates on this device." robots="noindex, follow" breadcrumbs={[['Home', '/'], ['Premium', '/premium/'], ['Unlock', null]]}>
+<div class="section">
+  <div class="container article-body">
+    <h1>Unlock premium tools and templates</h1>
+    <p class="lead">If you've bought the Children's Home Document Pack, enter the access code from your order email. It unlocks these on this device for a year, and works on as many of your devices as you like.</p>
+    <PremiumGate heading="Enter your access code" text="Codes aren't case-sensitive. We only check the code: nothing you type into a tool is ever sent to us." id="unlock-code" standalone />
+    <p data-premium-unlocked hidden class="notice notice-ok"><strong>Unlocked on this device.</strong> Open any of the items below.</p>
+    <h2>What's included</h2>
+    {items.length ? <ul>{items.map((i) => <li><a href={i.url}>{i.title}</a> ({i.kind})</li>)}</ul> : <p>Nothing is premium at the moment.</p>}
+    <p>Lost your code? <a href="/contact/">Contact us</a> with your order details. Not bought the pack yet? <a href="/premium/">See what's in it</a>.</p>
+  </div>
+</div>
+<script is:inline>
+  // The standalone form: show the confirmation once unlocked (here or earlier on this device).
+  document.addEventListener('sck:premium-ready', function () { var n = document.querySelector('[data-premium-unlocked]'); if (n) n.hidden = false; });
+</script>
+</Base>

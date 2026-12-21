@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolPrivacy from '../../components/ToolPrivacy.astro';
+import ToolFooter from '../../components/ToolFooter.astro';
+import ToolScope from '../../components/ToolScope.astro';
+import Tracker from '../../components/Tracker.astro';
+import { toolMeta } from '../../lib/tools';
+import { toolSchema } from '../../lib/faqs';
+const slug = 'supervision-and-appraisal-tracker';
+const meta = toolMeta(slug);
+const config = {
+  key: 'sck_supervision_v1', name: 'Supervision and appraisal tracker', file: 'supervision-and-appraisal', noun: ['staff member', 'staff members'] as [string, string],
+  soonDays: 14, addLabel: 'Add staff member', empty: 'No staff added yet. Add someone above to see when their next supervision and appraisal are due.',
+  fields: [
+    { id: 'name', label: 'Staff member', type: 'text' as const, required: true },
+    { id: 'role', label: 'Role', type: 'text' as const },
+    { id: 'supervisor', label: 'Supervisor', type: 'text' as const },
+    { id: 'last_sup', label: 'Last supervision', type: 'date' as const },
+    { id: 'freq', label: 'Supervision every', type: 'select' as const, default: '1', hint: 'Use the frequency in your supervision policy.',
+      options: [['1', 'Month'], ['2', '2 months'], ['3', '3 months'], ['4', '4 months'], ['6', '6 months']] as [string, string][] },
+    { id: 'last_app', label: 'Last appraisal', type: 'date' as const },
+    { id: 'notes', label: 'Notes', type: 'textarea' as const, hint: 'Keep it short. The supervision record itself belongs in your HR system.' },
+  ],
+  columns: ['name', 'role', 'supervisor'],
+  dues: [
+    { label: 'Supervision', from: 'last_sup', months: 'freq' },
+    { label: 'Appraisal', from: 'last_app', months: 12 },
+  ],
+};
+---
+<Base {...meta} schema={toolSchema(slug)}>
+<div class="section">
+  <div class="container">
+    <h1>Supervision and Appraisal Tracker</h1>
+    <ToolScope slug={slug} />
+    <p class="lead" style="max-width:760px">Keep track of when each person in your team is due their next supervision and appraisal, see who is overdue at a glance, and add the dates to your calendar.</p>
+    <ToolPrivacy />
+    <Tracker config={config} holds="staff names and supervision dates" />
+
+    <section class="how-it-works">
+      <h2>What the rules say</h2>
+      <ul>
+        <li><strong>Adult social care (CQC).</strong> Regulation 18 of the Health and Social Care Act 2008 (Regulated Activities) Regulations 2014 says staff must receive "appropriate support, training, professional development, supervision and appraisal". It doesn't set how often. Your own policy sets the frequency, and inspectors will check that you follow it.</li>
+        <li><strong>Children's homes (Ofsted).</strong> Regulation 33(4) of the Children's Homes (England) Regulations 2015 says every employee must receive practice-related supervision from someone with appropriate experience, and have their performance and fitness appraised <strong>at least once every year</strong>. The tracker shows appraisals as due 12 months after the last one.</li>
+        <li><strong>Due soon</strong> means within 14 days, so you have time to book the session. A missing date shows as overdue, because there's no record of it happening.</li>
+      </ul>
+      <p>Record what was discussed using our <a href="/templates/supervision-record-staff/">supervision record template</a>, and track training renewals in the <a href="/tools/training-matrix/">training matrix</a>.</p>
+    </section>
+
+    <ToolFooter toolSlug={slug} related={[
+      { title: 'Training Matrix Tracker', url: '/tools/training-matrix/', kind: 'Tool' },
+      { title: 'Supervision Record', url: '/templates/supervision-record-staff/', kind: 'Template' },
+    ]} />
+  </div>
+</div>
+</Base>

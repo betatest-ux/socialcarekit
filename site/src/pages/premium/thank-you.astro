@@ -4,11 +4,13 @@ import SpamFields from '../../components/SpamFields.astro';
 import { PREMIUM, tiers, price } from '../../lib/premium';
 // Stripe sends buyers here after paying (see SETUP-CLOUDFLARE.md, "Selling the document pack"):
 // /premium/thank-you/?tier=complete&session_id={CHECKOUT_SESSION_ID}
+import FormFailed from '../../components/FormFailed.astro';
 ---
 <Base title="Thank you for your order" description="Tell us about your company so we can tailor your document pack." robots="noindex" breadcrumbs={[['Home', '/'], ['Premium document pack', '/premium/'], ['Your details', null]]}>
 <link slot="head" rel="stylesheet" href="/assets/css/premium.css">
 <div class="section">
   <div class="container pm-narrow">
+    <FormFailed />
     <div class="notice notice-success" data-show-if="sent" hidden>
       <p><strong>Thank you, we've got your details.</strong> We'll email you within one working day to confirm, and again when your pack is ready. If you haven't already, please email your logo to {PREMIUM.seller.email ? <a href={`mailto:${PREMIUM.seller.email}`}>{PREMIUM.seller.email}</a> : 'us in reply to our email'}.</p>
       <p><a href="/">Back to SocialCareKit</a></p>

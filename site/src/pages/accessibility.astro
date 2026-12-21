@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+const title = 'Accessibility statement';
+const description = 'How accessible SocialCareKit is, what we have tested, the problems we know about, and how to tell us if something does not work for you.';
+---
+<Base title={title} description={description} breadcrumbs={[['Home', '/'], ['Accessibility', null]]}>
+<div class="section">
+  <div class="container article-body">
+    <h1>Accessibility statement</h1>
+    <p class="meta-line">Last updated: 19 December 2026</p>
+
+    <p>We want everyone who works in social care to be able to use SocialCareKit, including people who use a screen reader, a keyboard instead of a mouse, magnification, voice control, or high-contrast and dark modes.</p>
+    <p>We have built the site so that you should be able to:</p>
+    <ul>
+      <li>zoom in up to 400% without text spilling off the screen;</li>
+      <li>use the tools, forms and courses with a keyboard alone (except placing marks on the body map: see below);</li>
+      <li>use the site with a screen reader: results from the calculators are announced when they appear;</li>
+      <li>switch to dark mode, and turn off animation (the site follows your device's "reduce motion" setting);</li>
+      <li>print any tool's result or a blank chart.</li>
+    </ul>
+
+    <h2>How accessible the site is</h2>
+    <p>We aim to meet the <a href="https://www.w3.org/TR/WCAG22/">Web Content Accessibility Guidelines (WCAG) 2.2</a> at level AA. We believe the site <strong>partially meets</strong> this standard, because it has not yet had a full manual audit (see below).</p>
+
+    <h2>What we have tested</h2>
+    <ul>
+      <li>On 19 December 2026, every page in our sitemap was checked with the axe-core automated testing tool against the WCAG 2.0, 2.1 and 2.2 A and AA rules, in light mode on a phone-sized screen and in dark mode on a desktop screen. No problems were found. This check runs again every time the site is updated.</li>
+      <li>Automated tools find only some accessibility problems. We have not yet tested the site with people who use assistive technology, or carried out a full manual keyboard and screen-reader check. We plan to do this and will update this page when we have.</li>
+    </ul>
+
+    <h2>Problems we know about</h2>
+    <ul>
+      <li><strong>Body map:</strong> marks are placed by clicking or tapping on a picture of a body, which can't yet be done with a keyboard alone or without sight. Each mark then gets its own text fields (front or back, and what you saw), which can be filled in with a keyboard or screen reader. We are working on a way to add marks without pointing. Until then, you can press <strong>Print / save as PDF</strong> before adding any marks to get a blank body map to mark by hand.</li>
+      <li><strong>Picture cards and the visual timer:</strong> the pictures have text names, but how well they suit a person depends on them; check with the person and their plan.</li>
+      <li><strong>Downloaded templates:</strong> the Word and Excel files use headings and table headers, but have not been checked with a screen reader in every program.</li>
+    </ul>
+
+    <h2>Tell us about a problem</h2>
+    <p>If something doesn't work for you, or you need information in a different format, use the <a href="/contact/">contact form</a> and tell us the page and what happened. We aim to reply within 5 working days.</p>
+  </div>
+</div>
+</Base>

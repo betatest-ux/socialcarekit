@@ -33,6 +33,10 @@ const articleSchema = z.object({
     published: optDate,
     updated: optDate,
     review_due: optDate,
+    // Named author and reviewer: ids from src/data/people.json (editor: Data → People).
+    author: optText,
+    reviewer: optText,
+    last_reviewed: optDate,
     quiz,
     // Shown under the article and given to search engines as FAQ structured data.
     faqs: z

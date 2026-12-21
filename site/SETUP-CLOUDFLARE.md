@@ -177,6 +177,21 @@ the "no VAT" wording in **Questions**, and the terms (`src/pages/premium/terms.a
 **To stop selling** for a while, untick **On sale**: the promo boxes disappear, search
 engines are told not to list the page, and it says the pack isn't on sale.
 
+## 5d. Premium tools and templates (access codes)
+
+Some tools and templates can be locked so only buyers can use them. Today that's the children's home start-up cost calculator
+and the Young Person's Guide skeleton template. Change the list in the editor: **Site settings → Premium access**.
+
+1. Make a long random secret (at least 16 characters) and add it in Cloudflare: **Workers & Pages → socialcarekit → Settings →
+   Variables and Secrets → Add → Secret**, name `PREMIUM_SECRET`. Don't change it later: that signs everyone out.
+2. Make access codes on your computer with `npm run premium:code 5` (five codes). Add a secret named `PREMIUM_CODES` with the codes
+   separated by commas. To add or withdraw a code, edit that list.
+3. Send a buyer their code. They type it once on any locked page, or at `/premium/unlock/`, and the browser remembers it for a year.
+4. Check `https://socialcarekit.com/api/health` shows `"premium":true`.
+
+Until both secrets are set, locked pages show the code box but no code works. The locked files are never public: the site only
+serves them with a valid unlock key.
+
 ## 6. The editor at /admin/
 
 Open `https://socialcarekit.com/admin/`. You can edit guides, rights articles,
@@ -275,7 +290,7 @@ engines not to index it.
 1. Go to Google Search Console (search.google.com/search-console), add the
    **Domain** property `socialcarekit.com`, and verify it. Choose Cloudflare when
    asked for your DNS provider and it adds the record for you.
-2. In Search Console, open **Sitemaps** and submit `sitemap-index.xml`.
+2. In Search Console, open **Sitemaps** and submit `sitemap.xml` (the same list is also at `sitemap-index.xml`; either works).
 3. Do the same at Bing Webmaster Tools (bing.com/webmasters): it can import the site
    from Search Console in one click.
 
@@ -287,6 +302,33 @@ redundancy** and add the new tax year (6 April), the new SSP rate and the new re
 cap, each with its start date. The Payslip Checker, Statutory Sick Pay Calculator and
 Notice & Redundancy Pay Calculator use them from that day. Until a new tax year is added,
 the Payslip Checker keeps using the latest one it has.
+
+## 6b. HTTPS, one address, form limits and rolling back (do once, about 10 minutes)
+
+Pages are served straight from Cloudflare's file store without running the Worker, so these
+are dashboard settings rather than code. Without the first two, `http://socialcarekit.com` and
+`www.socialcarekit.com` show a second, separate copy of the site.
+
+1. **Always use HTTPS:** Cloudflare dashboard → `socialcarekit.com` → **SSL/TLS** → **Edge Certificates** →
+   turn on **Always Use HTTPS**. Check: `http://socialcarekit.com/` should now go to `https://`.
+   (The site already sends an HSTS header, so browsers remember to use HTTPS.)
+2. **One address (www → socialcarekit.com):** **Rules** → **Redirect Rules** → **Create rule** → template
+   **Redirect from WWW to root**, status **301**, keep the path and query string. Check:
+   `https://www.socialcarekit.com/tools/` should go to `https://socialcarekit.com/tools/`.
+3. **Limit form spam:** **Security** → **WAF** → **Rate limiting rules** → **Create rule** (one rule is free):
+   when *URI Path starts with* `/api/` and *Request Method* equals `POST`, allow **10 requests per
+   10 seconds** per IP, then **Block** for 10 seconds. The forms already have a hidden spam trap and timing check.
+4. **Uptime alert:** a free monitor such as UptimeRobot or Better Stack, checking
+   `https://socialcarekit.com/api/health` every 5 minutes and alerting you by email if it isn't `"ok":true`.
+   (Adding one is your choice: it is a third-party service, but it only visits the site, it adds nothing to the pages.)
+5. **Rolling back a bad release:** Workers & Pages → `socialcarekit` → **Deployments** → pick the last good
+   version → **Rollback**. Or revert the commit in GitHub, which republishes in about a minute. All content
+   lives in GitHub, so the repository is the backup.
+
+**Check the forms really reach you.** Open `https://socialcarekit.com/api/health`: `"email": true` means
+form messages are delivered (step 3 above). If it says `false`, messages are **not** delivered, and the
+forms now say "Sorry, that didn't send" rather than "thank you". The same page shows
+`"certificates": true` once `CERT_SECRET` is set (step 5b).
 
 ## 7. Page-view statistics
 

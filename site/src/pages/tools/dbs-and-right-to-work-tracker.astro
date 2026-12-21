@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolPrivacy from '../../components/ToolPrivacy.astro';
+import ToolFooter from '../../components/ToolFooter.astro';
+import ToolScope from '../../components/ToolScope.astro';
+import Tracker from '../../components/Tracker.astro';
+import { toolMeta } from '../../lib/tools';
+import { toolSchema } from '../../lib/faqs';
+const slug = 'dbs-and-right-to-work-tracker';
+const meta = toolMeta(slug);
+const config = {
+  key: 'sck_dbs_rtw_v1', name: 'DBS and right to work tracker', file: 'dbs-and-right-to-work', noun: ['staff member', 'staff members'] as [string, string],
+  soonDays: 60, addLabel: 'Add staff member', empty: 'No staff added yet. Add someone above to see when their DBS recheck or right to work follow-up check is due.',
+  fields: [
+    { id: 'name', label: 'Staff member', type: 'text' as const, required: true },
+    { id: 'role', label: 'Role', type: 'text' as const },
+    { id: 'dbs_level', label: 'DBS check level', type: 'select' as const,
+      options: [['enhanced_barred', 'Enhanced with barred list'], ['enhanced', 'Enhanced'], ['standard', 'Standard'], ['basic', 'Basic']] as [string, string][] },
+    { id: 'dbs_issued', label: 'DBS certificate date of issue', type: 'date' as const },
+    { id: 'dbs_update', label: 'On the DBS Update Service?', type: 'select' as const,
+      options: [['no', 'No'], ['yes', 'Yes']] as [string, string][] },
+    { id: 'dbs_recheck', label: 'Your policy: new check or status check every', type: 'select' as const, default: '36',
+      hint: 'There is no legal expiry date. Use the period in your safer recruitment policy.',
+      options: [['12', '12 months'], ['24', '2 years'], ['36', '3 years'], ['60', '5 years']] as [string, string][] },
+    { id: 'dbs_checked', label: 'Last Update Service status check', type: 'date' as const, showIf: { field: 'dbs_update', in: ['yes'] } },
+    { id: 'rtw_type', label: 'Right to work', type: 'select' as const,
+      options: [['unlimited', 'No time limit (for example British or Irish citizen, settled status)'], ['limited', 'Time-limited permission']] as [string, string][] },
+    { id: 'rtw_checked', label: 'Right to work check date', type: 'date' as const },
+    { id: 'rtw_expiry', label: 'Permission to work ends', type: 'date' as const, showIf: { field: 'rtw_type', in: ['limited'] },
+      hint: 'You must do a follow-up check before this date.' },
+  ],
+  columns: ['name', 'role', 'dbs_level'],
+  dues: [
+    { label: 'DBS recheck (your policy)', from: 'dbs_issued', months: 'dbs_recheck', unless: { field: 'dbs_update', in: ['yes'] } },
+    { label: 'Update Service status check (your policy)', from: 'dbs_checked', months: 'dbs_recheck', when: { field: 'dbs_update', in: ['yes'] } },
+    { label: 'Right to work check', from: 'rtw_checked', missing: true, months: 0, when: { field: 'rtw_type', in: ['unlimited'] }, doneBy: 'rtw_checked' },
+    { label: 'Right to work follow-up check', from: 'rtw_expiry', when: { field: 'rtw_type', in: ['limited'] } },
+  ],
+};
+---
+<Base {...meta} schema={toolSchema(slug)}>
+<div class="section">
+  <div class="container">
+    <h1>DBS and Right to Work Tracker</h1>
+    <ToolScope slug={slug} />
+    <p class="lead" style="max-width:760px">Track DBS certificates and right to work checks for your team, see who needs a recheck under your policy, and get a reminder before anyone's permission to work in the UK runs out.</p>
+    <ToolPrivacy />
+    <Tracker config={config} holds="staff names and check dates" />
+
+    <section class="how-it-works">
+      <h2>What the rules say</h2>
+      <ul>
+        <li><strong>DBS certificates have no official expiry date.</strong> DBS guidance says the information is accurate on the date of issue, and you should look at that date to decide whether to ask for a newer check. How often you recheck is for your safer recruitment policy, so the tracker uses the period you choose. Don't record what the certificate says here: only the date and level.</li>
+        <li><strong>The DBS Update Service</strong> lets you check online whether a standard or enhanced certificate is still current, with the person's consent. If someone is signed up, the tracker reminds you to do a status check instead of a new DBS check.</li>
+        <li><strong>Right to work.</strong> You must check everyone's right to work before they start. If someone's permission is time-limited, you must check again before it runs out. The tracker shows that follow-up check as due on the date their permission ends, and turns amber 60 days before.</li>
+      </ul>
+      <p>Read the Home Office's <a href="https://www.gov.uk/government/publications/right-to-work-checks-employers-guide">right to work checks: an employer's guide</a> and the <a href="https://www.gov.uk/guidance/dbs-check-requests-guidance-for-employers">DBS checks guidance for employers</a> for the full rules. This tracker is a reminder tool, not a record of the checks themselves: keep copies of documents securely, as the guidance says.</p>
+    </section>
+
+    <ToolFooter toolSlug={slug} related={[
+      { title: 'Training Matrix Tracker', url: '/tools/training-matrix/', kind: 'Tool' },
+      { title: 'Supervision and Appraisal Tracker', url: '/tools/supervision-and-appraisal-tracker/', kind: 'Tool' },
+    ]} />
+  </div>
+</div>
+</Base>

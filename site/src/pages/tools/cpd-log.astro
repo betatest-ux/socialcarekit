@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ToolFooter from '../../components/ToolFooter.astro';
+import ToolScope from '../../components/ToolScope.astro';
 import { toolMeta } from '../../lib/tools';
 import { toolSchema } from '../../lib/faqs';
 const slug = 'cpd-log';
@@ -10,6 +11,7 @@ const meta = toolMeta(slug);
 <div class="section">
   <div class="container">
     <h1>CPD Log for Care Workers</h1>
+    <ToolScope slug="cpd-log" />
     <p class="lead" style="max-width:760px">Record your learning and what it changed in your practice, keep a running total of your CPD hours, and print a tidy portfolio for supervision, appraisal or revalidation.</p>
     <p class="privacy-note">
       <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex:none;margin-top:.15rem"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -21,6 +23,11 @@ const meta = toolMeta(slug);
         <div class="form-row"><label for="cp-period">Show</label>
           <select id="cp-period"><option value="12">Last 12 months</option><option value="36">Last 3 years</option><option value="all">Everything</option></select></div>
         <div class="form-row"><label class="check-row" style="margin-top:1.9rem"><input type="checkbox" id="cp-nmc"> I'm revalidating with the NMC</label></div>
+      </div>
+      <div class="form-row" id="cp-reval-row" hidden>
+        <label for="cp-reval">My NMC revalidation date</label>
+        <p class="form-hint">On your NMC Online account. Add a reminder to your calendar 60 days before.</p>
+        <div class="tool-share-actions"><input type="date" id="cp-reval"><button type="button" class="btn btn-outline btn-sm" id="cp-reval-ics">Add a reminder to my calendar</button></div>
       </div>
       <div id="cp-summary" aria-live="polite"></div>
 
@@ -83,7 +90,7 @@ const meta = toolMeta(slug);
       <p>Registered workers must keep up their learning to stay registered with the SSSC, Social Care Wales or NISCC. Check your regulator's current requirements; this log gives you a record to show them.</p>
     </section>
 
-    <ToolFooter toolSlug={slug} lastReviewed="2026-12-11" related={[
+    <ToolFooter toolSlug={slug} related={[
       { title: 'My Training Record', url: '/tools/my-training-record/', kind: 'Tool' },
       { title: 'Supervision entitlements', url: '/rights/supervision-entitlements/', kind: 'Your rights' },
       { title: 'Reflective practice log template', url: '/templates/reflective-practice-log/', kind: 'Template' },

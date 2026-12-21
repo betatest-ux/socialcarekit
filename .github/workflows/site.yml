@@ -1,0 +1,60 @@
+# Builds the site and runs its checks on every push and pull request that touches site/.
+# Monthly, it also checks that every official source the site relies on still opens, audits dependencies,
+# and writes the governance report (reviews due, April rates, sources) to the run summary. See site/GOVERNANCE.md.
+# Cloudflare still does the deploy (see site/SETUP-CLOUDFLARE.md); this only checks.
+name: Site checks
+
+on:
+  push:
+    paths: ['site/**', '.github/workflows/site.yml']
+  pull_request:
+    paths: ['site/**', '.github/workflows/site.yml']
+  schedule:
+    - cron: '17 6 1 * *'   # 06:17 UTC on the 1st of each month
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: site
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: site/.node-version
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - name: Content, links, sitemap, review dates and rates
+        run: npm run test:content
+      - name: SEO checks (titles, structured data, share images, internal links)
+        run: npm run test:seo
+      - name: Browser for the tool tests
+        run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - name: Calculators against worked examples
+        run: npm run test:calculators
+      - name: Nothing typed into a tool leaves the browser
+        run: npm run test:privacy
+      - name: Accessibility (axe-core, WCAG 2.2 AA rules, every page)
+        run: npm run test:a11y
+        env:
+          A11Y_ALL: '1'
+      - name: Governance report (reviews due, April rates, sources)
+        run: npm run governance
+      - name: Dependency security audit (monthly)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: npm audit --omit=dev --audit-level=high
+      - name: Official sources still open (monthly)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: npm run test:sources
+      - name: Page speed on a throttled phone (lab figures, for information)
+        run: npm run test:perf
+        continue-on-error: true
